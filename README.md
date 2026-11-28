@@ -15,6 +15,18 @@ Development build of the new Revolution Fuel website, hosted on GitHub Pages whi
 | `index.html` | Home |
 | `ports.html` | `ports` joined to `countries`, current and visible ports only |
 | `glossary.html` | `glossary_terms`, grouped by category |
+| `guide/` | Yacht Fuel Guide, generated from `content/yacht-fuel-guide.md` |
+
+## Updating the Yacht Fuel Guide
+
+`content/yacht-fuel-guide.md` is the master copy. After editing it:
+
+```
+pip install markdown
+python3 tools/build_guide.py
+```
+
+Then commit both the Markdown and the regenerated `guide/` pages.
 
 ## Running locally
 
