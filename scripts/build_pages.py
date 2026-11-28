@@ -149,10 +149,10 @@ PAGES = {
         <h3>Fuel specifications compared</h3>
         <p>Key limits for AGO EN&nbsp;590, MGO to ISO&nbsp;8217 DMA and ULSD to ASTM&nbsp;D975, side by side.</p>
       </a>
-      <div class="card card-soon">
-        <h3>Gasoil market prices</h3>
-        <p>Recent price trends in key markets. Coming soon.</p>
-      </div>
+      <a class="card" href="market-prices.html">
+        <h3>Oil market prices</h3>
+        <p>The Brent crude oil price that marine gasoil and superyacht fuel prices follow, with the change over the last day, week, month and year.</p>
+      </a>
     </div>
   </main>""",
     ),
@@ -364,6 +364,56 @@ PAGES = {
     <p class="disclaimer">For planning only. The sea route is an approximation drawn from a world coastline map, not a charted passage plan, and does not account for traffic separation schemes, restricted areas or canal regulations. Actual consumption depends on loading, sea state, weather, currents and hull condition. Keep a reserve that suits the passage and follow the yacht&rsquo;s own procedures.</p>
   </main>""",
         script="assets/js/fuel-calculator.js",
+    ),
+    "tools/market-prices.html": dict(
+        current="Tools",
+        title="Brent Crude Oil Price Today and Superyacht Fuel Prices | Revolution Fuel",
+        desc="Live Brent crude oil price chart with the change over 24 hours, a week, a month and a year, and how oil market movements feed through to yacht fuel and superyacht diesel prices.",
+        body="""  <main>
+    <p class="crumbs"><a href="./">Fuel tools</a></p>
+    <h1>Oil market prices</h1>
+    <p class="lead">Yacht fuel prices follow the oil market. Brent crude is the benchmark that marine gasoil, and so superyacht diesel, moves with. Follow it here to see which way fuel prices are heading before you plan a fill.</p>
+
+    <section class="market-changes" aria-label="Brent crude oil price change">
+      <h2>Brent crude oil price change</h2>
+      <div class="tiles">
+        <figure class="tile"><figcaption>Last 24 hours</figcaption><div data-tile="1D"></div></figure>
+        <figure class="tile"><figcaption>Last week</figcaption><div data-tile="5D"></div></figure>
+        <figure class="tile"><figcaption>Last month</figcaption><div data-tile="1M"></div></figure>
+        <figure class="tile"><figcaption>Last year</figcaption><div data-tile="12M"></div></figure>
+      </div>
+    </section>
+
+    <section class="market-chart">
+      <div class="chart-head">
+        <h2>Brent crude oil price chart</h2>
+        <div class="toggle" role="radiogroup" aria-label="Chart period">
+          <label><input type="radio" name="range" value="1D" checked><span>Day</span></label>
+          <label><input type="radio" name="range" value="5D"><span>Week</span></label>
+          <label><input type="radio" name="range" value="1M"><span>Month</span></label>
+          <label><input type="radio" name="range" value="12M"><span>Year</span></label>
+          <label><input type="radio" name="range" value="ALL"><span>Max</span></label>
+        </div>
+      </div>
+      <div id="brentChart" class="chart-frame"></div>
+      <p class="hint">Brent crude oil in US dollars per barrel. Indicative prices from TradingView, which may be delayed.</p>
+    </section>
+
+    <section class="prose">
+      <h2>How oil prices affect yacht fuel prices</h2>
+      <p>Superyacht diesel is priced from the gasoil market, and gasoil follows crude oil. When Brent rises or falls, the wholesale price of marine gasoil usually moves the same way within a day or two, and delivered yacht fuel prices follow.</p>
+      <p>The oil price is only part of a delivered price. Refining margins for diesel, the euro and dollar exchange rate, local duties and taxes, and the cost of delivery by truck, barge or fuel dock all add to it, so yacht fuel prices can differ widely between ports on the same day. The <a href="../guide/">Yacht Fuel Guide</a> explains each part.</p>
+      <h2>Using the chart to plan a fill</h2>
+      <ul>
+        <li>A sharp rise over a few days often reaches delivered prices quickly. If the market is climbing and a large fill is due, it can pay to confirm the order sooner.</li>
+        <li>A falling market can take a little longer to show up in quotes, because suppliers price from recent purchases.</li>
+        <li>Prices are quoted per tonne, per litre or per gallon in different currencies. The <a href="price-converter.html">fuel price converter</a> puts quotes on the same basis.</li>
+      </ul>
+      <p>For a firm price for your next superyacht fuel delivery, <a href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">make a fuel enquiry</a> and our team will come back with a quotation.</p>
+    </section>
+    <p class="disclaimer">Market data is provided by TradingView for information only and may be delayed. Brent crude oil is shown as a guide to market direction; it is not a fuel price or an offer. Yacht fuel is quoted separately for each delivery.</p>
+  </main>""",
+        script="assets/js/market.js",
     ),
 }
 

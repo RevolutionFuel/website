@@ -254,3 +254,17 @@ td .type img { width: 20px; height: auto; }
 .howto ol li, .howto ul li { margin-bottom: 0.5rem; }
 @media print { .howto { display: none; } }
 .btn { text-decoration: none; display: inline-block; }
+
+/* Oil market page */
+.lead { font-size: 1.08rem; max-width: 46rem; }
+.market-changes h2, .market-chart h2 { margin: 0 0 0.6rem; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 1.6rem; }
+.tile { margin: 0; border: 1px solid var(--rf-neutral-200); border-radius: 10px; background: #fff; padding: 0.55rem 0.6rem 0.2rem; overflow: hidden; }
+.tile figcaption { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rf-purple-700); padding: 0 0.3rem 0.15rem; border-bottom: 2px solid var(--rf-gold-300); display: inline-block; }
+.market-chart { border: 1px solid var(--rf-neutral-200); border-radius: 12px; background: #fff; padding: 1rem 1rem 0.6rem; margin-bottom: 1.8rem; }
+.chart-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; }
+.chart-head .toggle { margin-bottom: 0.6rem; }
+.chart-frame { min-height: 420px; }
+.prose { max-width: 46rem; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .toggle span { padding: 0.4rem 0.6rem; } }
