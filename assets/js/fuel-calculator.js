@@ -175,9 +175,11 @@ function calculate() {
   const needL = mainL + genUnderL + portL;
   const reserveL = needL * reservePct / 100;
   const totalL = needL + reserveL;
-  const orderL = Math.max(0, totalL - onBoardL);
   const fits = !(capacityL > 0) || totalL <= capacityL;
   const shortL = capacityL > 0 ? totalL - capacityL : 0;
+  // Never order more than the tanks can take: if the passage needs more, fill up
+  // now and take the rest at a stop along the way.
+  const orderL = fits ? Math.max(0, totalL - onBoardL) : Math.max(0, capacityL - onBoardL);
 
   const d = Math.floor(hours / 24), h = Math.floor(hours % 24), m = Math.round((hours * 60) % 60);
   const time = `${d ? d + ' d ' : ''}${h} h ${m} min`;
@@ -186,10 +188,10 @@ function calculate() {
 
   out.innerHTML = `
     <div class="answer">
-      Order <strong>${fmt(fromL(orderL))} ${u}</strong> (${fmt(tonnes(orderL), 2)} t)
+      ${fits ? 'Order' : 'Fill the tanks: order'} <strong>${fmt(fromL(orderL))} ${u}</strong> (${fmt(tonnes(orderL), 2)} t)
       ${price > 0 ? `<br><small>Estimated cost ${cur}${fmt(fromL(orderL) * price, 2)}</small>` : ''}
     </div>
-    ${fits ? '' : `<p class="warning"><strong>More than the tanks hold.</strong> The passage needs ${fmt(fromL(shortL))} ${u} more than the usable tank capacity, so plan a refuelling stop. Ports along the route are listed below.</p>`}
+    ${fits ? '' : `<p class="warning"><strong>More than the tanks hold.</strong> The passage needs ${fmt(fromL(shortL))} ${u} more than the usable tank capacity, so take that at a refuelling stop along the way. Ports along the route are listed below.</p>`}
     <table class="results calc-table">
       <tbody>
         <tr><th scope="row">Distance</th><td colspan="2">${fmt(nm)} nm (${fmt(nm * NM_KM)} km)${override > 0 ? ' <span class="hint">entered</span>' : ''}</td></tr>
@@ -201,7 +203,8 @@ function calculate() {
         ${row(`Reserve (${fmt(reservePct)}%)`, reserveL)}
         ${row('Total including reserve', totalL, 'sub')}
         ${row('Already on board', onBoardL)}
-        ${row('To order', orderL, 'total')}
+        ${row(fits ? 'To order' : 'To order now (fills the tanks)', orderL, 'total')}
+        ${fits ? '' : row('Still needed at a refuelling stop', shortL)}
       </tbody>
     </table>`;
 
