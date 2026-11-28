@@ -132,13 +132,25 @@ function inPolygon(lat, lon, poly) {
 }
 const inMed = p => inPolygon(p.lat, p.lon, MED_BASIN);
 const eastOfSuez = p => p.lon > 32.5 && p.lat < 30;
+const inRedSea = p => p.lat >= 12.5 && p.lat < 30 && p.lon >= 32.5 && p.lon <= 43.5;
+const inGulf = p => p.lat >= 24 && p.lat <= 30.5 && p.lon >= 47.5 && p.lon <= 56.4;
+const BAB_EL_MANDEB = { lat: 12.6, lon: 43.35, label: 'Bab-el-Mandeb (Red Sea south)' };
+const HORMUZ = { lat: 26.55, lon: 56.45, label: 'Strait of Hormuz' };
 function autoGates() {
   if (!route.from || !route.to || route.waypoints.length) return [];
   const a = inMed(route.from), b = inMed(route.to);
   if (a === b) return [];
   const outside = a ? route.to : route.from;
-  const gate = (eastOfSuez(outside) ? GATES.suez : GATES.gibraltar).map(g => ({ ...g, auto: true }));
-  return a ? gate : [...gate].reverse();
+  let gate;
+  if (eastOfSuez(outside)) {
+    gate = [...GATES.suez];
+    if (!inRedSea(outside)) gate.push(BAB_EL_MANDEB);
+    if (inGulf(outside)) gate.push(HORMUZ);
+  } else {
+    gate = [...GATES.gibraltar];
+  }
+  gate = gate.map(g => ({ ...g, auto: true }));
+  return a ? gate : gate.reverse();
 }
 
 // ---------- map ----------
