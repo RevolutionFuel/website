@@ -369,6 +369,7 @@ function calculate() {
   const out = $('results');
   if (!(nm > 0) || !(speed > 0)) {
     lastPlan = null;
+    $('enquire').href = enquiryHref();
     out.innerHTML = '<p class="hint">Results appear once there is a distance and a cruising speed.</p>';
     $('speedTable').innerHTML = ''; $('stops').innerHTML = '';
     return;
@@ -480,6 +481,7 @@ function calculate() {
       .bindTooltip(`${h.name}, ${h.country} (transit hub)`).addTo(map)));
   }
   $('stops').innerHTML = html;
+  $('enquire').href = enquiryHref();
 }
 
 // ---------- wiring ----------
@@ -500,7 +502,7 @@ $('from').addEventListener('change', () => setEnd('from'));
 $('to').addEventListener('change', () => setEnd('to'));
 $('clearWaypoints').addEventListener('click', () => { route.waypoints = []; update(false); });
 $('print').addEventListener('click', () => window.print());
-$('enquire').addEventListener('click', () => {
+function enquiryHref() {
   const p = lastPlan;
   const lines = ['Hello Revolution Fuel,', '', 'Please quote for fuel for the passage below.', '',
     'Yacht name: ', 'Delivery port: ', 'Delivery date / window: ', 'Fuel grade (e.g. MGO, EN 590): ', ''];
@@ -519,8 +521,8 @@ $('enquire').addEventListener('click', () => {
   }
   lines.push('Contact name and phone: ', '', 'Thank you');
   const href = `mailto:fuel@revolutionfuel.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-  window.location.href = href;
-});
+  return href;
+}
 let currentUnit = $('unit').value;
 const VOLUME_INPUTS = ['mainBurn', 'genUnderway', 'portGenBurn', 'onBoard', 'capacity'];
 $('unit').addEventListener('change', () => {

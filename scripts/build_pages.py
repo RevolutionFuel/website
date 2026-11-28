@@ -326,7 +326,7 @@ PAGES = {
         <h2>Results</h2>
         <div id="results"></div>
         <div class="btn-row">
-          <button type="button" id="enquire" class="btn btn-gold">Make a fuel enquiry</button>
+          <a id="enquire" class="btn btn-gold" href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">Make a fuel enquiry</a>
           <button type="button" id="print" class="btn">Print this plan</button>
         </div>
         <p class="hint">The enquiry opens an email to our fuel desk with this plan filled in; add the yacht&rsquo;s name, delivery port and dates.</p>

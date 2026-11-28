@@ -253,3 +253,4 @@ td .type img { width: 20px; height: auto; }
 .howto { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem 1.5rem 1rem; margin-top: 1.5rem; }
 .howto ol li, .howto ul li { margin-bottom: 0.5rem; }
 @media print { .howto { display: none; } }
+.btn { text-decoration: none; display: inline-block; }
