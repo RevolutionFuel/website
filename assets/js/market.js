@@ -65,7 +65,7 @@ if (gauge) {
   s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js';
   s.async = true;
   s.textContent = JSON.stringify({
-    interval: '1D', width: '100%', height: 400, isTransparent: true, symbol: SYMBOL,
+    interval: '1D', width: '100%', height: 400, isTransparent: true, symbol: 'FX:UKOIL', // TVC:UKOIL isn't licensed for this widget
     showIntervalTabs: false, displayMode: 'single', locale: 'en', colorTheme: 'light',
   });
   box.appendChild(s);
