@@ -1,0 +1,31 @@
+# Revolution Fuel Website
+
+Development build of the new Revolution Fuel website, hosted on GitHub Pages while in active development.
+
+## How it works
+
+- Plain static HTML, CSS and JavaScript: no build step. GitHub Pages serves the repository root.
+- Pages read reference data (ports, countries, islands, local regions, products, glossary) directly from the **Revolution Fuel Website** Supabase project using the public publishable key in `assets/js/supabase.js`.
+- The database is read-only for the website. Content is edited in Supabase, not here.
+
+## Pages
+
+| Page | Data |
+|---|---|
+| `index.html` | Home |
+| `ports.html` | `ports` joined to `countries`, current and visible ports only |
+| `glossary.html` | `glossary_terms`, grouped by category |
+
+## Running locally
+
+Any static server works, for example:
+
+```
+python3 -m http.server 8000
+```
+
+then open http://localhost:8000.
+
+## Rules
+
+See [CLAUDE.md](CLAUDE.md). In short: no secrets in this repo, no link to the trade system, and the dev site stays out of search engines (`robots.txt` plus `noindex` tags).

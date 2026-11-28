@@ -1,0 +1,16 @@
+# Secrets: never commit these
+.env
+.env.*
+*.pem
+*.key
+supabase/.temp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies / builds
+node_modules/
+dist/
