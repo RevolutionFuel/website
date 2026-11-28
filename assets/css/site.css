@@ -186,7 +186,8 @@ td .type img { width: 20px; height: auto; }
 .footnotes li:target, li#note-flash-point:target { background: var(--rf-gold-50); outline: 2px solid var(--rf-gold-300); border-radius: 4px; scroll-margin-top: 2rem; }
 .footnotes li, #note-flash-point { scroll-margin-top: 2rem; }
 .spec-table th[scope="col"] a { color: var(--rf-purple-900); }
-.spec-single { max-width: 760px; }
+.spec-single { width: 100%; }
+.spec-wrap:has(.spec-single) { max-width: 760px; }
 .spec-single tbody th { width: 45%; }
 .cta { background: var(--rf-purple-900); color: #fff; padding: 1rem 1.25rem; border-radius: 10px; font-weight: 600; }
 .cta a { color: var(--rf-gold-300); }
