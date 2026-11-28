@@ -1,0 +1,36 @@
+{
+  "spinPeriod": 2.4,
+  "outlineIn": {
+    "start": 0.0,
+    "dur": 2.0
+  },
+  "fill": {
+    "start": 2.1,
+    "dur": 3.0
+  },
+  "outlineOut": {
+    "start": 4.1,
+    "dur": 2.0
+  },
+  "strokeWidth": 1,
+  "gap": 1,
+  "drawEdge": "anticlockwise",
+  "afterIntro": "spin",
+  "settleDur": 2.2,
+  "text": {
+    "start": 3.65,
+    "spread": 1.6,
+    "flash": 0.3,
+    "pop": 0.25,
+    "bloom": 0.2
+  },
+  "textOrder": "sequential",
+  "hero": {
+    "videoDelay": 5.0,
+    "logoWidth": "min(34vw, 720px)",
+    "logoWidthPhone": "78vw",
+    "objectPosition": "50% 38%",
+    "scrimCentre": "rgba(0,0,0,.42)",
+    "scrimEdge": "rgba(0,0,0,.10)"
+  }
+}

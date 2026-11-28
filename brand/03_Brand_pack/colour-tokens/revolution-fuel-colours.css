@@ -1,0 +1,31 @@
+/* Revolution Fuel — brand colour tokens
+   Agreed 29 Sep 2026. Scales built in OKLCH; ★ = the exact brand colour pinned in each scale.
+   Contrast notes (WCAG): white on purple-900 17.5:1; gold-300 on purple-900 10.5:1; white on blue-600 4.8:1;
+   white on blue-500 3.3:1 (large text only); gold-300 on white 1.7:1 (never for text — use gold-700). */
+:root {
+  /* brand */
+  --rf-purple: #1F064F;       /* Revolution Purple — palette value; the vector logo files use #1B004F, see README */
+  --rf-gold:   #F7BF4A;       /* Revolution Gold */
+  --rf-blue:   #0093EB;       /* Ocean Blue (placeholder name) */
+  --rf-logo-purple: #1B004F;  /* exact fill colour inside the supplied EPS logo artwork */
+
+  /* purple scale */
+  --rf-purple-50:  #F6F4FF; --rf-purple-100: #EAE6FE; --rf-purple-200: #D4CDFE; --rf-purple-300: #B8A9FE;
+  --rf-purple-400: #9A83F4; --rf-purple-500: #7E64D7; --rf-purple-600: #624AB2; --rf-purple-700: #493689;
+  --rf-purple-800: #341D6D; --rf-purple-900: #1F064F; /* ★ */
+
+  /* gold scale */
+  --rf-gold-50:  #FFF8ED; --rf-gold-100: #FEEED2; --rf-gold-200: #FBDBA1; --rf-gold-300: #F7BF4A; /* ★ */
+  --rf-gold-400: #DFA839; --rf-gold-500: #C48F26; --rf-gold-600: #A37104; --rf-gold-700: #7F5609;
+  --rf-gold-800: #5D3C03; --rf-gold-900: #3C2400;
+
+  /* blue scale */
+  --rf-blue-50:  #F0F8FF; --rf-blue-100: #DCEEFE; --rf-blue-200: #B8DAFA; --rf-blue-300: #8DC4F5;
+  --rf-blue-400: #5AABF0; --rf-blue-500: #0093EB; /* ★ */ --rf-blue-600: #0476BE; --rf-blue-700: #0A5C93;
+  --rf-blue-800: #00436F; --rf-blue-900: #022B49;
+
+  /* neutral (grey with a faint purple tint) */
+  --rf-neutral-50:  #FAF9FF; --rf-neutral-100: #EFEFF8; --rf-neutral-200: #DFDEE7; --rf-neutral-300: #C7C6CF;
+  --rf-neutral-400: #A4A3AC; --rf-neutral-500: #83828A; --rf-neutral-600: #62626E; --rf-neutral-700: #474652;
+  --rf-neutral-800: #2D2C37; --rf-neutral-900: #181721;
+}

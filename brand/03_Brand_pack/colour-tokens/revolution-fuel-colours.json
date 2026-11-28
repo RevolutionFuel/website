@@ -1,0 +1,98 @@
+{
+  "brand": {
+    "purple": "#1F064F",
+    "gold": "#F7BF4A",
+    "blue": "#0093EB",
+    "logoPurpleEPS": "#1B004F"
+  },
+  "purple": {
+    "50": "#F6F4FF",
+    "100": "#EAE6FE",
+    "200": "#D4CDFE",
+    "300": "#B8A9FE",
+    "400": "#9A83F4",
+    "500": "#7E64D7",
+    "600": "#624AB2",
+    "700": "#493689",
+    "800": "#341D6D",
+    "900": "#1F064F"
+  },
+  "gold": {
+    "50": "#FFF8ED",
+    "100": "#FEEED2",
+    "200": "#FBDBA1",
+    "300": "#F7BF4A",
+    "400": "#DFA839",
+    "500": "#C48F26",
+    "600": "#A37104",
+    "700": "#7F5609",
+    "800": "#5D3C03",
+    "900": "#3C2400"
+  },
+  "blue": {
+    "50": "#F0F8FF",
+    "100": "#DCEEFE",
+    "200": "#B8DAFA",
+    "300": "#8DC4F5",
+    "400": "#5AABF0",
+    "500": "#0093EB",
+    "600": "#0476BE",
+    "700": "#0A5C93",
+    "800": "#00436F",
+    "900": "#022B49"
+  },
+  "neutral": {
+    "50": "#FAF9FF",
+    "100": "#EFEFF8",
+    "200": "#DFDEE7",
+    "300": "#C7C6CF",
+    "400": "#A4A3AC",
+    "500": "#83828A",
+    "600": "#62626E",
+    "700": "#474652",
+    "800": "#2D2C37",
+    "900": "#181721"
+  },
+  "pinned": {
+    "purple": "900",
+    "gold": "300",
+    "blue": "500"
+  },
+  "textPairings": [
+    {
+      "pair": "Gold 300 on Purple 900",
+      "ratio": "10.5:1",
+      "use": "any size \u2014 the map-pin combination"
+    },
+    {
+      "pair": "White on Purple 900",
+      "ratio": "17.5:1",
+      "use": "any size"
+    },
+    {
+      "pair": "Purple 900 on Gold 300",
+      "ratio": "10.5:1",
+      "use": "any size"
+    },
+    {
+      "pair": "Purple 900 on Blue 500",
+      "ratio": "5.3:1",
+      "use": "any size"
+    },
+    {
+      "pair": "White on Blue 600",
+      "ratio": "4.8:1",
+      "use": "any size \u2014 buttons/labels on blue"
+    },
+    {
+      "pair": "White on Blue 500",
+      "ratio": "3.3:1",
+      "use": "large text only"
+    },
+    {
+      "pair": "Gold 300 on white",
+      "ratio": "1.7:1",
+      "use": "never for text \u2014 use Gold 700 (#7F5609, 6.5:1)"
+    }
+  ]
+}

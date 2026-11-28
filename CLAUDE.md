@@ -20,6 +20,16 @@
 - Content should not tell readers to contact local suppliers directly; customers should always come to Revolution Fuel.
 - Do not try to define whether Revolution Fuel acts as trader or broker.
 
+## Brand
+- The brand pack lives in `brand/`. Read `brand/README.md` before any design work; the palette and pins are in `brand/03_Brand_pack/Brand_Colour_Palette_and_Map_Pins.md`, the animated logo notes in `brand/05_Project_notes/Website_Logo_Intro_Animation.md`.
+- Logo: five-blade propeller mark + "Revolution" (bold) over "Fuel" (light). Horizontal lockup is the primary form. Use the SVGs in `brand/02_Vector_logo_set_rebuilt/`; never redraw or trace the logo.
+- Colours: use the tokens in `brand/03_Brand_pack/colour-tokens/revolution-fuel-colours.css` (`--rf-*`), not ad-hoc hex values. Revolution Purple, Revolution Gold, Ocean Blue, plus a purple-tinted neutral scale.
+- Contrast rules: gold (`--rf-gold-300`) is never used for text on white; use `--rf-gold-700` instead. White text on blue needs `--rf-blue-600` (blue-500 is large text only).
+- OPEN: Revolution Purple is `#1F064F` in the palette but `#1B004F` in the logo artwork. Not yet settled; don't hard-code either outside the tokens file.
+- Map pins (`brand/03_Brand_pack/map-pins/`) map one-to-one to `ports.location_type`: Port, Marina, Anchorage, Shipyard, Fuel Dock; anchor point is the pin tip.
+- Animated logo: build the live hero from `brand/04_Animated_logo/revolution-fuel-hero.html` + `hero.mp4`. The Tune panel is development-only. Never deploy a base64 single-file preview. The front page must still have real HTML text for SEO.
+- Original designer EPS files are not in the repo yet (`brand/01_Original_logo_files/README.md` lists them).
+
 ## Hosting
 - GitHub Pages from the repository root (public repo). The dev site must stay out of search engines: keep `robots.txt` and `noindex` meta tags until launch.
 - Links and asset paths must be relative (the site is served from a `/website/` sub-path).

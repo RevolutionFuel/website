@@ -38,6 +38,10 @@ python3 -m http.server 8000
 
 then open http://localhost:8000.
 
+## Brand
+
+Logo files, colour tokens, map pins and the animated logo are in [`brand/`](brand/README.md).
+
 ## Rules
 
 See [CLAUDE.md](CLAUDE.md). In short: no secrets in this repo, no link to the trade system, and the dev site stays out of search engines (`robots.txt` plus `noindex` tags).
