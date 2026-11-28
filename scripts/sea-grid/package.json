@@ -1,0 +1,7 @@
+{
+  "name": "rf-sea-grid",
+  "private": true,
+  "type": "module",
+  "description": "Builds assets/data/sea-grid.bin from Natural Earth land for the fuel calculator's sea routing",
+  "dependencies": { "topojson-client": "^3.1.0", "world-atlas": "^2.0.2" }
+}

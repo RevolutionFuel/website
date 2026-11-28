@@ -18,6 +18,16 @@ Development build of the new Revolution Fuel website, hosted on GitHub Pages whi
 | `tools/` | Fuel tools (spec pages generated from `scripts/specs.py`): quantity converter (`assets/js/fuel-converter.js`) and price converter (`assets/js/price-converter.js`, exchange rates from api.frankfurter.dev). Shared unit maths in `assets/js/units.js` |
 | `guide/` | Yacht Fuel Guide, generated from `content/yacht-fuel-guide.md` |
 
+## Sea routing (fuel calculator)
+
+The fuel calculator routes passages through water using `assets/data/sea-grid.bin`, a 0.1° water/land grid built from Natural Earth 1:10m land (public domain) with canals and narrow straits opened by hand (Suez, Panama, Kiel, Bosporus, Dardanelles, Messina, Corinth, and others). Routing (`assets/js/sea-route.js`) runs in a Web Worker (`assets/js/sea-route-worker.js`). To rebuild the grid, for example to open another passage:
+
+```
+cd scripts/sea-grid
+npm install
+node build_sea_grid.mjs
+```
+
 ## Shared header and footer
 
 `scripts/site_chrome.py` holds the header, footer, menu, favicon links and tagline used on every page. After changing it, or any page content in `scripts/build_pages.py`, run:

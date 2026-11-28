@@ -275,7 +275,7 @@ PAGES = {
         <datalist id="portList"></datalist>
       </div>
       <div id="map" class="map" role="application" aria-label="Route map. Click to add a waypoint."></div>
-      <p class="hint">The route is drawn as straight lines between points, which can cross land: click the map to add waypoints that follow the way the yacht will actually go (for example off Gibraltar on a passage out of the Mediterranean). Drag a waypoint to move it, or click it to remove it. <button type="button" id="clearWaypoints" class="btn-link">Clear waypoints</button></p>
+      <p class="hint">The route is worked out through open water, keeping a few miles off the coast and using the Suez, Panama and Kiel canals where they are shorter. Click the map to add waypoints if the yacht will take a different way; drag a waypoint to move it, or click it to remove it. <button type="button" id="clearWaypoints" class="btn-link">Clear waypoints</button></p>
       <p id="routeDistance" class="status"></p>
     </section>
     <div class="calc">
@@ -335,7 +335,7 @@ PAGES = {
       <p class="hint">Stops are planned around the yacht&rsquo;s range on full tanks, keeping the reserve: each is chosen towards the end of a leg, preferring key transit ports, then the shortest detour. On longer passages a larger detour is accepted, so hubs such as the Canary Islands are included on an Atlantic crossing.</p>
       <div id="stops"></div>
     </section>
-    <p class="disclaimer">For planning only. Distances are measured point to point between the ports and waypoints shown, not along a charted route. Actual consumption depends on loading, sea state, weather, currents and hull condition. Keep a reserve that suits the passage and follow the yacht&rsquo;s own procedures.</p>
+    <p class="disclaimer">For planning only. The sea route is an approximation drawn from a world coastline map, not a charted passage plan, and does not account for traffic separation schemes, restricted areas or canal regulations. Actual consumption depends on loading, sea state, weather, currents and hull condition. Keep a reserve that suits the passage and follow the yacht&rsquo;s own procedures.</p>
   </main>""",
         script="assets/js/fuel-calculator.js",
     ),

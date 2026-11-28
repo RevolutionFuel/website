@@ -153,6 +153,44 @@ function autoGates() {
   return a ? gate : gate.reverse();
 }
 
+// ---------- sea routing (background worker) ----------
+// Each leg between the user's points is routed through water. Until a result
+// arrives, or if routing is unavailable, the straight-line route (with the
+// automatic Gibraltar / Suez gates) is used.
+let worker = null, routingFailed = false, reqId = 0;
+const sea = { key: '', path: null, pending: '' };
+try {
+  worker = new Worker(new URL('./sea-route-worker.js', import.meta.url), { type: 'module' });
+  worker.onmessage = e => {
+    const { id, paths, error } = e.data;
+    if (id !== reqId) return;                       // a newer request is on its way
+    sea.pending = '';
+    if (error || !paths) { routingFailed = true; console.error(error); update(false); return; }
+    const user = userPoints();
+    const path = [];
+    paths.forEach((p, i) => {
+      const leg = p || [[user[i].lat, user[i].lon], [user[i + 1].lat, user[i + 1].lon]];
+      path.push(...(i ? leg.slice(1) : leg));
+    });
+    sea.key = routeKey(user);
+    sea.path = path.map(([lat, lon]) => ({ lat, lon }));
+    sea.missing = paths.some(p => !p);
+    update(true);
+  };
+  worker.onerror = e => { routingFailed = true; console.error(e); };
+} catch (e) { routingFailed = true; }
+
+const routeKey = pts => JSON.stringify(pts.map(p => [+p.lat.toFixed(4), +p.lon.toFixed(4)]));
+function requestSeaRoute() {
+  const user = userPoints();
+  const key = routeKey(user);
+  if (!worker || routingFailed || user.length < 2 || key === sea.key || key === sea.pending) return;
+  sea.pending = key;
+  reqId++;
+  worker.postMessage({ id: reqId, legs: user.slice(1).map((p, i) => [[user[i].lat, user[i].lon], [p.lat, p.lon]]) });
+}
+const seaReady = () => sea.path && sea.key === routeKey(userPoints());
+
 // ---------- map ----------
 function initMap() {
   map = L.map('map', { worldCopyJump: true }).setView([38, 5], 4);
@@ -170,14 +208,22 @@ function pin(color) {
   return L.divIcon({ className: 'rf-pin', html: `<span style="background:${color}"></span>`, iconSize: [16, 16], iconAnchor: [8, 8] });
 }
 
+// The points the user set: departure, their waypoints, destination.
+function userPoints() {
+  return [route.from, ...route.waypoints, route.to].filter(Boolean);
+}
+// The line the yacht follows: the sea route when ready, otherwise straight legs
+// with the automatic Mediterranean gates.
 function points() {
+  if (seaReady()) return sea.path;
   return [route.from, ...route.waypoints, ...autoGates(), route.to].filter(Boolean);
 }
 
 function drawRoute(fit) {
   markers.forEach(m => m.remove()); markers = [];
   routeLine?.remove();
-  const pts = points();
+  const line = points();
+  const pts = seaReady() ? userPoints() : line;
   const css = getComputedStyle(document.documentElement);
   const purple = css.getPropertyValue('--rf-purple-900').trim() || '#1F064F';
   const gold = css.getPropertyValue('--rf-gold-300').trim() || '#F7BF4A';
@@ -198,8 +244,10 @@ function drawRoute(fit) {
     }
     markers.push(m);
   });
-  if (pts.length > 1) {
-    routeLine = L.polyline(pts.map(p => [p.lat, p.lon]), { color: purple, weight: 3, dashArray: '6 6' }).addTo(map);
+  if (line.length > 1) {
+    routeLine = L.polyline(line.map(p => [p.lat, p.lon]), seaReady()
+      ? { color: purple, weight: 3 }
+      : { color: purple, weight: 3, dashArray: '6 6', opacity: 0.6 }).addTo(map);
     if (fit) map.fitBounds(routeLine.getBounds(), { padding: [30, 30], animate: false });
   } else if (pts.length === 1 && fit) {
     map.setView([pts[0].lat, pts[0].lon], 7, { animate: false });
@@ -286,6 +334,7 @@ function planStops(cands, rangeNm, totalNm) {
 }
 
 function update(fit) {
+  requestSeaRoute();
   drawRoute(fit);
   calculate();
 }
@@ -300,9 +349,12 @@ function calculate() {
   const override = num('distanceOverride');
   const nm = override > 0 ? override : routeNm;
   const gatesUsed = autoGates();
+  const routedNow = seaReady();
   $('routeDistance').textContent = points().length > 1
-    ? `Route distance: ${fmt(routeNm)} nm (${fmt(routeNm * NM_KM)} km), measured point to point` +
-      (gatesUsed.length ? `, routed via the ${gatesUsed.some(g => /Suez/.test(g.label)) ? 'Suez Canal' : 'Strait of Gibraltar'} automatically. Add your own waypoints to change the route.` : '.')
+    ? `Route distance: ${fmt(routeNm)} nm (${fmt(routeNm * NM_KM)} km), ` + (routedNow
+      ? `along a sea route around land${sea.missing ? ' (one leg could not be routed and is measured straight)' : ''}. Add waypoints to change the route.`
+      : (sea.pending ? 'measured point to point while the sea route is worked out…' : 'measured point to point') +
+        (gatesUsed.length ? `, via the ${gatesUsed.some(g => /Suez/.test(g.label)) ? 'Suez Canal' : 'Strait of Gibraltar'}.` : '.'))
     : 'Choose a departure and destination port, or click the map to add points.';
 
   const speed = num('speed');
