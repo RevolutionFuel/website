@@ -1,0 +1,266 @@
+// Passage fuel calculator: route from ports and map waypoints, fuel for main
+// engines and generators, reserve, quantity to order, cost, speed comparison
+// and refuelling stops along the route.
+//
+// Distances are great-circle legs between the points the user sets. Leaflet
+// (window.L) is loaded by the page; map tiles are OpenStreetMap for development.
+
+import { supabase } from './supabase.js';
+import { VOLUME_UNITS } from './units.js';
+
+const NM_KM = 1.852;
+const EARTH_NM = 3440.065;
+const STOP_RADIUS_NM = 25;          // ports within this distance of the route count as on the way
+
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : 0; };
+const fmt = (n, dp = 0) => Number.isFinite(n)
+  ? n.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : '–';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- geometry ----------
+const rad = d => d * Math.PI / 180;
+function distNm(a, b) {   // a, b = [lat, lon]
+  const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon / 2) ** 2;
+  return 2 * EARTH_NM * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+// Points every ~5 nm along a leg (linear in lat/lon; fine for short spacing).
+function sampleLeg(a, b) {
+  const n = Math.max(1, Math.ceil(distNm(a, b) / 5));
+  return Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
+}
+
+// ---------- state ----------
+let ports = [];                      // { name, country, lat, lon }
+const route = { from: null, to: null, waypoints: [] };   // each point: { lat, lon, label }
+let map, routeLine, markers = [], stopMarkers = [];
+
+// ---------- ports ----------
+async function loadPorts() {
+  const { data, error } = await supabase
+    .from('ports')
+    .select('name, latitude, longitude, public_visibility, is_current, countries(name, public_hidden)')
+    .eq('is_current', true);
+  if (error) { console.error(error); return; }
+  ports = data
+    .filter(p => p.public_visibility !== 'hidden' && !p.countries?.public_hidden && p.latitude != null)
+    .map(p => ({ name: p.name, country: p.countries?.name || '', lat: p.latitude, lon: p.longitude }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  $('portList').innerHTML = ports.map(p => `<option value="${esc(p.name)}, ${esc(p.country)}"></option>`).join('');
+}
+function findPort(text) {
+  const t = text.trim().toLowerCase();
+  if (!t) return null;
+  return ports.find(p => `${p.name}, ${p.country}`.toLowerCase() === t)
+      || ports.find(p => p.name.toLowerCase() === t) || null;
+}
+
+// ---------- map ----------
+function initMap() {
+  map = L.map('map', { worldCopyJump: true }).setView([38, 5], 4);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 12,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+  map.on('click', e => {
+    route.waypoints.push({ lat: e.latlng.lat, lon: e.latlng.lng, label: 'Waypoint' });
+    update(true);
+  });
+}
+
+function pin(color) {
+  return L.divIcon({ className: 'rf-pin', html: `<span style="background:${color}"></span>`, iconSize: [16, 16], iconAnchor: [8, 8] });
+}
+
+function points() {
+  return [route.from, ...route.waypoints, route.to].filter(Boolean);
+}
+
+function drawRoute(fit) {
+  markers.forEach(m => m.remove()); markers = [];
+  routeLine?.remove();
+  const pts = points();
+  const css = getComputedStyle(document.documentElement);
+  const purple = css.getPropertyValue('--rf-purple-900').trim() || '#1F064F';
+  const gold = css.getPropertyValue('--rf-gold-300').trim() || '#F7BF4A';
+  pts.forEach((p, i) => {
+    const isEnd = p === route.from || p === route.to;
+    const m = L.marker([p.lat, p.lon], { icon: pin(isEnd ? purple : gold), draggable: !isEnd, title: p.label }).addTo(map);
+    if (!isEnd) {
+      const wi = route.waypoints.indexOf(p);
+      m.bindPopup(`Waypoint ${wi + 1}<br><button type="button" class="btn-link" data-remove="${wi}">Remove</button>`);
+      m.on('dragend', e => { p.lat = e.target.getLatLng().lat; p.lon = e.target.getLatLng().lng; update(false); });
+    } else {
+      m.bindTooltip(p.label);
+    }
+    markers.push(m);
+  });
+  if (pts.length > 1) {
+    routeLine = L.polyline(pts.map(p => [p.lat, p.lon]), { color: purple, weight: 3, dashArray: '6 6' }).addTo(map);
+    if (fit) map.fitBounds(routeLine.getBounds(), { padding: [30, 30] });
+  } else if (pts.length === 1 && fit) {
+    map.setView([pts[0].lat, pts[0].lon], 7);
+  }
+}
+
+// ---------- calculation ----------
+function routeDistance() {
+  const pts = points();
+  let nm = 0;
+  for (let i = 1; i < pts.length; i++) nm += distNm([pts[i - 1].lat, pts[i - 1].lon], [pts[i].lat, pts[i].lon]);
+  return nm;
+}
+
+function stopsAlongRoute() {
+  const pts = points();
+  if (pts.length < 2) return [];
+  const samples = [];
+  let along = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const a = [pts[i - 1].lat, pts[i - 1].lon], b = [pts[i].lat, pts[i].lon];
+    const s = sampleLeg(a, b), legNm = distNm(a, b);
+    s.forEach((p, j) => samples.push({ p, along: along + legNm * j / (s.length - 1) }));
+    along += legNm;
+  }
+  const endNames = [route.from?.label, route.to?.label];
+  const out = [];
+  for (const port of ports) {
+    if (endNames.includes(`${port.name}, ${port.country}`)) continue;
+    let best = Infinity, at = 0;
+    for (const s of samples) { const d = distNm(s.p, [port.lat, port.lon]); if (d < best) { best = d; at = s.along; } }
+    if (best <= STOP_RADIUS_NM) out.push({ ...port, off: best, along: at });
+  }
+  return out.sort((a, b) => a.along - b.along);
+}
+
+function update(fit) {
+  drawRoute(fit);
+  calculate();
+}
+
+function calculate() {
+  const unit = VOLUME_UNITS[$('unit').value];
+  const u = unit.word;
+  const toL = v => v * unit.litres, fromL = l => l / unit.litres;
+  const density = num('density') || 845;
+
+  const routeNm = routeDistance();
+  const override = num('distanceOverride');
+  const nm = override > 0 ? override : routeNm;
+  $('routeDistance').textContent = points().length > 1
+    ? `Route distance: ${fmt(routeNm)} nm (${fmt(routeNm * NM_KM)} km), measured point to point.`
+    : 'Choose a departure and destination port, or click the map to add points.';
+
+  const speed = num('speed');
+  const mainLph = toL(num('mainBurn'));
+  const genUnderwayLph = toL(num('genUnderway'));
+  const portDays = num('portDays'), portGenLph = toL(num('portGenBurn')), portGenHours = num('portGenHours');
+  const onBoardL = toL(num('onBoard')), capacityL = toL(num('capacity'));
+  const reservePct = num('reserve');
+  const price = num('price'), cur = $('currency').value;
+
+  const out = $('results');
+  if (!(nm > 0) || !(speed > 0)) {
+    out.innerHTML = '<p class="hint">Results appear once there is a distance and a cruising speed.</p>';
+    $('speedTable').innerHTML = ''; $('stops').innerHTML = '';
+    return;
+  }
+
+  const hours = nm / speed;
+  const mainL = hours * mainLph;
+  const genUnderL = hours * genUnderwayLph;
+  const portL = portDays * portGenHours * portGenLph;
+  const needL = mainL + genUnderL + portL;
+  const reserveL = needL * reservePct / 100;
+  const totalL = needL + reserveL;
+  const orderL = Math.max(0, totalL - onBoardL);
+  const fits = !(capacityL > 0) || totalL <= capacityL;
+  const shortL = capacityL > 0 ? totalL - capacityL : 0;
+
+  const d = Math.floor(hours / 24), h = Math.floor(hours % 24), m = Math.round((hours * 60) % 60);
+  const time = `${d ? d + ' d ' : ''}${h} h ${m} min`;
+  const tonnes = l => l / 1000 * density / 1000;
+  const row = (label, l, cls = '') => `<tr class="${cls}"><th scope="row">${label}</th><td>${fmt(fromL(l))} ${u}</td><td>${fmt(tonnes(l), 2)} t</td></tr>`;
+
+  out.innerHTML = `
+    <div class="answer">
+      Order <strong>${fmt(fromL(orderL))} ${u}</strong> (${fmt(tonnes(orderL), 2)} t)
+      ${price > 0 ? `<br><small>Estimated cost ${cur}${fmt(fromL(orderL) * price, 2)}</small>` : ''}
+    </div>
+    ${fits ? '' : `<p class="warning"><strong>More than the tanks hold.</strong> The passage needs ${fmt(fromL(shortL))} ${u} more than the usable tank capacity, so plan a refuelling stop. Ports along the route are listed below.</p>`}
+    <table class="results calc-table">
+      <tbody>
+        <tr><th scope="row">Distance</th><td colspan="2">${fmt(nm)} nm (${fmt(nm * NM_KM)} km)${override > 0 ? ' <span class="hint">entered</span>' : ''}</td></tr>
+        <tr><th scope="row">Time underway at ${fmt(speed, 1)} kn</th><td colspan="2">${time}</td></tr>
+        ${row('Main engines', mainL)}
+        ${row('Generators underway', genUnderL)}
+        ${portDays > 0 ? row(`Generators in port or at anchor (${fmt(portDays, 1)} days)`, portL) : ''}
+        ${row('Fuel needed', needL, 'sub')}
+        ${row(`Reserve (${fmt(reservePct)}%)`, reserveL)}
+        ${row('Total including reserve', totalL, 'sub')}
+        ${row('Already on board', onBoardL)}
+        ${row('To order', orderL, 'total')}
+      </tbody>
+    </table>`;
+
+  // Speed comparison (cube law estimate for main engines; generators by time).
+  const speeds = [-4, -2, 0, 2, 4].map(dv => speed + dv).filter(v => v > 0);
+  $('speedTable').innerHTML = `
+    <table class="results calc-table">
+      <thead><tr><th>Speed</th><th>Time</th><th>Fuel for the passage</th><th>vs ${fmt(speed, 1)} kn</th></tr></thead>
+      <tbody>${speeds.map(v => {
+        const hrs = nm / v;
+        const l = hrs * mainLph * (v / speed) ** 3 + hrs * genUnderwayLph + portL;
+        const diff = l - needL;
+        const dd = Math.floor(hrs / 24), hh = Math.round(hrs % 24);
+        return `<tr${v === speed ? ' class="sub"' : ''}><th scope="row">${fmt(v, 1)} kn</th><td>${dd ? dd + ' d ' : ''}${hh} h</td><td>${fmt(fromL(l))} ${u}</td><td>${v === speed ? '–' : (diff > 0 ? '+' : '') + fmt(fromL(diff)) + ' ' + u}</td></tr>`;
+      }).join('')}</tbody>
+    </table>`;
+
+  // Refuelling stops along the route.
+  stopMarkers.forEach(mk => mk.remove()); stopMarkers = [];
+  const stops = stopsAlongRoute();
+  if (!stops.length) {
+    $('stops').innerHTML = points().length > 1 ? '<p class="hint">No ports in our network within 25 nm of this route.</p>' : '';
+  } else {
+    const shown = stops.slice(0, 12);
+    $('stops').innerHTML = `<p class="hint">${stops.length} port${stops.length > 1 ? 's' : ''} in our network within ${STOP_RADIUS_NM} nm of the route${stops.length > shown.length ? `, first ${shown.length} shown` : ''}, in order along the way.</p>
+      <ol class="stop-list">${shown.map(s => `<li><strong>${esc(s.name)}</strong>, ${esc(s.country)} <span class="hint">${fmt(s.along)} nm along the route</span></li>`).join('')}</ol>`;
+    const gold700 = getComputedStyle(document.documentElement).getPropertyValue('--rf-gold-700').trim() || '#7F5609';
+    for (const s of shown) {
+      stopMarkers.push(L.circleMarker([s.lat, s.lon], { radius: 5, color: gold700, weight: 2, fillOpacity: 0.6 })
+        .bindTooltip(`${s.name}, ${s.country}`).addTo(map));
+    }
+  }
+}
+
+// ---------- wiring ----------
+function setEnd(which) {
+  const p = findPort($(which).value);
+  route[which] = p ? { lat: p.lat, lon: p.lon, label: `${p.name}, ${p.country}` } : null;
+  update(true);
+}
+
+document.addEventListener('click', e => {
+  const r = e.target.closest('[data-remove]');
+  if (r) { route.waypoints.splice(+r.dataset.remove, 1); map.closePopup(); update(false); }
+});
+$('from').addEventListener('change', () => setEnd('from'));
+$('to').addEventListener('change', () => setEnd('to'));
+$('clearWaypoints').addEventListener('click', () => { route.waypoints = []; update(false); });
+$('print').addEventListener('click', () => window.print());
+$('unit').addEventListener('change', () => {
+  const labels = document.querySelectorAll('[data-unit]');
+  labels.forEach(l => { l.textContent = VOLUME_UNITS[$('unit').value].word; });
+  calculate();
+});
+document.querySelectorAll('.calc-inputs input, .calc-inputs select').forEach(el => {
+  if (['from', 'to', 'unit'].includes(el.id)) return;
+  el.addEventListener('input', calculate);
+  el.addEventListener('change', calculate);
+});
+
+initMap();
+loadPorts();
+calculate();

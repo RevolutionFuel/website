@@ -212,3 +212,33 @@ td .type img { width: 20px; height: auto; }
 .family .count { display: inline-block; min-width: 1.6rem; text-align: center; font-size: 0.75rem; background: var(--rf-purple-50); color: var(--rf-purple-800); border-radius: 999px; padding: 0.05rem 0.45rem; margin-left: 0.4rem; }
 .family ul { columns: 2 16rem; margin: 0 0 0.75rem; padding-left: 1.25rem; }
 .family li { break-inside: avoid; padding: 0.15rem 0; }
+
+/* Fuel calculator */
+.route-panel { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem 1.25rem 0.75rem; margin-bottom: 1.25rem; }
+.route-panel h2, .calc-extra h2 { border: 0; }
+.route-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+.map { height: 420px; border-radius: 8px; border: 1px solid var(--line); z-index: 0; }
+.rf-pin span { display: block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); }
+.calc-table th[scope="row"] { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 500; background: none; color: var(--ink); }
+.calc-table td { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-table tr.sub th, .calc-table tr.sub td { font-weight: 700; color: var(--rf-purple-900); }
+.calc-table tr.total th, .calc-table tr.total td { font-weight: 700; color: var(--rf-purple-900); background: var(--rf-gold-50); }
+.calc-extra { margin-top: 1.5rem; }
+.warning { background: var(--rf-gold-50); border-left: 4px solid var(--rf-gold-700); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; }
+.stop-list { columns: 2 18rem; padding-left: 1.25rem; }
+.stop-list li { break-inside: avoid; margin-bottom: 0.3rem; }
+.btn { font: inherit; font-weight: 600; background: var(--rf-purple-900); color: #fff; border: 0; border-radius: 8px; padding: 0.6rem 1.1rem; cursor: pointer; margin-top: 0.75rem; }
+.btn:hover { background: var(--rf-purple-800); }
+@media (max-width: 860px) { .route-inputs { grid-template-columns: 1fr; } .map { height: 320px; } }
+
+@media print {
+  .dev-banner, header.site nav, footer.site, .crumbs, .btn, .btn-link, .leaflet-control-container { display: none !important; }
+  header.site { background: none; padding: 0 0 1rem; }
+  header.site .brand img { content: url("../../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_purple.svg"); }
+  header.site .tagline { color: var(--rf-purple-900); border-color: var(--rf-purple-900); }
+  .calc { grid-template-columns: 1fr 1fr; }
+  .calc-results { position: static; }
+  .map { height: 300px; break-inside: avoid; }
+  main { padding: 0; }
+  body { background: #fff; }
+}

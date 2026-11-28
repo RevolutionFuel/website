@@ -136,6 +136,10 @@ PAGES = {
         <h3>Fuel quantity converter</h3>
         <p>Litres, US and imperial gallons, cubic metres and tonnes. API gravity and density, with temperature correction to 15&nbsp;&deg;C.</p>
       </a>
+      <a class="card" href="fuel-calculator.html">
+        <h3>Fuel calculator</h3>
+        <p>Distance, time and fuel for a passage, with generators, reserve, quantity to order, cost and refuelling stops along the way.</p>
+      </a>
       <a class="card" href="price-converter.html">
         <h3>Fuel price converter</h3>
         <p>Compare quotes in $ per tonne, &euro; per litre, &pound; per gallon and more, in seven currencies at today&rsquo;s mid-market rates.</p>
@@ -252,6 +256,88 @@ PAGES = {
   </main>""",
         script="assets/js/price-converter.js",
     ),
+    "tools/fuel-calculator.html": dict(
+        current="Tools",
+        title="Superyacht Fuel Calculator: Passage Fuel, Range and Cost | Revolution Fuel",
+        desc="Plan a superyacht passage: distance between ports, time at cruising speed, fuel for main engines and generators, reserve, how much to order, cost, and refuelling stops along the route.",
+        head_extra="""
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>""",
+        body="""  <main class="calc-page">
+    <p class="crumbs"><a href="./">Fuel tools</a></p>
+    <h1>Superyacht fuel calculator</h1>
+    <p>Plan the fuel for a passage: the distance, time underway, fuel for the main engines and generators, a reserve, how much to order and what it will cost. It also lists ports in our network along the way, in case a refuelling stop is needed.</p>
+    <section class="route-panel">
+      <h2>1. Route</h2>
+      <div class="calc-inputs route-inputs">
+        <label>From <input id="from" list="portList" placeholder="Start typing a port" autocomplete="off"></label>
+        <label>To <input id="to" list="portList" placeholder="Start typing a port" autocomplete="off"></label>
+        <datalist id="portList"></datalist>
+      </div>
+      <div id="map" class="map" role="application" aria-label="Route map. Click to add a waypoint."></div>
+      <p class="hint">Click the map to add waypoints and steer the route around land; drag a waypoint to move it, or click it to remove it. <button type="button" id="clearWaypoints" class="btn-link">Clear waypoints</button></p>
+      <p id="routeDistance" class="status"></p>
+    </section>
+    <div class="calc">
+      <form class="calc-inputs" onsubmit="return false">
+        <fieldset>
+          <legend>2. Passage</legend>
+          <div class="row">
+            <label>Cruising speed (knots) <input id="speed" type="number" inputmode="decimal" min="0" step="any" value="12"></label>
+            <label>Or enter a known distance (nm) <input id="distanceOverride" type="number" inputmode="decimal" min="0" step="any" placeholder="optional"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>3. Consumption</legend>
+          <div class="row">
+            <label>Units <select id="unit"><option value="L">Litres</option><option value="usg">US gallons</option><option value="ig">Imperial gallons</option></select></label>
+            <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="density" type="number" inputmode="decimal" step="any" value="845"></label>
+          </div>
+          <div class="row">
+            <label>Main engines at that speed, all engines (<span data-unit>litres</span> per hour) <input id="mainBurn" type="number" inputmode="decimal" min="0" step="any" value="300"></label>
+            <label>Generators underway (<span data-unit>litres</span> per hour) <input id="genUnderway" type="number" inputmode="decimal" min="0" step="any" value="25"></label>
+          </div>
+          <p class="hint">Example figures: replace them with the yacht&rsquo;s own, from the engine log or the builder&rsquo;s data.</p>
+        </fieldset>
+        <fieldset>
+          <legend>4. Time in port or at anchor</legend>
+          <div class="row three">
+            <label>Days <input id="portDays" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+            <label>Generator hours per day <input id="portGenHours" type="number" inputmode="decimal" min="0" max="24" step="any" value="24"></label>
+            <label>Generator burn (<span data-unit>litres</span> per hour) <input id="portGenBurn" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>5. Tanks and price</legend>
+          <div class="row three">
+            <label>Fuel on board (<span data-unit>litres</span>) <input id="onBoard" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+            <label>Usable tank capacity (<span data-unit>litres</span>) <input id="capacity" type="number" inputmode="decimal" min="0" step="any" placeholder="optional"></label>
+            <label>Reserve (%) <input id="reserve" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
+          </div>
+          <div class="row">
+            <label>Fuel price per unit (optional) <input id="price" type="number" inputmode="decimal" min="0" step="any"></label>
+            <label>Currency <select id="currency"><option value="€">EUR (&euro;)</option><option value="$">USD ($)</option><option value="£">GBP (&pound;)</option><option value="C$">CAD (C$)</option><option value="A$">AUD (A$)</option><option value="NZ$">NZD (NZ$)</option><option value="¥">JPY (&yen;)</option></select></label>
+          </div>
+          <p class="hint">Need to convert a quote first? Use the <a href="price-converter.html">price converter</a>.</p>
+        </fieldset>
+      </form>
+      <section class="calc-results" aria-live="polite">
+        <h2>Results</h2>
+        <div id="results"></div>
+        <button type="button" id="print" class="btn">Print this plan</button>
+      </section>
+    </div>
+    <section class="calc-extra">
+      <h2>Speed and fuel</h2>
+      <p class="hint">Estimate only. Main-engine burn is scaled with the cube of speed, which is typical of displacement hulls; planing and semi-displacement yachts differ, so check against the yacht&rsquo;s own figures.</p>
+      <div id="speedTable"></div>
+      <h2>Refuelling stops along the route</h2>
+      <div id="stops"></div>
+    </section>
+    <p class="disclaimer">For planning only. Distances are measured point to point between the ports and waypoints shown, not along a charted route. Actual consumption depends on loading, sea state, weather, currents and hull condition. Keep a reserve that suits the passage and follow the yacht&rsquo;s own procedures.</p>
+  </main>""",
+        script="assets/js/fuel-calculator.js",
+    ),
 }
 
 
@@ -262,7 +348,7 @@ def main():
         html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-{head(prefix, p["title"], p["desc"])}
+{head(prefix, p["title"], p["desc"])}{p.get("head_extra", "")}
 </head>
 <body>
 {header(prefix, p["current"])}
