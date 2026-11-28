@@ -197,15 +197,20 @@ function planStops(cands, rangeNm, totalNm) {
   for (let guard = 0; guard < 30 && totalNm - cur > rangeNm; guard++) {
     const reach = cands.filter(c => c.along > cur + 1 && c.along <= cur + rangeNm);
     if (!reach.length) { gap = { from: cur, to: cur + rangeNm }; break; }
+    const furthest = list => list.reduce((x, y) => (y.along > x.along ? y : x));
     const late = reach.filter(c => c.along >= cur + rangeNm * 0.5);
-    const pool = late.length ? late : reach;
-    const hubs = pool.filter(c => c.hub && c.off <= HUB_RADIUS_NM);
     let pick;
-    if (hubs.length) {
-      pick = hubs.reduce((x, y) => (y.along > x.along ? y : x));
+    if (!late.length) {
+      // Nothing in the second half of the range: go as far as possible.
+      pick = furthest(reach);
     } else {
-      const minOff = Math.min(...pool.map(c => c.off));
-      pick = pool.filter(c => c.off <= minOff + NEAR_EQUAL_NM).reduce((x, y) => (y.along > x.along ? y : x));
+      const hubs = late.filter(c => c.hub && c.off <= HUB_RADIUS_NM);
+      if (hubs.length) {
+        pick = furthest(hubs);
+      } else {
+        const minOff = Math.min(...late.map(c => c.off));
+        pick = furthest(late.filter(c => c.off <= minOff + NEAR_EQUAL_NM));
+      }
     }
     stops.push({ ...pick, legNm: pick.along - cur });
     cur = pick.along;
