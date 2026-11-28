@@ -119,11 +119,11 @@ td .type img { width: 20px; height: auto; }
 /* ---------- Tools ---------- */
 .crumbs { margin: 0 0 0.5rem; font-size: 0.9rem; }
 .card-soon { opacity: 0.75; border-top-color: var(--rf-neutral-300); }
-.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.calc { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem; align-items: start; }
 .calc-inputs fieldset { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 1rem 1.25rem; margin: 0 0 1rem; }
 .calc-inputs legend { font-weight: 700; color: var(--rf-purple-900); padding: 0 0.4rem; }
 .calc-inputs .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.calc-inputs .row.three { grid-template-columns: repeat(3, 1fr); }
+.calc-inputs .row.three { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
 .calc-inputs label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.88rem; color: var(--rf-neutral-700); }
 .calc-inputs input, .calc-inputs select { font: inherit; padding: 0.5rem 0.65rem; border: 1px solid var(--rf-neutral-300); border-radius: 6px; background: #fff; }
 .calc-inputs input:focus, .calc-inputs select:focus { outline: 2px solid var(--rf-blue-500); outline-offset: 1px; }
