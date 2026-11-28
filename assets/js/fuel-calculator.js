@@ -99,9 +99,9 @@ function drawRoute(fit) {
   });
   if (pts.length > 1) {
     routeLine = L.polyline(pts.map(p => [p.lat, p.lon]), { color: purple, weight: 3, dashArray: '6 6' }).addTo(map);
-    if (fit) map.fitBounds(routeLine.getBounds(), { padding: [30, 30] });
+    if (fit) map.fitBounds(routeLine.getBounds(), { padding: [30, 30], animate: false });
   } else if (pts.length === 1 && fit) {
-    map.setView([pts[0].lat, pts[0].lon], 7);
+    map.setView([pts[0].lat, pts[0].lon], 7, { animate: false });
   }
 }
 
