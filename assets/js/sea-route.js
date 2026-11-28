@@ -180,6 +180,28 @@ function clear(g, a, b) {
   return true;
 }
 
+// Stricter version for points between cell centres: every cell a sample point
+// touches (not just the nearest) must pass, so a cut corner keeps a margin
+// from the coast instead of grazing it.
+function clearStrict(g, a, b) {
+  const { W, land, coast } = g;
+  const [x0, y0] = a; const [x1, y1] = b;
+  let dx = x1 - x0; if (Math.abs(dx) > W / 2) dx -= Math.sign(dx) * W;
+  const dy = y1 - y0, span = Math.max(Math.abs(dx), Math.abs(dy), 1e-9), n = Math.ceil(span * 4) + 1;
+  for (let i = 1; i < n; i++) {
+    const fx = x0 + dx * i / n, fy = y0 + dy * i / n;
+    const fromEnd = Math.min(i, n - i) / 4;
+    for (const yy of [Math.floor(fy), Math.ceil(fy)]) {
+      for (const xr of [Math.floor(fx), Math.ceil(fx)]) {
+        const x = ((xr % W) + W) % W, idx = yy * W + x;
+        if (land[idx]) return false;
+        if (coast[idx] && fromEnd > END_ALLOWANCE) return false;
+      }
+    }
+  }
+  return true;
+}
+
 // Straighten: keep only the corners needed to stay in water.
 function smooth(g, cells) {
   const pts = cells.map(c => [c % g.W, Math.floor(c / g.W)]);
@@ -193,12 +215,60 @@ function smooth(g, cells) {
   return out;
 }
 
+// Pull the path taut: repeatedly cut each corner as far as possible while the
+// short cut stays in open water. The grid search only moves in 8 directions, so
+// on open ocean it leaves kinks; this removes them and lets the path bend only
+// where land requires it.
+function tauten(g, pts) {
+  let path = pts.map(p => [p[0], p[1]]);
+  for (let pass = 0; pass < 12; pass++) {
+    let changed = false;
+    const next = [path[0]];
+    for (let i = 1; i < path.length - 1; i++) {
+      const a = next[next.length - 1], b = path[i], c = path[i + 1];
+      // Largest t in (0, 1] such that the cut from b->a at t to b->c at t is clear.
+      let lo = 0, hi = 1;
+      if (clearStrict(g, a, c)) { changed = true; continue; }           // corner not needed at all
+      for (let k = 0; k < 14; k++) {
+        const t = (lo + hi) / 2;
+        const p = [b[0] + (a[0] - b[0]) * t, b[1] + (a[1] - b[1]) * t];
+        const q = [b[0] + (c[0] - b[0]) * t, b[1] + (c[1] - b[1]) * t];
+        if (clearStrict(g, p, q)) lo = t; else hi = t;
+      }
+      if (lo > 0.02) {
+        next.push([b[0] + (a[0] - b[0]) * lo, b[1] + (a[1] - b[1]) * lo]);
+        next.push([b[0] + (c[0] - b[0]) * lo, b[1] + (c[1] - b[1]) * lo]);
+        changed = true;
+      } else {
+        next.push(b);
+      }
+    }
+    next.push(path[path.length - 1]);
+    // Drop corners made redundant by the cuts.
+    path = smoothFloat(g, next);
+    if (!changed) break;
+  }
+  return path;
+}
+
+// Greedy straightening for points with fractional cell coordinates.
+function smoothFloat(g, pts) {
+  const out = [pts[0]];
+  let i = 0;
+  while (i < pts.length - 1) {
+    let j = pts.length - 1;
+    while (j > i + 1 && !clearStrict(g, pts[i], pts[j])) j--;
+    out.push(pts[j]); i = j;
+  }
+  return out;
+}
+
 export function seaRoute(g, from, to) {
   const s = snap(g, from[0], from[1]), t = snap(g, to[0], to[1]);
   if (!s || !t) return null;
   if (s[0] === t[0] && s[1] === t[1]) return [from, to];
   const cells = astar(g, s, t);
   if (!cells) return null;
-  const corners = smooth(g, cells).map(([x, y]) => centre(g, x, y));
+  const corners = tauten(g, smooth(g, cells)).map(([x, y]) => centre(g, x, y));
   return [from, ...corners.slice(1, -1), to];
 }

@@ -1,7 +1,7 @@
 // Background worker for sea routing, so the page stays responsive.
 // Message in:  { id, legs: [[[lat, lon], [lat, lon]], ...] }
 // Message out: { id, paths: [[[lat, lon], ...] | null, ...] }  or  { id, error }
-import { decodeGrid, seaRoute } from './sea-route.js?v=6b1cd584';
+import { decodeGrid, seaRoute } from './sea-route.js?v=24a4c4b2';
 
 let gridPromise = null;
 function grid() {
