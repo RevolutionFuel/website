@@ -416,7 +416,7 @@ function calculate() {
     </table>`;
 
   lastPlan = {
-    from: route.from?.label || '', to: route.to?.label || '', nm, speed, time, unit: u,
+    from: route.from?.name || '', to: route.to?.name || '', nm, speed, time, unit: u,
     order: fromL(orderL), orderT: tonnes(orderL), total: fromL(totalL), onBoard: fromL(onBoardL),
     capacity: capacityL > 0 ? fromL(capacityL) : null, reservePct, fits, short: fits ? 0 : fromL(shortL),
     density, price, cur, routed: seaReady(), stops: [],
@@ -487,7 +487,7 @@ function calculate() {
 // ---------- wiring ----------
 function setEnd(which) {
   const p = findPlace($(which).value);
-  route[which] = p ? { lat: p.lat, lon: p.lon, label: p.kind === 'port' ? p.label : `${p.label}: distance to ${p.via}` } : null;
+  route[which] = p ? { lat: p.lat, lon: p.lon, label: p.kind === 'port' ? p.label : `${p.label}: distance to ${p.via}`, name: p.kind === 'port' ? p.label : p.name } : null;
   $(which + 'Note').textContent = p && p.kind !== 'port'
     ? `Distance measured to ${p.via}. Choose a port for a more exact figure.`
     : ($(which).value.trim() && !p ? 'Not found: choose a port, island or country from the list.' : '');
