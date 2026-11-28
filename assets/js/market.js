@@ -51,4 +51,4 @@ document.querySelectorAll('input[name="range"]').forEach(r =>
 show(document.querySelector('input[name="range"]:checked').value);
 
 // Change tiles.
-document.querySelectorAll('[data-tile]').forEach(t => embed(t, t.dataset.tile, 130));
+document.querySelectorAll('[data-tile]').forEach(t => embed(t, t.dataset.tile, 185));
