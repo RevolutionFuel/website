@@ -108,6 +108,39 @@ function findPlace(text) {
       || by(p => p.aliases.some(a => a.toLowerCase() === t)) || null;
 }
 
+
+// ---------- automatic sea gates ----------
+// Straight lines between ports can cross land. For the commonest case, leaving or
+// entering the Mediterranean, route through the Strait of Gibraltar, or through the
+// Suez Canal for anywhere east of Suez. Only used when the user has set no waypoints.
+const MED_BASIN = [   // [lon, lat]: Mediterranean and Black Sea, west edge at the Strait of Gibraltar
+  [-5.7, 30.0], [-5.7, 36.3], [-4.0, 37.0], [-1.0, 39.0], [0.5, 41.5], [2.5, 42.8], [3.0, 43.6], [5.0, 44.0],
+  [8.0, 44.7], [12.0, 46.0], [14.0, 46.0], [20.0, 44.0], [27.0, 44.5], [28.0, 47.5], [42.0, 47.5], [42.0, 40.0],
+  [36.5, 36.0], [36.5, 30.0],
+];
+const GATES = {
+  gibraltar: [{ lat: 35.97, lon: -5.6, label: 'Strait of Gibraltar' }],
+  suez: [{ lat: 31.27, lon: 32.31, label: 'Port Said (Suez Canal north)' }, { lat: 29.93, lon: 32.56, label: 'Suez (Suez Canal south)' }],
+};
+function inPolygon(lat, lon, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > lat) !== (yj > lat) && lon < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const inMed = p => inPolygon(p.lat, p.lon, MED_BASIN);
+const eastOfSuez = p => p.lon > 32.5 && p.lat < 30;
+function autoGates() {
+  if (!route.from || !route.to || route.waypoints.length) return [];
+  const a = inMed(route.from), b = inMed(route.to);
+  if (a === b) return [];
+  const outside = a ? route.to : route.from;
+  const gate = (eastOfSuez(outside) ? GATES.suez : GATES.gibraltar).map(g => ({ ...g, auto: true }));
+  return a ? gate : [...gate].reverse();
+}
+
 // ---------- map ----------
 function initMap() {
   map = L.map('map', { worldCopyJump: true }).setView([38, 5], 4);
@@ -126,7 +159,7 @@ function pin(color) {
 }
 
 function points() {
-  return [route.from, ...route.waypoints, route.to].filter(Boolean);
+  return [route.from, ...route.waypoints, ...autoGates(), route.to].filter(Boolean);
 }
 
 function drawRoute(fit) {
@@ -138,6 +171,11 @@ function drawRoute(fit) {
   const gold = css.getPropertyValue('--rf-gold-300').trim() || '#F7BF4A';
   pts.forEach((p, i) => {
     const isEnd = p === route.from || p === route.to;
+    if (p.auto) {
+      markers.push(L.circleMarker([p.lat, p.lon], { radius: 5, color: purple, weight: 2, fillColor: '#fff', fillOpacity: 1 })
+        .bindTooltip(`Automatic waypoint: ${p.label}`).addTo(map));
+      return;
+    }
     const m = L.marker([p.lat, p.lon], { icon: pin(isEnd ? purple : gold), draggable: !isEnd, title: p.label }).addTo(map);
     if (!isEnd) {
       const wi = route.waypoints.indexOf(p);
@@ -249,8 +287,10 @@ function calculate() {
   const routeNm = routeDistance();
   const override = num('distanceOverride');
   const nm = override > 0 ? override : routeNm;
+  const gatesUsed = autoGates();
   $('routeDistance').textContent = points().length > 1
-    ? `Route distance: ${fmt(routeNm)} nm (${fmt(routeNm * NM_KM)} km), measured point to point.`
+    ? `Route distance: ${fmt(routeNm)} nm (${fmt(routeNm * NM_KM)} km), measured point to point` +
+      (gatesUsed.length ? `, routed via the ${gatesUsed.some(g => /Suez/.test(g.label)) ? 'Suez Canal' : 'Strait of Gibraltar'} automatically. Add your own waypoints to change the route.` : '.')
     : 'Choose a departure and destination port, or click the map to add points.';
 
   const speed = num('speed');
