@@ -51,7 +51,7 @@ PAGES = {
     "products.html": dict(
         current="Products",
         title="Superyacht Fuel, Lubricants and Bunkering Services | Revolution Fuel",
-        desc="Marine gas oil, EN 590 diesel, ULSD, HVO, petrol, Jet A-1, Shell and Mobil lubricants, AdBlue and bunkering services for superyachts, delivered worldwide.",
+        desc="Marine gas oil, EN 590 diesel, ULSD, HVO, GTL, hydrogen, petrol, Jet A-1, Shell and Mobil lubricants, AdBlue and bunkering services for superyachts, delivered worldwide.",
         body="""  <main>
     <h1>Products and services</h1>
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 1,000 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
@@ -60,6 +60,11 @@ PAGES = {
       <section data-group="fuels">
         <h2>Marine and diesel fuels</h2>
         <p>Diesel grades for main engines and generators, supplied to the specification agreed for each delivery. Compare the grades in the <a href="tools/fuel-specifications.html">specification table</a>.</p>
+        <div class="items"></div>
+      </section>
+      <section data-group="alternative">
+        <h2>Alternative fuels</h2>
+        <p>Renewable and synthetic diesels that may suit existing engines with the manufacturer&rsquo;s approval, and fuels for yachts designed to use them. The <a href="guide/02-types-of-yacht-fuel-conventional-alternative-and-emerging-fuels.html#22-alternative-and-emerging-fuels">Yacht Fuel Guide</a> explains what to check before changing fuel.</p>
         <div class="items"></div>
       </section>
       <section data-group="petrol">
