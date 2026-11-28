@@ -182,3 +182,6 @@ td .type img { width: 20px; height: auto; }
 .spec-wrap { margin-bottom: 0.5rem; }
 .footnotes { font-size: 0.85rem; color: var(--rf-neutral-700); padding-left: 1.25rem; }
 .footnotes li { margin-bottom: 0.3rem; }
+.note-ref { font-size: 0.8rem; white-space: nowrap; }
+.footnotes li:target, li#note-flash-point:target { background: var(--rf-gold-50); outline: 2px solid var(--rf-gold-300); border-radius: 4px; scroll-margin-top: 2rem; }
+.footnotes li, #note-flash-point { scroll-margin-top: 2rem; }
