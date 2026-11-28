@@ -29,6 +29,8 @@ The mark is a five-blade propeller; the wordmark is "Revolution" (bold) over "Fu
 
 **Provenance of the rebuilt SVGs.** The EPS files (Apple Quartz exports) were converted with Ghostscript → pdftocairo and each glyph and the propeller extracted as a single path (coordinates rounded to 0.01 units, which is far below anything visible). They are faithful working files, not the designer's masters — for print or anything high-stakes, use the originals from `01_Original_logo_files/`. The Port map pin in the brand pack uses an older *traced* copy of the propeller taken from a PDF; the exact path in `02_Vector_logo_set_rebuilt/RevolutionFuel_mark_*.svg` (or `PROP_D` in `logo-data.js`) is better and could replace it.
 
+**Gold-propeller variant (added 28 Nov 2026).** `RevolutionFuel_lockup-horizontal_white_gold-propeller.svg` (+ PNG in `png/`): the white lockup with the propeller in Revolution Gold `#F7BF4A`, for use on Revolution Purple. This is the logo used in the website header and footer.
+
 ## The animated logo
 
 Agreed brief: the front page opens black; the propeller spins anticlockwise throughout; a thin white outline draws on from the hub along each blade's anticlockwise edge; the shape then fills solid white from the centre outwards; once solid, the outline drains away the way it came. The letters come in one after another, Revolution then Fuel, each with a quick fade, a small pop and a faint bloom ("flash" style, not a gradient wipe). After the intro the propeller keeps spinning.

@@ -22,7 +22,7 @@
 
 ## Brand
 - The brand pack lives in `brand/`. Read `brand/README.md` before any design work; the palette and pins are in `brand/03_Brand_pack/Brand_Colour_Palette_and_Map_Pins.md`, the animated logo notes in `brand/05_Project_notes/Website_Logo_Intro_Animation.md`.
-- Logo: five-blade propeller mark + "Revolution" (bold) over "Fuel" (light). Horizontal lockup is the primary form. Use the SVGs in `brand/02_Vector_logo_set_rebuilt/`; never redraw or trace the logo.
+- Logo: five-blade propeller mark + "Revolution" (bold) over "Fuel" (light). Horizontal lockup is the primary form. Use the SVGs in `brand/02_Vector_logo_set_rebuilt/`; never redraw or trace the logo. On purple, the site uses the white lockup with a gold propeller (`RevolutionFuel_lockup-horizontal_white_gold-propeller.svg`).
 - Colours: use the tokens in `brand/03_Brand_pack/colour-tokens/revolution-fuel-colours.css` (`--rf-*`), not ad-hoc hex values. Revolution Purple, Revolution Gold, Ocean Blue, plus a purple-tinted neutral scale.
 - Contrast rules: gold (`--rf-gold-300`) is never used for text on white; use `--rf-gold-700` instead. White text on blue needs `--rf-blue-600` (blue-500 is large text only).
 - Revolution Purple is `#1F064F` everywhere (decided 28 Nov 2026). The logo files were recoloured from the EPS value `#1B004F`; don't reintroduce it.

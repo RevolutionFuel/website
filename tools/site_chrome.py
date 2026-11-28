@@ -30,7 +30,7 @@ def header(prefix, current):
     return f"""  <div class="dev-banner">Development site: work in progress, not the live Revolution Fuel website.</div>
   <header class="site">
     <a class="brand" href="{prefix or './'}">
-      <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white.svg" alt="Revolution Fuel" width="147" height="40">
+      <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel" width="147" height="40">
       <span class="tagline">{TAGLINE}</span>
     </a>
     <nav aria-label="Main">
@@ -43,7 +43,7 @@ def footer(prefix):
     return f"""  <footer class="site">
     <div class="inner">
       <div>
-        <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white.svg" alt="Revolution Fuel" width="118" height="32">
+        <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel" width="118" height="32">
         <p class="tagline">{TAGLINE}</p>
       </div>
       <div>
