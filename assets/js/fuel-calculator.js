@@ -10,8 +10,10 @@ import { VOLUME_UNITS } from './units.js';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
-const STOP_RADIUS_NM = 25;          // ports within this distance of the route count as on the way
-const END_EXCLUDE_NM = 15;          // ...unless they are this close to the departure or destination
+const HUB_RADIUS_NM = 60;           // transit hubs within this distance of the route are always listed
+const MAX_DETOUR_NM = 150;          // furthest off the route a refuelling stop may be
+const END_EXCLUDE_NM = 15;          // ports this close to the departure or destination are not stops
+const NEAR_EQUAL_NM = 10;           // stops within this much of the smallest deviation count as equally close
 
 const $ = id => document.getElementById(id);
 const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : 0; };
@@ -51,13 +53,13 @@ function representative(list) {
 async function loadPorts() {
   const { data, error } = await supabase
     .from('ports')
-    .select('name, latitude, longitude, public_visibility, is_current, countries(name, aliases, public_hidden), islands(name, aliases)')
+    .select('name, latitude, longitude, transit_hub, public_visibility, is_current, countries(name, aliases, public_hidden), islands(name, aliases)')
     .eq('is_current', true);
   if (error) { console.error(error); return; }
   ports = data
     .filter(p => p.public_visibility !== 'hidden' && !p.countries?.public_hidden && p.latitude != null)
     .map(p => ({
-      name: p.name, country: p.countries?.name || '', lat: p.latitude, lon: p.longitude,
+      name: p.name, country: p.countries?.name || '', lat: p.latitude, lon: p.longitude, hub: !!p.transit_hub,
       island: p.islands?.name || null, islandAliases: p.islands?.aliases || [], countryAliases: p.countries?.aliases || [],
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -157,26 +159,58 @@ function routeDistance() {
   return nm;
 }
 
-function stopsAlongRoute() {
+// Every port near the route, with how far along the route it sits and how far off it.
+let candCache = { key: '', list: [] };
+function routeCandidates() {
   const pts = points();
-  if (pts.length < 2) return [];
-  const samples = [];
-  let along = 0;
-  for (let i = 1; i < pts.length; i++) {
-    const a = [pts[i - 1].lat, pts[i - 1].lon], b = [pts[i].lat, pts[i].lon];
-    const s = sampleLeg(a, b), legNm = distNm(a, b);
-    s.forEach((p, j) => samples.push({ p, along: along + legNm * j / (s.length - 1) }));
-    along += legNm;
+  const key = JSON.stringify(pts.map(p => [p.lat, p.lon]));
+  if (candCache.key === key) return candCache.list;
+  const list = [];
+  if (pts.length >= 2) {
+    const samples = [];
+    let along = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const a = [pts[i - 1].lat, pts[i - 1].lon], b = [pts[i].lat, pts[i].lon];
+      const sm = sampleLeg(a, b), legNm = distNm(a, b);
+      sm.forEach((p, j) => samples.push({ p, along: along + legNm * j / (sm.length - 1) }));
+      along += legNm;
+    }
+    const ends = [pts[0], pts[pts.length - 1]].map(p => [p.lat, p.lon]);
+    for (const port of ports) {
+      if (ends.some(e => distNm(e, [port.lat, port.lon]) < END_EXCLUDE_NM)) continue;
+      let off = Infinity, at = 0;
+      for (const sp of samples) { const d = distNm(sp.p, [port.lat, port.lon]); if (d < off) { off = d; at = sp.along; } }
+      if (off <= MAX_DETOUR_NM) list.push({ ...port, off, along: at });
+    }
+    list.sort((x, y) => x.along - y.along);
   }
-  const ends = [route.from, route.to].filter(Boolean).map(p => [p.lat, p.lon]);
-  const out = [];
-  for (const port of ports) {
-    if (ends.some(e => distNm(e, [port.lat, port.lon]) < END_EXCLUDE_NM)) continue;
-    let best = Infinity, at = 0;
-    for (const s of samples) { const d = distNm(s.p, [port.lat, port.lon]); if (d < best) { best = d; at = s.along; } }
-    if (best <= STOP_RADIUS_NM) out.push({ ...port, off: best, along: at });
+  candCache = { key, list };
+  return list;
+}
+
+// Plan stops leg by leg: from each departure point, look for a port towards the
+// end of the yacht's range. A transit hub there wins; otherwise the port with the
+// shortest detour, preferring the one furthest along among near-equal detours.
+function planStops(cands, rangeNm, totalNm) {
+  const stops = [];
+  let cur = 0, gap = null;
+  for (let guard = 0; guard < 30 && totalNm - cur > rangeNm; guard++) {
+    const reach = cands.filter(c => c.along > cur + 1 && c.along <= cur + rangeNm);
+    if (!reach.length) { gap = { from: cur, to: cur + rangeNm }; break; }
+    const late = reach.filter(c => c.along >= cur + rangeNm * 0.5);
+    const pool = late.length ? late : reach;
+    const hubs = pool.filter(c => c.hub && c.off <= HUB_RADIUS_NM);
+    let pick;
+    if (hubs.length) {
+      pick = hubs.reduce((x, y) => (y.along > x.along ? y : x));
+    } else {
+      const minOff = Math.min(...pool.map(c => c.off));
+      pick = pool.filter(c => c.off <= minOff + NEAR_EQUAL_NM).reduce((x, y) => (y.along > x.along ? y : x));
+    }
+    stops.push({ ...pick, legNm: pick.along - cur });
+    cur = pick.along;
   }
-  return out.sort((a, b) => a.along - b.along);
+  return { stops, gap };
 }
 
 function update(fit) {
@@ -266,21 +300,50 @@ function calculate() {
       }).join('')}</tbody>
     </table>`;
 
-  // Refuelling stops along the route.
+  // Refuelling stops: planned around the yacht's range, plus key transit hubs on the route.
   stopMarkers.forEach(mk => mk.remove()); stopMarkers = [];
-  const stops = stopsAlongRoute();
-  if (!stops.length) {
-    $('stops').innerHTML = points().length > 1 ? `<p class="hint">No ports in our network within ${STOP_RADIUS_NM} nm of this route, away from the departure and destination. Add waypoints to follow the coast.</p>` : '';
+  const cands = routeCandidates();
+  const hubsOnRoute = cands.filter(c => c.hub && c.off <= HUB_RADIUS_NM);
+  const fuelPerNm = (mainLph + genUnderwayLph) / speed;
+  const rangeNm = capacityL > 0 && fuelPerNm > 0 ? (capacityL / (1 + reservePct / 100)) / fuelPerNm : 0;
+  const css = getComputedStyle(document.documentElement);
+  const gold700 = css.getPropertyValue('--rf-gold-700').trim() || '#7F5609';
+  const purple = css.getPropertyValue('--rf-purple-900').trim() || '#1F064F';
+  const detour = c => c.off < 2 ? 'on the route' : `about ${fmt(c.off * 2)} nm detour`;
+  const hubTag = c => (c.hub ? ' <span class="tag">Transit hub</span>' : '');
+
+  let html = '';
+  if (points().length < 2 && !(override > 0)) {
+    html = '';
+  } else if (override > 0 && points().length < 2) {
+    html = '<p class="hint">Choose the departure and destination to see refuelling stops along the route.</p>';
+  } else if (!(rangeNm > 0)) {
+    html = '<p class="hint">Enter the usable tank capacity to plan refuelling stops around the yacht&rsquo;s range.</p>';
+  } else if (fits) {
+    html = `<p>No refuelling stop needed: on full tanks, keeping a ${fmt(reservePct)}% reserve, the range is about <strong>${fmt(rangeNm)} nm</strong>.</p>`;
   } else {
-    const shown = stops.slice(0, 12);
-    $('stops').innerHTML = `<p class="hint">${stops.length} port${stops.length > 1 ? 's' : ''} in our network within ${STOP_RADIUS_NM} nm of the route (excluding the departure and destination areas)${stops.length > shown.length ? `, first ${shown.length} shown` : ''}, in order along the way.</p>
-      <ol class="stop-list">${shown.map(s => `<li><strong>${esc(s.name)}</strong>, ${esc(s.country)} <span class="hint">${fmt(s.along)} nm along the route</span></li>`).join('')}</ol>`;
-    const gold700 = getComputedStyle(document.documentElement).getPropertyValue('--rf-gold-700').trim() || '#7F5609';
-    for (const s of shown) {
-      stopMarkers.push(L.circleMarker([s.lat, s.lon], { radius: 5, color: gold700, weight: 2, fillOpacity: 0.6 })
-        .bindTooltip(`${s.name}, ${s.country}`).addTo(map));
+    const { stops, gap } = planStops(cands, rangeNm, routeNm);
+    html = `<p>On full tanks, keeping a ${fmt(reservePct)}% reserve, the range is about <strong>${fmt(rangeNm)} nm</strong>. Suggested stops, each chosen towards the end of a leg:</p>`;
+    if (stops.length) {
+      html += `<ol class="stop-list planned">${stops.map(st =>
+        `<li><strong>${esc(st.name)}</strong>, ${esc(st.country)}${hubTag(st)}<br><span class="hint">${fmt(st.along)} nm along the route · ${fmt(st.legNm)} nm from the previous point · ${detour(st)}</span></li>`).join('')}</ol>`;
+      const last = stops[stops.length - 1];
+      if (!gap) html += `<p class="hint">Then ${fmt(routeNm - last.along)} nm to the destination.</p>`;
     }
+    if (gap) {
+      html += `<p class="warning">No port in our network is within range between ${fmt(gap.from)} and ${fmt(gap.to)} nm along the route. Add waypoints to follow a route with fuel stops, or check the range figures.</p>`;
+    }
+    stops.forEach((st, i) => stopMarkers.push(
+      L.marker([st.lat, st.lon], { icon: L.divIcon({ className: 'rf-stop', html: `<span>${i + 1}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] }) })
+        .bindTooltip(`Stop ${i + 1}: ${st.name}, ${st.country}`).addTo(map)));
   }
+  if (hubsOnRoute.length) {
+    html += `<h3>Key transit ports on this route</h3><ul class="stop-list">${hubsOnRoute.map(h =>
+      `<li><strong>${esc(h.name)}</strong>, ${esc(h.country)} <span class="hint">${fmt(h.along)} nm along · ${detour(h)}</span></li>`).join('')}</ul>`;
+    hubsOnRoute.forEach(h => stopMarkers.push(L.circleMarker([h.lat, h.lon], { radius: 7, color: purple, weight: 3, fillColor: gold700, fillOpacity: 0.9 })
+      .bindTooltip(`${h.name}, ${h.country} (transit hub)`).addTo(map)));
+  }
+  $('stops').innerHTML = html;
 }
 
 // ---------- wiring ----------

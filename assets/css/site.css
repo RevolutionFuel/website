@@ -242,3 +242,7 @@ td .type img { width: 20px; height: auto; }
   main { padding: 0; }
   body { background: #fff; }
 }
+.rf-stop span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--rf-gold-300); color: var(--rf-purple-900); font-weight: 700; font-size: 0.75rem; border: 2px solid var(--rf-purple-900); }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 700; background: var(--rf-purple-900); color: var(--rf-gold-300); border-radius: 999px; padding: 0.05rem 0.5rem; margin-left: 0.35rem; vertical-align: middle; }
+.stop-list.planned { columns: 1; }
+.stop-list.planned li { margin-bottom: 0.6rem; }
