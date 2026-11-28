@@ -10,10 +10,15 @@ import { VOLUME_UNITS } from './units.js';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
-const HUB_RADIUS_NM = 60;           // transit hubs within this distance of the route are always listed
-const MAX_DETOUR_NM = 150;          // furthest off the route a refuelling stop may be
+// Detour = the extra distance of calling at a port rather than carrying straight on.
+// The allowance grows with the length of the route, so on an ocean passage hubs
+// such as the Canaries count as "on the way".
+const HUB_DETOUR_MIN_NM = 60, HUB_DETOUR_SHARE = 0.10;     // transit hubs
+const STOP_DETOUR_MIN_NM = 100, STOP_DETOUR_SHARE = 0.05;  // other ports
 const END_EXCLUDE_NM = 15;          // ports this close to the departure or destination are not stops
-const NEAR_EQUAL_NM = 10;           // stops within this much of the smallest deviation count as equally close
+const NEAR_EQUAL_NM = 20;           // detours within this much of the smallest count as equally short
+const hubAllowance = totalNm => Math.max(HUB_DETOUR_MIN_NM, totalNm * HUB_DETOUR_SHARE);
+const stopAllowance = totalNm => Math.max(STOP_DETOUR_MIN_NM, totalNm * STOP_DETOUR_SHARE);
 
 const $ = id => document.getElementById(id);
 const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : 0; };
@@ -176,11 +181,21 @@ function routeCandidates() {
       along += legNm;
     }
     const ends = [pts[0], pts[pts.length - 1]].map(p => [p.lat, p.lon]);
+    const totalNm = along;
+    const limit = Math.max(hubAllowance(totalNm), stopAllowance(totalNm));
     for (const port of ports) {
-      if (ends.some(e => distNm(e, [port.lat, port.lon]) < END_EXCLUDE_NM)) continue;
+      const pp = [port.lat, port.lon];
+      if (ends.some(e => distNm(e, pp) < END_EXCLUDE_NM)) continue;
+      // True detour: the extra distance via the port on the closest leg of the route.
+      let detour = Infinity;
+      for (let i = 1; i < pts.length; i++) {
+        const a = [pts[i - 1].lat, pts[i - 1].lon], b = [pts[i].lat, pts[i].lon];
+        detour = Math.min(detour, distNm(a, pp) + distNm(pp, b) - distNm(a, b));
+      }
+      if (detour > limit) continue;
       let off = Infinity, at = 0;
-      for (const sp of samples) { const d = distNm(sp.p, [port.lat, port.lon]); if (d < off) { off = d; at = sp.along; } }
-      if (off <= MAX_DETOUR_NM) list.push({ ...port, off, along: at });
+      for (const sp of samples) { const d = distNm(sp.p, pp); if (d < off) { off = d; at = sp.along; } }
+      list.push({ ...port, detour: Math.max(0, detour), along: at });
     }
     list.sort((x, y) => x.along - y.along);
   }
@@ -193,6 +208,8 @@ function routeCandidates() {
 // shortest detour, preferring the one furthest along among near-equal detours.
 function planStops(cands, rangeNm, totalNm) {
   const stops = [];
+  const hubMax = hubAllowance(totalNm), stopMax = stopAllowance(totalNm);
+  cands = cands.filter(c => c.detour <= (c.hub ? hubMax : stopMax));
   let cur = 0, gap = null;
   for (let guard = 0; guard < 30 && totalNm - cur > rangeNm; guard++) {
     const reach = cands.filter(c => c.along > cur + 1 && c.along <= cur + rangeNm);
@@ -204,12 +221,12 @@ function planStops(cands, rangeNm, totalNm) {
       // Nothing in the second half of the range: go as far as possible.
       pick = furthest(reach);
     } else {
-      const hubs = late.filter(c => c.hub && c.off <= HUB_RADIUS_NM);
+      const hubs = late.filter(c => c.hub);
       if (hubs.length) {
         pick = furthest(hubs);
       } else {
-        const minOff = Math.min(...late.map(c => c.off));
-        pick = furthest(late.filter(c => c.off <= minOff + NEAR_EQUAL_NM));
+        const minDetour = Math.min(...late.map(c => c.detour));
+        pick = furthest(late.filter(c => c.detour <= minDetour + NEAR_EQUAL_NM));
       }
     }
     stops.push({ ...pick, legNm: pick.along - cur });
@@ -308,13 +325,13 @@ function calculate() {
   // Refuelling stops: planned around the yacht's range, plus key transit hubs on the route.
   stopMarkers.forEach(mk => mk.remove()); stopMarkers = [];
   const cands = routeCandidates();
-  const hubsOnRoute = cands.filter(c => c.hub && c.off <= HUB_RADIUS_NM);
+  const hubsOnRoute = cands.filter(c => c.hub && c.detour <= hubAllowance(routeNm));
   const fuelPerNm = (mainLph + genUnderwayLph) / speed;
   const rangeNm = capacityL > 0 && fuelPerNm > 0 ? (capacityL / (1 + reservePct / 100)) / fuelPerNm : 0;
   const css = getComputedStyle(document.documentElement);
   const gold700 = css.getPropertyValue('--rf-gold-700').trim() || '#7F5609';
   const purple = css.getPropertyValue('--rf-purple-900').trim() || '#1F064F';
-  const detour = c => c.off < 2 ? 'on the route' : `about ${fmt(c.off * 2)} nm detour`;
+  const detour = c => c.detour < 5 ? 'on the route' : `about ${fmt(c.detour)} nm extra`;
   const hubTag = c => (c.hub ? ' <span class="tag">Transit hub</span>' : '');
 
   let html = '';
