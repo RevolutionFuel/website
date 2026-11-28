@@ -160,7 +160,7 @@ function autoGates() {
 let worker = null, routingFailed = false, reqId = 0;
 const sea = { key: '', path: null, pending: '' };
 try {
-  worker = new Worker(new URL('./sea-route-worker.js?v=2c5b38c8', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./sea-route-worker.js?v=c3e1a8a1', import.meta.url), { type: 'module' });
   worker.onmessage = e => {
     const { id, paths, error } = e.data;
     if (id !== reqId) return;                       // a newer request is on its way

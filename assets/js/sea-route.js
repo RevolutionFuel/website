@@ -160,15 +160,22 @@ function astar(g, s, t) {
   return cells.reverse();
 }
 
-// True if the straight cell line between two cells crosses no land.
+// True if a straight leg between two cells stays in open water. Cells touching
+// the coast also count as blocked (except next to the leg's own ends), because a
+// thin headland can sit inside a cell whose centre is at sea.
+const END_ALLOWANCE = 2;   // cells at each end of a leg that may be coastal
 function clear(g, a, b) {
-  const { W, land } = g;
-  let [x0, y0] = a; const [x1, y1] = b;
+  const { W, land, coast } = g;
+  const [x0, y0] = a; const [x1, y1] = b;
   let dx = x1 - x0; if (Math.abs(dx) > W / 2) dx -= Math.sign(dx) * W;
-  const dy = y1 - y0, n = Math.max(Math.abs(dx), Math.abs(dy)) * 2;
+  const dy = y1 - y0, span = Math.max(Math.abs(dx), Math.abs(dy)), n = span * 4;
   for (let i = 1; i < n; i++) {
-    const x = ((Math.round(x0 + dx * i / n) % W) + W) % W, y = Math.round(y0 + dy * i / n);
-    if (land[y * W + x]) return false;
+    const fx = x0 + dx * i / n, fy = y0 + dy * i / n;
+    const x = ((Math.round(fx) % W) + W) % W, y = Math.round(fy);
+    const idx = y * W + x;
+    if (land[idx]) return false;
+    const fromEnd = Math.min(i, n - i) / 4;   // distance from the nearer end, in cells
+    if (coast[idx] && fromEnd > END_ALLOWANCE) return false;
   }
   return true;
 }
