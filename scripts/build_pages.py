@@ -138,8 +138,8 @@ PAGES = {
         <p>Litres, US and imperial gallons, cubic metres and tonnes. API gravity and density, with temperature correction to 15&nbsp;&deg;C.</p>
       </a>
       <a class="card" href="fuel-calculator.html">
-        <h3>Fuel calculator</h3>
-        <p>Distance, time and fuel for a passage, with generators, reserve, quantity to order, cost and refuelling stops along the way.</p>
+        <h3>Yacht fuel calculator</h3>
+        <p>Sea-route distance, time and fuel for a superyacht passage, with generators, reserve, quantity to order, cost and refuelling stops along the way.</p>
       </a>
       <a class="card" href="price-converter.html">
         <h3>Fuel price converter</h3>
@@ -259,17 +259,17 @@ PAGES = {
     ),
     "tools/fuel-calculator.html": dict(
         current="Tools",
-        title="Superyacht Fuel Calculator: Passage Fuel, Range and Cost | Revolution Fuel",
-        desc="Plan a superyacht passage: distance between ports, time at cruising speed, fuel for main engines and generators, reserve, how much to order, cost, and refuelling stops along the route.",
+        title="Yacht Fuel Calculator for Superyachts: Passage Fuel, Range and Cost | Revolution Fuel",
+        desc="Free yacht fuel calculator for superyachts: sea-route distance between ports, time underway, fuel for main engines and generators, reserve, how much yacht fuel to order, cost and refuelling stops.",
         head_extra="""
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>""",
         body="""  <main class="calc-page">
     <p class="crumbs"><a href="./">Fuel tools</a></p>
-    <h1>Superyacht fuel calculator</h1>
-    <p>Plan the fuel for a passage between ports, islands or countries: the distance, time underway, fuel for the main engines and generators, a reserve, how much to order and what it will cost. It also lists ports in our network along the way, in case a refuelling stop is needed.</p>
+    <h1>Yacht fuel calculator</h1>
+    <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. The calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
     <section class="route-panel">
-      <h2>1. Route</h2>
+      <h2>1. Passage route</h2>
       <div class="calc-inputs route-inputs">
         <label>From <input id="from" list="portList" placeholder="Port, island or country" autocomplete="off"><span id="fromNote" class="hint"></span></label>
         <label>To <input id="to" list="portList" placeholder="Port, island or country" autocomplete="off"><span id="toNote" class="hint"></span></label>
@@ -325,16 +325,41 @@ PAGES = {
       <section class="calc-results" aria-live="polite">
         <h2>Results</h2>
         <div id="results"></div>
-        <button type="button" id="print" class="btn">Print this plan</button>
+        <div class="btn-row">
+          <button type="button" id="enquire" class="btn btn-gold">Make a fuel enquiry</button>
+          <button type="button" id="print" class="btn">Print this plan</button>
+        </div>
+        <p class="hint">The enquiry opens an email to our fuel desk with this plan filled in; add the yacht&rsquo;s name, delivery port and dates.</p>
       </section>
     </div>
     <section class="calc-extra">
-      <h2>Speed and fuel</h2>
+      <h2>Speed and yacht fuel consumption</h2>
       <p class="hint">Estimate only. Main-engine burn is scaled with the cube of speed, which is typical of displacement hulls; planing and semi-displacement yachts differ, so check against the yacht&rsquo;s own figures.</p>
       <div id="speedTable"></div>
       <h2>Refuelling stops</h2>
       <p class="hint">Stops are planned around the yacht&rsquo;s range on full tanks, keeping the reserve: each is chosen towards the end of a leg, preferring key transit ports, then the shortest detour. On longer passages a larger detour is accepted, so hubs such as the Canary Islands are included on an Atlantic crossing.</p>
       <div id="stops"></div>
+    </section>
+    <section class="howto">
+      <h2>How to use the yacht fuel calculator</h2>
+      <ol>
+        <li><strong>Set the route.</strong> Type the departure and destination: a port, an island or a country. The calculator draws a sea route around land, through the Suez, Panama or Kiel canals where they are shorter. To follow a different way, click the map to add waypoints; drag a waypoint to move it or click it to remove it. If you already have the distance from a passage plan, enter it instead.</li>
+        <li><strong>Enter the cruising speed</strong> in knots.</li>
+        <li><strong>Enter the yacht&rsquo;s fuel consumption</strong> at that speed: all main engines together, plus the generators while underway. Use the figures from the engine log or the builder&rsquo;s data rather than the examples, and choose litres, US gallons or imperial gallons. The density converts volumes to tonnes; 845&nbsp;kg/m&sup3; is typical for EN&nbsp;590 diesel.</li>
+        <li><strong>Add any time in port or at anchor</strong>, with the generator hours and burn, so their fuel is counted too.</li>
+        <li><strong>Enter the tanks:</strong> the fuel already on board and the usable tank capacity. With the capacity, the calculator works out the yacht&rsquo;s range and whether a refuelling stop is needed.</li>
+        <li><strong>Set the reserve</strong> you want to arrive with, as a percentage of the fuel needed. 10% is a common starting point; long ocean passages often carry more.</li>
+        <li><strong>Add a price</strong> per unit to estimate the cost. The <a href="price-converter.html">fuel price converter</a> turns a quote per tonne or per gallon into the same unit.</li>
+        <li><strong>Read the results:</strong> how much fuel to order, a breakdown by main engines, generators and reserve, the effect of going faster or slower, and any suggested refuelling stops.</li>
+        <li><strong>Print the plan or make a fuel enquiry.</strong> The enquiry button opens an email to our fuel desk with the plan filled in.</li>
+      </ol>
+      <h3>Tips for superyacht fuel planning</h3>
+      <ul>
+        <li>Fuel burn rises steeply with speed. The speed table shows how much yacht fuel a knot or two slower can save on a long passage.</li>
+        <li>Generators keep running at anchor and alongside, so include days in port when planning a season or a long charter.</li>
+        <li>Refuelling stops are suggested towards the end of each leg, preferring key transit ports such as Gibraltar, the Canary Islands, Panama or Suez, then the shortest detour from the route.</li>
+        <li>Prices, taxes and delivery options vary from port to port. The <a href="../guide/">Yacht Fuel Guide</a> explains how to compare them, and the <a href="fuel-specifications.html">specification table</a> how the diesel grades differ.</li>
+      </ul>
     </section>
     <p class="disclaimer">For planning only. The sea route is an approximation drawn from a world coastline map, not a charted passage plan, and does not account for traffic separation schemes, restricted areas or canal regulations. Actual consumption depends on loading, sea state, weather, currents and hull condition. Keep a reserve that suits the passage and follow the yacht&rsquo;s own procedures.</p>
   </main>""",

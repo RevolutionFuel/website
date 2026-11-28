@@ -41,6 +41,7 @@ function sampleLeg(a, b) {
 
 // ---------- state ----------
 let ports = [];                      // { name, country, lat, lon }
+let lastPlan = null;                 // summary of the current plan, for the enquiry email
 const route = { from: null, to: null, waypoints: [] };   // each point: { lat, lon, label }
 let map, routeLine, markers = [], stopMarkers = [];
 
@@ -367,6 +368,7 @@ function calculate() {
 
   const out = $('results');
   if (!(nm > 0) || !(speed > 0)) {
+    lastPlan = null;
     out.innerHTML = '<p class="hint">Results appear once there is a distance and a cruising speed.</p>';
     $('speedTable').innerHTML = ''; $('stops').innerHTML = '';
     return;
@@ -412,6 +414,13 @@ function calculate() {
       </tbody>
     </table>`;
 
+  lastPlan = {
+    from: route.from?.label || '', to: route.to?.label || '', nm, speed, time, unit: u,
+    order: fromL(orderL), orderT: tonnes(orderL), total: fromL(totalL), onBoard: fromL(onBoardL),
+    capacity: capacityL > 0 ? fromL(capacityL) : null, reservePct, fits, short: fits ? 0 : fromL(shortL),
+    density, price, cur, routed: seaReady(), stops: [],
+  };
+
   // Speed comparison (cube law estimate for main engines; generators by time).
   const speeds = [-4, -2, 0, 2, 4].map(dv => speed + dv).filter(v => v > 0);
   $('speedTable').innerHTML = `
@@ -449,6 +458,7 @@ function calculate() {
     html = `<p>No refuelling stop needed: on full tanks, keeping a ${fmt(reservePct)}% reserve, the range is about <strong>${fmt(rangeNm)} nm</strong>.</p>`;
   } else {
     const { stops, gap } = planStops(cands, rangeNm, routeNm);
+    if (lastPlan) lastPlan.stops = stops.map(st => `${st.name}, ${st.country} (${fmt(st.along)} nm along)`);
     html = `<p>On full tanks, keeping a ${fmt(reservePct)}% reserve, the range is about <strong>${fmt(rangeNm)} nm</strong>. Suggested stops, each chosen towards the end of a leg:</p>`;
     if (stops.length) {
       html += `<ol class="stop-list planned">${stops.map(st =>
@@ -490,6 +500,27 @@ $('from').addEventListener('change', () => setEnd('from'));
 $('to').addEventListener('change', () => setEnd('to'));
 $('clearWaypoints').addEventListener('click', () => { route.waypoints = []; update(false); });
 $('print').addEventListener('click', () => window.print());
+$('enquire').addEventListener('click', () => {
+  const p = lastPlan;
+  const lines = ['Hello Revolution Fuel,', '', 'Please quote for fuel for the passage below.', '',
+    'Yacht name: ', 'Delivery port: ', 'Delivery date / window: ', 'Fuel grade (e.g. MGO, EN 590): ', ''];
+  let subject = 'Fuel enquiry';
+  if (p) {
+    subject = `Fuel enquiry: ${p.from || 'departure'} to ${p.to || 'destination'}`;
+    lines.push('Passage plan (from the Revolution Fuel yacht fuel calculator):',
+      `Route: ${p.from || '-'} to ${p.to || '-'}`,
+      `Distance: ${fmt(p.nm)} nm${p.routed ? ' (sea route)' : ''}, about ${p.time} at ${fmt(p.speed, 1)} knots`,
+      `Fuel needed including ${fmt(p.reservePct)}% reserve: ${fmt(p.total)} ${p.unit}`,
+      `Fuel on board: ${fmt(p.onBoard)} ${p.unit}` + (p.capacity ? `, usable tank capacity ${fmt(p.capacity)} ${p.unit}` : ''),
+      `Quantity to order: ${fmt(p.order)} ${p.unit} (about ${fmt(p.orderT, 2)} t at ${fmt(p.density)} kg/m3)`);
+    if (!p.fits) lines.push(`Still needed at a refuelling stop: ${fmt(p.short)} ${p.unit}`);
+    if (p.stops.length) lines.push(`Suggested refuelling stops: ${p.stops.join('; ')}`);
+    lines.push('');
+  }
+  lines.push('Contact name and phone: ', '', 'Thank you');
+  const href = `mailto:fuel@revolutionfuel.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+  window.location.href = href;
+});
 let currentUnit = $('unit').value;
 const VOLUME_INPUTS = ['mainBurn', 'genUnderway', 'portGenBurn', 'onBoard', 'capacity'];
 $('unit').addEventListener('change', () => {
