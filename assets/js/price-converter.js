@@ -140,7 +140,7 @@ function calculate() {
     return `<td>${cur.symbol}${fmt(v, dpFor(cur, u, v))}</td>`;
   };
   els.answer.innerHTML = `
-    <p class="answer-from">${from.symbol}${fmt(price, dpFor(from, els.unit.value, price))} ${from.code} ${unit.label} is:</p>
+    <p class="answer-from">${from.symbol}${fmt(price, Math.max(from.dp, (els.price.value.split('.')[1] || '').length))} ${from.code} ${unit.label} is:</p>
     <table class="answer-grid">
       <thead><tr><th></th>${HEAD_CURS.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
       <tbody>${HEAD_UNITS.map(u => `<tr><th scope="row">${PRICE_UNITS[u].label}</th>${HEAD_CURS.map(c => cell(c, u)).join('')}</tr>`).join('')}</tbody>
