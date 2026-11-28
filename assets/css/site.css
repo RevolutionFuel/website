@@ -115,3 +115,28 @@ td .type img { width: 20px; height: auto; }
   .guide-body { padding: 1.5rem 1.25rem; }
   header.site .tagline { display: none; }
 }
+
+/* ---------- Tools ---------- */
+.crumbs { margin: 0 0 0.5rem; font-size: 0.9rem; }
+.card-soon { opacity: 0.75; border-top-color: var(--rf-neutral-300); }
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.calc-inputs fieldset { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+.calc-inputs legend { font-weight: 700; color: var(--rf-purple-900); padding: 0 0.4rem; }
+.calc-inputs .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.calc-inputs .row.three { grid-template-columns: repeat(3, 1fr); }
+.calc-inputs label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.88rem; color: var(--rf-neutral-700); }
+.calc-inputs input, .calc-inputs select { font: inherit; padding: 0.5rem 0.65rem; border: 1px solid var(--rf-neutral-300); border-radius: 6px; background: #fff; }
+.calc-inputs input:focus, .calc-inputs select:focus { outline: 2px solid var(--rf-blue-500); outline-offset: 1px; }
+.calc-inputs label.check { flex-direction: row; align-items: center; margin-top: 0.75rem; }
+.calc-results { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--rf-gold-300); border-radius: 10px; padding: 1rem 1.25rem; position: sticky; top: 1rem; }
+.calc-results h2 { margin-top: 0; border: 0; }
+.results td { text-align: right; font-variant-numeric: tabular-nums; }
+.results tbody th { text-transform: none; letter-spacing: 0; font-size: 0.92rem; background: none; color: var(--ink); font-weight: 500; }
+.hint { font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+.error { color: var(--rf-gold-800); font-weight: 600; margin: 0; }
+.disclaimer { font-size: 0.85rem; color: var(--muted); max-width: 60rem; margin-top: 1.5rem; }
+@media (max-width: 860px) {
+  .calc { grid-template-columns: 1fr; }
+  .calc-results { position: static; }
+  .calc-inputs .row.three { grid-template-columns: 1fr; }
+}

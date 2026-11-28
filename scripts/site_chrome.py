@@ -5,7 +5,7 @@
 TAGLINE = "Worldwide Superyacht Fuel and Bunkering"
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
-NAV = [("Home", ""), ("Yacht Fuel Guide", "guide/"), ("Ports", "ports.html"), ("Glossary", "glossary.html")]
+NAV = [("Home", ""), ("Yacht Fuel Guide", "guide/"), ("Tools", "tools/"), ("Ports", "ports.html"), ("Glossary", "glossary.html")]
 
 
 def head(prefix, title, description):

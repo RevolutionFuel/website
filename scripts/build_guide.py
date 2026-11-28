@@ -2,7 +2,7 @@
 
 Usage (from the repository root):
     pip install markdown
-    python3 tools/build_guide.py
+    python3 scripts/build_guide.py
 
 Writes guide/index.html (contents) and one page per chapter. The Markdown
 file is the master copy: edit it, re-run this script, commit both.

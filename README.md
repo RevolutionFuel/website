@@ -15,11 +15,17 @@ Development build of the new Revolution Fuel website, hosted on GitHub Pages whi
 | `index.html` | Home |
 | `ports.html` | `ports` joined to `countries`, current and visible ports only |
 | `glossary.html` | `glossary_terms`, grouped by category |
+| `tools/` | Fuel tools hub and the fuel quantity converter (`assets/js/fuel-converter.js`) |
 | `guide/` | Yacht Fuel Guide, generated from `content/yacht-fuel-guide.md` |
 
 ## Shared header and footer
 
-`tools/site_chrome.py` holds the header, footer, favicon links and tagline used on every page. The guide uses it automatically; the three root pages were generated from it, so change it there and update them to match.
+`scripts/site_chrome.py` holds the header, footer, menu, favicon links and tagline used on every page. After changing it, or any page content in `scripts/build_pages.py`, run:
+
+```
+python3 scripts/build_pages.py
+python3 scripts/build_guide.py
+```
 
 ## Updating the Yacht Fuel Guide
 
@@ -27,7 +33,7 @@ Development build of the new Revolution Fuel website, hosted on GitHub Pages whi
 
 ```
 pip install markdown
-python3 tools/build_guide.py
+python3 scripts/build_guide.py
 ```
 
 Then commit both the Markdown and the regenerated `guide/` pages.
