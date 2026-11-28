@@ -35,7 +35,7 @@ PAGES = {
       </a>
       <a class="card" href="products.html">
         <h3>Products</h3>
-        <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, HVO, petrol, aviation fuel, lubricants and services.</p>
+        <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, alternative fuels, petrol, aviation fuel and lubricants.</p>
       </a>
       <a class="card" href="ports.html">
         <h3>Ports &amp; locations</h3>
@@ -50,10 +50,10 @@ PAGES = {
     ),
     "products.html": dict(
         current="Products",
-        title="Superyacht Fuel, Lubricants and Bunkering Services | Revolution Fuel",
-        desc="Marine gas oil, EN 590 diesel, ULSD, HVO, GTL, hydrogen, petrol, Jet A-1, Shell and Mobil lubricants, AdBlue and bunkering services for superyachts, delivered worldwide.",
+        title="Superyacht Fuel and Lubricants: MGO, EN 590, ULSD, HVO, GTL | Revolution Fuel",
+        desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
         body="""  <main>
-    <h1>Products and services</h1>
+    <h1>Products</h1>
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 1,000 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
     <p id="status" class="status">Loading…</p>
     <div id="catalogue" class="catalogue">
@@ -85,11 +85,6 @@ PAGES = {
       <section data-group="fluids">
         <h2>Fluids and additives</h2>
         <p>Urea for exhaust treatment, coolants and fuel treatment.</p>
-        <div class="items"></div>
-      </section>
-      <section data-group="services">
-        <h2>Services</h2>
-        <p>Delivery options and services arranged alongside the fuel.</p>
         <div class="items"></div>
       </section>
     </div>

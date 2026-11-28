@@ -8,7 +8,6 @@ const GROUPS = [
   { name: 'Aviation fuels', id: 'aviation' },
   { name: 'Lubricants and greases', id: 'lubricants' },
   { name: 'Fluids and additives', id: 'fluids' },
-  { name: 'Services', id: 'services' },
 ];
 
 // Fuel grades with their own specification pages.
