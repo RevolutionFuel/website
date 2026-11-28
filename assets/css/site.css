@@ -8,6 +8,9 @@
   --line: var(--rf-neutral-200);
   --bg: var(--rf-neutral-50);
   --link: var(--rf-blue-600);
+  /* Market direction (not brand colours; both pass AA contrast on white) */
+  --market-up: #B42318;
+  --market-down: #067647;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -268,3 +271,15 @@ td .type img { width: 20px; height: auto; }
 .prose { max-width: 46rem; }
 @media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .toggle span { padding: 0.4rem 0.6rem; } }
+.market-direction { margin-bottom: 1.8rem; }
+.direction-grid { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 1.2rem; align-items: start; }
+.gauge { border: 1px solid var(--rf-neutral-200); border-radius: 12px; background: #fff; padding: 0.6rem 0.8rem; }
+.key-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--rf-neutral-200); border-radius: 10px; overflow: hidden; margin: 0.6rem 0; }
+.key-table th { text-align: left; background: var(--rf-purple-900); color: #fff; font-size: 0.85rem; padding: 0.5rem 0.7rem; }
+.key-table td { padding: 0.6rem 0.7rem; border-top: 1px solid var(--rf-neutral-200); vertical-align: top; font-size: 0.92rem; }
+.key-table td:first-child { white-space: nowrap; font-weight: 600; }
+.mk-up, .mk-flat, .mk-down { font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+.mk-up { color: var(--market-up); }
+.mk-flat { color: var(--ink); }
+.mk-down { color: var(--market-down); }
+@media (max-width: 860px) { .direction-grid { grid-template-columns: 1fr; } }

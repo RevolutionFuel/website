@@ -52,3 +52,22 @@ show(document.querySelector('input[name="range"]:checked').value);
 
 // Change tiles.
 document.querySelectorAll('[data-tile]').forEach(t => embed(t, t.dataset.tile, 185));
+
+// Technical rating gauge (daily). Our page can't read it, so the key beside it explains it.
+const gauge = document.getElementById('brentGauge');
+if (gauge) {
+  const box = document.createElement('div');
+  box.className = 'tradingview-widget-container';
+  const inner = document.createElement('div');
+  inner.className = 'tradingview-widget-container__widget';
+  box.appendChild(inner);
+  const s = document.createElement('script');
+  s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js';
+  s.async = true;
+  s.textContent = JSON.stringify({
+    interval: '1D', width: '100%', height: 400, isTransparent: true, symbol: SYMBOL,
+    showIntervalTabs: false, displayMode: 'single', locale: 'en', colorTheme: 'light',
+  });
+  box.appendChild(s);
+  gauge.appendChild(box);
+}

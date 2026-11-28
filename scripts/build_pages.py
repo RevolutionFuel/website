@@ -384,6 +384,28 @@ PAGES = {
       </div>
     </section>
 
+    <section class="market-direction">
+      <h2>Which way is the market heading?</h2>
+      <div class="direction-grid">
+        <div class="gauge">
+          <div id="brentGauge"></div>
+          <p class="hint">TradingView&rsquo;s technical rating for Brent crude oil on the daily chart, based on moving averages and momentum indicators.</p>
+        </div>
+        <div class="direction-key">
+          <p>The gauge is written for traders, so its signals read the other way round for anyone buying fuel. Here is what each one means for a superyacht fuel order:</p>
+          <table class="key-table">
+            <thead><tr><th scope="col">Gauge shows</th><th scope="col">Market</th><th scope="col">For your yacht fuel</th></tr></thead>
+            <tbody>
+              <tr><td>Strong buy / Buy</td><td class="mk-up">Bullish</td><td>The market is rising. Fuel prices are likely to go up, so confirming an order sooner may pay.</td></tr>
+              <tr><td>Neutral</td><td class="mk-flat">Sideways</td><td>No clear direction. Prices are likely to stay around the same.</td></tr>
+              <tr><td>Sell / Strong sell</td><td class="mk-down">Bearish</td><td>The market is falling. Fuel prices are likely to ease.</td></tr>
+            </tbody>
+          </table>
+          <p class="hint">A guide to market direction only, not a forecast or advice to buy or wait. Delivered prices also depend on gasoil margins, exchange rates, taxes and local delivery costs.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="market-chart">
       <div class="chart-head">
         <h2>Brent crude oil price chart</h2>
