@@ -13,6 +13,10 @@ from pathlib import Path
 
 import markdown
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_chrome import head, header, footer, TAGLINE  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "content" / "yacht-fuel-guide.md"
 OUT = ROOT / "guide"
@@ -44,6 +48,15 @@ def split_chapters(md):
     return preamble, chapters
 
 
+def desc_for(page):
+    """Meta description: the chapter's 'In brief' text, trimmed."""
+    for line in page["body"]:
+        if line.startswith("> **In brief.**"):
+            text = line.replace("> **In brief.**", "").strip()
+            return (text[:155].rsplit(" ", 1)[0] + "…") if len(text) > 158 else text
+    return f"{strip_number(page['title'])}: part of the Revolution Fuel guide to superyacht fuel."
+
+
 def render(md_text):
     return markdown.markdown(md_text, extensions=["tables", "toc", "sane_lists"])
 
@@ -51,23 +64,10 @@ def render(md_text):
 PAGE = """<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>{title} · Revolution Fuel (development)</title>
-  <link rel="stylesheet" href="../assets/css/site.css">
+{head}
 </head>
 <body>
-  <div class="dev-banner">Development site: work in progress, not the live Revolution Fuel website.</div>
-  <header class="site">
-    <a class="brand" href="../">Revolution Fuel</a>
-    <nav>
-      <a href="../">Home</a>
-      <a href="./" aria-current="page">Yacht Fuel Guide</a>
-      <a href="../ports.html">Ports</a>
-      <a href="../glossary.html">Glossary</a>
-    </nav>
-  </header>
+{header}
   <main class="guide-layout">
     <aside class="guide-toc">
       <a class="guide-toc-title" href="./">Yacht Fuel Guide</a>
@@ -80,6 +80,7 @@ PAGE = """<!DOCTYPE html>
 {pager}
     </article>
   </main>
+{footer}
 </body>
 </html>
 """
@@ -144,7 +145,9 @@ def main():
         pager = f'      <nav class="guide-pager">{prev_link}{next_link}</nav>'
         body = f"      <h1>{html.escape(p['title'])}</h1>\n{body_html}"
         (OUT / p["file"]).write_text(
-            PAGE.format(title=html.escape(strip_number(p["title"])), toc=toc(p["file"]), body=body, pager=pager),
+            PAGE.format(head=head("../", f"{html.escape(strip_number(p['title']))} | Yacht Fuel Guide | Revolution Fuel", html.escape(desc_for(p))),
+                        header=header("../", "Yacht Fuel Guide"), footer=footer("../"),
+                        toc=toc(p["file"]), body=body, pager=pager),
             encoding="utf-8",
         )
 
@@ -161,7 +164,10 @@ def main():
       </ol>
       <p>Looking for a term? See the <a href="../glossary.html">glossary</a>.</p>"""
     (OUT / "index.html").write_text(
-        PAGE.format(title="Yacht Fuel Guide", toc=toc("index.html"), body=index_body, pager=""),
+        PAGE.format(head=head("../", "Yacht Fuel Guide: Fuelling Superyachts | Revolution Fuel",
+                             "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management."),
+                        header=header("../", "Yacht Fuel Guide"), footer=footer("../"),
+                        toc=toc("index.html"), body=index_body, pager=""),
         encoding="utf-8",
     )
     print(f"Built {len(pages)} chapter pages + contents in {OUT.relative_to(ROOT)}/")

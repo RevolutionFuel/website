@@ -17,6 +17,10 @@ Development build of the new Revolution Fuel website, hosted on GitHub Pages whi
 | `glossary.html` | `glossary_terms`, grouped by category |
 | `guide/` | Yacht Fuel Guide, generated from `content/yacht-fuel-guide.md` |
 
+## Shared header and footer
+
+`tools/site_chrome.py` holds the header, footer, favicon links and tagline used on every page. The guide uses it automatically; the three root pages were generated from it, so change it there and update them to match.
+
 ## Updating the Yacht Fuel Guide
 
 `content/yacht-fuel-guide.md` is the master copy. After editing it:

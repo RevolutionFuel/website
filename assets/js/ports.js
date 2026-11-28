@@ -7,6 +7,12 @@ const status = document.getElementById('status');
 
 let ports = [];
 
+// One brand map pin per location type; unknown types fall back to the Port pin.
+const PIN_DIR = 'brand/03_Brand_pack/map-pins/';
+const PINS = { 'Port': 'pin-port.svg', 'Marina': 'pin-marina.svg', 'Anchorage': 'pin-anchorage.svg',
+               'Shipyard': 'pin-shipyard.svg', 'Fuel Dock': 'pin-fuel-dock.svg' };
+const pinFor = type => PIN_DIR + (PINS[type] || PINS['Port']);
+
 async function load() {
   const { data, error } = await supabase
     .from('ports')
@@ -46,7 +52,7 @@ function render() {
       : '';
     return `<tr>
       <td>${esc(p.name)}</td>
-      <td>${esc(p.location_type)}</td>
+      <td><span class="type"><img src="${pinFor(p.location_type)}" alt="" width="20" height="26">${esc(p.location_type)}</span></td>
       <td>${esc(p.city)}</td>
       <td>${esc(p.countries?.name)}</td>
       <td>${map}</td>

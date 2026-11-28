@@ -1,0 +1,54 @@
+"""Shared page chrome (head links, header, footer) for the Revolution Fuel site.
+
+`prefix` is the relative path back to the site root: "" for root pages, "../" for guide/.
+"""
+TAGLINE = "Worldwide Superyacht Fuel and Bunkering"
+LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
+
+NAV = [("Home", ""), ("Yacht Fuel Guide", "guide/"), ("Ports", "ports.html"), ("Glossary", "glossary.html")]
+
+
+def head(prefix, title, description):
+    return f"""  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <meta name="theme-color" content="#1F064F">
+  <link rel="icon" href="{prefix}{LOGO_DIR}favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{prefix}{LOGO_DIR}png/favicon-32.png">
+  <link rel="apple-touch-icon" href="{prefix}{LOGO_DIR}png/favicon-180.png">
+  <link rel="stylesheet" href="{prefix}assets/css/site.css">"""
+
+
+def header(prefix, current):
+    links = []
+    for label, href in NAV:
+        cur = ' aria-current="page"' if label == current else ""
+        links.append(f'      <a href="{prefix}{href or "./"}"{cur}>{label}</a>')
+    nav = "\n".join(links)
+    return f"""  <div class="dev-banner">Development site: work in progress, not the live Revolution Fuel website.</div>
+  <header class="site">
+    <a class="brand" href="{prefix or './'}">
+      <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white.svg" alt="Revolution Fuel" width="147" height="40">
+      <span class="tagline">{TAGLINE}</span>
+    </a>
+    <nav aria-label="Main">
+{nav}
+    </nav>
+  </header>"""
+
+
+def footer(prefix):
+    return f"""  <footer class="site">
+    <div class="inner">
+      <div>
+        <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white.svg" alt="Revolution Fuel" width="118" height="32">
+        <p class="tagline">{TAGLINE}</p>
+      </div>
+      <div>
+        <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
+        <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
+      </div>
+    </div>
+  </footer>"""
