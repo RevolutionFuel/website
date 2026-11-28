@@ -37,24 +37,68 @@ let ports = [];                      // { name, country, lat, lon }
 const route = { from: null, to: null, waypoints: [] };   // each point: { lat, lon, label }
 let map, routeLine, markers = [], stopMarkers = [];
 
-// ---------- ports ----------
+// ---------- places: ports, islands and countries ----------
+let places = [];                     // { label, lat, lon, kind, aliases[] } for the From/To lists
+
+// For an island or country, use the port nearest the middle of its ports, so the
+// point is a real harbour rather than somewhere inland.
+function representative(list) {
+  const lat = list.reduce((a, p) => a + p.lat, 0) / list.length;
+  const lon = list.reduce((a, p) => a + p.lon, 0) / list.length;
+  return list.reduce((best, p) => distNm([lat, lon], [p.lat, p.lon]) < distNm([lat, lon], [best.lat, best.lon]) ? p : best);
+}
+
 async function loadPorts() {
   const { data, error } = await supabase
     .from('ports')
-    .select('name, latitude, longitude, public_visibility, is_current, countries(name, public_hidden)')
+    .select('name, latitude, longitude, public_visibility, is_current, countries(name, aliases, public_hidden), islands(name, aliases)')
     .eq('is_current', true);
   if (error) { console.error(error); return; }
   ports = data
     .filter(p => p.public_visibility !== 'hidden' && !p.countries?.public_hidden && p.latitude != null)
-    .map(p => ({ name: p.name, country: p.countries?.name || '', lat: p.latitude, lon: p.longitude }))
+    .map(p => ({
+      name: p.name, country: p.countries?.name || '', lat: p.latitude, lon: p.longitude,
+      island: p.islands?.name || null, islandAliases: p.islands?.aliases || [], countryAliases: p.countries?.aliases || [],
+    }))
     .sort((a, b) => a.name.localeCompare(b.name));
-  $('portList').innerHTML = ports.map(p => `<option value="${esc(p.name)}, ${esc(p.country)}"></option>`).join('');
+
+  const group = (key, aliasKey) => {
+    const m = new Map();
+    for (const p of ports) {
+      const k = p[key];
+      if (!k) continue;
+      if (!m.has(k)) m.set(k, { list: [], aliases: new Set() });
+      m.get(k).list.push(p);
+      (p[aliasKey] || []).forEach(a => m.get(k).aliases.add(a));
+    }
+    return m;
+  };
+  const islandPlaces = [...group('island', 'islandAliases')].map(([name, g]) => {
+    const r = representative(g.list);
+    return { label: `${name} (island, ${g.list[0].country})`, name, lat: r.lat, lon: r.lon, kind: 'island', via: r.name, aliases: [...g.aliases] };
+  });
+  const countryPlaces = [...group('country', 'countryAliases')].map(([name, g]) => {
+    const r = representative(g.list);
+    return { label: `${name} (country)`, name, lat: r.lat, lon: r.lon, kind: 'country', via: r.name, aliases: [...g.aliases] };
+  });
+  const portPlaces = ports.map(p => ({ label: `${p.name}, ${p.country}`, name: p.name, lat: p.lat, lon: p.lon, kind: 'port', aliases: [] }));
+
+  places = [...portPlaces, ...islandPlaces, ...countryPlaces];
+  $('portList').innerHTML = [...countryPlaces, ...islandPlaces, ...portPlaces]
+    .sort((a, b) => a.label.localeCompare(b.label))
+    .map(p => `<option value="${esc(p.label)}"></option>`).join('');
 }
-function findPort(text) {
+
+// Match what was typed: the full label, then a port, island or country name, then an alias.
+function findPlace(text) {
   const t = text.trim().toLowerCase();
   if (!t) return null;
-  return ports.find(p => `${p.name}, ${p.country}`.toLowerCase() === t)
-      || ports.find(p => p.name.toLowerCase() === t) || null;
+  const by = f => places.find(f);
+  return by(p => p.label.toLowerCase() === t)
+      || by(p => p.kind === 'port' && p.name.toLowerCase() === t)
+      || by(p => p.kind === 'island' && p.name.toLowerCase() === t)
+      || by(p => p.kind === 'country' && p.name.toLowerCase() === t)
+      || by(p => p.aliases.some(a => a.toLowerCase() === t)) || null;
 }
 
 // ---------- map ----------
@@ -241,8 +285,11 @@ function calculate() {
 
 // ---------- wiring ----------
 function setEnd(which) {
-  const p = findPort($(which).value);
-  route[which] = p ? { lat: p.lat, lon: p.lon, label: `${p.name}, ${p.country}` } : null;
+  const p = findPlace($(which).value);
+  route[which] = p ? { lat: p.lat, lon: p.lon, label: p.kind === 'port' ? p.label : `${p.label}: distance to ${p.via}` } : null;
+  $(which + 'Note').textContent = p && p.kind !== 'port'
+    ? `Distance measured to ${p.via}. Choose a port for a more exact figure.`
+    : ($(which).value.trim() && !p ? 'Not found: choose a port, island or country from the list.' : '');
   update(true);
 }
 

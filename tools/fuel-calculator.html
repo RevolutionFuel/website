@@ -33,12 +33,12 @@
   <main class="calc-page">
     <p class="crumbs"><a href="./">Fuel tools</a></p>
     <h1>Superyacht fuel calculator</h1>
-    <p>Plan the fuel for a passage: the distance, time underway, fuel for the main engines and generators, a reserve, how much to order and what it will cost. It also lists ports in our network along the way, in case a refuelling stop is needed.</p>
+    <p>Plan the fuel for a passage between ports, islands or countries: the distance, time underway, fuel for the main engines and generators, a reserve, how much to order and what it will cost. It also lists ports in our network along the way, in case a refuelling stop is needed.</p>
     <section class="route-panel">
       <h2>1. Route</h2>
       <div class="calc-inputs route-inputs">
-        <label>From <input id="from" list="portList" placeholder="Start typing a port" autocomplete="off"></label>
-        <label>To <input id="to" list="portList" placeholder="Start typing a port" autocomplete="off"></label>
+        <label>From <input id="from" list="portList" placeholder="Port, island or country" autocomplete="off"><span id="fromNote" class="hint"></span></label>
+        <label>To <input id="to" list="portList" placeholder="Port, island or country" autocomplete="off"><span id="toNote" class="hint"></span></label>
         <datalist id="portList"></datalist>
       </div>
       <div id="map" class="map" role="application" aria-label="Route map. Click to add a waypoint."></div>
