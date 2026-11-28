@@ -38,8 +38,8 @@ let refRates = null;   // the loaded reference rates, for 'restore'
 
 els.currency.innerHTML = CURRENCIES.map(c => `<option value="${c.code}">${c.code} · ${c.name}</option>`).join('');
 els.unit.innerHTML = Object.entries(PRICE_UNITS).map(([k, u]) => `<option value="${k}">${u.label}</option>`).join('');
-els.currency.value = 'USD';
-els.unit.value = 'mt';
+els.currency.value = 'EUR';
+els.unit.value = 'L';
 
 const fmt = (n, dp) => Number.isFinite(n)
   ? n.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : '–';
