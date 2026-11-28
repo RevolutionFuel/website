@@ -35,7 +35,7 @@ PAGES = {
       </a>
       <a class="card" href="products.html">
         <h3>Products</h3>
-        <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, alternative fuels, petrol, aviation fuel and lubricants.</p>
+        <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, alternative fuels, petrol and gasoline, aviation fuel and lubricants.</p>
       </a>
       <a class="card" href="ports.html">
         <h3>Ports &amp; locations</h3>
@@ -51,7 +51,7 @@ PAGES = {
     "products.html": dict(
         current="Products",
         title="Superyacht Fuel and Lubricants: MGO, EN 590, ULSD, HVO, GTL | Revolution Fuel",
-        desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
+        desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol and gasoline, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
         body="""  <main>
     <h1>Products</h1>
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 1,000 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
@@ -68,8 +68,8 @@ PAGES = {
         <div class="items"></div>
       </section>
       <section data-group="petrol">
-        <h2>Petrol</h2>
-        <p>For tenders, personal watercraft and other petrol equipment on board.</p>
+        <h2>Petrol / Gasoline</h2>
+        <p>For tenders, personal watercraft and other petrol equipment on board. European grades are rated by research octane number (RON); US gasoline grades are rated by anti-knock index (AKI), the figure on US pumps, so the numbers are lower for similar fuel: regular 87 AKI is roughly equivalent to 91&ndash;92 RON. When ordering, state the octane rating and the rating system the equipment manufacturer uses, and any limit on ethanol content.</p>
         <div class="items"></div>
       </section>
       <section data-group="aviation">

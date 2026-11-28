@@ -12,7 +12,7 @@ Schema changes to the Revolution Fuel Website Supabase project are applied as na
 In the Supabase Table Editor, `products`:
 - **Show or hide** a product: `public_visible`.
 - **Name on the website:** `public_name` (blank uses `name`).
-- **Section:** `public_group`, one of: Marine and diesel fuels, Alternative fuels, Petrol, Aviation fuels, Lubricants and greases, Fluids and additives.
+- **Section:** `public_group`, one of: Marine and diesel fuels, Alternative fuels, Petrol / Gasoline, Aviation fuels, Lubricants and greases, Fluids and additives.
 - **Lubricant range heading:** `public_family`.
 - **Order within a section:** `public_sort` (lower first; blank sorts alphabetically after).
 - **Duplicate / local name:** set `canonical_id` to the product it represents and leave `public_visible` off.

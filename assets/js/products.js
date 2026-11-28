@@ -4,7 +4,7 @@ import { supabase, esc } from './supabase.js';
 const GROUPS = [
   { name: 'Marine and diesel fuels', id: 'fuels' },
   { name: 'Alternative fuels', id: 'alternative' },
-  { name: 'Petrol', id: 'petrol' },
+  { name: 'Petrol / Gasoline', id: 'petrol' },
   { name: 'Aviation fuels', id: 'aviation' },
   { name: 'Lubricants and greases', id: 'lubricants' },
   { name: 'Fluids and additives', id: 'fluids' },
