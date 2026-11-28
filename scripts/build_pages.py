@@ -87,6 +87,10 @@ PAGES = {
         <h3>Fuel quantity converter</h3>
         <p>Litres, US and imperial gallons, cubic metres and tonnes. API gravity and density, with temperature correction to 15&nbsp;&deg;C.</p>
       </a>
+      <a class="card" href="price-converter.html">
+        <h3>Fuel price converter</h3>
+        <p>Compare quotes in $ per tonne, &euro; per litre, &pound; per gallon and more, in seven currencies at today&rsquo;s mid-market rates.</p>
+      </a>
       <div class="card card-soon">
         <h3>Gasoil market prices</h3>
         <p>Recent price trends in key markets. Coming soon.</p>
@@ -144,6 +148,49 @@ PAGES = {
     <p class="disclaimer">Temperature correction uses the ASTM D1250 / API MPMS 11.1 Table 54B formulas for generalised products. API gravity and specific gravity are referenced to 60&nbsp;&deg;F and converted to density at 15&nbsp;&deg;C approximately. Results are for planning only: delivered quantities are settled on the measurement method and tables in the supply terms.</p>
   </main>""",
         script="assets/js/fuel-converter.js",
+    ),
+    "tools/price-converter.html": dict(
+        current="Tools",
+        title="Fuel Price Converter: $/MT to €/Litre, Gallons, Currencies | Revolution Fuel",
+        desc="Convert superyacht fuel prices between per tonne, per litre, per US and imperial gallon, per m³ and per barrel, in USD, EUR, GBP, CAD, AUD, NZD and JPY at daily mid-market rates.",
+        body="""  <main>
+    <p class="crumbs"><a href="./">Fuel tools</a></p>
+    <h1>Fuel price converter</h1>
+    <p>Compare fuel quotes on the same basis. Enter a price in any currency and unit to see it per tonne, per litre, per gallon, per m&sup3; and per barrel, in seven currencies.</p>
+    <div class="calc">
+      <form class="calc-inputs" onsubmit="return false">
+        <fieldset>
+          <legend>Price</legend>
+          <div class="row three">
+            <label>Price <input id="price" type="number" inputmode="decimal" min="0" step="any" value="850"></label>
+            <label>Currency <select id="currency"></select></label>
+            <label>Unit <select id="unit"></select></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Fuel density</legend>
+          <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="density" type="number" inputmode="decimal" step="any" value="845"></label>
+          <p class="hint">Needed to convert between prices per tonne and per litre or gallon. 845&nbsp;kg/m&sup3; is a typical value for EN590 diesel. Use the <a href="fuel-converter.html">quantity converter</a> to work it out from API gravity.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Exchange rates</legend>
+          <p id="rateNote" class="hint"></p>
+          <div id="rates" class="rates"></div>
+        </fieldset>
+      </form>
+      <section class="calc-results" aria-live="polite">
+        <h2>Results</h2>
+        <p id="error" class="error"></p>
+        <p id="answer" class="answer"></p>
+      </section>
+    </div>
+    <section class="matrix-section" aria-live="polite">
+      <h2>All units and currencies</h2>
+      <div id="matrix"></div>
+    </section>
+    <p class="disclaimer">Prices per litre, gallon, m&sup3; and barrel are per unit of volume at 15&nbsp;&deg;C. Exchange rates are daily mid-market reference rates, not the rate a bank or card provider will charge. Quotations are confirmed in the currency and unit stated on the quote.</p>
+  </main>""",
+        script="assets/js/price-converter.js",
     ),
 }
 

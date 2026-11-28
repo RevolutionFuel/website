@@ -15,7 +15,7 @@ Development build of the new Revolution Fuel website, hosted on GitHub Pages whi
 | `index.html` | Home |
 | `ports.html` | `ports` joined to `countries`, current and visible ports only |
 | `glossary.html` | `glossary_terms`, grouped by category |
-| `tools/` | Fuel tools hub and the fuel quantity converter (`assets/js/fuel-converter.js`) |
+| `tools/` | Fuel tools: quantity converter (`assets/js/fuel-converter.js`) and price converter (`assets/js/price-converter.js`, exchange rates from api.frankfurter.dev). Shared unit maths in `assets/js/units.js` |
 | `guide/` | Yacht Fuel Guide, generated from `content/yacht-fuel-guide.md` |
 
 ## Shared header and footer

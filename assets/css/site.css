@@ -149,3 +149,11 @@ td .type img { width: 20px; height: auto; }
 .answer { font-size: 1.15rem; color: var(--rf-purple-900); background: var(--rf-gold-50); border-left: 4px solid var(--rf-gold-300); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 0 0 1rem; }
 .answer:empty { display: none; }
 .answer strong { font-size: 1.35rem; }
+.rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem 0.75rem; }
+.rates label { flex-direction: row; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.rates input { width: 6.5rem; }
+.matrix-section { margin-top: 1rem; }
+.matrix-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+.matrix th[scope="col"] { text-align: right; }
+.matrix td { white-space: nowrap; }
+.matrix td.is-input { background: var(--rf-gold-50); font-weight: 700; color: var(--rf-purple-900); }
