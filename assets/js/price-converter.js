@@ -104,12 +104,15 @@ function calculate() {
   }).join('');
   els.matrix.innerHTML = `<div class="matrix-wrap"><table class="results matrix"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 
-  const perL = c => usdPerLitre * rates[c.code];
-  const perMt = c => usdPerLitre * (1000 / rho) * 1000 * rates[c.code];
-  const eur = CURRENCIES[1], usd = CURRENCIES[0];
-  els.answer.innerHTML = `${from.symbol}${fmt(price, dpFor(from, els.unit.value, price))} ${unit.label} =
-    <strong>${usd.symbol}${fmt(perMt(usd), 2)} per tonne</strong> ·
-    <strong>${eur.symbol}${fmt(perL(eur), 4)} per litre</strong>`;
+  // Headline: the common ways a yacht fuel price is quoted, skipping the one entered.
+  const QUOTES = [['USD', 'mt'], ['EUR', 'L'], ['GBP', 'L'], ['USD', 'usg']];
+  const parts = QUOTES.filter(([c, u]) => !(c === from.code && u === els.unit.value)).slice(0, 2).map(([c, u]) => {
+    const cur = CURRENCIES.find(x => x.code === c);
+    const pu = PRICE_UNITS[u];
+    const v = usdPerLitre * (pu.litres ?? (pu.kg / rho) * 1000) * rates[c];
+    return `<strong>${cur.symbol}${fmt(v, dpFor(cur, u, v))} ${pu.label}</strong>`;
+  });
+  els.answer.innerHTML = `${from.symbol}${fmt(price, dpFor(from, els.unit.value, price))} ${unit.label} =<br>${parts.join('<br>')}`;
 }
 
 function fail(msg) {

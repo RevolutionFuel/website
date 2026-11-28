@@ -150,8 +150,8 @@ td .type img { width: 20px; height: auto; }
 .answer:empty { display: none; }
 .answer strong { font-size: 1.35rem; }
 .rates { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.5rem 0.75rem; }
-.rates label { flex-direction: row; align-items: center; gap: 0.4rem; white-space: nowrap; }
-.rates input { width: 6.5rem; }
+.calc-inputs .rates label { flex-direction: row; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.calc-inputs .rates input { width: 6.5rem; }
 .matrix-section { margin-top: 1rem; }
 .matrix-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .matrix th[scope="col"] { text-align: right; }
