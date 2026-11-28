@@ -200,3 +200,15 @@ td .type img { width: 20px; height: auto; }
 .spec-sheet td.m { color: var(--rf-neutral-700); font-size: 0.85rem; }
 .spec-sheet .note-ref { font-weight: 400; }
 @media (max-width: 700px) { .spec-sheet td.m { min-width: 9rem; } }
+
+/* Products */
+.catalogue section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 1.5rem 1.25rem; margin-bottom: 1.25rem; }
+.catalogue section > p { color: var(--muted); margin-top: 0; }
+.product-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.5rem; }
+.product-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.6rem 0.85rem; border: 1px solid var(--line); border-left: 4px solid var(--rf-gold-300); border-radius: 6px; font-weight: 600; color: var(--rf-purple-900); }
+.spec-link { font-size: 0.82rem; font-weight: 500; white-space: nowrap; }
+.family { border-bottom: 1px solid var(--line); }
+.family summary { cursor: pointer; padding: 0.6rem 0.25rem; font-weight: 600; color: var(--rf-purple-900); }
+.family .count { display: inline-block; min-width: 1.6rem; text-align: center; font-size: 0.75rem; background: var(--rf-purple-50); color: var(--rf-purple-800); border-radius: 999px; padding: 0.05rem 0.45rem; margin-left: 0.4rem; }
+.family ul { columns: 2 16rem; margin: 0 0 0.75rem; padding-left: 1.25rem; }
+.family li { break-inside: avoid; padding: 0.15rem 0; }

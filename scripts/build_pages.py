@@ -33,6 +33,10 @@ PAGES = {
         <h3>Fuel tools</h3>
         <p>Convert litres, gallons and tonnes, API gravity and density, corrected to 15&nbsp;&deg;C.</p>
       </a>
+      <a class="card" href="products.html">
+        <h3>Products</h3>
+        <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, HVO, petrol, aviation fuel, lubricants and services.</p>
+      </a>
       <a class="card" href="ports.html">
         <h3>Ports &amp; locations</h3>
         <p>Marinas, fuel docks, anchorages and shipyards we deliver to.</p>
@@ -43,6 +47,50 @@ PAGES = {
       </a>
     </div>
   </main>""",
+    ),
+    "products.html": dict(
+        current="Products",
+        title="Superyacht Fuel, Lubricants and Bunkering Services | Revolution Fuel",
+        desc="Marine gas oil, EN 590 diesel, ULSD, HVO, petrol, Jet A-1, Shell and Mobil lubricants, AdBlue and bunkering services for superyachts, delivered worldwide.",
+        body="""  <main>
+    <h1>Products and services</h1>
+    <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 1,000 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
+    <p id="status" class="status">Loading…</p>
+    <div id="catalogue" class="catalogue">
+      <section data-group="fuels">
+        <h2>Marine and diesel fuels</h2>
+        <p>Diesel grades for main engines and generators, supplied to the specification agreed for each delivery. Compare the grades in the <a href="tools/fuel-specifications.html">specification table</a>.</p>
+        <div class="items"></div>
+      </section>
+      <section data-group="petrol">
+        <h2>Petrol</h2>
+        <p>For tenders, personal watercraft and other petrol equipment on board.</p>
+        <div class="items"></div>
+      </section>
+      <section data-group="aviation">
+        <h2>Aviation fuels</h2>
+        <p>For yachts equipped to refuel helicopters. Confirm the aircraft&rsquo;s required grade with each enquiry.</p>
+        <div class="items"></div>
+      </section>
+      <section data-group="lubricants">
+        <h2>Lubricants and greases</h2>
+        <p>Engine oils, gear oils, hydraulic fluids and greases, including environmentally acceptable lubricants (EAL). Select a range to see the products.</p>
+        <div class="items"></div>
+      </section>
+      <section data-group="fluids">
+        <h2>Fluids and additives</h2>
+        <p>Urea for exhaust treatment, coolants and fuel treatment.</p>
+        <div class="items"></div>
+      </section>
+      <section data-group="services">
+        <h2>Services</h2>
+        <p>Delivery options and services arranged alongside the fuel.</p>
+        <div class="items"></div>
+      </section>
+    </div>
+    <p class="cta">For a quotation, email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a> with the yacht, port, date, grade and quantity.</p>
+  </main>""",
+        script="assets/js/products.js",
     ),
     "ports.html": dict(
         current="Ports",
