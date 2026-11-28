@@ -91,6 +91,10 @@ PAGES = {
         <h3>Fuel price converter</h3>
         <p>Compare quotes in $ per tonne, &euro; per litre, &pound; per gallon and more, in seven currencies at today&rsquo;s mid-market rates.</p>
       </a>
+      <a class="card" href="fuel-specifications.html">
+        <h3>Fuel specifications compared</h3>
+        <p>Key limits for AGO EN&nbsp;590, MGO to ISO&nbsp;8217 DMA and ULSD to ASTM&nbsp;D975, side by side.</p>
+      </a>
       <div class="card card-soon">
         <h3>Gasoil market prices</h3>
         <p>Recent price trends in key markets. Coming soon.</p>
@@ -198,6 +202,67 @@ PAGES = {
     <p class="disclaimer">Prices per litre, gallon, m&sup3; and barrel are per unit of volume at 15&nbsp;&deg;C. Exchange rates are daily mid-market reference rates, not the rate a bank or card provider will charge. Quotations are confirmed in the currency and unit stated on the quote.</p>
   </main>""",
         script="assets/js/price-converter.js",
+    ),
+    "tools/fuel-specifications.html": dict(
+        current="Tools",
+        title="Diesel and MGO Specifications: EN 590, ISO 8217 DMA, ASTM D975 | Revolution Fuel",
+        desc="Side-by-side limits for AGO EN 590, MGO to ISO 8217 DMA and ULSD to ASTM D975 No. 2-D S15: sulphur, density, viscosity, flash point, cetane, lubricity, FAME and more.",
+        body="""  <main>
+    <p class="crumbs"><a href="./">Fuel tools</a></p>
+    <h1>Fuel specifications compared</h1>
+    <p>The main limits set by the three standards a superyacht is most likely to be offered: automotive gas oil to EN&nbsp;590, marine gas oil to ISO&nbsp;8217 grade DMA, and ultra-low sulphur diesel to ASTM&nbsp;D975 grade No.&nbsp;2-D&nbsp;S15.</p>
+    <div class="notice" role="note">
+      <strong>For guidance only.</strong> These are the limits published in each standard, summarised. They are not a guarantee of what any delivery will contain. A supplier&rsquo;s guaranteed specification can differ from the standard and between editions of it, so check the product data sheet or certificate of quality for every delivery, and confirm any additional limits the yacht needs, such as a 60&nbsp;&deg;C minimum flash point, in writing before bunkering.
+    </div>
+    <div class="matrix-wrap spec-wrap">
+      <table class="results spec-table">
+        <thead>
+          <tr><th scope="col">Property</th><th scope="col">AGO<br><span>EN&nbsp;590:2025</span></th><th scope="col">MGO<br><span>ISO&nbsp;8217:2024 DMA</span></th><th scope="col">ULSD<br><span>ASTM&nbsp;D975 No.&nbsp;2-D&nbsp;S15</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Sulphur, max</th><td>10&nbsp;mg/kg</td><td>Statutory limit<sup>1</sup></td><td>15&nbsp;mg/kg</td></tr>
+          <tr><th scope="row">Density at 15&nbsp;&deg;C</th><td>815.0&ndash;845.0&nbsp;kg/m&sup3;<sup>2</sup></td><td>890.0&nbsp;kg/m&sup3; max</td><td>Not specified</td></tr>
+          <tr><th scope="row">Viscosity at 40&nbsp;&deg;C</th><td>2.000&ndash;4.500&nbsp;mm&sup2;/s</td><td>2.000&ndash;6.000&nbsp;mm&sup2;/s</td><td>1.9&ndash;4.1&nbsp;mm&sup2;/s<sup>3</sup></td></tr>
+          <tr><th scope="row">Flash point, min</th><td>Above 55&nbsp;&deg;C</td><td>60.0&nbsp;&deg;C</td><td>52&nbsp;&deg;C<sup>3</sup></td></tr>
+          <tr><th scope="row">Cetane number, min</th><td>51.0</td><td>&ndash;</td><td>40</td></tr>
+          <tr><th scope="row">Cetane index, min</th><td>46.0</td><td>40.0</td><td>40, or aromatics max 35% vol</td></tr>
+          <tr><th scope="row">Lubricity, HFRR wear scar at 60&nbsp;&deg;C, max</th><td>460&nbsp;&micro;m</td><td>520&nbsp;&micro;m<sup>4</sup></td><td>520&nbsp;&micro;m</td></tr>
+          <tr><th scope="row">FAME (biodiesel), max</th><td>7.0% v/v</td><td>De minimis<sup>5</sup></td><td>5% vol</td></tr>
+          <tr><th scope="row">Water, max</th><td>200&nbsp;mg/kg</td><td>Clear and bright<sup>6</sup></td><td>Water and sediment 0.05% vol</td></tr>
+          <tr><th scope="row">Contamination / sediment, max</th><td>Total contamination 24&nbsp;mg/kg</td><td>Total sediment existent 0.10% mass<sup>6</sup></td><td>Included in water and sediment</td></tr>
+          <tr><th scope="row">Ash, max</th><td>0.010% m/m</td><td>0.010% mass</td><td>0.01% mass</td></tr>
+          <tr><th scope="row">Carbon residue, max</th><td>0.30% m/m (on 10% distillation residue)</td><td>0.30% mass (micro method)</td><td>0.35% mass (Ramsbottom, on 10% residue)</td></tr>
+          <tr><th scope="row">Oxidation stability, max</th><td>25&nbsp;g/m&sup3;, and min 20&nbsp;h if FAME over 2%</td><td>25&nbsp;g/m&sup3;</td><td>&ndash;</td></tr>
+          <tr><th scope="row">Cold flow</th><td>CFPP by climate grade, from A (+5&nbsp;&deg;C) to F (&minus;20&nbsp;&deg;C)</td><td>Pour point max &minus;6&nbsp;&deg;C (winter), 0&nbsp;&deg;C (summer); cloud point and CFPP reported</td><td>Cloud point agreed between buyer and seller</td></tr>
+          <tr><th scope="row">Distillation</th><td>Under 65% recovered at 250&nbsp;&deg;C; at least 85% at 350&nbsp;&deg;C; 95% recovered by 360&nbsp;&deg;C</td><td>&ndash;</td><td>90% recovered between 282 and 338&nbsp;&deg;C</td></tr>
+          <tr><th scope="row">Copper strip corrosion (3&nbsp;h at 50&nbsp;&deg;C), max</th><td>Class 1</td><td>&ndash;</td><td>No. 3</td></tr>
+          <tr><th scope="row">Polycyclic aromatic hydrocarbons, max</th><td>8.0% m/m</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><th scope="row">Acid number, max</th><td>&ndash;</td><td>0.5&nbsp;mg&nbsp;KOH/g</td><td>&ndash;</td></tr>
+          <tr><th scope="row">Hydrogen sulphide, max</th><td>&ndash;</td><td>2.00&nbsp;mg/kg</td><td>&ndash;</td></tr>
+          <tr><th scope="row">Electrical conductivity, min</th><td>&ndash;</td><td>&ndash;</td><td>25&nbsp;pS/m</td></tr>
+          <tr><th scope="row">Manganese, max</th><td>2.0&nbsp;mg/l</td><td>&ndash;</td><td>&ndash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">&ndash; means the standard sets no limit for that property.</p>
+    <ol class="footnotes">
+      <li>ISO&nbsp;8217 leaves sulphur to statutory requirements and the buyer. Under MARPOL Annex&nbsp;VI, fuel burned in an emission control area, including the Mediterranean since 1&nbsp;May&nbsp;2025, must not exceed 0.10%, and 0.50% elsewhere. Order MGO with the maximum the yacht needs.</li>
+      <li>Minimum for temperate summer grades A to C. Winter grades D to F may have a lower minimum.</li>
+      <li>If a cloud point below &minus;12&nbsp;&deg;C is specified, the minimum flash point is 38&nbsp;&deg;C and the minimum viscosity 1.7&nbsp;mm&sup2;/s.</li>
+      <li>Applies to fuel with sulphur below 500&nbsp;mg/kg (0.050%).</li>
+      <li>DM grades such as DMA allow only trace FAME. Bio-distillate DF grades such as DFA may contain any proportion, which must be reported.</li>
+      <li>DMA must be clear and bright. If a sample is not, water and total sediment are tested instead.</li>
+    </ol>
+    <h2>What to check for a yacht</h2>
+    <ul>
+      <li><strong>Flash point:</strong> EN&nbsp;590 and ASTM&nbsp;D975 set minimums below the 60&nbsp;&deg;C SOLAS requirement. Where it applies, get the supplier&rsquo;s written confirmation that the delivery meets 60&nbsp;&deg;C.</li>
+      <li><strong>Lubricity:</strong> engines approved to a 460&nbsp;&micro;m limit need confirmation when offered MGO or ULSD, which are only guaranteed to 520&nbsp;&micro;m.</li>
+      <li><strong>FAME:</strong> EN&nbsp;590 and ULSD can contain biodiesel. Ask for the FAME content if the engine manufacturer limits it or the fuel will be stored for a long time.</li>
+      <li><strong>Edition:</strong> ask which edition of the standard the supplier is quoting, as limits change between editions.</li>
+    </ul>
+    <p>The <a href="../guide/03-yacht-fuel-specifications-and-standards.html">Yacht Fuel Guide</a> explains each property in more detail.</p>
+    <p class="disclaimer">Summary prepared from the published requirements of EN&nbsp;590:2025, ISO&nbsp;8217:2024 and ASTM&nbsp;D975, and provided for general information. The standards themselves, and the specification guaranteed by the supplier for each delivery, take precedence.</p>
+  </main>""",
     ),
 }
 
