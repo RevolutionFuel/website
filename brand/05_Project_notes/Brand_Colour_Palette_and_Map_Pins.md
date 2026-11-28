@@ -13,7 +13,7 @@
 | Accent | Revolution Gold | `#F7BF4A` | 247 191 74 | Sampled from the logo (gold/white header variant) |
 | Secondary | Ocean Blue | `#0093EB` | 0 147 235 | Sampled from the swatch John supplied. Name is a placeholder |
 
-> Handover note (28 Nov 2026): the fill colour inside the supplied EPS logo artwork is exactly `#1B004F`. See the package README for the recommendation on which value the website should standardise on.
+> **Decision (28 Nov 2026, John):** Revolution Purple is `#1F064F` everywhere. The rebuilt logo files, favicons, animated logo and tokens have been recoloured from the EPS value `#1B004F` to match. The designer's original EPS files still contain `#1B004F`.
 
 ## 2. Scales (50 = lightest, 900 = darkest)
 

@@ -4,10 +4,10 @@
    white on blue-500 3.3:1 (large text only); gold-300 on white 1.7:1 (never for text — use gold-700). */
 :root {
   /* brand */
-  --rf-purple: #1F064F;       /* Revolution Purple — palette value; the vector logo files use #1B004F, see README */
+  --rf-purple: #1F064F;       /* Revolution Purple: the single brand purple (settled 28 Nov 2026) */
   --rf-gold:   #F7BF4A;       /* Revolution Gold */
   --rf-blue:   #0093EB;       /* Ocean Blue (placeholder name) */
-  --rf-logo-purple: #1B004F;  /* exact fill colour inside the supplied EPS logo artwork */
+  --rf-logo-purple: #1F064F;  /* logo fill; logo files recoloured to match the palette (was #1B004F in the EPS) */
 
   /* purple scale */
   --rf-purple-50:  #F6F4FF; --rf-purple-100: #EAE6FE; --rf-purple-200: #D4CDFE; --rf-purple-300: #B8A9FE;

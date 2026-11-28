@@ -25,7 +25,7 @@
 - Logo: five-blade propeller mark + "Revolution" (bold) over "Fuel" (light). Horizontal lockup is the primary form. Use the SVGs in `brand/02_Vector_logo_set_rebuilt/`; never redraw or trace the logo.
 - Colours: use the tokens in `brand/03_Brand_pack/colour-tokens/revolution-fuel-colours.css` (`--rf-*`), not ad-hoc hex values. Revolution Purple, Revolution Gold, Ocean Blue, plus a purple-tinted neutral scale.
 - Contrast rules: gold (`--rf-gold-300`) is never used for text on white; use `--rf-gold-700` instead. White text on blue needs `--rf-blue-600` (blue-500 is large text only).
-- OPEN: Revolution Purple is `#1F064F` in the palette but `#1B004F` in the logo artwork. Not yet settled; don't hard-code either outside the tokens file.
+- Revolution Purple is `#1F064F` everywhere (decided 28 Nov 2026). The logo files were recoloured from the EPS value `#1B004F`; don't reintroduce it.
 - Map pins (`brand/03_Brand_pack/map-pins/`) map one-to-one to `ports.location_type`: Port, Marina, Anchorage, Shipyard, Fuel Dock; anchor point is the pin tip.
 - Animated logo: build the live hero from `brand/04_Animated_logo/revolution-fuel-hero.html` + `hero.mp4`. The Tune panel is development-only. Never deploy a base64 single-file preview. The front page must still have real HTML text for SEO.
 - Original designer EPS files are not in the repo yet (`brand/01_Original_logo_files/README.md` lists them).

@@ -20,7 +20,7 @@ Horizontal lockup — propeller left, "Revolution" over "Fuel" on the right — 
 
 ## Brand assets received
 
-EPS files (Apple Quartz-generated): horizontal lockup purple/white, `rev-fuel_horizontal-lockup`, `rev-fuel-wordmark_horizontal`, and a "Your power" tagline (light "Your" + bold "power", same type pairing as the wordmark — unused so far). Converted with Ghostscript → pdftocairo. Logo fill colour in the EPS **#1B004F** (the later palette names Revolution Purple as #1F064F — see the package README). Lockup viewBox 636×173; propeller occupies x 0–167, letters from x 207.
+EPS files (Apple Quartz-generated): horizontal lockup purple/white, `rev-fuel_horizontal-lockup`, `rev-fuel-wordmark_horizontal`, and a "Your power" tagline (light "Your" + bold "power", same type pairing as the wordmark — unused so far). Converted with Ghostscript → pdftocairo. Logo fill colour in the EPS **#1B004F**; settled on 28 Nov 2026 as the palette value **#1F064F**, and the working files were recoloured to match. Lockup viewBox 636×173; propeller occupies x 0–167, letters from x 207.
 
 **Hero video** `RevoHeroWeb4.mp4` (19 Sep 2026, exported from DaVinci Resolve): 30 s, 24 fps, H.264 + AAC, **720×1280 portrait**, 17.1 MB. A night-side globe with city lights and location pins, day side blue upper-right, rotating from Europe/Med → Middle East → Americas → back to Europe; cut to loop seamlessly. The picture is letterboxed inside the portrait frame (space above, black below). Re-encoded muted with libx264 CRF 19 → 7.3 MB (`hero.mp4`) for the artifact (15 MB per-file limit) and for embedding. Note: the headless Chromium used for checks cannot decode H.264, so page logic (delayed start, data-URI playback, native loop) was verified with a VP9 stand-in.
 

@@ -25,7 +25,7 @@ The mark is a five-blade propeller; the wordmark is "Revolution" (bold) over "Fu
 
 **Logo geometry** (from the EPS, in lockup units — viewBox `0 0 636 173`): propeller occupies x 0.7–166.1, y 0–172; hub (rotation centre) at (85.45, 85.14); blade-tip radius ≈ 88; the lettering runs from x 207.5 to 635.2. The propeller is *not* perfectly five-fold symmetric (≈92 % overlap under a 72° turn), which is why the animation only ever comes to rest on a full 360° turn.
 
-**Colour — one discrepancy to settle.** The fill colour inside the supplied EPS artwork is exactly `#1B004F` (rgb 27 0 79). The palette agreed on 29 September names Revolution Purple as `#1F064F` (rgb 31 6 79), sampled from a PDF rendering of the logo. The two are visually indistinguishable, but the website should standardise on one. The rebuilt vector files in this package use the EPS value `#1B004F`; the palette tokens, pins and trade system use `#1F064F`. Recommendation: treat `#1B004F` as the true logo colour unless the designer says otherwise, and either re-pin Purple 900 to it or accept the 4-unit difference.
+**Colour — settled.** **Decision (28 Nov 2026, John):** Revolution Purple is `#1F064F` everywhere. The rebuilt logo files, favicons, animated logo and tokens have been recoloured from the EPS value `#1B004F` to match. The designer's original EPS files still contain `#1B004F`.
 
 **Provenance of the rebuilt SVGs.** The EPS files (Apple Quartz exports) were converted with Ghostscript → pdftocairo and each glyph and the propeller extracted as a single path (coordinates rounded to 0.01 units, which is far below anything visible). They are faithful working files, not the designer's masters — for print or anything high-stakes, use the originals from `01_Original_logo_files/`. The Port map pin in the brand pack uses an older *traced* copy of the propeller taken from a PDF; the exact path in `02_Vector_logo_set_rebuilt/RevolutionFuel_mark_*.svg` (or `PROP_D` in `logo-data.js`) is better and could replace it.
 
@@ -55,7 +55,7 @@ Agreed brief: the front page opens black; the propeller spins anticlockwise thro
 2. **SEO / Core Web Vitals:** a black screen for 5 s means Largest Contentful Paint lands at ~5–6 s ("poor"). Options discussed with John: shorten the delay to ~2 s, or open on a very dark still of the globe instead of pure black so something paints immediately. Either way the front page needs real HTML text (heading, a sentence or two, links) — the video and animation contribute nothing to indexing. Skip autoplay for data-saver users and show the still. Check in PageSpeed Insights once on the real host.
 3. **Mobile variant** of the video (smaller encode) and a WebM source with MP4 fallback, when the real page is built.
 4. **Longer-term front-page plan (John's):** the globe zooms to a superyacht, pins drop around it, then transitions toward an interactive map of supply locations; the page continues on scroll. The map pins in `03_Brand_pack/` are for that map (MapTiler: the free plan is non-commercial — the paid Flex plan, ~$30/month, is needed for the live site).
-5. **Palette purple** — settle `#1B004F` vs `#1F064F` (above).
+5. ~~Palette purple~~ — settled: `#1F064F` everywhere (28 Nov 2026).
 6. The intro page's Tune panel is a development aid; remove it for production (it is clearly marked in the CSS/markup/JS).
 
 ## Timeline of the work
