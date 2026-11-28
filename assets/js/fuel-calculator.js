@@ -254,7 +254,18 @@ $('from').addEventListener('change', () => setEnd('from'));
 $('to').addEventListener('change', () => setEnd('to'));
 $('clearWaypoints').addEventListener('click', () => { route.waypoints = []; update(false); });
 $('print').addEventListener('click', () => window.print());
+let currentUnit = $('unit').value;
+const VOLUME_INPUTS = ['mainBurn', 'genUnderway', 'portGenBurn', 'onBoard', 'capacity'];
 $('unit').addEventListener('change', () => {
+  // Convert the figures already entered so the quantities stay the same.
+  const factor = VOLUME_UNITS[currentUnit].litres / VOLUME_UNITS[$('unit').value].litres;
+  for (const id of VOLUME_INPUTS) {
+    const v = parseFloat($(id).value);
+    if (Number.isFinite(v)) $(id).value = +(v * factor).toFixed(1);
+  }
+  const p = parseFloat($('price').value);   // price per unit converts the other way
+  if (Number.isFinite(p)) $('price').value = +(p / factor).toFixed(4);
+  currentUnit = $('unit').value;
   const labels = document.querySelectorAll('[data-unit]');
   labels.forEach(l => { l.textContent = VOLUME_UNITS[$('unit').value].word; });
   calculate();
