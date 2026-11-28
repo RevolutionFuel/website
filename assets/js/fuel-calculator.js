@@ -11,6 +11,7 @@ import { VOLUME_UNITS } from './units.js';
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
 const STOP_RADIUS_NM = 25;          // ports within this distance of the route count as on the way
+const END_EXCLUDE_NM = 15;          // ...unless they are this close to the departure or destination
 
 const $ = id => document.getElementById(id);
 const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : 0; };
@@ -123,10 +124,10 @@ function stopsAlongRoute() {
     s.forEach((p, j) => samples.push({ p, along: along + legNm * j / (s.length - 1) }));
     along += legNm;
   }
-  const endNames = [route.from?.label, route.to?.label];
+  const ends = [route.from, route.to].filter(Boolean).map(p => [p.lat, p.lon]);
   const out = [];
   for (const port of ports) {
-    if (endNames.includes(`${port.name}, ${port.country}`)) continue;
+    if (ends.some(e => distNm(e, [port.lat, port.lon]) < END_EXCLUDE_NM)) continue;
     let best = Infinity, at = 0;
     for (const s of samples) { const d = distNm(s.p, [port.lat, port.lon]); if (d < best) { best = d; at = s.along; } }
     if (best <= STOP_RADIUS_NM) out.push({ ...port, off: best, along: at });
@@ -222,10 +223,10 @@ function calculate() {
   stopMarkers.forEach(mk => mk.remove()); stopMarkers = [];
   const stops = stopsAlongRoute();
   if (!stops.length) {
-    $('stops').innerHTML = points().length > 1 ? '<p class="hint">No ports in our network within 25 nm of this route.</p>' : '';
+    $('stops').innerHTML = points().length > 1 ? `<p class="hint">No ports in our network within ${STOP_RADIUS_NM} nm of this route, away from the departure and destination. Add waypoints to follow the coast.</p>` : '';
   } else {
     const shown = stops.slice(0, 12);
-    $('stops').innerHTML = `<p class="hint">${stops.length} port${stops.length > 1 ? 's' : ''} in our network within ${STOP_RADIUS_NM} nm of the route${stops.length > shown.length ? `, first ${shown.length} shown` : ''}, in order along the way.</p>
+    $('stops').innerHTML = `<p class="hint">${stops.length} port${stops.length > 1 ? 's' : ''} in our network within ${STOP_RADIUS_NM} nm of the route (excluding the departure and destination areas)${stops.length > shown.length ? `, first ${shown.length} shown` : ''}, in order along the way.</p>
       <ol class="stop-list">${shown.map(s => `<li><strong>${esc(s.name)}</strong>, ${esc(s.country)} <span class="hint">${fmt(s.along)} nm along the route</span></li>`).join('')}</ol>`;
     const gold700 = getComputedStyle(document.documentElement).getPropertyValue('--rf-gold-700').trim() || '#7F5609';
     for (const s of shown) {
