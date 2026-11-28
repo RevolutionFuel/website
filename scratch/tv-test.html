@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>TV test</title>
+<style>body{font-family:sans-serif;margin:10px}.box{height:300px;border:1px solid #ccc;margin:8px 0}h3{margin:4px 0;font-size:13px}</style></head><body>
+<script>
+function add(title, src, cfg, h){document.write('<h3>'+title+'</h3>');const c=document.createElement('div');c.className='tradingview-widget-container box';c.style.height=(h||300)+'px';const w=document.createElement('div');w.className='tradingview-widget-container__widget';w.style.height='100%';c.appendChild(w);const s=document.createElement('script');s.src=src;s.async=true;s.textContent=JSON.stringify(cfg);c.appendChild(s);document.body.appendChild(c);}
+const SO='https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';
+const base={chartOnly:false,autosize:true,locale:"en",colorTheme:"light",isTransparent:true,chartType:"area",lineColor:"#1F064F",topColor:"rgba(31,6,79,0.25)",bottomColor:"rgba(31,6,79,0)",lineWidth:2,changeMode:"price-and-percent",showVolume:false};
+add('A: overview 1d,5d,1m,12m,all', SO, {...base, symbols:[["Brent","TVC:UKOIL|1D"]], dateRanges:["1d|15","5d|30","1m|60","12m|1D","all|1M"]});
+add('B: overview custom 36h test "36h|15","2d|15"', SO, {...base, symbols:[["Brent","TVC:UKOIL|2D"]], dateRanges:["36h|15","2d|15","1w|60"]});
+add('C: advanced chart interval 15, no range', 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js', {symbol:"TVC:UKOIL",interval:"15",autosize:true,timezone:"Europe/London",theme:"light",style:"3",locale:"en",hide_top_toolbar:true,allow_symbol_change:false});
+add('D: overview chartOnly false, 5D, hideDateRanges', SO, {...base, symbols:[["Brent","TVC:UKOIL|5D"]], hideDateRanges:true, noTimeScale:true, chartOnly:false}, 140);
+add('E: mini 12M', 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js', {symbol:"TVC:UKOIL",dateRange:"12M",width:"100%",height:"100%",locale:"en",colorTheme:"light",isTransparent:true,trendLineColor:"#1F064F",underLineColor:"rgba(31,6,79,0.2)"}, 160);
+add('F: single quote', 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js', {symbol:"TVC:UKOIL",width:"100%",locale:"en",colorTheme:"light",isTransparent:true}, 90);
+</script></body></html>
