@@ -140,3 +140,12 @@ td .type img { width: 20px; height: auto; }
   .calc-results { position: static; }
   .calc-inputs .row.three { grid-template-columns: 1fr; }
 }
+.toggle { display: inline-flex; border: 1px solid var(--rf-purple-900); border-radius: 8px; overflow: hidden; margin-bottom: 0.9rem; }
+.toggle label { flex-direction: row; cursor: pointer; }
+.toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.toggle span { display: block; padding: 0.45rem 0.9rem; font-weight: 600; color: var(--rf-purple-900); font-size: 0.9rem; }
+.toggle input:checked + span { background: var(--rf-purple-900); color: #fff; }
+.toggle input:focus-visible + span { outline: 2px solid var(--rf-blue-500); outline-offset: -2px; }
+.answer { font-size: 1.15rem; color: var(--rf-purple-900); background: var(--rf-gold-50); border-left: 4px solid var(--rf-gold-300); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 0 0 1rem; }
+.answer:empty { display: none; }
+.answer strong { font-size: 1.35rem; }

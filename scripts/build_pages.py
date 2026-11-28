@@ -101,11 +101,15 @@ PAGES = {
         body="""  <main>
     <p class="crumbs"><a href="./">Fuel tools</a></p>
     <h1>Fuel quantity converter</h1>
-    <p>Convert between volume and weight for diesel and other fuels. Volumes measured at a different temperature are corrected to the 15&nbsp;&deg;C standard.</p>
+    <p>Convert litres or gallons to tonnes, or tonnes to litres and gallons, for diesel and other fuels. Volumes measured at a different temperature are corrected to the 15&nbsp;&deg;C standard.</p>
     <div class="calc">
       <form class="calc-inputs" onsubmit="return false">
         <fieldset>
           <legend>Quantity</legend>
+          <div class="toggle" role="radiogroup" aria-label="Conversion direction">
+            <label><input type="radio" name="dir" value="volume" checked><span>Volume &rarr; weight</span></label>
+            <label><input type="radio" name="dir" value="mass"><span>Weight &rarr; volume</span></label>
+          </div>
           <div class="row">
             <label>Amount <input id="qty" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
             <label>Unit <select id="unit"></select></label>
@@ -123,7 +127,7 @@ PAGES = {
         <fieldset>
           <legend>Fuel temperature</legend>
           <div class="row">
-            <label>Temperature when measured <input id="temp" type="number" inputmode="decimal" step="any" value="15"></label>
+            <label>Fuel temperature <input id="temp" type="number" inputmode="decimal" step="any" value="15"></label>
             <label>Unit <select id="tempUnit"><option value="C">&deg;C</option><option value="F">&deg;F</option></select></label>
           </div>
           <label class="check"><input id="air" type="checkbox"> Weight in air (density less 1.1&nbsp;kg/m&sup3;) instead of in vacuum</label>
@@ -132,6 +136,7 @@ PAGES = {
       <section class="calc-results" aria-live="polite">
         <h2>Results</h2>
         <p id="error" class="error"></p>
+        <p id="answer" class="answer"></p>
         <div id="results"></div>
         <p id="notes" class="hint"></p>
       </section>

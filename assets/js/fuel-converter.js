@@ -8,17 +8,17 @@
 const WATER_60F = 999.016; // kg/m³, density of water at 60 °F, for SG ↔ density
 
 const VOLUME_UNITS = {           // litres per unit
-  L:   { label: 'Litres', litres: 1 },
-  m3:  { label: 'Cubic metres (m³)', litres: 1000 },
-  usg: { label: 'US gallons', litres: 3.785411784 },
-  ig:  { label: 'Imperial gallons', litres: 4.54609 },
-  bbl: { label: 'Barrels (US, 42 USG)', litres: 158.987294928 },
+  L:   { label: 'Litres', word: 'litres', litres: 1 },
+  m3:  { label: 'Cubic metres (m³)', word: 'm³', litres: 1000 },
+  usg: { label: 'US gallons', word: 'US gallons', litres: 3.785411784 },
+  ig:  { label: 'Imperial gallons', word: 'imperial gallons', litres: 4.54609 },
+  bbl: { label: 'Barrels (US, 42 USG)', word: 'barrels', litres: 158.987294928 },
 };
 const MASS_UNITS = {             // kilograms per unit
-  mt: { label: 'Metric tonnes', kg: 1000 },
-  kg: { label: 'Kilograms', kg: 1 },
-  lt: { label: 'Long tons', kg: 1016.0469088 },
-  st: { label: 'Short tons', kg: 907.18474 },
+  mt: { label: 'Metric tonnes', word: 'metric tonnes', kg: 1000 },
+  kg: { label: 'Kilograms', word: 'kg', kg: 1 },
+  lt: { label: 'Long tons', word: 'long tons', kg: 1016.0469088 },
+  st: { label: 'Short tons', word: 'short tons', kg: 907.18474 },
 };
 
 // Table 54B thermal expansion coefficient at 15 °C for a density in kg/m³.
@@ -47,14 +47,25 @@ const fmt = (n, dp = 2) => Number.isFinite(n)
 const els = {
   qty: $('qty'), unit: $('unit'), density: $('density'), api: $('api'), sg: $('sg'),
   temp: $('temp'), tempUnit: $('tempUnit'), air: $('air'),
-  out: $('results'), notes: $('notes'), error: $('error'),
+  out: $('results'), notes: $('notes'), error: $('error'), answer: $('answer'),
 };
 
-// Populate the unit dropdown.
-els.unit.innerHTML =
-  '<optgroup label="Volume">' + Object.entries(VOLUME_UNITS).map(([k, u]) => `<option value="${k}">${u.label}</option>`).join('') + '</optgroup>' +
-  '<optgroup label="Weight">' + Object.entries(MASS_UNITS).map(([k, u]) => `<option value="${k}">${u.label}</option>`).join('') + '</optgroup>';
-els.unit.value = 'L';
+// Direction: "volume" (volume → weight) or "mass" (weight → volume).
+const dirInputs = [...document.querySelectorAll('input[name="dir"]')];
+const direction = () => dirInputs.find(i => i.checked).value;
+const DEFAULTS = { volume: { unit: 'L', qty: 10000 }, mass: { unit: 'mt', qty: 10 } };
+
+function setUnitOptions() {
+  const units = direction() === 'volume' ? VOLUME_UNITS : MASS_UNITS;
+  els.unit.innerHTML = Object.entries(units).map(([k, u]) => `<option value="${k}">${u.label}</option>`).join('');
+  els.unit.value = DEFAULTS[direction()].unit;
+}
+setUnitOptions();
+dirInputs.forEach(i => i.addEventListener('change', () => {
+  setUnitOptions();
+  els.qty.value = DEFAULTS[direction()].qty;
+  calculate();
+}));
 
 function syncFromDensity() {
   const rho = parseFloat(els.density.value);
@@ -112,13 +123,17 @@ function calculate() {
   const massRows = Object.values(MASS_UNITS).map(m =>
     `<tr><th scope="row">${m.label}</th><td colspan="2">${fmt(kg / m.kg, m.kg >= 900 ? 3 : 0)}</td></tr>`).join('');
 
-  els.out.innerHTML = `
-    <table class="results">
-      <thead><tr><th>Volume</th><th>At ${tLabel}</th><th>At 15 °C (standard)</th></tr></thead>
-      <tbody>${volRows}</tbody>
-      <thead><tr><th>Weight ${els.air.checked ? '(in air)' : '(in vacuum)'}</th><th colspan="2"></th></tr></thead>
-      <tbody>${massRows}</tbody>
-    </table>`;
+  const volTable = `<thead><tr><th>Volume</th><th>At ${tLabel}</th><th>At 15 °C (standard)</th></tr></thead><tbody>${volRows}</tbody>`;
+  const massTable = `<thead><tr><th>Weight ${els.air.checked ? '(in air)' : '(in vacuum)'}</th><th colspan="2"></th></tr></thead><tbody>${massRows}</tbody>`;
+  // Show the converted quantity first.
+  els.out.innerHTML = `<table class="results">${VOLUME_UNITS[u] ? massTable + volTable : volTable + massTable}</table>`;
+
+  const unitLabel = (VOLUME_UNITS[u] || MASS_UNITS[u]).word;
+  const atTemp = Math.abs(t - 15) > 0.05;
+  els.answer.innerHTML = VOLUME_UNITS[u]
+    ? `${fmt(qty, qty % 1 ? 2 : 0)} ${unitLabel}${atTemp ? ` at ${tLabel}` : ''} = <strong>${fmt(kg / 1000, 3)} metric tonnes</strong>`
+    : `${fmt(qty, qty % 1 ? 3 : 0)} ${unitLabel} = <strong>${fmt(litres15, 0)} litres</strong> at 15 °C` +
+      (atTemp ? `<br><small>${fmt(litresObs, 0)} litres at ${tLabel}</small>` : '');
   els.notes.innerHTML = `
     Density at 15 °C <strong>${fmt(rho, 1)} kg/m³</strong> ·
     API gravity <strong>${fmt(apiFromDensity(rho), 1)}°</strong> ·
@@ -127,6 +142,7 @@ function calculate() {
 
 function show(msg) {
   els.error.textContent = msg;
+  els.answer.innerHTML = '';
   els.out.innerHTML = '';
   els.notes.innerHTML = '';
 }
