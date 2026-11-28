@@ -261,7 +261,7 @@ $('unit').addEventListener('change', () => {
   const factor = VOLUME_UNITS[currentUnit].litres / VOLUME_UNITS[$('unit').value].litres;
   for (const id of VOLUME_INPUTS) {
     const v = parseFloat($(id).value);
-    if (Number.isFinite(v)) $(id).value = +(v * factor).toFixed(1);
+    if (Number.isFinite(v)) $(id).value = +(v * factor).toFixed(2);
   }
   const p = parseFloat($('price').value);   // price per unit converts the other way
   if (Number.isFinite(p)) $('price').value = +(p / factor).toFixed(4);
