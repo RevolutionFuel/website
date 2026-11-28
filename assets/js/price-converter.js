@@ -1,6 +1,7 @@
 // Fuel price converter: any currency and unit (per litre, gallon, m³, barrel,
 // tonne) into every other, using density for volume ↔ weight and daily
-// mid-market reference rates from Frankfurter (api.frankfurter.dev).
+// mid-market reference rates from Frankfurter (api.frankfurter.dev, blended
+// central bank rates; free for commercial use, attribution optional).
 
 import { VOLUME_UNITS } from './units.js';
 
@@ -27,12 +28,13 @@ const PRICE_UNITS = {
 const $ = id => document.getElementById(id);
 const els = {
   price: $('price'), currency: $('currency'), unit: $('unit'), density: $('density'),
-  answer: $('answer'), matrix: $('matrix'), rates: $('rates'), rateNote: $('rateNote'), error: $('error'),
+  answer: $('answer'), matrix: $('matrix'), rates: $('rates'), rateNote: $('rateNote'), error: $('error'), reset: $('resetRates'),
 };
 
 // rates[code] = units of that currency per 1 USD
 let rates = { USD: 1 };
 let ratesDate = null;
+let refRates = null;   // the loaded reference rates, for 'restore'
 
 els.currency.innerHTML = CURRENCIES.map(c => `<option value="${c.code}">${c.code} · ${c.name}</option>`).join('');
 els.unit.innerHTML = Object.entries(PRICE_UNITS).map(([k, u]) => `<option value="${k}">${u.label}</option>`).join('');
@@ -50,12 +52,32 @@ function dpFor(cur, unitKey, value) {
 
 function renderRates() {
   els.rates.innerHTML = CURRENCIES.filter(c => c.code !== 'USD').map(c => `
-    <label>1 USD = <input type="number" step="any" data-code="${c.code}" value="${rates[c.code] ?? ''}"> ${c.code}</label>`).join('');
+    <tr><th scope="row">${c.code} <span class="hint">${c.name}</span></th>
+      <td><input type="number" step="any" min="0" inputmode="decimal" data-code="${c.code}" value="${rates[c.code] ?? ''}" aria-label="${c.code} per 1 US dollar"></td></tr>`).join('');
   els.rates.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => {
     const v = parseFloat(inp.value);
-    if (Number.isFinite(v) && v > 0) { rates[inp.dataset.code] = v; els.rateNote.textContent = 'Using your own rates. Reload the page to restore the reference rates.'; calculate(); }
+    if (Number.isFinite(v) && v > 0) {
+      rates[inp.dataset.code] = v;
+      els.reset.hidden = !refRates;
+      setRateNote(true);
+      calculate();
+    }
   }));
 }
+
+function setRateNote(custom) {
+  if (custom) { els.rateNote.textContent = 'Using your own exchange rates.'; return; }
+  const when = new Date(ratesDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  els.rateNote.textContent = `Mid-market rates from central bank data, updated each working day. Rates for ${when}.`;
+}
+
+els.reset.addEventListener('click', () => {
+  rates = { ...refRates };
+  els.reset.hidden = true;
+  setRateNote(false);
+  renderRates();
+  calculate();
+});
 
 async function loadRates() {
   els.rateNote.textContent = 'Loading exchange rates…';
@@ -68,10 +90,12 @@ async function loadRates() {
     ratesDate = data[0]?.date;
     const missing = CURRENCIES.filter(c => !rates[c.code]);
     if (missing.length) throw new Error('missing ' + missing.map(c => c.code).join(', '));
-    els.rateNote.innerHTML = `Mid-market reference rates for ${new Date(ratesDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}, from central bank data via <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a>. Rates update once each working day. You can overwrite them with your own.`;
+    refRates = { ...rates };
+    setRateNote(false);
   } catch (e) {
     console.error(e);
-    els.rateNote.textContent = 'Exchange rates could not be loaded. Enter rates below to convert between currencies.';
+    els.rateNote.textContent = 'Exchange rates could not be loaded. Open "Use your own exchange rates" to convert between currencies.';
+    document.querySelector('.rates-edit').open = true;
   }
   renderRates();
   calculate();
@@ -104,15 +128,23 @@ function calculate() {
   }).join('');
   els.matrix.innerHTML = `<div class="matrix-wrap"><table class="results matrix"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 
-  // Headline: the common ways a yacht fuel price is quoted, skipping the one entered.
-  const QUOTES = [['USD', 'mt'], ['EUR', 'L'], ['GBP', 'L'], ['USD', 'usg']];
-  const parts = QUOTES.filter(([c, u]) => !(c === from.code && u === els.unit.value)).slice(0, 2).map(([c, u]) => {
-    const cur = CURRENCIES.find(x => x.code === c);
+  // Headline: USD and EUR per litre, US gallon and tonne, so a price quoted in
+  // one of these can be compared at a glance. The entered price is marked, not repeated.
+  const HEAD_UNITS = ['L', 'usg', 'mt'];
+  const HEAD_CURS = ['USD', 'EUR'];
+  const cell = (code, u) => {
+    if (code === from.code && u === els.unit.value) return '<td class="entered">your price</td>';
+    const cur = CURRENCIES.find(x => x.code === code);
     const pu = PRICE_UNITS[u];
-    const v = usdPerLitre * (pu.litres ?? (pu.kg / rho) * 1000) * rates[c];
-    return `<strong>${cur.symbol}${fmt(v, dpFor(cur, u, v))} ${pu.label}</strong>`;
-  });
-  els.answer.innerHTML = `${from.symbol}${fmt(price, dpFor(from, els.unit.value, price))} ${unit.label} =<br>${parts.join('<br>')}`;
+    const v = usdPerLitre * (pu.litres ?? (pu.kg / rho) * 1000) * rates[code];
+    return `<td>${cur.symbol}${fmt(v, dpFor(cur, u, v))}</td>`;
+  };
+  els.answer.innerHTML = `
+    <p class="answer-from">${from.symbol}${fmt(price, dpFor(from, els.unit.value, price))} ${from.code} ${unit.label} is:</p>
+    <table class="answer-grid">
+      <thead><tr><th></th>${HEAD_CURS.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead>
+      <tbody>${HEAD_UNITS.map(u => `<tr><th scope="row">${PRICE_UNITS[u].label}</th>${HEAD_CURS.map(c => cell(c, u)).join('')}</tr>`).join('')}</tbody>
+    </table>`;
 }
 
 function fail(msg) {

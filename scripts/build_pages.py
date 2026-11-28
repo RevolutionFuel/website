@@ -175,13 +175,20 @@ PAGES = {
         <fieldset>
           <legend>Exchange rates</legend>
           <p id="rateNote" class="hint"></p>
-          <div id="rates" class="rates"></div>
+          <details class="rates-edit">
+            <summary>Use your own exchange rates</summary>
+            <table class="rates-table">
+              <thead><tr><th scope="col">Currency</th><th scope="col">Rate per 1 USD</th></tr></thead>
+              <tbody id="rates"></tbody>
+            </table>
+            <button type="button" id="resetRates" class="btn-link" hidden>Restore today&rsquo;s reference rates</button>
+          </details>
         </fieldset>
       </form>
       <section class="calc-results" aria-live="polite">
         <h2>Results</h2>
         <p id="error" class="error"></p>
-        <p id="answer" class="answer"></p>
+        <div id="answer"></div>
       </section>
     </div>
     <section class="matrix-section" aria-live="polite">

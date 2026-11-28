@@ -149,11 +149,25 @@ td .type img { width: 20px; height: auto; }
 .answer { font-size: 1.15rem; color: var(--rf-purple-900); background: var(--rf-gold-50); border-left: 4px solid var(--rf-gold-300); padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin: 0 0 1rem; }
 .answer:empty { display: none; }
 .answer strong { font-size: 1.35rem; }
-.rates { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.5rem 0.75rem; }
-.calc-inputs .rates label { flex-direction: row; align-items: center; gap: 0.4rem; white-space: nowrap; }
-.calc-inputs .rates input { width: 5.5rem; min-width: 0; }
 .matrix-section { margin-top: 1rem; }
 .matrix-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .matrix th[scope="col"] { text-align: right; }
 .matrix td { white-space: nowrap; }
 .matrix td.is-input { background: var(--rf-gold-50); font-weight: 700; color: var(--rf-purple-900); }
+
+/* Price converter: exchange rates and headline grid */
+.rates-edit summary { cursor: pointer; color: var(--link); font-size: 0.9rem; font-weight: 600; }
+.rates-edit[open] summary { margin-bottom: 0.5rem; }
+.rates-table { width: auto; background: none; }
+.rates-table th, .rates-table td { padding: 0.3rem 0.75rem 0.3rem 0; border: 0; background: none; text-transform: none; letter-spacing: 0; font-size: 0.9rem; color: var(--ink); }
+.rates-table thead th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+.calc-inputs .rates-table input { width: 8rem; text-align: right; font-variant-numeric: tabular-nums; }
+.btn-link { background: none; border: 0; padding: 0; margin-top: 0.5rem; font: inherit; font-size: 0.9rem; color: var(--link); text-decoration: underline; cursor: pointer; }
+.answer-grid { width: 100%; background: var(--rf-gold-50); border-radius: 8px; margin-bottom: 0.5rem; }
+.answer-grid th, .answer-grid td { border-bottom: 1px solid var(--rf-gold-100); padding: 0.55rem 0.75rem; }
+.answer-grid thead th { background: none; color: var(--rf-purple-800); }
+.answer-grid thead th + th, .answer-grid td { text-align: right; }
+.answer-grid tbody th { text-transform: none; letter-spacing: 0; font-size: 0.92rem; font-weight: 500; background: none; color: var(--ink); }
+.answer-grid td { font-size: 1.1rem; font-weight: 700; color: var(--rf-purple-900); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.answer-grid td.entered { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.answer-from { color: var(--muted); font-size: 0.9rem; margin: 0 0 0.5rem; }
