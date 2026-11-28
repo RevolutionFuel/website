@@ -116,7 +116,7 @@ PAGES = {
           <div class="row three">
             <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="density" type="number" inputmode="decimal" step="any" value="845"></label>
             <label>API gravity (&deg;) <input id="api" type="number" inputmode="decimal" step="any"></label>
-            <label>Specific gravity (60/60Specific gravity 60/60&nbsp;&deg;Fnbsp;Specific gravity 60/60&nbsp;&deg;Fdeg;F) <input id="sg" type="number" inputmode="decimal" step="any"></label>
+            <label>Specific gravity (60/60&nbsp;&deg;F) <input id="sg" type="number" inputmode="decimal" step="any"></label>
           </div>
           <p class="hint">Use the density from the product data sheet or bunker delivery note. 845&nbsp;kg/m&sup3; is a typical value for EN590 diesel.</p>
         </fieldset>
