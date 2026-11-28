@@ -2,7 +2,18 @@
 
 `prefix` is the relative path back to the site root: "" for root pages, "../" for guide/.
 """
+import hashlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
 TAGLINE = "Worldwide Superyacht Fuel and Bunkering"
+
+
+def v(path):
+    """Cache-busting suffix: a short hash of the file, so browsers fetch a new copy
+    whenever it changes (GitHub Pages lets browsers cache files for 10 minutes)."""
+    f = ROOT / path
+    return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
 NAV = [("Home", ""), ("Yacht Fuel Guide", "guide/"), ("Products", "products.html"), ("Tools", "tools/"), ("Ports", "ports.html"), ("Glossary", "glossary.html")]
@@ -18,7 +29,7 @@ def head(prefix, title, description):
   <link rel="icon" href="{prefix}{LOGO_DIR}favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{prefix}{LOGO_DIR}png/favicon-32.png">
   <link rel="apple-touch-icon" href="{prefix}{LOGO_DIR}png/favicon-180.png">
-  <link rel="stylesheet" href="{prefix}assets/css/site.css">"""
+  <link rel="stylesheet" href="{prefix}assets/css/site.css{v('assets/css/site.css')}">"""
 
 
 def header(prefix, current):

@@ -37,6 +37,10 @@ python3 scripts/build_pages.py
 python3 scripts/build_guide.py
 ```
 
+## Browser caching
+
+`scripts/build_pages.py` stamps a content hash on every script, stylesheet, import and data file (`?v=…`, via `scripts/version_assets.py`), so visitors always get the latest version after an update. Always rebuild with it after editing anything in `assets/`.
+
 ## Updating the Yacht Fuel Guide
 
 `content/yacht-fuel-guide.md` is the master copy. After editing it:

@@ -5,8 +5,8 @@
 // Distances are great-circle legs between the points the user sets. Leaflet
 // (window.L) is loaded by the page; map tiles are OpenStreetMap for development.
 
-import { supabase } from './supabase.js';
-import { VOLUME_UNITS } from './units.js';
+import { supabase } from './supabase.js?v=db21f6e7';
+import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
@@ -160,7 +160,7 @@ function autoGates() {
 let worker = null, routingFailed = false, reqId = 0;
 const sea = { key: '', path: null, pending: '' };
 try {
-  worker = new Worker(new URL('./sea-route-worker.js', import.meta.url), { type: 'module' });
+  worker = new Worker(new URL('./sea-route-worker.js?v=2c5b38c8', import.meta.url), { type: 'module' });
   worker.onmessage = e => {
     const { id, paths, error } = e.data;
     if (id !== reqId) return;                       // a newer request is on its way

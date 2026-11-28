@@ -5,7 +5,7 @@
 // (generalised products) formulas. Results are approximate: commercial
 // quantities are settled on the tables named in the supply contract.
 
-import { WATER_60F, VOLUME_UNITS, MASS_UNITS, vcf, apiFromDensity, densityFromApi } from './units.js';
+import { WATER_60F, VOLUME_UNITS, MASS_UNITS, vcf, apiFromDensity, densityFromApi } from './units.js?v=c3e4d58d';
 
 // ---------- UI ----------
 const $ = id => document.getElementById(id);

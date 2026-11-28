@@ -1,5 +1,5 @@
 // Products page: the public catalogue from the products table (public_visible rows).
-import { supabase, esc } from './supabase.js';
+import { supabase, esc } from './supabase.js?v=db21f6e7';
 
 const GROUPS = [
   { name: 'Marine and diesel fuels', id: 'fuels' },

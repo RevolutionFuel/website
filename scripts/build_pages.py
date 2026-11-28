@@ -8,8 +8,9 @@ has its own builder (scripts/build_guide.py).
 """
 from pathlib import Path
 
-from site_chrome import TAGLINE, footer, head, header
+from site_chrome import TAGLINE, footer, head, header, v
 import specs
+import version_assets
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -343,9 +344,10 @@ PAGES = {
 
 
 def main():
+    version_assets.main()   # stamp import hashes first, so page script hashes are final
     for path, p in {**PAGES, **specs.pages()}.items():
         prefix = "../" * path.count("/")
-        script = f'  <script type="module" src="{prefix}{p["script"]}"></script>\n' if p.get("script") else ""
+        script = f'  <script type="module" src="{prefix}{p["script"]}{v(p["script"])}"></script>\n' if p.get("script") else ""
         html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>

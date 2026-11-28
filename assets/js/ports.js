@@ -1,4 +1,4 @@
-import { supabase, esc } from './supabase.js';
+import { supabase, esc } from './supabase.js?v=db21f6e7';
 
 const table = document.getElementById('ports');
 const search = document.getElementById('search');
