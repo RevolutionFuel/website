@@ -129,7 +129,7 @@ PAGES = {
         <article class="why">
           <span class="why-num">6</span>
           <h3>On your side if anything goes wrong</h3>
-          <p>Claims are rare, but most yachts meet a quality or quantity question at some point. If it happens, we arrange independent verification between the parties and negotiate the resolution on your behalf, from financial compensation to full product replacement, with as little disruption to the yacht as possible.</p>
+          <p>Our focus on quality assurance and proper sampling reduces the risk of claims, but they can happen to any yacht. If one does, we are there with you every step of the way, arranging independent verification and negotiating a fair resolution, from financial compensation to full product replacement, with minimal disruption on board.</p>
         </article>
       </div>
     </section>
