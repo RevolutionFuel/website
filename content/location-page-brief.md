@@ -9,9 +9,9 @@ Worked examples, reviewed with John: Antigua, Canary Islands, Greece, Saint Mart
 1. **Heading** (automatic): "Yacht fuel in Antigua".
 2. **Opening text** (`intro_text`): the sales pitch, tax position, products and delivery methods. Two or three short paragraphs.
 3. **Products, delivery methods and tax status** (automatic, from the database with inheritance).
-4. **Fuelling locations** (automatic list).
-5. **Nearest transit hubs** (automatic).
-6. **Call to action** (automatic placeholder, to be replaced by the site-wide call-to-action module).
+4. **Fuelling locations** (automatic list, where the page has them).
+5. **Call to action** (automatic placeholder, to be replaced by the site-wide call-to-action module).
+6. **Nearest transit hubs** (automatic).
 7. **Superyacht information** (`guide_text`): practical guidance for captains and engineers, under `##` headings.
 8. **For guests ashore** (`visitor_text`): a short bulleted list of things superyacht guests would enjoy nearby.
 
