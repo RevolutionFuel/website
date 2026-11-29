@@ -1,5 +1,5 @@
 // Front page: compact Brent market panel (links to the oil market page).
-import { overview, gauge } from './tv.js?v=30762e9c';
+import { overview, gauge } from './tv.js?v=20ae0102';
 
 document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 150));
 const g = document.getElementById('miniGauge');

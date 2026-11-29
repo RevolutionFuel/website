@@ -5,6 +5,7 @@ const css = getComputedStyle(document.documentElement);
 const PURPLE = css.getPropertyValue('--rf-purple').trim() || '#1F064F';
 const FONT = getComputedStyle(document.body).fontFamily;
 const TITLE_ROW = 40;         // px of the symbol-overview header holding the symbol name
+const TITLE_ROW_LARGE = 50;   // same, on the large chart (taller header)
 const GAUGE_TITLE_ROW = 50;   // px of the gauge header ("Technical Analysis for …")
 
 // Range key -> [widget date range, bar interval]
@@ -52,7 +53,7 @@ export function overview(host, key, height) {
     topColor: rgba(PURPLE, 0.22), bottomColor: rgba(PURPLE, 0),
     gridLineColor: rgba(PURPLE, 0.06), fontFamily: FONT, fontSize: '11',
     changeMode: 'price-and-percent', showVolume: false, showMA: false, valuesTracking: '1',
-  }, TITLE_ROW);
+  }, small ? TITLE_ROW : TITLE_ROW_LARGE);
 }
 
 // Daily technical rating gauge.
