@@ -65,11 +65,11 @@ PAGES = {
     "about.html": dict(
         current="About us",
         title="About Revolution Fuel: Independent Superyacht Fuel Supplier Since 2016",
-        desc="Revolution Fuel is an independent superyacht fuel and bunkering company founded in 2016, with 50 years of combined experience, more than 200 trusted suppliers, over 250 clients and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
+        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with 50 years of combined experience, more than 200 trusted suppliers, over 250 clients and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
         body="""  <main>
     <section class="hero">
       <h1>About Revolution Fuel</h1>
-      <p>Revolution Fuel is an independent superyacht fuel and bunkering company. We arrange marine gas oil, diesel and lubricants for yachts at <span class="stat">more than 1,000 ports and marinas worldwide</span>, and look after every delivery from the first enquiry to the final invoice.</p>
+      <p>Revolution Fuel is an independent superyacht fuel and bunkering company with its head office in London. We arrange marine gas oil, diesel and lubricants for yachts at <span class="stat">more than 1,000 ports and marinas worldwide</span>, and look after every delivery from the first enquiry to the final invoice.</p>
     </section>
 
     <ul class="about-stats" aria-label="Revolution Fuel in numbers">
@@ -167,6 +167,7 @@ PAGES = {
     <section class="about-cta">
       <h2>Planning your next fuel stop?</h2>
       <p>Tell us where and when, and we will come back with clear options, prices and delivery details.</p>
+      <p class="address"><strong>Head office:</strong> Revolution Fuel (Marine) Limited, Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</p>
       <div class="btn-row"><a class="btn btn-gold" href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">Make a fuel enquiry</a><a class="btn" href="tel:+442073837072">+44 20 7383 7072</a></div>
     </section>
   </main>""",

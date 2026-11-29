@@ -351,3 +351,5 @@ td .type img { width: 20px; height: auto; }
 @media (max-width: 1000px) { .about-stats { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 520px) { .about-stats { grid-template-columns: repeat(2, 1fr); } .person { grid-template-columns: 96px 1fr; } .person img { width: 96px; height: 120px; } }
 @media (max-width: 860px) { .about-story { grid-template-columns: 1fr; } .story-photos { margin-top: 0; max-width: 420px; } }
+.address { font-size: 0.9rem; color: var(--muted); }
+footer.site .address { color: var(--rf-purple-100); }

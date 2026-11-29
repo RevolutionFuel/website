@@ -60,6 +60,7 @@ def footer(prefix):
       <div>
         <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
         <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
+        <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB</p>
       </div>
     </div>
   </footer>"""
