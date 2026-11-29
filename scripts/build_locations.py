@@ -436,6 +436,57 @@ def supply_rows(site, sup):
     return rows
 
 
+def short_products(site, ids):
+    """Short product names (MGO, AGO, ULSD) for titles and descriptions."""
+    out = []
+    for pid in ids or []:
+        prod = site.products.get(pid)
+        if not prod:
+            continue
+        if not prod.get("public_visible") and prod.get("canonical_id"):
+            prod = site.products.get(prod["canonical_id"], prod)
+        if not prod.get("public_visible"):
+            continue
+        pub = prod.get("public_name") or ""
+        m = re.search(r"\(([A-Z][A-Za-z0-9-]*)", pub)   # "Marine gas oil (MGO)" -> MGO
+        n = m.group(1) if m else (prod.get("short_name") or pub)
+        if n and n not in out:
+            out.append(n)
+    return out
+
+
+def tax_phrase(sup):
+    """'duty-free' / 'tax-free' when any tax status offers it, for search snippets."""
+    for t in sup.get("tax_types") or []:
+        tl = t.lower()
+        if "duty free" in tl or "duty and vat free" in tl:
+            return "duty-free"
+        if "tax free" in tl or "vat free" in tl:
+            return "tax-free"
+    return ""
+
+
+def seo_desc(site, sup, name, n_ports=None):
+    """Meta description that works in the main search phrasings: yacht fuel, superyacht fuel,
+    yacht bunkers / bunkering, marine diesel, and duty-free or tax-free fuel where it applies."""
+    prods = short_products(site, sup.get("product_ids"))
+    methods = [DELIVERY_LABEL.get(m, m).lower() for m in (sup.get("delivery_methods") or [])]
+    tax = tax_phrase(sup)
+    what = join_words(prods) if prods else "marine gas oil and diesel"
+    first = f"Yacht fuel and superyacht bunkers in {name}"
+    first += f": {tax} {what}" if tax else f": {what}"
+    if methods:
+        first += " by " + join_words(methods)
+    where = f" at {plural(n_ports, 'location')}" if n_ports and n_ports > 1 else ""
+    return f"{first}. Revolution Fuel arranges yacht bunkering and refuelling{where}, with clear prices and delivery details."
+
+
+def seo_title(name, sup=None):
+    tax = tax_phrase(sup or {})
+    tail = f"{tax.capitalize()} Superyacht Fuel and Bunkers" if tax else "Superyacht Fuel and Bunkers"
+    return f"Yacht Fuel {name} | {tail} | Revolution Fuel"
+
+
 def chips(items):
     return '<ul class="chips">' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
 
@@ -600,13 +651,14 @@ def build(site):
             cards = "".join(
                 f'<a class="card" href="{{P}}yacht-fuel/{site.island_path[i]}"><h3>{esc(site.islands[i]["name"])}</h3>'
                 f'<p>{type_summary(site.by_island[i])}</p></a>' for i in islands)
-            body.append(f'    <section class="loc-section"><h2>Islands</h2><div class="cards">{cards}</div></section>')
+            body.append(f'    <section class="loc-section"><h2>Yacht fuel by island</h2><div class="cards">{cards}</div></section>')
         if mainland:
             groups = defaultdict(list)
             for p in mainland:
                 aid = p.get("local_region_id")
                 groups[site.areas[aid]["name"] if aid in site.areas else ""].append(p)
-            label = "Locations" if not islands else ("Mainland" if len(groups) == 1 else "Mainland and coast")
+            label = (f"Yacht fuelling locations in {esc(c['name'])}" if not islands
+                     else ("Mainland" if len(groups) == 1 else "Mainland and coast"))
             parts = [f'    <section class="loc-section"><h2>{label}</h2>']
             for gname in sorted(groups, key=lambda g: (g == "", g)):
                 aid = next((a for a, ap in site.area_path.items() if site.areas[a]["name"] == gname), None)
@@ -621,9 +673,8 @@ def build(site):
         body += [hubs_block(site, ports), actions(c["name"]), guide_block(c), visitor_block(c)]
         body.append(all_fields(site, [(f"Country: {c['name']}", c, None)]
                                + ([(f"Island: {site.islands[merged]['name']}", site.islands[merged], None)] if merged else [])))
-        page(path, f"Yacht Fuel in {c['name']} | Superyacht Fuel Delivery | Revolution Fuel",
-             f"Superyacht fuel delivery in {c['name']} at {plural(len(ports), 'location')}. "
-             f"Revolution Fuel arranges marine gas oil and diesel for yachts, with clear prices and delivery details.",
+        csup = site.supply_for_group(c, c, ports)
+        page(path, seo_title(c['name'], csup), seo_desc(site, csup, c['name'], len(ports)),
              "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)])
         search_index.append({"n": c["name"], "p": path, "t": "Country"})
 
@@ -642,7 +693,7 @@ def build(site):
         body = [f'    <h1>Yacht fuel in {esc(i["name"])}</h1>',
                 intro_block(i, f'    <p class="lead">{intro}</p>'),
                 supply_box(site, isup),
-                '    <section class="loc-section"><h2>Fuelling locations</h2><ul class="loc-list">'
+                f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(i["name"])}</h2><ul class="loc-list">'
                 + "".join(port_row(site, p) for p in ports) + "</ul></section>"]
         if shared:
             body.append('    <p>' + "Also see: " + ", ".join(
@@ -659,9 +710,7 @@ def build(site):
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
-        page(path, f"Yacht Fuel in {i['name']} | Superyacht Fuel Delivery | Revolution Fuel",
-             f"Superyacht fuel delivery in {i['name']} at {plural(len(ports), 'location')}. "
-             f"Marine gas oil and diesel for yachts, arranged by Revolution Fuel.",
+        page(path, seo_title(i['name'], isup), seo_desc(site, isup, i['name'], len(ports)),
              "\n".join(body), crumbs)
         search_index.append({"n": i["name"], "p": path, "t": "Island", "c": cnames})
 
@@ -682,14 +731,14 @@ def build(site):
                 intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), "location")} '
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
                 supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
-                f'    <section class="loc-section"><h2>Fuelling locations</h2>{lists}</section>',
+                f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(a["name"])}</h2>{lists}</section>',
                 hubs_block(site, ports),
                 actions(a["name"]),
                 guide_block(a),
                 visitor_block(a),
                 all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]
-        page(path, f"Yacht Fuel {phrase[0].upper() + phrase[1:]} | Superyacht Fuel Delivery | Revolution Fuel",
-             f"Superyacht fuel delivery {phrase}: {plural(len(ports), 'location')}, with marine gas oil and diesel arranged by Revolution Fuel.",
+        asup = site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)
+        page(path, seo_title(a['name'], asup), seo_desc(site, asup, a['name'], len(ports)),
              "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)])
         search_index.append({"n": a["name"], "p": path, "t": "Cruising area"})
 
@@ -733,7 +782,7 @@ def build(site):
                 f'For the full picture, including other fuelling locations nearby, see '
                 f'{link(ppath, "yacht fuel in " + pname)}.</p>'),
                 f'    <table class="loc-facts">{rows}</table>',
-                f'    <section class="loc-section"><h2>Nearby fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else "",
+                f'    <section class="loc-section"><h2>Nearby yacht fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else "",
                 (f'    <p>More fuelling locations: {link(ppath, "yacht fuel in " + pname)}.</p>'
                  if (p.get("intro_text") or "").strip() else ""),
                 actions(p["name"]),
@@ -749,9 +798,9 @@ def build(site):
                                 **({"addressLocality": p["city"]} if p.get("city") else {})}}
         if p.get("latitude") is not None:
             place_ld["geo"] = {"@type": "GeoCoordinates", "latitude": float(p["latitude"]), "longitude": float(p["longitude"])}
-        page(path, f"{title_name}, {place}: Fuel Delivery | Revolution Fuel",
-             f"Fuel delivery for yachts at {title_name}, {place}. "
-             f"Details, nearby fuelling locations and enquiries with Revolution Fuel.",
+        psup = site.supply_for_port(p)
+        page(path, f"Yacht Fuel {title_name}, {place} | Superyacht Bunkers | Revolution Fuel",
+             seo_desc(site, psup, f"{title_name}, {place}"),
              "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld)
         search_index.append({"n": p["name"], "p": path, "t": p["location_type"], "c": place})
         if former:
