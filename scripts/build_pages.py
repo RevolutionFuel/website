@@ -559,6 +559,13 @@ REDIRECTS = {
 }
 
 
+def stamp_images(body, prefix):
+    """Add a content hash to local image links so a replaced photo shows straight away."""
+    import re
+    return re.sub(r'src="((?:\.\./)*)(assets/img/[^"?]+)"',
+                  lambda m: f'src="{m.group(1)}{m.group(2)}{v(m.group(2))}"', body)
+
+
 def main():
     version_assets.main()   # stamp import hashes first, so page script hashes are final
     for path, p in {**PAGES, **specs.pages()}.items():
@@ -571,7 +578,7 @@ def main():
 </head>
 <body>
 {header(prefix, p["current"])}
-{p["body"]}
+{stamp_images(p["body"], prefix)}
 {footer(prefix)}
 {script}</body>
 </html>
