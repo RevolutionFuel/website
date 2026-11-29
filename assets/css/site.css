@@ -333,9 +333,8 @@ td .type img { width: 20px; height: auto; }
 .why-num { position: absolute; left: 1.1rem; top: 1.05rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--rf-purple-900); color: var(--rf-gold-300); font-weight: 800; display: grid; place-items: center; }
 .why h3 { margin: 0 0 0.4rem; color: var(--rf-purple-900); font-size: 1.08rem; }
 .why p { margin: 0; color: var(--ink); }
-.quotes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
-.quote { grid-column: span 2; }
-@media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } .quote, .quote-feature { grid-column: auto; } }
+.quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+@media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
 .quote { margin: 0; background: var(--rf-purple-900); color: #fff; border-radius: 12px; padding: 1.2rem 1.3rem; }
 .quote blockquote { margin: 0 0 0.8rem; font-size: 1.05rem; line-height: 1.5; }
 .quote blockquote::before { content: "\201C"; display: block; font-size: 2.6rem; line-height: 0.8; color: var(--rf-gold-300); }
@@ -354,5 +353,3 @@ td .type img { width: 20px; height: auto; }
 @media (max-width: 860px) { .about-story { grid-template-columns: 1fr; } .story-photos { margin-top: 0; max-width: 420px; } }
 .address { font-size: 0.9rem; color: var(--muted); }
 footer.site .address { color: var(--rf-purple-100); }
-.quote-feature { grid-column: span 3; }
-.quote-feature blockquote { font-size: 1.08rem; }
