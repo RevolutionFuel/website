@@ -443,6 +443,11 @@ def sname(entity):
     return (entity.get("seo_name") or "").strip() or entity["name"]
 
 
+def kind_label(text):
+    """Small label above the heading saying what the page is: 'Island in Greece', 'Port on Mykonos, Greece'."""
+    return f'    <p class="loc-kind">{esc(text)}</p>'
+
+
 def short_products(site, ids):
     """Short product names (MGO, AGO, ULSD) for titles and descriptions."""
     out = []
@@ -658,7 +663,8 @@ def build(site):
                     or site.islands[p["island_id"]].get("country_id") is None]
         intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} in {esc(c['name'])}: "
                  f"{type_summary(ports)}.")
-        body = [f'    <h1>Yacht fuel in {esc(sname(c))}</h1>',
+        body = [kind_label("Island" if merged else "Country"),
+                f'    <h1>Yacht fuel in {esc(sname(c))}</h1>',
                 intro_block(c, f'    <p class="lead">{intro}</p>'),
                 supply_box(site, site.supply_for_group(c, c, ports)),
                 actions(c["name"]),
@@ -708,7 +714,8 @@ def build(site):
         intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} on "
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
-        body = [f'    <h1>Yacht fuel in {esc(sname(i))}</h1>',
+        body = [kind_label(f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}"),
+                f'    <h1>Yacht fuel in {esc(sname(i))}</h1>',
                 intro_block(i, f'    <p class="lead">{intro}</p>'),
                 supply_box(site, isup),
                 actions(i["name"]),
@@ -746,7 +753,8 @@ def build(site):
             (f'<h3>{link(site.country_path[c], site.countries[c]["name"])}</h3>' if len(countries) > 1 else "")
             + '<ul class="loc-list">' + "".join(port_row(site, p, True) for p in groups[c]) + "</ul>"
             for c in countries)
-        body = [f'    <h1>Yacht fuel {esc(phrase)}</h1>',
+        body = [kind_label("Cruising area" + (f" in {site.countries[countries[0]]['name']}" if len(countries) == 1 else "")),
+                f'    <h1>Yacht fuel {esc(phrase)}</h1>',
                 intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), "location")} '
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
                 supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
@@ -796,7 +804,9 @@ def build(site):
         place = ", ".join(x for x in (isl_name, c["name"]) if x and norm(x) != norm(p["name"])) or c["name"]
         title_name = sname(p) if norm(p["name"]) != norm(pname) else f'{sname(p)} {p["location_type"].lower()}'
 
-        body = [f'    <h1>{esc(p["name"])}</h1>',
+        on = f"on {isl_name}, {c['name']}" if isl_name else (f"in {p['city']}, {c['name']}" if p.get("city") and norm(p["city"]) != norm(p["name"]) else f"in {c['name']}")
+        body = [kind_label(f"{p['location_type'][0].upper() + p['location_type'][1:].lower()} {on}"),
+                f'    <h1>{esc(title_name)}</h1>',
                 intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
                 f'{"a " + type_word if type_word != "anchorage" else "an anchorage"} in {esc(place)}. '
                 f'For the full picture, including other fuelling locations nearby, see '
