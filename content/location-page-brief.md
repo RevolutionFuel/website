@@ -4,6 +4,17 @@ How to write the text for the country, island, cruising area and port pages unde
 
 Worked examples, reviewed with John: Antigua, Canary Islands, Greece, Saint Martin, Mykonos and Guernsey.
 
+## Coverage
+
+The aim is to rank first for every location we list, not just the busy ones: the obscure places are often where yachts struggle to arrange fuel, and they bring in good business. So every page gets written text, down to individual ports and marinas.
+
+- **Order:** countries and islands first, then cruising areas, then ports, marinas, shipyards and fuel docks. Work in batches of about 20 pages, grouped by region so the research carries over.
+- **Port and marina pages are full pages in their own right,** about that location: what it is, where large yachts berth or anchor, access (length, draught, bridges, sills, tides), how fuel reaches the yacht there, and what is nearby. Link up to the island or country page for the tax explanation rather than repeating it.
+- **Every page must say something specific to that place.** Google demotes sites with many near-identical pages (the same template with the name swapped), and the penalty can hit the whole site. Vary the structure and wording, and lead with what is distinctive about the location.
+- **Same-name pairs** (Mykonos the island and Mykonos port): the island page covers the island as a whole; the port page covers the harbour itself, berthing and delivery there, and points to the island page for everything else.
+- **If nothing specific is known about a place,** keep the text short and accurate rather than padding it, and flag the gaps for John.
+- **Review:** each batch comes with a list of the pages and the facts to check. `text_reviewed_at` is set when John approves the page.
+
 ## Page order
 
 1. **Heading** (automatic): "Yacht fuel in Antigua".
