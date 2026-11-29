@@ -285,8 +285,15 @@ class Site:
         """Island, cruising area or country page: its own entry, else its country's;
         where a page spans several countries, what applies across its locations."""
         out = {}
+        # An island whose locations all sit in one cruising area inherits from that area first
+        # (island > cruising area > country), e.g. Tenerife takes the Canary Islands' tax status.
+        area_ids = {p.get("local_region_id") for p in ports}
+        area = self.areas.get(next(iter(area_ids))) if len(area_ids) == 1 and entity is not parent_country \
+            and entity not in self.areas.values() else None
         for f in SUPPLY_FIELDS:
             v = self._filled(entity, f)
+            if v is None and area is not None:
+                v = self._filled(area, f)
             if v is None and parent_country is not None:
                 v = self._filled(parent_country, f)
             if v is None and parent_country is None and f != "tax_guidance":

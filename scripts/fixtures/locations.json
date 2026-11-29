@@ -204,9 +204,7 @@
    "delivery_methods": [
     "Barge"
    ],
-   "tax_types": [
-    "Duty Paid"
-   ],
+   "tax_types": [],
    "tax_guidance": null
   },
   {
@@ -255,7 +253,9 @@
    "slug": "corsica",
    "product_ids": [],
    "delivery_methods": [],
-   "tax_types": [],
+   "tax_types": [
+    "Duty Paid and VAT Free"
+   ],
    "tax_guidance": null
   },
   {
