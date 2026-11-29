@@ -7,6 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TAGLINE = "Worldwide Superyacht Fuel and Bunkering"
+# Absolute address of the site, for canonical links, structured data and the sitemap.
+# Change to https://www.revolutionfuel.com/ at launch.
+SITE_URL = "https://revolutionfuel.github.io/website/"
 
 
 def v(path):
@@ -16,7 +19,7 @@ def v(path):
     return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
-NAV = [("Home", ""), ("Ports", "ports.html"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/"), ("About us", "about.html")]
+NAV = [("Home", ""), ("Ports", "yacht-fuel/"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/"), ("About us", "about.html")]
 
 
 def head(prefix, title, description):

@@ -1,0 +1,693 @@
+{
+ "countries": [
+  {
+   "id": "c-sx",
+   "name": "Sint Maarten",
+   "slug": "sint-maarten",
+   "iso2": "SX",
+   "product_ids": [
+    "ulsd"
+   ],
+   "delivery_methods": [
+    "Truck"
+   ]
+  },
+  {
+   "id": "c-mf",
+   "name": "Saint Martin",
+   "slug": "saint-martin",
+   "iso2": "MF",
+   "product_ids": [
+    "ulsd"
+   ],
+   "delivery_methods": [
+    "Pipe"
+   ]
+  },
+  {
+   "id": "c-fr",
+   "name": "France",
+   "slug": "france",
+   "iso2": "FR",
+   "product_ids": [
+    "ago",
+    "mgo",
+    "jet"
+   ],
+   "delivery_methods": [
+    "Truck"
+   ]
+  },
+  {
+   "id": "c-ch",
+   "name": "Switzerland",
+   "slug": "switzerland",
+   "iso2": "CH",
+   "product_ids": [],
+   "delivery_methods": []
+  },
+  {
+   "id": "c-mt",
+   "name": "Malta",
+   "slug": "malta",
+   "iso2": "MT",
+   "product_ids": [
+    "ago"
+   ],
+   "delivery_methods": [
+    "Truck"
+   ]
+  },
+  {
+   "id": "c-gr",
+   "name": "Greece",
+   "slug": "greece",
+   "iso2": "GR",
+   "product_ids": [
+    "ago"
+   ],
+   "delivery_methods": [
+    "Truck"
+   ]
+  },
+  {
+   "id": "c-bb",
+   "name": "Barbados",
+   "slug": "barbados",
+   "iso2": "BB",
+   "product_ids": [
+    "ulsd"
+   ],
+   "delivery_methods": [
+    "Pipe"
+   ]
+  },
+  {
+   "id": "c-mc",
+   "name": "Monaco",
+   "slug": "monaco",
+   "iso2": "MC",
+   "product_ids": [],
+   "delivery_methods": []
+  },
+  {
+   "id": "c-ag",
+   "name": "Antigua and Barbuda",
+   "slug": "antigua-and-barbuda",
+   "iso2": "AG",
+   "product_ids": [
+    "ulsd"
+   ],
+   "delivery_methods": [
+    "Truck"
+   ]
+  }
+ ],
+ "islands": [
+  {
+   "id": "i-myk",
+   "name": "Mykonos",
+   "slug": "mykonos",
+   "country_id": "c-gr"
+  },
+  {
+   "id": "i-san",
+   "name": "Santorini",
+   "slug": "santorini",
+   "country_id": "c-gr"
+  },
+  {
+   "id": "i-mlt",
+   "name": "Malta",
+   "slug": "malta",
+   "country_id": "c-mt"
+  },
+  {
+   "id": "i-ant",
+   "name": "Antigua",
+   "slug": "antigua",
+   "country_id": "c-ag"
+  },
+  {
+   "id": "i-cre",
+   "name": "Crete",
+   "slug": "crete",
+   "country_id": "c-gr"
+  },
+  {
+   "id": "i-lef",
+   "name": "Lefkada",
+   "slug": "lefkada",
+   "country_id": "c-gr"
+  },
+  {
+   "id": "i-stm",
+   "name": "Saint Martin",
+   "slug": "saint-martin",
+   "country_id": null
+  },
+  {
+   "id": "i-cor",
+   "name": "Corsica",
+   "slug": "corsica",
+   "country_id": "c-fr"
+  },
+  {
+   "id": "i-bb",
+   "name": "Barbados",
+   "slug": "barbados",
+   "country_id": "c-bb"
+  },
+  {
+   "id": "i-nax",
+   "name": "Naxos",
+   "slug": "naxos",
+   "country_id": "c-gr"
+  }
+ ],
+ "local_regions": [
+  {
+   "id": "r-lee",
+   "name": "Leeward Islands",
+   "slug": "leeward-islands"
+  },
+  {
+   "id": "r-aeg",
+   "name": "Aegean Islands",
+   "slug": "aegean-islands"
+  },
+  {
+   "id": "r-cor",
+   "name": "Corsica",
+   "slug": "corsica"
+  },
+  {
+   "id": "r-ion",
+   "name": "Ionian Islands",
+   "slug": "ionian-islands"
+  },
+  {
+   "id": "r-eat",
+   "name": "East Atlantic",
+   "slug": "east-atlantic"
+  },
+  {
+   "id": "r-fr",
+   "name": "French Riviera",
+   "slug": "french-riviera"
+  },
+  {
+   "id": "r-win",
+   "name": "Windward Islands",
+   "slug": "windward-islands"
+  },
+  {
+   "id": "r-pir",
+   "name": "Piraeus",
+   "slug": "piraeus"
+  }
+ ],
+ "products": [
+  {
+   "id": "ulsd",
+   "public_name": "Ultra-low sulphur diesel (ULSD)",
+   "public_visible": true,
+   "canonical_id": null
+  },
+  {
+   "id": "mgo",
+   "public_name": "Marine gas oil (MGO)",
+   "public_visible": true,
+   "canonical_id": null
+  },
+  {
+   "id": "ago",
+   "public_name": "Automotive gas oil (AGO EN 590)",
+   "public_visible": true,
+   "canonical_id": null
+  },
+  {
+   "id": "jet",
+   "public_name": "Jet A-1",
+   "public_visible": true,
+   "canonical_id": null
+  }
+ ],
+ "ports": [
+  {
+   "id": "p0",
+   "name": "Agios Nikolaos",
+   "slug": "agios-nikolaos",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-gr",
+   "island_id": "i-cre",
+   "local_region_id": "r-aeg",
+   "latitude": 35.1928,
+   "longitude": 25.7206,
+   "transit_hub": false
+  },
+  {
+   "id": "p1",
+   "name": "Ajaccio",
+   "slug": "ajaccio",
+   "location_type": "Marina",
+   "city": "Ajaccio",
+   "country_id": "c-fr",
+   "island_id": "i-cor",
+   "local_region_id": "r-cor",
+   "latitude": 41.9183,
+   "longitude": 8.7431,
+   "transit_hub": false
+  },
+  {
+   "id": "p2",
+   "name": "Antibes",
+   "slug": "antibes",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": "r-fr",
+   "latitude": 43.5853,
+   "longitude": 7.1272,
+   "transit_hub": false
+  },
+  {
+   "id": "p3",
+   "name": "Antigua Yacht Club Marina",
+   "slug": "antigua-yacht-club-marina",
+   "location_type": "Marina",
+   "city": "Falmouth Harbour",
+   "country_id": "c-ag",
+   "island_id": "i-ant",
+   "local_region_id": "r-lee",
+   "latitude": 17.0116,
+   "longitude": -61.7704,
+   "transit_hub": false
+  },
+  {
+   "id": "p4",
+   "name": "Athens",
+   "slug": "athens",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-gr",
+   "island_id": null,
+   "local_region_id": "r-pir",
+   "latitude": 37.9406,
+   "longitude": 23.6333,
+   "transit_hub": true
+  },
+  {
+   "id": "p5",
+   "name": "Athens Marina",
+   "slug": "athens-marina",
+   "location_type": "Marina",
+   "city": "Athens",
+   "country_id": "c-gr",
+   "island_id": null,
+   "local_region_id": "r-pir",
+   "latitude": 37.9417,
+   "longitude": 23.6712,
+   "transit_hub": false
+  },
+  {
+   "id": "p6",
+   "name": "Bonifacio",
+   "slug": "bonifacio",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": "i-cor",
+   "local_region_id": "r-cor",
+   "latitude": 41.3886,
+   "longitude": 9.1568,
+   "transit_hub": false
+  },
+  {
+   "id": "p7",
+   "name": "Brest",
+   "slug": "brest",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": "r-eat",
+   "latitude": 48.3845,
+   "longitude": -4.4741,
+   "transit_hub": false
+  },
+  {
+   "id": "p8",
+   "name": "Bridgetown",
+   "slug": "bridgetown",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-bb",
+   "island_id": "i-bb",
+   "local_region_id": "r-win",
+   "latitude": 13.1,
+   "longitude": -59.6333,
+   "transit_hub": true
+  },
+  {
+   "id": "p9",
+   "name": "Calvi",
+   "slug": "calvi",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": "i-cor",
+   "local_region_id": "r-cor",
+   "latitude": 42.5645,
+   "longitude": 8.7568,
+   "transit_hub": false
+  },
+  {
+   "id": "p10",
+   "name": "Cannes",
+   "slug": "cannes",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": "r-fr",
+   "latitude": 43.5477,
+   "longitude": 7.0134,
+   "transit_hub": false
+  },
+  {
+   "id": "p11",
+   "name": "Falmouth Harbour Marina",
+   "slug": "falmouth-harbour-marina",
+   "location_type": "Marina",
+   "city": "Falmouth Harbour",
+   "country_id": "c-ag",
+   "island_id": "i-ant",
+   "local_region_id": "r-lee",
+   "latitude": 17.0137,
+   "longitude": -61.7694,
+   "transit_hub": true
+  },
+  {
+   "id": "p12",
+   "name": "Flisvos Marina",
+   "slug": "flisvos-marina",
+   "location_type": "Marina",
+   "city": "Athens",
+   "country_id": "c-gr",
+   "island_id": null,
+   "local_region_id": "r-pir",
+   "latitude": 37.9312,
+   "longitude": 23.685,
+   "transit_hub": false
+  },
+  {
+   "id": "p13",
+   "name": "Galisbay",
+   "slug": "galisbay",
+   "location_type": "Fuel Dock",
+   "city": null,
+   "country_id": "c-mf",
+   "island_id": "i-stm",
+   "local_region_id": "r-lee",
+   "latitude": 18.0832,
+   "longitude": -63.0841,
+   "transit_hub": false
+  },
+  {
+   "id": "p14",
+   "name": "Grand Harbour Marina",
+   "slug": "grand-harbour-marina",
+   "location_type": "Marina",
+   "city": "Valetta",
+   "country_id": "c-mt",
+   "island_id": "i-mlt",
+   "local_region_id": null,
+   "latitude": 35.8886,
+   "longitude": 14.5205,
+   "transit_hub": false
+  },
+  {
+   "id": "p15",
+   "name": "Heraklion",
+   "slug": "heraklion",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-gr",
+   "island_id": "i-cre",
+   "local_region_id": "r-aeg",
+   "latitude": 35.3434,
+   "longitude": 25.1509,
+   "transit_hub": false
+  },
+  {
+   "id": "p16",
+   "name": "La Rochelle",
+   "slug": "la-rochelle",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": "r-eat",
+   "latitude": 46.1527,
+   "longitude": -1.1528,
+   "transit_hub": false
+  },
+  {
+   "id": "p17",
+   "name": "Le Havre",
+   "slug": "le-havre",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": null,
+   "latitude": 49.4719,
+   "longitude": 0.1475,
+   "transit_hub": false
+  },
+  {
+   "id": "p18",
+   "name": "Lefkada",
+   "slug": "lefkada",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-gr",
+   "island_id": "i-lef",
+   "local_region_id": "r-ion",
+   "latitude": 38.7076,
+   "longitude": 20.7108,
+   "transit_hub": false
+  },
+  {
+   "id": "p19",
+   "name": "Lefkas Marina",
+   "slug": "lefkas-marina",
+   "location_type": "Marina",
+   "city": "Lefkada",
+   "country_id": "c-gr",
+   "island_id": "i-lef",
+   "local_region_id": "r-ion",
+   "latitude": 38.8301,
+   "longitude": 20.712,
+   "transit_hub": false
+  },
+  {
+   "id": "p20",
+   "name": "Manoel Island",
+   "slug": "manoel-island",
+   "location_type": "Port",
+   "city": "Valetta",
+   "country_id": "c-mt",
+   "island_id": "i-mlt",
+   "local_region_id": null,
+   "latitude": 35.9015,
+   "longitude": 14.4993,
+   "transit_hub": false
+  },
+  {
+   "id": "p21",
+   "name": "Monaco",
+   "slug": "monaco",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-mc",
+   "island_id": null,
+   "local_region_id": "r-fr",
+   "latitude": 43.7348,
+   "longitude": 7.424,
+   "transit_hub": false
+  },
+  {
+   "id": "p22",
+   "name": "Monaco Fuel Dock",
+   "slug": "monaco-fuel-dock",
+   "location_type": "Fuel Dock",
+   "city": "Port Hercule, Monaco",
+   "country_id": "c-mc",
+   "island_id": null,
+   "local_region_id": "r-fr",
+   "latitude": 43.7337,
+   "longitude": 7.4243,
+   "transit_hub": false
+  },
+  {
+   "id": "p23",
+   "name": "Mykonos",
+   "slug": "mykonos",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-gr",
+   "island_id": "i-myk",
+   "local_region_id": "r-aeg",
+   "latitude": 37.4652,
+   "longitude": 25.3232,
+   "transit_hub": false
+  },
+  {
+   "id": "p24",
+   "name": "Nice",
+   "slug": "nice",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": "r-fr",
+   "latitude": 43.6954,
+   "longitude": 7.2851,
+   "transit_hub": false
+  },
+  {
+   "id": "p25",
+   "name": "Nice Port",
+   "slug": "nice-port",
+   "location_type": "Port",
+   "city": "Nice",
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": "r-fr",
+   "latitude": 43.6954,
+   "longitude": 7.2851,
+   "transit_hub": false
+  },
+  {
+   "id": "p26",
+   "name": "Philipsburg",
+   "slug": "philipsburg",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-sx",
+   "island_id": "i-stm",
+   "local_region_id": "r-lee",
+   "latitude": 18.0134,
+   "longitude": -63.0449,
+   "transit_hub": true
+  },
+  {
+   "id": "p27",
+   "name": "Piraeus",
+   "slug": "piraeus",
+   "location_type": "Port",
+   "city": "Athens",
+   "country_id": "c-gr",
+   "island_id": null,
+   "local_region_id": "r-aeg",
+   "latitude": 37.9406,
+   "longitude": 23.6333,
+   "transit_hub": false
+  },
+  {
+   "id": "p28",
+   "name": "Port of Naxos",
+   "slug": "port-of-naxos",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-gr",
+   "island_id": "i-nax",
+   "local_region_id": "r-aeg",
+   "latitude": 37.1062,
+   "longitude": 25.3714,
+   "transit_hub": false
+  },
+  {
+   "id": "p29",
+   "name": "Port Vauban",
+   "slug": "port-vauban",
+   "location_type": "Marina",
+   "city": "Antibes",
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": "r-fr",
+   "latitude": 43.5853,
+   "longitude": 7.1272,
+   "transit_hub": false
+  },
+  {
+   "id": "p30",
+   "name": "Santorini",
+   "slug": "santorini",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-gr",
+   "island_id": "i-san",
+   "local_region_id": "r-aeg",
+   "latitude": 36.4178,
+   "longitude": 25.4281,
+   "transit_hub": false
+  },
+  {
+   "id": "p31",
+   "name": "Simpsons Bay",
+   "slug": "simpsons-bay",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-sx",
+   "island_id": "i-stm",
+   "local_region_id": "r-lee",
+   "latitude": 18.0386,
+   "longitude": -63.1163,
+   "transit_hub": true
+  },
+  {
+   "id": "p32",
+   "name": "St Johns",
+   "slug": "st-johns",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-ag",
+   "island_id": "i-ant",
+   "local_region_id": "r-lee",
+   "latitude": 17.1304,
+   "longitude": -61.8638,
+   "transit_hub": false
+  },
+  {
+   "id": "p33",
+   "name": "St Tropez",
+   "slug": "st-tropez",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-fr",
+   "island_id": null,
+   "local_region_id": "r-fr",
+   "latitude": 43.2725,
+   "longitude": 6.6363,
+   "transit_hub": false
+  },
+  {
+   "id": "p34",
+   "name": "Valletta",
+   "slug": "valletta",
+   "location_type": "Port",
+   "city": null,
+   "country_id": "c-mt",
+   "island_id": "i-mlt",
+   "local_region_id": null,
+   "latitude": 35.8922,
+   "longitude": 14.5128,
+   "transit_hub": true
+  }
+ ]
+}

@@ -54,7 +54,7 @@ PAGES = {
         <h3>Products and specifications</h3>
         <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, alternative fuels, petrol, aviation fuel and lubricants, with typical fuel specifications.</p>
       </a>
-      <a class="card" href="ports.html">
+      <a class="card" href="yacht-fuel/">
         <h3>Ports &amp; locations</h3>
         <p>Marinas, fuel docks, anchorages and shipyards we deliver to.</p>
       </a>
@@ -244,24 +244,6 @@ PAGES = {
     </section>
   </main>""",
         script="assets/js/products.js",
-    ),
-    "ports.html": dict(
-        current="Ports",
-        title="Ports and Locations | Revolution Fuel",
-        desc="Ports, marinas, fuel docks, anchorages and shipyards where Revolution Fuel delivers superyacht fuel worldwide.",
-        body="""  <main>
-    <h1>Ports &amp; locations</h1>
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Search by name or city" aria-label="Search ports">
-      <select id="country" aria-label="Filter by country"><option value="">All countries</option></select>
-    </div>
-    <p id="status" class="status">Loading…</p>
-    <table>
-      <thead><tr><th>Name</th><th>Type</th><th>City</th><th>Country</th><th></th></tr></thead>
-      <tbody id="ports"></tbody>
-    </table>
-  </main>""",
-        script="assets/js/ports.js",
     ),
     "glossary.html": dict(
         current="Guide and Glossary",
@@ -564,6 +546,7 @@ PAGES = {
 REDIRECTS = {
     "tools/index.html": "../",
     "tools/price-converter.html": "fuel-converter.html#price",
+    "ports.html": "yacht-fuel/",
 }
 
 

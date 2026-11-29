@@ -353,3 +353,28 @@ td .type img { width: 20px; height: auto; }
 @media (max-width: 860px) { .about-story { grid-template-columns: 1fr; } .story-photos { margin-top: 0; max-width: 420px; } }
 .address { font-size: 0.9rem; color: var(--muted); }
 footer.site .address { color: var(--rf-purple-100); }
+
+/* Location pages (yacht-fuel/) */
+main.loc .crumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.6rem; }
+main.loc .crumbs a { color: var(--link); }
+.loc-actions { margin: 0.4rem 0 1.4rem; }
+.loc-section { margin: 1.6rem 0; }
+.loc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.15rem; }
+.loc-list li { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; padding: 0.4rem 0.2rem; border-bottom: 1px solid var(--rf-neutral-200); }
+.loc-list li img { flex: none; }
+.loc-list.compact li { padding: 0.3rem 0.2rem; }
+.loc-list.columns { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 1.5rem; }
+.loc-type { font-size: 0.78rem; color: var(--rf-purple-700); background: var(--rf-purple-50); border-radius: 999px; padding: 0.05rem 0.55rem; }
+.loc-where, .loc-dist, .loc-count { font-size: 0.85rem; color: var(--muted); }
+.loc-where { margin-left: auto; }
+.loc-count { margin-left: auto; }
+.hub-badge { font-size: 0.72rem; font-weight: 700; color: var(--rf-purple-900); background: var(--rf-gold-300); border-radius: 999px; padding: 0.05rem 0.5rem; }
+.loc-facts { border-collapse: collapse; margin: 0.5rem 0 1rem; min-width: min(100%, 520px); }
+.loc-facts th { text-align: left; color: var(--rf-purple-900); padding: 0.45rem 1.2rem 0.45rem 0; vertical-align: top; white-space: nowrap; }
+.loc-facts td { padding: 0.45rem 0; }
+.loc-facts tr + tr { border-top: 1px solid var(--rf-neutral-200); }
+.regions { display: grid; gap: 1.2rem; }
+.region h2 { margin-bottom: 0.4rem; }
+.loc-list.results { margin-bottom: 1.5rem; }
+.loc-list.results .none { color: var(--muted); }
+#loc-search { width: 100%; max-width: 560px; }
