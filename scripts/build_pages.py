@@ -65,7 +65,7 @@ PAGES = {
     "about.html": dict(
         current="About us",
         title="About Revolution Fuel: Independent Superyacht Fuel Supplier Since 2016",
-        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with 50 years of combined experience, more than 200 trusted suppliers, over 250 clients and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
+        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with 50 years of combined experience, more than 200 trusted suppliers, over 250 clients in 115 countries and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
         body="""  <main>
     <section class="hero">
       <h1>Yacht fuel, handled properly, anywhere in the world</h1>
@@ -75,13 +75,14 @@ PAGES = {
     </section>
 
     <ul class="about-stats" aria-label="Revolution Fuel in numbers">
-      <li><strong>50</strong><span>years&rsquo; combined experience in yacht fuel</span></li>
-      <li><strong>2016</strong><span>founded as a fully independent company</span></li>
-      <li><strong>150m+</strong><span>litres of fuel supplied</span></li>
+      <li><strong>1,000+</strong><span>ports and marinas covered worldwide</span></li>
+      <li><strong>115</strong><span>countries supplied</span></li>
       <li><strong>200+</strong><span>trusted suppliers</span></li>
-      <li><strong>250+</strong><span>clients served</span></li>
-      <li><strong>1,000+</strong><span>ports and marinas worldwide</span></li>
-      <li><strong>24/7</strong><span>support, every day of the year</span></li>
+      <li><strong>250+</strong><span>yachts who rely on us</span></li>
+      <li><strong>50</strong><span>years&rsquo; combined experience in yacht fuel</span></li>
+      <li><strong>2016</strong><span>a fully independent company</span></li>
+      <li><strong>150 million+</strong><span>litres of fuel supplied</span></li>
+      <li><strong>24/7</strong><span>support, wherever you are</span></li>
     </ul>
 
     <section class="about-story">
