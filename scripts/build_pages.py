@@ -71,7 +71,7 @@ PAGES = {
         script="assets/js/home.js",
     ),
     "products.html": dict(
-        current="Products",
+        current="Products and Specs",
         title="Superyacht Fuel, Lubricants and Fuel Specifications: MGO, EN 590, ULSD, HVO, GTL | Revolution Fuel",
         desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol and gasoline, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
         body="""  <main>

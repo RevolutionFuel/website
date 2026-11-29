@@ -289,7 +289,7 @@ def comparison_page():
     {DISCLAIMER}
   </main>"""
     return dict(
-        current="Products",
+        current="Products and Specs",
         title="Diesel and MGO Specifications Compared: EN 590, ISO 8217 DMA, ASTM D975 | Revolution Fuel",
         desc="Side-by-side specification limits for AGO EN 590, MGO to ISO 8217 DMA and ULSD to ASTM D975 No. 2-D S15: sulphur, density, viscosity, flash point, cetane, lubricity, FAME and more.",
         body=body,
@@ -336,7 +336,7 @@ def grade_page(g):
     <p class="cta">Need {info["short"]} delivered to a yacht? Email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a>.</p>
     {DISCLAIMER}
   </main>"""
-    return dict(current="Products", title=info["title"], desc=info["desc"], body=body)
+    return dict(current="Products and Specs", title=info["title"], desc=info["desc"], body=body)
 
 
 def pages():
