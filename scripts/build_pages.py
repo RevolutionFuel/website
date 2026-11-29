@@ -20,11 +20,23 @@ PAGES = {
         title=f"Revolution Fuel | {TAGLINE}",
         desc="Superyacht fuel delivery and bunkering at more than 1,000 ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
         body="""  <main>
+    <div class="hero-row">
     <section class="hero">
       <h1>Worldwide superyacht fuel and bunkering</h1>
       <p>Revolution Fuel helps captains, chief engineers, yacht managers and owners plan where to take fuel and arrange superyacht fuel delivery around the yacht&rsquo;s programme, at <span class="stat">more than 1,000 ports and marinas worldwide</span>.</p>
       <p>Diesel grades including MGO, AGO EN590 and ULSD, delivered by fuel dock, road tanker or bunker barge, with duty-free supply where the yacht qualifies.</p>
     </section>
+    <aside class="market-mini" aria-label="Oil market">
+      <div class="mm-head"><span>Oil market: Brent crude</span><span class="mm-more">Market prices &rsaquo;</span></div>
+      <div class="mm-grid">
+        <div class="mm-tile"><span class="mm-label">24 hours</span><div data-mini="1D"></div></div>
+        <div class="mm-tile"><span class="mm-label">Week</span><div data-mini="5D"></div></div>
+        <div class="mm-gauge"><div id="miniGauge"></div></div>
+      </div>
+      <p class="mm-key">Gauge: Buy&nbsp;= <b class="mk-up">Bullish</b>, prices rising &middot; Neutral&nbsp;= <b class="mk-flat">Sideways</b> &middot; Sell&nbsp;= <b class="mk-down">Bearish</b>, prices easing</p>
+      <a class="mm-link" href="tools/market-prices.html" aria-label="Oil market prices: Brent crude oil chart and market direction"></a>
+    </aside>
+    </div>
     <div class="cards">
       <a class="card" href="guide/">
         <h3>Yacht Fuel Guide</h3>
