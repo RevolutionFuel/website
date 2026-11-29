@@ -461,19 +461,22 @@ def tax_phrase(sup):
         tl = t.lower()
         if "duty free" in tl or "duty and vat free" in tl:
             return "duty-free"
-        if "tax free" in tl or "vat free" in tl:
+        if "tax free" in tl:
             return "tax-free"
+    for t in sup.get("tax_types") or []:
+        if "vat free" in t.lower():
+            return "VAT-free"
     return ""
 
 
-def seo_desc(site, sup, name, n_ports=None):
+def seo_desc(site, sup, name, n_ports=None, in_phrase=None):
     """Meta description that works in the main search phrasings: yacht fuel, superyacht fuel,
     yacht bunkers / bunkering, marine diesel, and duty-free or tax-free fuel where it applies."""
     prods = short_products(site, sup.get("product_ids"))
     methods = [DELIVERY_LABEL.get(m, m).lower() for m in (sup.get("delivery_methods") or [])]
     tax = tax_phrase(sup)
     what = join_words(prods) if prods else "marine gas oil and diesel"
-    first = f"Yacht fuel and superyacht bunkers in {name}"
+    first = f"Yacht fuel and superyacht bunkers {in_phrase or 'in ' + name}"
     first += f": {tax} {what}" if tax else f": {what}"
     if methods:
         first += " by " + join_words(methods)
@@ -483,7 +486,7 @@ def seo_desc(site, sup, name, n_ports=None):
 
 def seo_title(name, sup=None):
     tax = tax_phrase(sup or {})
-    tail = f"{tax.capitalize()} Superyacht Fuel and Bunkers" if tax else "Superyacht Fuel and Bunkers"
+    tail = f"{tax[0].upper() + tax[1:]} Superyacht Fuel and Bunkers" if tax else "Superyacht Fuel and Bunkers"
     return f"Yacht Fuel {name} | {tail} | Revolution Fuel"
 
 
@@ -738,7 +741,7 @@ def build(site):
                 visitor_block(a),
                 all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]
         asup = site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)
-        page(path, seo_title(a['name'], asup), seo_desc(site, asup, a['name'], len(ports)),
+        page(path, seo_title(a['name'], asup), seo_desc(site, asup, a['name'], len(ports), phrase),
              "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)])
         search_index.append({"n": a["name"], "p": path, "t": "Cruising area"})
 
