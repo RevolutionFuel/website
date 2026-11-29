@@ -61,5 +61,5 @@ export function gauge(host, height) {
   mount(host, 'embed-widget-technical-analysis.js', {
     interval: '1D', width: '100%', height, isTransparent: true, symbol: GAUGE_SYMBOL,
     showIntervalTabs: false, displayMode: 'single', locale: 'en', colorTheme: 'light',
-  }, GAUGE_TITLE);
+  }, GAUGE_TITLE_ROW);
 }

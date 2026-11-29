@@ -303,4 +303,3 @@ td .type img { width: 20px; height: auto; }
 .mm-link:focus-visible { outline: 3px solid var(--rf-blue-500); outline-offset: 2px; }
 @media (max-width: 900px) { .hero-row { grid-template-columns: 1fr; } }
 .tv-credit { position: relative; z-index: 3; align-self: flex-end; font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
-.mm-credit { position: relative; z-index: 3; align-self: flex-end; font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
