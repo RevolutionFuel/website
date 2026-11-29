@@ -22,7 +22,9 @@ People search in many different ways, and each page should use the main phrasing
 - **yacht fuel X** and **superyacht fuel X**
 - **yacht bunkers X**, **superyacht bunkering X**, **bunker delivery**
 - **refuel / refuelling** (a yacht, a superyacht)
-- **marine fuel**, **diesel**, plus the product names and abbreviations that apply: marine gas oil (MGO), automotive gas oil (AGO), ultra-low sulphur diesel (ULSD), low sulphur diesel (LSD), Gasóleo Recreo in Spain
+- **marine fuel**, **diesel**, plus the product names and abbreviations that apply: marine gas oil (MGO), auto gas oil (AGO), ultra-low sulphur diesel (ULSD), low sulphur diesel (LSD), Gasóleo Recreo in Spain
+
+Product wording: write "auto gas oil (AGO) to EN 590 specifications", not "diesel to the EN 590 standard (AGO)".
 - **duty-free yacht fuel X** or **tax-free yacht fuel X**, wherever the tax status allows it
 - the place's other names where they exist (Sint Maarten / Saint-Martin, Gran Canaria / Las Palmas)
 
