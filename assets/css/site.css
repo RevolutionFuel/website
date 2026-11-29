@@ -340,7 +340,8 @@ td .type img { width: 20px; height: auto; }
 .quote figcaption { color: var(--rf-gold-300); font-weight: 700; font-size: 0.9rem; }
 .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
 .person { background: #fff; border: 1px solid var(--rf-neutral-200); border-radius: 12px; padding: 1.1rem 1.2rem; display: grid; grid-template-columns: 128px 1fr; gap: 1.1rem; align-items: start; }
-.person img { width: 128px; height: 160px; object-fit: cover; border-radius: 10px; display: block; }
+.person img { width: 128px; height: 160px; object-fit: cover; border-radius: 10px; display: block; filter: grayscale(1) contrast(1.05); transition: filter 0.3s; }
+.person:hover img { filter: none; }
 .person h3 { margin: 0; color: var(--rf-purple-900); }
 .person .role { margin: 0.15rem 0 0.6rem; color: var(--rf-purple-700); font-weight: 600; font-size: 0.9rem; }
 .person .contact { margin-bottom: 0; overflow-wrap: anywhere; }
