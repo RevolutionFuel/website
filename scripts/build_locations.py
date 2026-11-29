@@ -441,6 +441,75 @@ def supply_box(site, sup):
     return f'    <dl class="supply">{body}</dl>'
 
 
+def md(text, prefix_links=True):
+    """Small Markdown subset for editorial text: paragraphs, ## / ### headings, - lists,
+    **bold**, *italic* and [links](url). Relative links are treated as site paths."""
+    def inline(t):
+        t = esc(t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        t = re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*", r"<em>\1</em>", t)
+
+        def lnk(m):
+            label, url = m.group(1), m.group(2)
+            if not re.match(r"(https?:|mailto:|tel:)", url):
+                url = "{P}" + url.lstrip("/")
+            ext = ' rel="noopener" target="_blank"' if url.startswith("http") else ""
+            return f'<a href="{url}"{ext}>{label}</a>'
+        return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lnk, t)
+
+    out, para, items = [], [], []
+
+    def flush():
+        if para:
+            out.append("<p>" + inline(" ".join(para)) + "</p>")
+            para.clear()
+        if items:
+            out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in items) + "</ul>")
+            items.clear()
+    for line in (text or "").replace("\r", "").split("\n"):
+        st = line.strip()
+        if not st:
+            flush()
+        elif st.startswith("### "):
+            flush(); out.append(f"<h3>{inline(st[4:])}</h3>")
+        elif st.startswith("## "):
+            flush(); out.append(f"<h2>{inline(st[3:])}</h2>")
+        elif st.startswith(("- ", "* ")):
+            if para:
+                flush()
+            items.append(st[2:])
+        else:
+            if items:
+                flush()
+            para.append(st)
+    flush()
+    return "\n".join(out)
+
+
+def reviewed(entity):
+    d = entity.get("text_reviewed_at")
+    if not d:
+        return ""
+    try:
+        when = datetime.date.fromisoformat(str(d)[:10]).strftime("%B %Y")
+    except ValueError:
+        return ""
+    return f'<p class="reviewed">Information reviewed {when}.</p>'
+
+
+def intro_block(entity, fallback_html):
+    """Opening section: the entry's own text if written, otherwise the generated summary."""
+    if (entity.get("intro_text") or "").strip():
+        return f'    <div class="intro-text lead">{md(entity["intro_text"])}</div>'
+    return fallback_html
+
+
+def guide_block(entity):
+    if not (entity.get("guide_text") or "").strip():
+        return ""
+    return f'    <section class="loc-section guide-text">{md(entity["guide_text"])}{reviewed(entity)}</section>'
+
+
 def all_fields(site, sections):
     """Temporary review panel: every stored field for this entry (and its parents' tax guidance)."""
     if not SHOW_ALL_FIELDS:
@@ -508,10 +577,12 @@ def build(site):
         intro = (f"Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), 'location')} in {esc(c['name'])}: "
                  f"{type_summary(ports)}.")
         body = [f'    <h1>Yacht fuel in {esc(c["name"])}</h1>',
-                f'    <p class="lead">{intro}</p>',
+                intro_block(c, f'    <p class="lead">{intro}</p>'),
                 supply_box(site, site.supply_for_group(c, c, ports)),
+                "" if (c.get("intro_text") or "").strip() else
                 f'    <p>Tell us where and when the yacht needs fuel, and we will come back with the options, prices and delivery arrangements for {esc(c["name"])}.</p>',
-                actions(c["name"])]
+                actions(c["name"]),
+                guide_block(c)]
         if islands:
             cards = "".join(
                 f'<a class="card" href="{{P}}yacht-fuel/{site.island_path[i]}"><h3>{esc(site.islands[i]["name"])}</h3>'
@@ -556,9 +627,10 @@ def build(site):
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
         body = [f'    <h1>Yacht fuel in {esc(i["name"])}</h1>',
-                f'    <p class="lead">{intro}</p>',
+                intro_block(i, f'    <p class="lead">{intro}</p>'),
                 supply_box(site, isup),
                 actions(i["name"]),
+                guide_block(i),
                 '    <section class="loc-section"><h2>Fuelling locations</h2><ul class="loc-list">'
                 + "".join(port_row(site, p) for p in ports) + "</ul></section>"]
         if shared:
@@ -596,10 +668,11 @@ def build(site):
             + '<ul class="loc-list">' + "".join(port_row(site, p, True) for p in groups[c]) + "</ul>"
             for c in countries)
         body = [f'    <h1>Yacht fuel {esc(phrase)}</h1>',
-                f'    <p class="lead">Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), "location")} '
+                intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), "location")} '
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
                 supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
                 actions(a["name"]),
+                guide_block(a),
                 f'    <section class="loc-section"><h2>Fuelling locations</h2>{lists}</section>',
                 hubs_block(site, ports),
                 all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]
@@ -640,11 +713,14 @@ def build(site):
         title_name = p["name"] if norm(p["name"]) != norm(pname) else f'{p["name"]} {p["location_type"].lower()}'
 
         body = [f'    <h1>{esc(p["name"])}</h1>',
-                f'    <p class="lead">Revolution Fuel arranges yacht fuel delivery to {esc(p["name"])}, '
+                intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel delivery to {esc(p["name"])}, '
                 f'{"a " + type_word if type_word != "anchorage" else "an anchorage"} in {esc(place)}. '
                 f'For the full picture, including other fuelling locations nearby, see '
-                f'{link(ppath, "yacht fuel in " + pname)}.</p>',
+                f'{link(ppath, "yacht fuel in " + pname)}.</p>'),
                 actions(p["name"]),
+                guide_block(p),
+                (f'    <p>More fuelling locations: {link(ppath, "yacht fuel in " + pname)}.</p>'
+                 if (p.get("intro_text") or "").strip() else ""),
                 f'    <table class="loc-facts">{rows}</table>',
                 f'    <section class="loc-section"><h2>Nearby fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else "",
                 all_fields(site, [(f"Port: {p['name']}", p, {"tax_guidance (as applied, after inheritance)": site.supply_for_port(p).get("tax_guidance")})])]

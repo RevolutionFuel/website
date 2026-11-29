@@ -163,7 +163,10 @@
    "product_ids": [],
    "delivery_methods": [],
    "tax_types": [],
-   "tax_guidance": null
+   "tax_guidance": null,
+   "intro_text": "Intro para one with **bold**.\n\nSecond para with a [link](yacht-fuel/barbados/).",
+   "guide_text": "## Heading\n\nText.\n\n- **Item:** one\n- two\n\nAfter list.",
+   "text_reviewed_at": "2026-11-29"
   },
   {
    "id": "i-cre",
