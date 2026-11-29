@@ -10,7 +10,9 @@
    ],
    "delivery_methods": [
     "Truck"
-   ]
+   ],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "c-mf",
@@ -22,7 +24,9 @@
    ],
    "delivery_methods": [
     "Pipe"
-   ]
+   ],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "c-fr",
@@ -36,7 +40,12 @@
    ],
    "delivery_methods": [
     "Truck"
-   ]
+   ],
+   "tax_types": [
+    "Duty Free",
+    "Duty Paid"
+   ],
+   "tax_guidance": "(test) French guidance"
   },
   {
    "id": "c-ch",
@@ -44,7 +53,9 @@
    "slug": "switzerland",
    "iso2": "CH",
    "product_ids": [],
-   "delivery_methods": []
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "c-mt",
@@ -56,7 +67,9 @@
    ],
    "delivery_methods": [
     "Truck"
-   ]
+   ],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "c-gr",
@@ -68,7 +81,9 @@
    ],
    "delivery_methods": [
     "Truck"
-   ]
+   ],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "c-bb",
@@ -80,7 +95,9 @@
    ],
    "delivery_methods": [
     "Pipe"
-   ]
+   ],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "c-mc",
@@ -88,7 +105,9 @@
    "slug": "monaco",
    "iso2": "MC",
    "product_ids": [],
-   "delivery_methods": []
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "c-ag",
@@ -100,7 +119,9 @@
    ],
    "delivery_methods": [
     "Truck"
-   ]
+   ],
+   "tax_types": [],
+   "tax_guidance": null
   }
  ],
  "islands": [
@@ -108,103 +129,182 @@
    "id": "i-myk",
    "name": "Mykonos",
    "slug": "mykonos",
-   "country_id": "c-gr"
+   "country_id": "c-gr",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "i-san",
    "name": "Santorini",
    "slug": "santorini",
-   "country_id": "c-gr"
+   "country_id": "c-gr",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "i-mlt",
    "name": "Malta",
    "slug": "malta",
-   "country_id": "c-mt"
+   "country_id": "c-mt",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "i-ant",
    "name": "Antigua",
    "slug": "antigua",
-   "country_id": "c-ag"
+   "country_id": "c-ag",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "i-cre",
    "name": "Crete",
    "slug": "crete",
-   "country_id": "c-gr"
+   "country_id": "c-gr",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "i-lef",
    "name": "Lefkada",
    "slug": "lefkada",
-   "country_id": "c-gr"
+   "country_id": "c-gr",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "i-stm",
    "name": "Saint Martin",
    "slug": "saint-martin",
-   "country_id": null
+   "country_id": null,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "i-cor",
    "name": "Corsica",
    "slug": "corsica",
-   "country_id": "c-fr"
+   "country_id": "c-fr",
+   "product_ids": [],
+   "delivery_methods": [
+    "Barge"
+   ],
+   "tax_types": [
+    "Duty Paid"
+   ],
+   "tax_guidance": null
   },
   {
    "id": "i-bb",
    "name": "Barbados",
    "slug": "barbados",
-   "country_id": "c-bb"
+   "country_id": "c-bb",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "i-nax",
    "name": "Naxos",
    "slug": "naxos",
-   "country_id": "c-gr"
+   "country_id": "c-gr",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   }
  ],
  "local_regions": [
   {
    "id": "r-lee",
    "name": "Leeward Islands",
-   "slug": "leeward-islands"
+   "slug": "leeward-islands",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "r-aeg",
    "name": "Aegean Islands",
-   "slug": "aegean-islands"
+   "slug": "aegean-islands",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "r-cor",
    "name": "Corsica",
-   "slug": "corsica"
+   "slug": "corsica",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "r-ion",
    "name": "Ionian Islands",
-   "slug": "ionian-islands"
+   "slug": "ionian-islands",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "r-eat",
    "name": "East Atlantic",
-   "slug": "east-atlantic"
+   "slug": "east-atlantic",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "r-fr",
    "name": "French Riviera",
-   "slug": "french-riviera"
+   "slug": "french-riviera",
+   "product_ids": [
+    "mgo",
+    "ago"
+   ],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "r-win",
    "name": "Windward Islands",
-   "slug": "windward-islands"
+   "slug": "windward-islands",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "r-pir",
    "name": "Piraeus",
-   "slug": "piraeus"
+   "slug": "piraeus",
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   }
  ],
  "products": [
@@ -245,7 +345,11 @@
    "local_region_id": "r-aeg",
    "latitude": 35.1928,
    "longitude": 25.7206,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p1",
@@ -258,7 +362,11 @@
    "local_region_id": "r-cor",
    "latitude": 41.9183,
    "longitude": 8.7431,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p2",
@@ -271,7 +379,14 @@
    "local_region_id": "r-fr",
    "latitude": 43.5853,
    "longitude": 7.1272,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [
+    "Pipe",
+    "Truck"
+   ],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p3",
@@ -284,7 +399,11 @@
    "local_region_id": "r-lee",
    "latitude": 17.0116,
    "longitude": -61.7704,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p4",
@@ -297,7 +416,11 @@
    "local_region_id": "r-pir",
    "latitude": 37.9406,
    "longitude": 23.6333,
-   "transit_hub": true
+   "transit_hub": true,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p5",
@@ -310,7 +433,11 @@
    "local_region_id": "r-pir",
    "latitude": 37.9417,
    "longitude": 23.6712,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p6",
@@ -323,7 +450,11 @@
    "local_region_id": "r-cor",
    "latitude": 41.3886,
    "longitude": 9.1568,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p7",
@@ -336,7 +467,11 @@
    "local_region_id": "r-eat",
    "latitude": 48.3845,
    "longitude": -4.4741,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p8",
@@ -349,7 +484,11 @@
    "local_region_id": "r-win",
    "latitude": 13.1,
    "longitude": -59.6333,
-   "transit_hub": true
+   "transit_hub": true,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p9",
@@ -362,7 +501,11 @@
    "local_region_id": "r-cor",
    "latitude": 42.5645,
    "longitude": 8.7568,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p10",
@@ -375,7 +518,11 @@
    "local_region_id": "r-fr",
    "latitude": 43.5477,
    "longitude": 7.0134,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p11",
@@ -388,7 +535,11 @@
    "local_region_id": "r-lee",
    "latitude": 17.0137,
    "longitude": -61.7694,
-   "transit_hub": true
+   "transit_hub": true,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p12",
@@ -401,7 +552,11 @@
    "local_region_id": "r-pir",
    "latitude": 37.9312,
    "longitude": 23.685,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p13",
@@ -414,7 +569,11 @@
    "local_region_id": "r-lee",
    "latitude": 18.0832,
    "longitude": -63.0841,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p14",
@@ -427,7 +586,11 @@
    "local_region_id": null,
    "latitude": 35.8886,
    "longitude": 14.5205,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p15",
@@ -440,7 +603,11 @@
    "local_region_id": "r-aeg",
    "latitude": 35.3434,
    "longitude": 25.1509,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p16",
@@ -453,7 +620,11 @@
    "local_region_id": "r-eat",
    "latitude": 46.1527,
    "longitude": -1.1528,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p17",
@@ -466,7 +637,11 @@
    "local_region_id": null,
    "latitude": 49.4719,
    "longitude": 0.1475,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p18",
@@ -479,7 +654,11 @@
    "local_region_id": "r-ion",
    "latitude": 38.7076,
    "longitude": 20.7108,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p19",
@@ -492,7 +671,11 @@
    "local_region_id": "r-ion",
    "latitude": 38.8301,
    "longitude": 20.712,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p20",
@@ -505,7 +688,11 @@
    "local_region_id": null,
    "latitude": 35.9015,
    "longitude": 14.4993,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p21",
@@ -518,7 +705,11 @@
    "local_region_id": "r-fr",
    "latitude": 43.7348,
    "longitude": 7.424,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p22",
@@ -531,7 +722,11 @@
    "local_region_id": "r-fr",
    "latitude": 43.7337,
    "longitude": 7.4243,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p23",
@@ -544,7 +739,11 @@
    "local_region_id": "r-aeg",
    "latitude": 37.4652,
    "longitude": 25.3232,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p24",
@@ -557,7 +756,11 @@
    "local_region_id": "r-fr",
    "latitude": 43.6954,
    "longitude": 7.2851,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p25",
@@ -570,7 +773,11 @@
    "local_region_id": "r-fr",
    "latitude": 43.6954,
    "longitude": 7.2851,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p26",
@@ -583,7 +790,11 @@
    "local_region_id": "r-lee",
    "latitude": 18.0134,
    "longitude": -63.0449,
-   "transit_hub": true
+   "transit_hub": true,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p27",
@@ -596,7 +807,11 @@
    "local_region_id": "r-aeg",
    "latitude": 37.9406,
    "longitude": 23.6333,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p28",
@@ -609,7 +824,11 @@
    "local_region_id": "r-aeg",
    "latitude": 37.1062,
    "longitude": 25.3714,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p29",
@@ -622,7 +841,11 @@
    "local_region_id": "r-fr",
    "latitude": 43.5853,
    "longitude": 7.1272,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p30",
@@ -635,7 +858,11 @@
    "local_region_id": "r-aeg",
    "latitude": 36.4178,
    "longitude": 25.4281,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p31",
@@ -648,7 +875,11 @@
    "local_region_id": "r-lee",
    "latitude": 18.0386,
    "longitude": -63.1163,
-   "transit_hub": true
+   "transit_hub": true,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p32",
@@ -661,7 +892,11 @@
    "local_region_id": "r-lee",
    "latitude": 17.1304,
    "longitude": -61.8638,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p33",
@@ -674,7 +909,11 @@
    "local_region_id": "r-fr",
    "latitude": 43.2725,
    "longitude": 6.6363,
-   "transit_hub": false
+   "transit_hub": false,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   },
   {
    "id": "p34",
@@ -687,7 +926,11 @@
    "local_region_id": null,
    "latitude": 35.8922,
    "longitude": 14.5128,
-   "transit_hub": true
+   "transit_hub": true,
+   "product_ids": [],
+   "delivery_methods": [],
+   "tax_types": [],
+   "tax_guidance": null
   }
  ]
 }

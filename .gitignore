@@ -14,3 +14,4 @@ Thumbs.db
 # Dependencies / builds
 node_modules/
 dist/
+scripts/briefs/

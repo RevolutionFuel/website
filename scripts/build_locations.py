@@ -37,6 +37,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from site_chrome import ROOT, SITE_URL, footer, head, header, v  # noqa: E402
 
 OUT = ROOT / "yacht-fuel"
+SUPPLY = "product_ids,delivery_methods,tax_types,tax_guidance"
+SUPPLY_FIELDS = ("product_ids", "delivery_methods", "tax_types", "tax_guidance")
+BRIEFS = ROOT / "scripts" / "briefs"   # local only (git-ignored): tax guidance for writing intros
 FIXTURE = ROOT / "scripts" / "fixtures" / "locations.json"
 SUPABASE_URL = "https://rcmnlpnahbqfczudrftl.supabase.co"
 ENQUIRY = "mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry"
@@ -75,12 +78,12 @@ def load(use_fixture):
     if use_fixture:
         return json.loads(FIXTURE.read_text())
     return {
-        "countries": rest("countries", "id,name,slug,iso2,product_ids,delivery_methods"),
-        "islands": rest("islands", "id,name,slug,country_id"),
-        "local_regions": rest("local_regions", "id,name,slug"),
+        "countries": rest("countries", f"id,name,slug,iso2,{SUPPLY}"),
+        "islands": rest("islands", f"id,name,slug,country_id,{SUPPLY}"),
+        "local_regions": rest("local_regions", f"id,name,slug,{SUPPLY}"),
         "products": rest("products", "id,public_name,public_visible,canonical_id"),
         "ports": rest("ports", "id,name,slug,location_type,city,country_id,island_id,local_region_id,"
-                               "latitude,longitude,transit_hub", "&is_current=eq.true"),
+                               f"latitude,longitude,transit_hub,{SUPPLY}", "&is_current=eq.true"),
     }
 
 
@@ -253,9 +256,52 @@ class Site:
             return path
         return None
 
-    def product_names(self, country):
+    # ---- supply information: products, delivery methods, tax status (and tax guidance text)
+    # Precedence: port > island > cruising area > country. A blank value is inherited from the next level.
+    @staticmethod
+    def _filled(entity, field):
+        if not entity:
+            return None
+        val = entity.get(field)
+        if isinstance(val, str):
+            return val if val.strip() else None
+        return val if val else None
+
+    def chain_for_port(self, p):
+        return [p, self.islands.get(p.get("island_id")), self.areas.get(p.get("local_region_id")),
+                self.countries.get(p["country_id"])]
+
+    def resolve(self, chain, field):
+        for e in chain:
+            v = self._filled(e, field)
+            if v is not None:
+                return v
+        return None
+
+    def supply_for_port(self, p):
+        return {f: self.resolve(self.chain_for_port(p), f) for f in SUPPLY_FIELDS}
+
+    def supply_for_group(self, entity, parent_country, ports):
+        """Island, cruising area or country page: its own entry, else its country's;
+        where a page spans several countries, what applies across its locations."""
+        out = {}
+        for f in SUPPLY_FIELDS:
+            v = self._filled(entity, f)
+            if v is None and parent_country is not None:
+                v = self._filled(parent_country, f)
+            if v is None and parent_country is None and f != "tax_guidance":
+                merged = []
+                for p in ports:
+                    for item in self.supply_for_port(p)[f] or []:
+                        if item not in merged:
+                            merged.append(item)
+                v = merged or None
+            out[f] = v
+        return out
+
+    def product_names(self, ids):
         names = []
-        for pid in country.get("product_ids") or []:
+        for pid in ids or []:
             prod = self.products.get(pid)
             if not prod:
                 continue
@@ -356,15 +402,30 @@ def type_summary(ports):
     return join_words(plural(counts[t], t.lower(), TYPE_PLURAL[t]) for t in order if counts[t])
 
 
-def facts_paragraph(site, country):
-    out = []
-    prods = site.product_names(country)
+DELIVERY_LABEL = {"Truck": "Road tanker", "Barge": "Bunker barge", "Pipe": "Fuel dock or pipeline"}
+
+
+def supply_rows(site, sup):
+    rows = []
+    prods = site.product_names(sup.get("product_ids"))
     if prods:
-        out.append(f"Fuels typically available include {join_words(prods)}.")
-    methods = [DELIVERY_WORDS[m] for m in (country.get("delivery_methods") or []) if m in DELIVERY_WORDS]
+        rows.append(("Products available", join_words(prods)))
+    methods = [DELIVERY_LABEL.get(m, m) for m in (sup.get("delivery_methods") or [])]
     if methods:
-        out.append(f"Delivery is usually by {join_words(methods)}, depending on the location and the quantity.")
-    return " ".join(out)
+        rows.append(("Delivery methods", join_words(methods)))
+    taxes = sup.get("tax_types") or []
+    if taxes:
+        rows.append(("Tax status", join_words(taxes)))
+    return rows
+
+
+def supply_box(site, sup):
+    """Products, delivery methods and tax status. The tax guidance text is deliberately not shown."""
+    rows = supply_rows(site, sup)
+    if not rows:
+        return ""
+    body = "".join(f'<div><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k, v in rows)
+    return f'    <dl class="supply">{body}</dl>'
 
 
 def actions(where):
@@ -402,7 +463,8 @@ def build(site):
         intro = (f"Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), 'location')} in {esc(c['name'])}: "
                  f"{type_summary(ports)}.")
         body = [f'    <h1>Yacht fuel in {esc(c["name"])}</h1>',
-                f'    <p class="lead">{intro} {facts_paragraph(site, c)}</p>',
+                f'    <p class="lead">{intro}</p>',
+                supply_box(site, site.supply_for_group(c, c, ports)),
                 f'    <p>Tell us where and when the yacht needs fuel, and we will come back with the options, prices and delivery arrangements for {esc(c["name"])}.</p>',
                 actions(c["name"])]
         if islands:
@@ -445,9 +507,10 @@ def build(site):
         cnames = join_words(site.countries[c]["name"] for c in countries)
         intro = (f"Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), 'location')} on "
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
-        facts = " ".join(facts_paragraph(site, site.countries[c]) for c in countries[:1]) if not shared else ""
+        isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
         body = [f'    <h1>Yacht fuel in {esc(i["name"])}</h1>',
-                f'    <p class="lead">{intro} {facts}</p>',
+                f'    <p class="lead">{intro}</p>',
+                supply_box(site, isup),
                 actions(i["name"]),
                 '    <section class="loc-section"><h2>Fuelling locations</h2><ul class="loc-list">'
                 + "".join(port_row(site, p) for p in ports) + "</ul></section>"]
@@ -487,6 +550,7 @@ def build(site):
         body = [f'    <h1>Yacht fuel {esc(phrase)}</h1>',
                 f'    <p class="lead">Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), "location")} '
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
+                supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
                 actions(a["name"]),
                 f'    <section class="loc-section"><h2>Fuelling locations</h2>{lists}</section>',
                 hubs_block(site, ports)]
@@ -516,6 +580,7 @@ def build(site):
                                       f'(<a href="https://www.google.com/maps?q={p["latitude"]},{p["longitude"]}" rel="noopener" target="_blank">map</a>)'))
         if p.get("transit_hub"):
             facts.append(("Transit hub", "Yes: a key refuelling stop on long passages"))
+        facts += [(k, esc(val)) for k, val in supply_rows(site, site.supply_for_port(p))]
         rows = "".join(f"<tr><th scope=\"row\">{k}</th><td>{val}</td></tr>" for k, val in facts)
         near = site.nearest(p)
         near_html = "".join(f'<li>{link(site.port_path[q["id"]], q["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
@@ -627,9 +692,31 @@ def report(site):
     return "\n".join(lines)
 
 
+def write_briefs(site):
+    """Local, git-ignored notes for writing page introductions: the tax guidance that applies to
+    each country, island, cruising area and port, after inheritance. Never published."""
+    BRIEFS.mkdir(exist_ok=True)
+    out = []
+    for cid in site.country_path:
+        c = site.countries[cid]
+        out.append({"type": "country", "name": c["name"], "page": site.country_path[cid],
+                    **site.supply_for_group(c, c, site.by_country[cid])})
+    for iid, path in site.island_path.items():
+        if iid in site.merged_island:
+            continue
+        i = site.islands[iid]
+        out.append({"type": "island", "name": i["name"], "page": path,
+                    **site.supply_for_group(i, site.countries.get(i.get("country_id")), site.by_island[iid])})
+    for p in site.ports:
+        out.append({"type": "port", "name": p["name"], "page": site.port_path[p["id"]], **site.supply_for_port(p)})
+    (BRIEFS / "supply.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     data = load("--fixture" in sys.argv)
     site = Site(data)
+    if "--briefs" in sys.argv:
+        write_briefs(site)
     stats = build(site)
     rep = report(site)
     (ROOT / "scripts" / "location-data-report.md").write_text(
