@@ -406,17 +406,22 @@ DELIVERY_LABEL = {"Truck": "Road tanker", "Barge": "Bunker barge", "Pipe": "Fuel
 
 
 def supply_rows(site, sup):
+    """(label, [items]) for products, delivery methods and tax status."""
     rows = []
     prods = site.product_names(sup.get("product_ids"))
     if prods:
-        rows.append(("Products available", join_words(prods)))
+        rows.append(("Products available", prods))
     methods = [DELIVERY_LABEL.get(m, m) for m in (sup.get("delivery_methods") or [])]
     if methods:
-        rows.append(("Delivery methods", join_words(methods)))
-    taxes = sup.get("tax_types") or []
+        rows.append(("Delivery methods", methods))
+    taxes = list(sup.get("tax_types") or [])
     if taxes:
-        rows.append(("Tax status", join_words(taxes)))
+        rows.append(("Tax status", taxes))
     return rows
+
+
+def chips(items):
+    return '<ul class="chips">' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
 
 
 def supply_box(site, sup):
@@ -424,7 +429,7 @@ def supply_box(site, sup):
     rows = supply_rows(site, sup)
     if not rows:
         return ""
-    body = "".join(f'<div><dt>{k}</dt><dd>{esc(v)}</dd></div>' for k, v in rows)
+    body = "".join(f'<div><dt>{k}</dt><dd>{chips(v)}</dd></div>' for k, v in rows)
     return f'    <dl class="supply">{body}</dl>'
 
 
@@ -580,7 +585,7 @@ def build(site):
                                       f'(<a href="https://www.google.com/maps?q={p["latitude"]},{p["longitude"]}" rel="noopener" target="_blank">map</a>)'))
         if p.get("transit_hub"):
             facts.append(("Transit hub", "Yes: a key refuelling stop on long passages"))
-        facts += [(k, esc(val)) for k, val in supply_rows(site, site.supply_for_port(p))]
+        facts += [(k, chips(val)) for k, val in supply_rows(site, site.supply_for_port(p))]
         rows = "".join(f"<tr><th scope=\"row\">{k}</th><td>{val}</td></tr>" for k, val in facts)
         near = site.nearest(p)
         near_html = "".join(f'<li>{link(site.port_path[q["id"]], q["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
