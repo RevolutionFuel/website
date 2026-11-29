@@ -34,6 +34,7 @@ PAGES = {
         <div class="mm-gauge"><div id="miniGauge"></div></div>
       </div>
       <p class="mm-key">Gauge: Buy&nbsp;= <b class="mk-up">Bullish</b>, prices rising &middot; Neutral&nbsp;= <b class="mk-flat">Sideways</b> &middot; Sell&nbsp;= <b class="mk-down">Bearish</b>, prices easing</p>
+      <a class="tv-credit" href="https://www.tradingview.com/" rel="noopener" target="_blank">Charts by TradingView</a>
       <a class="mm-link" href="tools/market-prices.html" aria-label="Oil market prices: Brent crude oil chart and market direction"></a>
     </aside>
     </div>
@@ -402,7 +403,7 @@ PAGES = {
       <div class="direction-grid">
         <div class="gauge">
           <div id="brentGauge"></div>
-          <p class="hint">TradingView&rsquo;s technical rating for Brent crude oil on the daily chart, based on moving averages and momentum indicators.</p>
+          <p class="hint"><a href="https://www.tradingview.com/" rel="noopener" target="_blank">TradingView</a>&rsquo;s technical rating for Brent crude oil on the daily chart, based on moving averages and momentum indicators.</p>
         </div>
         <div class="direction-key">
           <p>The gauge is written for traders, so its signals read the other way round for anyone buying fuel. Here is what each one means for a superyacht fuel order:</p>

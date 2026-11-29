@@ -4,7 +4,8 @@ const GAUGE_SYMBOL = 'FX:UKOIL';   // TVC:UKOIL isn't licensed for the rating wi
 const css = getComputedStyle(document.documentElement);
 const PURPLE = css.getPropertyValue('--rf-purple').trim() || '#1F064F';
 const FONT = getComputedStyle(document.body).fontFamily;
-const TITLE_ROW = 40;   // px of the symbol-overview header holding the symbol name
+const TITLE_ROW = 40;
+const GAUGE_TITLE = 52;  // px of the rating widget's "Technical Analysis for…" heading   // px of the symbol-overview header holding the symbol name
 
 // Range key -> [widget date range, bar interval]
 const RANGES = {
@@ -59,5 +60,5 @@ export function gauge(host, height) {
   mount(host, 'embed-widget-technical-analysis.js', {
     interval: '1D', width: '100%', height, isTransparent: true, symbol: GAUGE_SYMBOL,
     showIntervalTabs: false, displayMode: 'single', locale: 'en', colorTheme: 'light',
-  });
+  }, GAUGE_TITLE);
 }
