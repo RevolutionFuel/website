@@ -611,6 +611,7 @@ def visitor_block(entity):
 
 
 def actions(where):
+    # Placeholder: to be replaced by the site-wide call-to-action module.
     return f"""    <div class="btn-row loc-actions">
       <a class="btn btn-gold" href="{ENQUIRY}">Make a fuel enquiry</a>
       <a class="btn" href="{{P}}tools/fuel-calculator.html">Plan a passage</a>
@@ -673,7 +674,7 @@ def build(site):
                 parts.append('      <ul class="loc-list">' + "".join(port_row(site, p) for p in groups[gname]) + "</ul>")
             parts.append("    </section>")
             body.append("\n".join(parts))
-        body += [hubs_block(site, ports), actions(c["name"]), guide_block(c), visitor_block(c)]
+        body += [actions(c["name"]), hubs_block(site, ports), guide_block(c), visitor_block(c)]
         body.append(all_fields(site, [(f"Country: {c['name']}", c, None)]
                                + ([(f"Island: {site.islands[merged]['name']}", site.islands[merged], None)] if merged else [])))
         csup = site.supply_for_group(c, c, ports)
@@ -708,7 +709,7 @@ def build(site):
                       if x != iid and x in site.island_path and x not in site.merged_island]
             more = f' Other islands: {", ".join(link(site.island_path[x], site.islands[x]["name"]) for x in others)}.' if others else ""
             body.append(f'    <p>More in {link(site.country_path[c["id"]], "yacht fuel in " + c["name"])}.{more}</p>')
-        body += [hubs_block(site, ports), actions(i["name"]), guide_block(i), visitor_block(i)]
+        body += [actions(i["name"]), hubs_block(site, ports), guide_block(i), visitor_block(i)]
         body.append(all_fields(site, [(f"Island: {i['name']}", i, {"tax_guidance (as applied, after inheritance)": isup.get("tax_guidance")})]))
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
@@ -735,8 +736,8 @@ def build(site):
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
                 supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(a["name"])}</h2>{lists}</section>',
-                hubs_block(site, ports),
                 actions(a["name"]),
+                hubs_block(site, ports),
                 guide_block(a),
                 visitor_block(a),
                 all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]

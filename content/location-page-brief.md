@@ -11,7 +11,7 @@ Worked examples, reviewed with John: Antigua, Canary Islands, Greece, Saint Mart
 3. **Products, delivery methods and tax status** (automatic, from the database with inheritance).
 4. **Fuelling locations** (automatic list).
 5. **Nearest transit hubs** (automatic).
-6. **Call to action** (automatic: enquiry and passage planner).
+6. **Call to action** (automatic placeholder, to be replaced by the site-wide call-to-action module).
 7. **Superyacht information** (`guide_text`): practical guidance for captains and engineers, under `##` headings.
 8. **For guests ashore** (`visitor_text`): a short bulleted list of things superyacht guests would enjoy nearby.
 
