@@ -270,9 +270,13 @@ class Site:
             return val if val.strip() else None
         return val if val else None
 
+    def fallback(self, country):
+        """A country can inherit from another (countries.fallback_country_id), e.g. Monaco from France."""
+        return self.countries.get((country or {}).get("fallback_country_id"))
+
     def chain_for_port(self, p):
-        return [p, self.islands.get(p.get("island_id")), self.areas.get(p.get("local_region_id")),
-                self.countries.get(p["country_id"])]
+        c = self.countries.get(p["country_id"])
+        return [p, self.islands.get(p.get("island_id")), self.areas.get(p.get("local_region_id")), c, self.fallback(c)]
 
     def resolve(self, chain, field):
         for e in chain:
@@ -299,6 +303,8 @@ class Site:
                 v = self._filled(area, f)
             if v is None and parent_country is not None:
                 v = self._filled(parent_country, f)
+            if v is None and parent_country is not None:
+                v = self._filled(self.fallback(parent_country), f)
             if v is None and parent_country is None and f != "tax_guidance":
                 merged = []
                 for p in ports:

@@ -305,13 +305,28 @@ function routeCandidates() {
 // Plan stops leg by leg: from each departure point, look for a port towards the
 // end of the yacht's range. A transit hub there wins; otherwise the port with the
 // shortest detour, preferring the one furthest along among near-equal detours.
+// Atlantic crossings: when both are in reach, fuel in the Canaries heading west
+// (the trade wind route) and in the Azores heading east (the return route).
+const CANARIES = p => p.lat > 27 && p.lat < 29.6 && p.lon > -18.5 && p.lon < -13;
+const AZORES = p => p.lat > 36.5 && p.lat < 40 && p.lon > -31.5 && p.lon < -24.5;
+function atlanticPreference() {
+  const pts = points();
+  if (pts.length < 2) return null;
+  const a = pts[0].lon, b = pts[pts.length - 1].lon;
+  if (a > -25 && b < -45) return { prefer: CANARIES, avoid: AZORES };   // westbound
+  if (a < -45 && b > -25) return { prefer: AZORES, avoid: CANARIES };   // eastbound
+  return null;
+}
+
 function planStops(cands, rangeNm, totalNm) {
   const stops = [];
+  const atl = atlanticPreference();
   const hubMax = hubAllowance(totalNm), stopMax = stopAllowance(totalNm);
   cands = cands.filter(c => c.detour <= (c.hub ? hubMax : stopMax));
   let cur = 0, gap = null;
   for (let guard = 0; guard < 30 && totalNm - cur > rangeNm; guard++) {
-    const reach = cands.filter(c => c.along > cur + 1 && c.along <= cur + rangeNm);
+    let reach = cands.filter(c => c.along > cur + 1 && c.along <= cur + rangeNm);
+    if (atl && reach.some(atl.prefer)) reach = reach.filter(c => !atl.avoid(c));
     if (!reach.length) { gap = { from: cur, to: cur + rangeNm }; break; }
     const furthest = list => list.reduce((x, y) => (y.along > x.along ? y : x));
     const late = reach.filter(c => c.along >= cur + rangeNm * 0.5);
