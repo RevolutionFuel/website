@@ -124,7 +124,7 @@ PAGES = {
         <article class="why">
           <span class="why-num">5</span>
           <h3>Flexible credit, clear invoices</h3>
-          <p>Yachts and management companies can open a credit account with a simple credit application. Typical terms are 21 days from the date of delivery, with flexibility where needed. Invoices are issued promptly and can be raised in other currencies at very competitive rates.</p>
+          <p>No need to pay up front. Once a yacht has completed a simple credit application, we can supply on account, typically on 21-day terms from delivery, with flexibility where needed. Invoices are issued promptly and can be raised in the yacht&rsquo;s own currency at competitive exchange rates.</p>
         </article>
         <article class="why">
           <span class="why-num">6</span>
