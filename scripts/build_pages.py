@@ -62,6 +62,102 @@ PAGES = {
   </main>""",
         script="assets/js/home.js",
     ),
+    "about.html": dict(
+        current="About us",
+        title="About Revolution Fuel: Independent Superyacht Fuel Supplier Since 2016",
+        desc="Revolution Fuel is an independent superyacht fuel and bunkering company founded in 2016, with 50 years of combined experience, nearly 150 trusted suppliers and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
+        body="""  <main>
+    <section class="hero">
+      <h1>About Revolution Fuel</h1>
+      <p>Revolution Fuel is an independent superyacht fuel and bunkering company. We arrange marine gas oil, diesel and lubricants for yachts at <span class="stat">more than 1,000 ports and marinas worldwide</span>, and look after every delivery from the first enquiry to the final invoice.</p>
+    </section>
+
+    <ul class="about-stats" aria-label="Revolution Fuel in numbers">
+      <li><strong>50</strong><span>years&rsquo; combined experience in yacht fuel</span></li>
+      <li><strong>2016</strong><span>founded as a fully independent company</span></li>
+      <li><strong>150m+</strong><span>litres of fuel supplied</span></li>
+      <li><strong>~150</strong><span>trusted, active suppliers</span></li>
+      <li><strong>1,000+</strong><span>ports and marinas worldwide</span></li>
+      <li><strong>24/7</strong><span>support, every day of the year</span></li>
+    </ul>
+
+    <section class="prose about-story">
+      <h2>Who we are</h2>
+      <p>Barnaby Skipwith and John Sipson spent many years at other yacht fuel companies before founding Revolution Fuel in May 2016. Their aim was simple: a fully independent company built around service, owned by the people who answer the phone.</p>
+      <p>Because of their experience and long-standing relationships across the industry, Revolution Fuel started as a fully operational worldwide business on day one. Since then we have supplied more than 150 million litres of fuel to superyachts around the world, and we are growing quickly.</p>
+      <p>Most of our clients are captains, chief engineers and yacht managers, and many have worked with Barnaby and John for years. We also work directly with owners, and can arrange bespoke fuel management for those who want their yacht&rsquo;s fuelling handled end to end.</p>
+    </section>
+
+    <section class="about-why">
+      <h2>Why yachts choose Revolution Fuel</h2>
+      <div class="why-grid">
+        <article class="why">
+          <span class="why-num">1</span>
+          <h3>A huge market of trusted, proven suppliers</h3>
+          <p>We are not tied or contracted to any supplier. Nearly 150 active suppliers, each one we have worked with and trust, give us options in almost every port. For each delivery we compare what is available and recommend the best combination of price, product and service for the yacht.</p>
+        </article>
+        <article class="why">
+          <span class="why-num">2</span>
+          <h3>Careful checking of specifications and delivery standards</h3>
+          <p>We provide the product specification for every delivery and point out anything that could matter for your engines or your cruising area. Where we need to confirm that fuel meets a legal or equipment requirement, we arrange independent analysis before delivery, so there are no surprises on the day.</p>
+        </article>
+        <article class="why">
+          <span class="why-num">3</span>
+          <h3>Full delivery and pricing information</h3>
+          <p>Every offer sets out the price, the product, the delivery method and timing, the taxes and duties that apply, any exemption the yacht may qualify for and the documents needed, along with calling, agency and mooring requirements. You can compare ports and make an informed decision before committing.</p>
+        </article>
+        <article class="why">
+          <span class="why-num">4</span>
+          <h3>Supported from planning to delivery</h3>
+          <p>We are available 24 hours a day, 7 days a week, including for short-notice and emergency requests. We help plan fuel stops along the yacht&rsquo;s programme, then manage the arrangements with the supplier in the lead-up to delivery and stay on hand while the fuel goes on board.</p>
+        </article>
+        <article class="why">
+          <span class="why-num">5</span>
+          <h3>Competitive credit terms and prompt billing</h3>
+          <p>Yachts and management companies can open a credit account with a simple credit application. Typical terms are 21 days from the date of delivery, with flexibility where needed. Invoices are issued promptly and can be raised in other currencies at very competitive rates.</p>
+        </article>
+        <article class="why">
+          <span class="why-num">6</span>
+          <h3>Claims management, if anything goes wrong</h3>
+          <p>Claims are rare, but most yachts meet a quality or quantity question at some point. If it happens, we arrange independent verification between the parties and negotiate the resolution on your behalf, from financial compensation to full product replacement, with as little disruption to the yacht as possible.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-quotes">
+      <h2>What our clients say</h2>
+      <div class="quotes">
+        <figure class="quote"><blockquote>I have used John Sipson and Barney Skipwith of Revolution Fuel globally and I find them faultless!</blockquote><figcaption>Glen, 50&nbsp;m Feadship</figcaption></figure>
+        <figure class="quote"><blockquote>I have used Revolution Fuel for years. Always well organised, quick and convenient.</blockquote><figcaption>Matt, 52&nbsp;m Amels</figcaption></figure>
+        <figure class="quote"><blockquote>I have relied on John and Barnaby now at Revolution Fuel for as long as I can remember.</blockquote><figcaption>Peter A, 48&nbsp;m Codecasa</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="about-team">
+      <h2>Your contacts</h2>
+      <div class="team">
+        <article class="person">
+          <h3>Barnaby Skipwith</h3>
+          <p class="role">Co-founder &middot; Yacht fuel and lubricants specialist</p>
+          <p>A leader in superyacht fuelling, respected for his technical expertise, precise communication and the detailed logistical and regulatory information he gives yachts worldwide.</p>
+          <p class="contact"><a href="mailto:barnaby@revolutionfuel.com">barnaby@revolutionfuel.com</a><br><a href="tel:+447554534317">+44 7554 534 317</a> &middot; <a href="https://wa.me/447554534317" rel="noopener">WhatsApp</a></p>
+        </article>
+        <article class="person">
+          <h3>John Sipson</h3>
+          <p class="role">Co-founder &middot; Yacht fuel and lubricants specialist</p>
+          <p>Combines technical knowledge and logistical experience with a determination to find the best solution for every yacht, wherever it is fuelling.</p>
+          <p class="contact"><a href="mailto:john@revolutionfuel.com">john@revolutionfuel.com</a><br><a href="tel:+447399904444">+44 7399 904 444</a> &middot; <a href="https://wa.me/447399904444" rel="noopener">WhatsApp</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-cta">
+      <h2>Planning your next fuel stop?</h2>
+      <p>Tell us where and when, and we will come back with clear options, prices and delivery details.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">Make a fuel enquiry</a><a class="btn" href="tel:+442073837072">+44 20 7383 7072</a></div>
+    </section>
+  </main>""",
+    ),
     "products.html": dict(
         current="Products and Specs",
         title="Superyacht Fuel, Lubricants and Fuel Specifications: MGO, EN 590, ULSD, HVO, GTL | Revolution Fuel",

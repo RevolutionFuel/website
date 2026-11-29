@@ -16,7 +16,7 @@ def v(path):
     return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
-NAV = [("Home", ""), ("Ports", "ports.html"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/")]
+NAV = [("Home", ""), ("Ports", "ports.html"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/"), ("About us", "about.html")]
 
 
 def head(prefix, title, description):
