@@ -4,6 +4,7 @@ const GAUGE_SYMBOL = 'FX:UKOIL';   // TVC:UKOIL isn't licensed for the rating wi
 const css = getComputedStyle(document.documentElement);
 const PURPLE = css.getPropertyValue('--rf-purple').trim() || '#1F064F';
 const FONT = getComputedStyle(document.body).fontFamily;
+const TITLE_ROW = 34;   // px of the symbol-overview header holding the symbol name
 
 // Range key -> [widget date range, bar interval]
 const RANGES = {
@@ -15,9 +16,15 @@ function rgba(hex, a) {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
 
-function mount(host, file, config) {
+function mount(host, file, config, crop = 0) {
   host.innerHTML = '';
   const box = document.createElement('div');
+  if (crop) {
+    // Hide the widget's title row by sliding the frame up inside a clipped box.
+    host.style.overflow = 'hidden';
+    host.style.height = `${config.height - crop}px`;
+    box.style.marginTop = `-${crop}px`;
+  }
   box.className = 'tradingview-widget-container';
   const inner = document.createElement('div');
   inner.className = 'tradingview-widget-container__widget';
@@ -44,7 +51,7 @@ export function overview(host, key, height) {
     topColor: rgba(PURPLE, 0.22), bottomColor: rgba(PURPLE, 0),
     gridLineColor: rgba(PURPLE, 0.06), fontFamily: FONT, fontSize: '11',
     changeMode: 'price-and-percent', showVolume: false, showMA: false, valuesTracking: '1',
-  });
+  }, TITLE_ROW);
 }
 
 // Daily technical rating gauge.

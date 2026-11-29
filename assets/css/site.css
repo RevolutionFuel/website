@@ -8,9 +8,9 @@
   --line: var(--rf-neutral-200);
   --bg: var(--rf-neutral-50);
   --link: var(--rf-blue-600);
-  /* Market direction (not brand colours; both pass AA contrast on white) */
-  --market-up: #B42318;
-  --market-down: #067647;
+  /* Market direction, matching the TradingView gauge: buy side blue, sell side red */
+  --market-up: var(--rf-blue-600);
+  --market-down: #B42318;   /* not a brand colour; passes AA contrast on white */
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   background: var(--bg);
@@ -267,7 +267,7 @@ td .type img { width: 20px; height: auto; }
 .market-chart { border: 1px solid var(--rf-neutral-200); border-radius: 12px; background: #fff; padding: 1rem 1rem 0.6rem; margin-bottom: 1.8rem; }
 .chart-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; }
 .chart-head .toggle { margin-bottom: 0.6rem; }
-.chart-frame { min-height: 420px; }
+.chart-frame { min-height: 386px; }
 .prose { max-width: 46rem; }
 @media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .toggle span { padding: 0.4rem 0.6rem; } }
