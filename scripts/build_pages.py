@@ -153,8 +153,8 @@ PAGES = {
           <img src="assets/img/team/barnaby.webp" width="480" height="600" alt="Barnaby Skipwith" loading="lazy">
           <div>
           <h3>Barnaby Skipwith</h3>
-          <p class="role">Co-founder &middot; Yacht fuel and lubricants specialist</p>
-          <p>Barnaby has worked in yacht fuel since 2001. A leader in superyacht fuelling, he is respected for his technical expertise, precise communication and the detailed logistical and regulatory information he gives yachts worldwide.</p>
+          <p class="role">Co-founder and Director</p>
+          <p>Barnaby has been a yacht fuel supply specialist since 2001. A leader in superyacht fuelling, he is respected for his technical expertise, precise communication and the detailed logistical and regulatory information he gives yachts worldwide.</p>
           <p class="contact"><a href="mailto:barnaby@revolutionfuel.com">barnaby@revolutionfuel.com</a><br><a href="tel:+447554534317">+44 7554 534 317</a> &middot; <a href="https://wa.me/447554534317" rel="noopener">WhatsApp</a></p>
           </div>
         </article>
@@ -162,8 +162,8 @@ PAGES = {
           <img src="assets/img/team/john.webp" width="480" height="600" alt="John Sipson" loading="lazy">
           <div>
           <h3>John Sipson</h3>
-          <p class="role">Co-founder &middot; Yacht fuel and lubricants specialist</p>
-          <p>John has worked in yacht fuel since 2008. He holds a degree in mathematics and was a manager at Lloyds Bank, then a compliance manager for a share registrar, before joining the industry. Away from work he is a keen motor cruiser, sailor and light aircraft pilot, and a Flag Officer of a cruising club in Bristol.</p>
+          <p class="role">Co-founder and Director</p>
+          <p>John has been a yacht fuel supply specialist since 2008. He holds a degree in mathematics and was a manager at Lloyds Bank, then a compliance manager for a share registrar, before joining the industry, which gives him a sharp eye for pricing, credit and compliance. Away from work he is a keen motor cruiser, sailor and light aircraft pilot, and a Flag Officer of the Cabot Cruising Club in Bristol.</p>
           <p class="contact"><a href="mailto:john@revolutionfuel.com">john@revolutionfuel.com</a><br><a href="tel:+447399904444">+44 7399 904 444</a> &middot; <a href="https://wa.me/447399904444" rel="noopener">WhatsApp</a></p>
           </div>
         </article>
