@@ -60,6 +60,7 @@ PAGES = {
       </a>
     </div>
   </main>""",
+        script="assets/js/home.js",
     ),
     "products.html": dict(
         current="Products",
