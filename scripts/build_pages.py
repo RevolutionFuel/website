@@ -302,7 +302,7 @@ PAGES = {
               <label>Fuel temperature <input id="temp" type="number" inputmode="decimal" step="any" value="15"></label>
               <label>Unit <select id="tempUnit"><option value="C">&deg;C</option><option value="F">&deg;F</option></select></label>
             </div>
-            <label class="check"><input id="air" type="checkbox"> Weight in air (density less 1.1&nbsp;kg/m&sup3;) instead of in vacuum</label>
+            <label class="check"><input id="air" type="checkbox" checked> Weight in air (density less 1.1&nbsp;kg/m&sup3;), the bunkering norm. Untick for weight in vacuum.</label>
           </fieldset>
         </form>
         <section class="calc-results" aria-live="polite">
