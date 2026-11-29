@@ -399,3 +399,4 @@ table.all-fields .empty { color: var(--muted); font-style: italic; }
 .reviewed { font-size: 0.85rem; color: var(--muted); margin-top: 1.2rem; }
 .visitor-text { max-width: 50rem; }
 .visitor-text ul { padding-left: 1.2rem; }
+.loc-actions-end { margin-top: 2rem; }
