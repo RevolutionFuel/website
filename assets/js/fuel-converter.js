@@ -131,3 +131,4 @@ els.tempUnit.addEventListener('change', () => {
 
 syncFromDensity();
 calculate();
+export const QUANTITY = true;

@@ -10,7 +10,7 @@
   <link rel="icon" href="../brand/02_Vector_logo_set_rebuilt/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../brand/02_Vector_logo_set_rebuilt/png/favicon-32.png">
   <link rel="apple-touch-icon" href="../brand/02_Vector_logo_set_rebuilt/png/favicon-180.png">
-  <link rel="stylesheet" href="../assets/css/site.css?v=aed7f123">
+  <link rel="stylesheet" href="../assets/css/site.css?v=17009263">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 </head>
@@ -24,14 +24,15 @@
     <nav aria-label="Main">
       <a href=".././">Home</a>
       <a href="../guide/">Yacht Fuel Guide</a>
+      <a href="../tools/market-prices.html">Market prices</a>
+      <a href="../tools/fuel-calculator.html" aria-current="page">Fuel calculator</a>
+      <a href="../tools/fuel-converter.html">Fuel converter</a>
       <a href="../products.html">Products</a>
-      <a href="../tools/" aria-current="page">Tools</a>
       <a href="../ports.html">Ports</a>
       <a href="../glossary.html">Glossary</a>
     </nav>
   </header>
   <main class="calc-page">
-    <p class="crumbs"><a href="./">Fuel tools</a></p>
     <h1>Yacht fuel calculator</h1>
     <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. The calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
     <section class="route-panel">
@@ -85,7 +86,7 @@
             <label>Fuel price per unit (optional) <input id="price" type="number" inputmode="decimal" min="0" step="any"></label>
             <label>Currency <select id="currency"><option value="€">EUR (&euro;)</option><option value="$">USD ($)</option><option value="£">GBP (&pound;)</option><option value="C$">CAD (C$)</option><option value="A$">AUD (A$)</option><option value="NZ$">NZD (NZ$)</option><option value="¥">JPY (&yen;)</option></select></label>
           </div>
-          <p class="hint">Need to convert a quote first? Use the <a href="price-converter.html">price converter</a>.</p>
+          <p class="hint">Need to convert a quote first? Use the <a href="fuel-converter.html#price">price converter</a>.</p>
         </fieldset>
       </form>
       <section class="calc-results" aria-live="polite">
@@ -115,7 +116,7 @@
         <li><strong>Add any time in port or at anchor</strong>, with the generator hours and burn, so their fuel is counted too.</li>
         <li><strong>Enter the tanks:</strong> the fuel already on board and the usable tank capacity. With the capacity, the calculator works out the yacht&rsquo;s range and whether a refuelling stop is needed.</li>
         <li><strong>Set the reserve</strong> you want to arrive with, as a percentage of the fuel needed. 10% is a common starting point; long ocean passages often carry more.</li>
-        <li><strong>Add a price</strong> per unit to estimate the cost. The <a href="price-converter.html">fuel price converter</a> turns a quote per tonne or per gallon into the same unit.</li>
+        <li><strong>Add a price</strong> per unit to estimate the cost. The <a href="fuel-converter.html#price">fuel price converter</a> turns a quote per tonne or per gallon into the same unit.</li>
         <li><strong>Read the results:</strong> how much fuel to order, a breakdown by main engines, generators and reserve, the effect of going faster or slower, and any suggested refuelling stops.</li>
         <li><strong>Print the plan or make a fuel enquiry.</strong> The enquiry button opens an email to our fuel desk with the plan filled in.</li>
       </ol>

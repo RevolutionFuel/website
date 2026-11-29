@@ -262,7 +262,7 @@ def comparison_page():
         for key, label in PROPS)
     links = " &middot; ".join(f'<a href="{GRADES[g]["file"]}">{GRADES[g]["name"]} specifications</a>' for g in ORDER)
     body = f"""  <main>
-    <p class="crumbs"><a href="./">Fuel tools</a></p>
+    <p class="crumbs"><a href="../products.html">Products and specifications</a></p>
     <h1>Fuel specifications compared: AGO, MGO and ULSD</h1>
     <p>The main specification limits for the three diesel grades a superyacht is most likely to be offered: automotive gas oil to EN&nbsp;590, marine gas oil to ISO&nbsp;8217 grade DMA, and ultra-low sulphur diesel to ASTM&nbsp;D975 grade No.&nbsp;2-D&nbsp;S15. Select a grade for its own page.</p>
     {NOTICE}
@@ -289,7 +289,7 @@ def comparison_page():
     {DISCLAIMER}
   </main>"""
     return dict(
-        current="Tools",
+        current="Products",
         title="Diesel and MGO Specifications Compared: EN 590, ISO 8217 DMA, ASTM D975 | Revolution Fuel",
         desc="Side-by-side specification limits for AGO EN 590, MGO to ISO 8217 DMA and ULSD to ASTM D975 No. 2-D S15: sulphur, density, viscosity, flash point, cetane, lubricity, FAME and more.",
         body=body,
@@ -314,7 +314,7 @@ def grade_page(g):
     others = " &middot; ".join(
         f'<a href="{GRADES[o]["file"]}">{GRADES[o]["name"]} specifications</a>' for o in ORDER if o != g)
     body = f"""  <main>
-    <p class="crumbs"><a href="./">Fuel tools</a> &rsaquo; <a href="fuel-specifications.html">Fuel specifications</a></p>
+    <p class="crumbs"><a href="../products.html">Products and specifications</a> &rsaquo; <a href="fuel-specifications.html">Fuel specifications</a></p>
     <h1>{info["h1"]}</h1>
     {info["intro"]}
     {NOTICE}
@@ -336,7 +336,7 @@ def grade_page(g):
     <p class="cta">Need {info["short"]} delivered to a yacht? Email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a>.</p>
     {DISCLAIMER}
   </main>"""
-    return dict(current="Tools", title=info["title"], desc=info["desc"], body=body)
+    return dict(current="Products", title=info["title"], desc=info["desc"], body=body)
 
 
 def pages():

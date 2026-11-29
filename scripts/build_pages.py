@@ -34,7 +34,6 @@ PAGES = {
         <div class="mm-gauge"><div id="miniGauge"></div></div>
       </div>
       <p class="mm-key">Gauge: Buy&nbsp;= <b class="mk-up">Bullish</b>, prices rising &middot; Neutral&nbsp;= <b class="mk-flat">Sideways</b> &middot; Sell&nbsp;= <b class="mk-down">Bearish</b>, prices easing</p>
-      <a class="tv-credit" href="https://www.tradingview.com/" rel="noopener" target="_blank">Charts by TradingView</a>
       <a class="mm-link" href="tools/market-prices.html" aria-label="Oil market prices: Brent crude oil chart and market direction"></a>
     </aside>
     </div>
@@ -43,13 +42,21 @@ PAGES = {
         <h3>Yacht Fuel Guide</h3>
         <p>Superyacht fuel grades, specifications, prices, taxes, bunkering and claims.</p>
       </a>
-      <a class="card" href="tools/">
-        <h3>Fuel tools</h3>
-        <p>Convert litres, gallons and tonnes, API gravity and density, corrected to 15&nbsp;&deg;C.</p>
+      <a class="card" href="tools/market-prices.html">
+        <h3>Yacht fuel market prices</h3>
+        <p>The Brent crude oil price that yacht fuel follows, its change over the day, week, month and year, and which way the market is heading.</p>
+      </a>
+      <a class="card" href="tools/fuel-calculator.html">
+        <h3>Yacht fuel calculator</h3>
+        <p>Sea-route distance, time and fuel for a superyacht passage, with reserve, quantity to order, cost and refuelling stops.</p>
+      </a>
+      <a class="card" href="tools/fuel-converter.html">
+        <h3>Fuel converter</h3>
+        <p>Quantities in litres, gallons and tonnes with temperature correction, and prices per litre, gallon and tonne in seven currencies.</p>
       </a>
       <a class="card" href="products.html">
-        <h3>Products</h3>
-        <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, alternative fuels, petrol and gasoline, aviation fuel and lubricants.</p>
+        <h3>Products and specifications</h3>
+        <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, alternative fuels, petrol, aviation fuel and lubricants, with typical fuel specifications.</p>
       </a>
       <a class="card" href="ports.html">
         <h3>Ports &amp; locations</h3>
@@ -65,10 +72,10 @@ PAGES = {
     ),
     "products.html": dict(
         current="Products",
-        title="Superyacht Fuel and Lubricants: MGO, EN 590, ULSD, HVO, GTL | Revolution Fuel",
+        title="Superyacht Fuel, Lubricants and Fuel Specifications: MGO, EN 590, ULSD, HVO, GTL | Revolution Fuel",
         desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol and gasoline, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
         body="""  <main>
-    <h1>Products</h1>
+    <h1>Products and specifications</h1>
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 1,000 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
     <p id="status" class="status">Loading…</p>
     <div id="catalogue" class="catalogue">
@@ -104,6 +111,28 @@ PAGES = {
       </section>
     </div>
     <p class="cta">For a quotation, email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a> with the yacht, port, date, grade and quantity.</p>
+    <section class="spec-links">
+      <h2>Fuel specifications</h2>
+      <p>Typical minimum and maximum values for the main superyacht diesel grades, with test methods. A guide only: each delivery is supplied to the specification confirmed for it.</p>
+      <div class="cards">
+        <a class="card" href="tools/fuel-specifications.html">
+          <h3>Diesel specifications compared</h3>
+          <p>AGO EN&nbsp;590, MGO to ISO&nbsp;8217 DMA and ULSD to ASTM&nbsp;D975, side by side.</p>
+        </a>
+        <a class="card" href="tools/ago-en590-specifications.html">
+          <h3>AGO EN&nbsp;590</h3>
+          <p>Automotive gas oil to the European road diesel standard.</p>
+        </a>
+        <a class="card" href="tools/mgo-specifications.html">
+          <h3>MGO ISO&nbsp;8217 DMA</h3>
+          <p>Marine gas oil to the international marine distillate standard.</p>
+        </a>
+        <a class="card" href="tools/ulsd-specifications.html">
+          <h3>ULSD ASTM&nbsp;D975</h3>
+          <p>Ultra-low sulphur diesel to the North American standard.</p>
+        </a>
+      </div>
+    </section>
   </main>""",
         script="assets/js/products.js",
     ),
@@ -139,147 +168,113 @@ PAGES = {
   </main>""",
         script="assets/js/glossary.js",
     ),
-    "tools/index.html": dict(
-        current="Tools",
-        title="Superyacht Fuel Tools and Calculators | Revolution Fuel",
-        desc="Free fuel calculators for superyacht crews: convert litres, US and imperial gallons, metric tonnes, API gravity and density, corrected to 15 °C.",
-        body="""  <main>
-    <h1>Fuel tools</h1>
-    <p>Calculators for planning and checking a superyacht fuel delivery.</p>
-    <div class="cards">
-      <a class="card" href="fuel-converter.html">
-        <h3>Fuel quantity converter</h3>
-        <p>Litres, US and imperial gallons, cubic metres and tonnes. API gravity and density, with temperature correction to 15&nbsp;&deg;C.</p>
-      </a>
-      <a class="card" href="fuel-calculator.html">
-        <h3>Yacht fuel calculator</h3>
-        <p>Sea-route distance, time and fuel for a superyacht passage, with generators, reserve, quantity to order, cost and refuelling stops along the way.</p>
-      </a>
-      <a class="card" href="price-converter.html">
-        <h3>Fuel price converter</h3>
-        <p>Compare quotes in $ per tonne, &euro; per litre, &pound; per gallon and more, in seven currencies at today&rsquo;s mid-market rates.</p>
-      </a>
-      <a class="card" href="fuel-specifications.html">
-        <h3>Fuel specifications compared</h3>
-        <p>Key limits for AGO EN&nbsp;590, MGO to ISO&nbsp;8217 DMA and ULSD to ASTM&nbsp;D975, side by side.</p>
-      </a>
-      <a class="card" href="market-prices.html">
-        <h3>Oil market prices</h3>
-        <p>The Brent crude oil price that marine gasoil and superyacht fuel prices follow, with the change over the last day, week, month and year.</p>
-      </a>
-    </div>
-  </main>""",
-    ),
     "tools/fuel-converter.html": dict(
-        current="Tools",
-        title="Fuel Quantity Converter: Litres, Gallons, Tonnes, API | Revolution Fuel",
-        desc="Convert marine diesel quantities between litres, US gallons, imperial gallons, cubic metres and metric tonnes, with API gravity, density and temperature correction to 15 °C.",
+        current="Fuel converter",
+        title="Fuel Converter: Litres, Gallons, Tonnes and Fuel Prices per Unit | Revolution Fuel",
+        desc="Convert superyacht fuel quantities between litres, US and imperial gallons, cubic metres and tonnes with API gravity and temperature correction, and fuel prices per litre, gallon and tonne in USD, EUR, GBP, CAD, AUD, NZD and JPY.",
         body="""  <main>
-    <p class="crumbs"><a href="./">Fuel tools</a></p>
-    <h1>Fuel quantity converter</h1>
-    <p>Convert litres or gallons to tonnes, or tonnes to litres and gallons, for diesel and other fuels. Volumes measured at a different temperature are corrected to the 15&nbsp;&deg;C standard.</p>
-    <div class="calc">
-      <form class="calc-inputs" onsubmit="return false">
-        <fieldset>
-          <legend>Quantity</legend>
-          <div class="toggle" role="radiogroup" aria-label="Conversion direction">
-            <label><input type="radio" name="dir" value="volume" checked><span>Volume &rarr; weight</span></label>
-            <label><input type="radio" name="dir" value="mass"><span>Weight &rarr; volume</span></label>
-          </div>
-          <div class="row">
-            <label>Amount <input id="qty" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
-            <label>Unit <select id="unit"></select></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Fuel density <span class="hint">enter any one</span></legend>
-          <div class="row three">
-            <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="density" type="number" inputmode="decimal" step="any" value="845"></label>
-            <label>API gravity (&deg;) <input id="api" type="number" inputmode="decimal" step="any"></label>
-            <label>Specific gravity (60/60&nbsp;&deg;F) <input id="sg" type="number" inputmode="decimal" step="any"></label>
-          </div>
-          <p class="hint">Use the density from the product data sheet or bunker delivery note. 845&nbsp;kg/m&sup3; is a typical value for EN590 diesel.</p>
-        </fieldset>
-        <fieldset>
-          <legend>Fuel temperature</legend>
-          <div class="row">
-            <label>Fuel temperature <input id="temp" type="number" inputmode="decimal" step="any" value="15"></label>
-            <label>Unit <select id="tempUnit"><option value="C">&deg;C</option><option value="F">&deg;F</option></select></label>
-          </div>
-          <label class="check"><input id="air" type="checkbox"> Weight in air (density less 1.1&nbsp;kg/m&sup3;) instead of in vacuum</label>
-        </fieldset>
-      </form>
-      <section class="calc-results" aria-live="polite">
-        <h2>Results</h2>
-        <p id="error" class="error"></p>
-        <p id="answer" class="answer"></p>
-        <div id="results"></div>
-        <p id="notes" class="hint"></p>
-      </section>
+    <h1>Fuel converter</h1>
+    <p>Convert superyacht fuel quantities and prices between the units and currencies used around the world: litres, US and imperial gallons, cubic metres and tonnes, per-litre, per-gallon and per-tonne prices in seven currencies.</p>
+    <div class="tabs" role="tablist" aria-label="Converter">
+      <button type="button" role="tab" id="tab-quantity" aria-controls="quantity" aria-selected="true">Quantity</button>
+      <button type="button" role="tab" id="tab-price" aria-controls="price" aria-selected="false" tabindex="-1">Price</button>
     </div>
-    <p class="disclaimer">Temperature correction uses the ASTM D1250 / API MPMS 11.1 Table 54B formulas for generalised products. API gravity and specific gravity are referenced to 60&nbsp;&deg;F and converted to density at 15&nbsp;&deg;C approximately. Results are for planning only: delivered quantities are settled on the measurement method and tables in the supply terms.</p>
-  </main>""",
-        script="assets/js/fuel-converter.js",
-    ),
-    "tools/price-converter.html": dict(
-        current="Tools",
-        title="Fuel Price Converter: $/MT to €/Litre, Gallons, Currencies | Revolution Fuel",
-        desc="Convert superyacht fuel prices between per tonne, per litre, per US and imperial gallon, per m³ and per barrel, in USD, EUR, GBP, CAD, AUD, NZD and JPY at daily mid-market rates.",
-        body="""  <main>
-    <p class="crumbs"><a href="./">Fuel tools</a></p>
-    <h1>Fuel price converter</h1>
-    <p>Compare fuel quotes on the same basis. Enter a price in any currency and unit to see it per tonne, per litre, per gallon, per m&sup3; and per barrel, in seven currencies.</p>
-    <div class="calc">
-      <form class="calc-inputs" onsubmit="return false">
-        <fieldset>
-          <legend>Price</legend>
-          <div class="row three">
-            <label>Price <input id="price" type="number" inputmode="decimal" min="0" step="any" value="1.00"></label>
-            <label>Currency <select id="currency"></select></label>
-            <label>Unit <select id="unit"></select></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Fuel density</legend>
-          <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="density" type="number" inputmode="decimal" step="any" value="845"></label>
-          <p class="hint">Needed to convert between prices per tonne and per litre or gallon. 845&nbsp;kg/m&sup3; is a typical value for EN590 diesel. Use the <a href="fuel-converter.html">quantity converter</a> to work it out from API gravity.</p>
-        </fieldset>
-        <fieldset>
-          <legend>Exchange rates</legend>
-          <p id="rateNote" class="hint"></p>
-          <details class="rates-edit">
-            <summary>Use your own exchange rates</summary>
-            <table class="rates-table">
-              <thead><tr><th scope="col">Currency</th><th scope="col">Rate per 1 USD</th></tr></thead>
-              <tbody id="rates"></tbody>
-            </table>
-            <button type="button" id="resetRates" class="btn-link" hidden>Restore today&rsquo;s reference rates</button>
-          </details>
-        </fieldset>
-      </form>
-      <section class="calc-results" aria-live="polite">
-        <h2>Results</h2>
-        <p id="error" class="error"></p>
-        <div id="answer"></div>
-      </section>
-    </div>
-    <section class="matrix-section" aria-live="polite">
-      <h2>All units and currencies</h2>
-      <div id="matrix"></div>
+    <section id="quantity" class="tab-panel" role="tabpanel" aria-labelledby="tab-quantity">
+      <p>Convert litres or gallons to tonnes, or tonnes to litres and gallons, for diesel and other fuels. Volumes measured at a different temperature are corrected to the 15&nbsp;&deg;C standard.</p>
+      <div class="calc">
+        <form class="calc-inputs" onsubmit="return false">
+          <fieldset>
+            <legend>Quantity</legend>
+            <div class="toggle" role="radiogroup" aria-label="Conversion direction">
+              <label><input type="radio" name="dir" value="volume" checked><span>Volume &rarr; weight</span></label>
+              <label><input type="radio" name="dir" value="mass"><span>Weight &rarr; volume</span></label>
+            </div>
+            <div class="row">
+              <label>Amount <input id="qty" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
+              <label>Unit <select id="unit"></select></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Fuel density <span class="hint">enter any one</span></legend>
+            <div class="row three">
+              <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="density" type="number" inputmode="decimal" step="any" value="845"></label>
+              <label>API gravity (&deg;) <input id="api" type="number" inputmode="decimal" step="any"></label>
+              <label>Specific gravity (60/60&nbsp;&deg;F) <input id="sg" type="number" inputmode="decimal" step="any"></label>
+            </div>
+            <p class="hint">Use the density from the product data sheet or bunker delivery note. 845&nbsp;kg/m&sup3; is a typical value for EN590 diesel.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Fuel temperature</legend>
+            <div class="row">
+              <label>Fuel temperature <input id="temp" type="number" inputmode="decimal" step="any" value="15"></label>
+              <label>Unit <select id="tempUnit"><option value="C">&deg;C</option><option value="F">&deg;F</option></select></label>
+            </div>
+            <label class="check"><input id="air" type="checkbox"> Weight in air (density less 1.1&nbsp;kg/m&sup3;) instead of in vacuum</label>
+          </fieldset>
+        </form>
+        <section class="calc-results" aria-live="polite">
+          <h2>Results</h2>
+          <p id="error" class="error"></p>
+          <p id="answer" class="answer"></p>
+          <div id="results"></div>
+          <p id="notes" class="hint"></p>
+        </section>
+      </div>
+      <p class="disclaimer">Temperature correction uses the ASTM D1250 / API MPMS 11.1 Table 54B formulas for generalised products. API gravity and specific gravity are referenced to 60&nbsp;&deg;F and converted to density at 15&nbsp;&deg;C approximately. Results are for planning only: delivered quantities are settled on the measurement method and tables in the supply terms.</p>
     </section>
-    <p class="disclaimer">Prices per litre, gallon, m&sup3; and barrel are per unit of volume at 15&nbsp;&deg;C. Exchange rates are daily mid-market reference rates, not the rate a bank or card provider will charge. Quotations are confirmed in the currency and unit stated on the quote.</p>
+    <section id="price" class="tab-panel" role="tabpanel" aria-labelledby="tab-price" hidden>
+      <p>Compare fuel quotes on the same basis. Enter a price in any currency and unit to see it per tonne, per litre, per gallon, per m&sup3; and per barrel, in seven currencies.</p>
+      <div class="calc">
+        <form class="calc-inputs" onsubmit="return false">
+          <fieldset>
+            <legend>Price</legend>
+            <div class="row three">
+              <label>Price <input id="p-price" type="number" inputmode="decimal" min="0" step="any" value="1.00"></label>
+              <label>Currency <select id="p-currency"></select></label>
+              <label>Unit <select id="p-unit"></select></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Fuel density</legend>
+            <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="p-density" type="number" inputmode="decimal" step="any" value="845"></label>
+            <p class="hint">Needed to convert between prices per tonne and per litre or gallon. 845&nbsp;kg/m&sup3; is a typical value for EN590 diesel. Use the <a href="#quantity" data-tab="quantity">quantity converter</a> to work it out from API gravity.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Exchange rates</legend>
+            <p id="p-rateNote" class="hint"></p>
+            <details class="rates-edit">
+              <summary>Use your own exchange rates</summary>
+              <table class="rates-table">
+                <thead><tr><th scope="col">Currency</th><th scope="col">Rate per 1 USD</th></tr></thead>
+                <tbody id="p-rates"></tbody>
+              </table>
+              <button type="button" id="p-resetRates" class="btn-link" hidden>Restore today&rsquo;s reference rates</button>
+            </details>
+          </fieldset>
+        </form>
+        <section class="calc-results" aria-live="polite">
+          <h2>Results</h2>
+          <p id="p-error" class="error"></p>
+          <div id="p-answer"></div>
+        </section>
+      </div>
+      <section class="matrix-section" aria-live="polite">
+        <h2>All units and currencies</h2>
+        <div id="p-matrix"></div>
+      </section>
+      <p class="disclaimer">Prices per litre, gallon, m&sup3; and barrel are per unit of volume at 15&nbsp;&deg;C. Exchange rates are daily mid-market reference rates, not the rate a bank or card provider will charge. Quotations are confirmed in the currency and unit stated on the quote.</p>
+    </section>
   </main>""",
-        script="assets/js/price-converter.js",
+        script="assets/js/converters.js",
     ),
     "tools/fuel-calculator.html": dict(
-        current="Tools",
+        current="Fuel calculator",
         title="Yacht Fuel Calculator for Superyachts: Passage Fuel, Range and Cost | Revolution Fuel",
         desc="Free yacht fuel calculator for superyachts: sea-route distance between ports, time underway, fuel for main engines and generators, reserve, how much yacht fuel to order, cost and refuelling stops.",
         head_extra="""
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>""",
         body="""  <main class="calc-page">
-    <p class="crumbs"><a href="./">Fuel tools</a></p>
     <h1>Yacht fuel calculator</h1>
     <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. The calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
     <section class="route-panel">
@@ -333,7 +328,7 @@ PAGES = {
             <label>Fuel price per unit (optional) <input id="price" type="number" inputmode="decimal" min="0" step="any"></label>
             <label>Currency <select id="currency"><option value="€">EUR (&euro;)</option><option value="$">USD ($)</option><option value="£">GBP (&pound;)</option><option value="C$">CAD (C$)</option><option value="A$">AUD (A$)</option><option value="NZ$">NZD (NZ$)</option><option value="¥">JPY (&yen;)</option></select></label>
           </div>
-          <p class="hint">Need to convert a quote first? Use the <a href="price-converter.html">price converter</a>.</p>
+          <p class="hint">Need to convert a quote first? Use the <a href="fuel-converter.html#price">price converter</a>.</p>
         </fieldset>
       </form>
       <section class="calc-results" aria-live="polite">
@@ -363,7 +358,7 @@ PAGES = {
         <li><strong>Add any time in port or at anchor</strong>, with the generator hours and burn, so their fuel is counted too.</li>
         <li><strong>Enter the tanks:</strong> the fuel already on board and the usable tank capacity. With the capacity, the calculator works out the yacht&rsquo;s range and whether a refuelling stop is needed.</li>
         <li><strong>Set the reserve</strong> you want to arrive with, as a percentage of the fuel needed. 10% is a common starting point; long ocean passages often carry more.</li>
-        <li><strong>Add a price</strong> per unit to estimate the cost. The <a href="price-converter.html">fuel price converter</a> turns a quote per tonne or per gallon into the same unit.</li>
+        <li><strong>Add a price</strong> per unit to estimate the cost. The <a href="fuel-converter.html#price">fuel price converter</a> turns a quote per tonne or per gallon into the same unit.</li>
         <li><strong>Read the results:</strong> how much fuel to order, a breakdown by main engines, generators and reserve, the effect of going faster or slower, and any suggested refuelling stops.</li>
         <li><strong>Print the plan or make a fuel enquiry.</strong> The enquiry button opens an email to our fuel desk with the plan filled in.</li>
       </ol>
@@ -380,12 +375,11 @@ PAGES = {
         script="assets/js/fuel-calculator.js",
     ),
     "tools/market-prices.html": dict(
-        current="Tools",
+        current="Market prices",
         title="Brent Crude Oil Price Today and Superyacht Fuel Prices | Revolution Fuel",
         desc="Live Brent crude oil price chart with the change over 24 hours, a week, a month and a year, and how oil market movements feed through to yacht fuel and superyacht diesel prices.",
         body="""  <main>
-    <p class="crumbs"><a href="./">Fuel tools</a></p>
-    <h1>Oil market prices</h1>
+    <h1>Yacht fuel market prices</h1>
     <p class="lead">Yacht fuel prices follow the oil market. Brent crude is the benchmark that marine gasoil, and so superyacht diesel, moves with. Follow it here to see which way fuel prices are heading before you plan a fill.</p>
 
     <section class="market-changes" aria-label="Brent crude oil price change">
@@ -403,7 +397,7 @@ PAGES = {
       <div class="direction-grid">
         <div class="gauge">
           <div id="brentGauge"></div>
-          <p class="hint"><a href="https://www.tradingview.com/" rel="noopener" target="_blank">TradingView</a>&rsquo;s technical rating for Brent crude oil on the daily chart, based on moving averages and momentum indicators.</p>
+          <p class="hint">TradingView&rsquo;s technical rating for Brent crude oil on the daily chart, based on moving averages and momentum indicators.</p>
         </div>
         <div class="direction-key">
           <p>The gauge is written for traders, so its signals read the other way round for anyone buying fuel. Here is what each one means for a superyacht fuel order:</p>
@@ -443,7 +437,7 @@ PAGES = {
       <ul>
         <li>A sharp rise over a few days often reaches delivered prices quickly. If the market is climbing and a large fill is due, it can pay to confirm the order sooner.</li>
         <li>A falling market can take a little longer to show up in quotes, because suppliers price from recent purchases.</li>
-        <li>Prices are quoted per tonne, per litre or per gallon in different currencies. The <a href="price-converter.html">fuel price converter</a> puts quotes on the same basis.</li>
+        <li>Prices are quoted per tonne, per litre or per gallon in different currencies. The <a href="fuel-converter.html#price">fuel price converter</a> puts quotes on the same basis.</li>
       </ul>
       <p>For a firm price for your next superyacht fuel delivery, <a href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">make a fuel enquiry</a> and our team will come back with a quotation.</p>
     </section>
@@ -451,6 +445,13 @@ PAGES = {
   </main>""",
         script="assets/js/market.js",
     ),
+}
+
+
+# Retired URLs that forward to their new home.
+REDIRECTS = {
+    "tools/index.html": "../",
+    "tools/price-converter.html": "fuel-converter.html#price",
 }
 
 
@@ -474,7 +475,13 @@ def main():
         out = ROOT / path
         out.parent.mkdir(exist_ok=True)
         out.write_text(html, encoding="utf-8")
-    print(f"Built {len(PAGES) + len(specs.pages())} pages")
+    for path, target in REDIRECTS.items():
+        (ROOT / path).write_text(f"""<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Moved</title><link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">
+</head><body><p>This page has moved: <a href="{target}">continue</a>.</p></body></html>
+""", encoding="utf-8")
+    print(f"Built {len(PAGES) + len(specs.pages())} pages, {len(REDIRECTS)} redirects")
 
 
 if __name__ == "__main__":

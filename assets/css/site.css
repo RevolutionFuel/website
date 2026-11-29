@@ -303,3 +303,11 @@ td .type img { width: 20px; height: auto; }
 .mm-link:focus-visible { outline: 3px solid var(--rf-blue-500); outline-offset: 2px; }
 @media (max-width: 900px) { .hero-row { grid-template-columns: 1fr; } }
 .tv-credit { position: relative; z-index: 3; align-self: flex-end; font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
+
+/* Tabs (fuel converter) */
+.tabs { display: flex; gap: 0.25rem; border-bottom: 2px solid var(--rf-purple-900); margin: 1rem 0 1.2rem; }
+.tabs [role="tab"] { font: inherit; font-weight: 700; color: var(--rf-purple-900); background: var(--rf-purple-50); border: 1px solid var(--rf-purple-200); border-bottom: none; border-radius: 8px 8px 0 0; padding: 0.55rem 1.3rem; cursor: pointer; }
+.tabs [role="tab"][aria-selected="true"] { background: var(--rf-purple-900); color: #fff; border-color: var(--rf-purple-900); }
+.tabs [role="tab"]:focus-visible { outline: 2px solid var(--rf-blue-500); outline-offset: 2px; }
+.tab-panel[hidden] { display: none; }
+.spec-links { margin-top: 2rem; }

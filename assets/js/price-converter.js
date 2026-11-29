@@ -25,7 +25,7 @@ const PRICE_UNITS = {
   mt:  { label: 'per metric tonne', kg: 1000 },
 };
 
-const $ = id => document.getElementById(id);
+const $ = id => document.getElementById('p-' + id);   // ids are prefixed on the combined converter page
 const els = {
   price: $('price'), currency: $('currency'), unit: $('unit'), density: $('density'),
   answer: $('answer'), matrix: $('matrix'), rates: $('rates'), rateNote: $('rateNote'), error: $('error'), reset: $('resetRates'),
@@ -159,3 +159,4 @@ for (const el of [els.price, els.currency, els.unit, els.density]) {
 }
 renderRates();
 loadRates();
+export const PRICE = true;
