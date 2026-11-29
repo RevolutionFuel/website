@@ -65,7 +65,7 @@ PAGES = {
     "about.html": dict(
         current="About us",
         title="About Revolution Fuel: Independent Superyacht Fuel Supplier Since 2016",
-        desc="Revolution Fuel is an independent superyacht fuel and bunkering company founded in 2016, with 50 years of combined experience, more than 150 trusted suppliers, over 250 clients and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
+        desc="Revolution Fuel is an independent superyacht fuel and bunkering company founded in 2016, with 50 years of combined experience, more than 200 trusted suppliers, over 250 clients and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
         body="""  <main>
     <section class="hero">
       <h1>About Revolution Fuel</h1>
@@ -76,7 +76,7 @@ PAGES = {
       <li><strong>50</strong><span>years&rsquo; combined experience in yacht fuel</span></li>
       <li><strong>2016</strong><span>founded as a fully independent company</span></li>
       <li><strong>150m+</strong><span>litres of fuel supplied</span></li>
-      <li><strong>150+</strong><span>trusted, active suppliers</span></li>
+      <li><strong>200+</strong><span>trusted suppliers</span></li>
       <li><strong>250+</strong><span>clients served</span></li>
       <li><strong>1,000+</strong><span>ports and marinas worldwide</span></li>
       <li><strong>24/7</strong><span>support, every day of the year</span></li>
@@ -95,7 +95,7 @@ PAGES = {
         <article class="why">
           <span class="why-num">1</span>
           <h3>A huge market of trusted, proven suppliers</h3>
-          <p>We are not tied or contracted to any supplier. More than 150 active suppliers, each one we have worked with and trust, give us options in almost every port. For each delivery we compare what is available and recommend the best combination of price, product and service for the yacht.</p>
+          <p>We are not tied or contracted to any supplier. We hold accounts with more than 200 trusted suppliers, including in places yachts rarely visit, so we have options almost wherever a yacht goes. For each delivery we compare what is available and recommend the best combination of price, product and service for the yacht.</p>
         </article>
         <article class="why">
           <span class="why-num">2</span>
