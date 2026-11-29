@@ -397,3 +397,5 @@ table.all-fields .empty { color: var(--muted); font-style: italic; }
 .guide-text h2 { margin-top: 1.6rem; }
 .guide-text ul { padding-left: 1.2rem; }
 .reviewed { font-size: 0.85rem; color: var(--muted); margin-top: 1.2rem; }
+.visitor-text { max-width: 50rem; }
+.visitor-text ul { padding-left: 1.2rem; }
