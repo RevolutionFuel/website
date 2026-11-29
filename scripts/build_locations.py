@@ -289,8 +289,8 @@ class Site:
         return {f: self.resolve(self.chain_for_port(p), f) for f in SUPPLY_FIELDS}
 
     def supply_for_group(self, entity, parent_country, ports):
-        """Island, cruising area or country page: its own entry, else its country's;
-        where a page spans several countries, what applies across its locations."""
+        """Island, cruising area or country page: its own entry, else its country's,
+        plus anything that applies at the locations within it."""
         out = {}
         # An island whose locations all sit in one cruising area inherits from that area first
         # (island > cruising area > country), e.g. Tenerife takes the Canary Islands' tax status.
@@ -305,8 +305,10 @@ class Site:
                 v = self._filled(parent_country, f)
             if v is None and parent_country is not None:
                 v = self._filled(self.fallback(parent_country), f)
-            if v is None and parent_country is None and f != "tax_guidance":
-                merged = []
+            if f != "tax_guidance":
+                # Also show anything set at the locations within the page (e.g. St Maarten is
+                # pipeline, but Dock Maarten also has road tanker), so the page lists all of it.
+                merged = list(v or [])
                 for p in ports:
                     for item in self.supply_for_port(p)[f] or []:
                         if item not in merged:
