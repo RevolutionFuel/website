@@ -14,7 +14,7 @@
 - Hide ports where `public_visibility = 'hidden'` or whose country is hidden.
 - Ports with `is_current = false` are old names; link via `previous_name_id` or hide.
 - Use `country_id` / `island_id` / `local_region_id`, not the legacy text columns on `ports`.
-- Country `tax_guidance` was written for the trade desk; review before showing publicly.
+- `tax_guidance` (on countries, islands, cruising areas and ports) is source material for writing the location page introductions; it is not trade-desk text.
 
 ## Content
 - Content should not tell readers to contact local suppliers directly; customers should always come to Revolution Fuel.

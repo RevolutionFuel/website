@@ -37,6 +37,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from site_chrome import ROOT, SITE_URL, footer, head, header, v  # noqa: E402
 
 OUT = ROOT / "yacht-fuel"
+# Temporary: show every database field at the bottom of each location page, for reviewing the data.
+SHOW_ALL_FIELDS = True
 SUPPLY = "product_ids,delivery_methods,tax_types,tax_guidance"
 SUPPLY_FIELDS = ("product_ids", "delivery_methods", "tax_types", "tax_guidance")
 BRIEFS = ROOT / "scripts" / "briefs"   # local only (git-ignored): tax guidance for writing intros
@@ -78,12 +80,11 @@ def load(use_fixture):
     if use_fixture:
         return json.loads(FIXTURE.read_text())
     return {
-        "countries": rest("countries", f"id,name,slug,iso2,{SUPPLY}"),
-        "islands": rest("islands", f"id,name,slug,country_id,{SUPPLY}"),
-        "local_regions": rest("local_regions", f"id,name,slug,{SUPPLY}"),
+        "countries": rest("countries", "*"),
+        "islands": rest("islands", "*"),
+        "local_regions": rest("local_regions", "*"),
         "products": rest("products", "id,public_name,public_visible,canonical_id"),
-        "ports": rest("ports", "id,name,slug,location_type,city,country_id,island_id,local_region_id,"
-                               f"latitude,longitude,transit_hub,{SUPPLY}", "&is_current=eq.true"),
+        "ports": rest("ports", "*", "&is_current=eq.true"),
     }
 
 
@@ -440,6 +441,38 @@ def supply_box(site, sup):
     return f'    <dl class="supply">{body}</dl>'
 
 
+def all_fields(site, sections):
+    """Temporary review panel: every stored field for this entry (and its parents' tax guidance)."""
+    if not SHOW_ALL_FIELDS:
+        return ""
+    names = {**{k: v["name"] for k, v in site.countries.items()}, **{k: v["name"] for k, v in site.islands.items()},
+             **{k: v["name"] for k, v in site.areas.items()}}
+
+    def show(key, val):
+        if val is None or val == "" or val == []:
+            return '<span class="empty">(blank)</span>'
+        if key == "product_ids":
+            return esc(", ".join(site.products.get(x, {}).get("public_name") or x for x in val))
+        if key.endswith("_id") and isinstance(val, str) and val in names:
+            return esc(f"{names[val]} ({val})")
+        if isinstance(val, list):
+            return esc(", ".join(map(str, val)))
+        if isinstance(val, str) and "\n" in val:
+            return "<br>".join(esc(x) for x in val.split("\n"))
+        return esc(str(val))
+
+    parts = []
+    for title, entity, extra in sections:
+        if not entity:
+            continue
+        rows = "".join(f"<tr><th>{esc(k)}</th><td>{show(k, v)}</td></tr>" for k, v in entity.items())
+        rows += "".join(f"<tr><th>{esc(k)}</th><td>{show(k, v)}</td></tr>" for k, v in (extra or {}).items())
+        parts.append(f"<h3>{esc(title)}</h3><table class=\"all-fields\">{rows}</table>")
+    return ('    <section class="loc-section data-review"><h2>All data fields (temporary, for review)</h2>'
+            '<p class="hint">Everything stored in the database for this entry. This section will be removed before launch.</p>'
+            + "".join(parts) + "</section>")
+
+
 def actions(where):
     return f"""    <div class="btn-row loc-actions">
       <a class="btn btn-gold" href="{ENQUIRY}">Make a fuel enquiry</a>
@@ -502,6 +535,8 @@ def build(site):
             parts.append("    </section>")
             body.append("\n".join(parts))
         body.append(hubs_block(site, ports))
+        body.append(all_fields(site, [(f"Country: {c['name']}", c, None)]
+                               + ([(f"Island: {site.islands[merged]['name']}", site.islands[merged], None)] if merged else [])))
         page(path, f"Yacht Fuel in {c['name']} | Superyacht Fuel Delivery | Revolution Fuel",
              f"Superyacht fuel delivery in {c['name']} at {plural(len(ports), 'location')}. "
              f"Revolution Fuel arranges marine gas oil and diesel for yachts, with clear prices and delivery details.",
@@ -537,6 +572,7 @@ def build(site):
             more = f' Other islands: {", ".join(link(site.island_path[x], site.islands[x]["name"]) for x in others)}.' if others else ""
             body.append(f'    <p>More in {link(site.country_path[c["id"]], "yacht fuel in " + c["name"])}.{more}</p>')
         body.append(hubs_block(site, ports))
+        body.append(all_fields(site, [(f"Island: {i['name']}", i, {"tax_guidance (as applied, after inheritance)": isup.get("tax_guidance")})]))
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
@@ -565,7 +601,8 @@ def build(site):
                 supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
                 actions(a["name"]),
                 f'    <section class="loc-section"><h2>Fuelling locations</h2>{lists}</section>',
-                hubs_block(site, ports)]
+                hubs_block(site, ports),
+                all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]
         page(path, f"Yacht Fuel {phrase[0].upper() + phrase[1:]} | Superyacht Fuel Delivery | Revolution Fuel",
              f"Superyacht fuel delivery {phrase}: {plural(len(ports), 'location')}, with marine gas oil and diesel arranged by Revolution Fuel.",
              "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)])
@@ -609,7 +646,8 @@ def build(site):
                 f'{link(ppath, "yacht fuel in " + pname)}.</p>',
                 actions(p["name"]),
                 f'    <table class="loc-facts">{rows}</table>',
-                f'    <section class="loc-section"><h2>Nearby fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else ""]
+                f'    <section class="loc-section"><h2>Nearby fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else "",
+                all_fields(site, [(f"Port: {p['name']}", p, {"tax_guidance (as applied, after inheritance)": site.supply_for_port(p).get("tax_guidance")})])]
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
         if kind == "island":
             crumbs.append((pname, ppath))
