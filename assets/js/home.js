@@ -3,4 +3,4 @@ import { overview, gauge } from './tv.js?v=34ecb533';
 
 document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 150));
 const g = document.getElementById('miniGauge');
-if (g) gauge(g, 240);
+if (g) gauge(g, 290);
