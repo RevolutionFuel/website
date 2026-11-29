@@ -1,5 +1,5 @@
 // Oil market page: Brent chart with range buttons, change tiles and rating gauge.
-import { overview, gauge } from './tv.js?v=f9e3369d';
+import { overview, gauge } from './tv.js?v=30762e9c';
 
 const chart = document.getElementById('brentChart');
 const show = key => overview(chart, key, 420);
