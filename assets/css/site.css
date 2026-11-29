@@ -311,3 +311,10 @@ td .type img { width: 20px; height: auto; }
 .tabs [role="tab"]:focus-visible { outline: 2px solid var(--rf-blue-500); outline-offset: 2px; }
 .tab-panel[hidden] { display: none; }
 .spec-links { margin-top: 2rem; }
+
+/* Switch between pages within a section */
+.section-nav { display: inline-flex; gap: 0.25rem; padding: 0.25rem; background: var(--rf-purple-50); border: 1px solid var(--rf-purple-200); border-radius: 999px; margin: 0.2rem 0 0.4rem; }
+.section-nav a { padding: 0.35rem 1rem; border-radius: 999px; font-weight: 600; font-size: 0.92rem; color: var(--rf-purple-900); text-decoration: none; }
+.section-nav a:hover { background: var(--rf-purple-100); }
+.section-nav a[aria-current="page"] { background: var(--rf-purple-900); color: #fff; }
+@media print { .section-nav { display: none !important; } }

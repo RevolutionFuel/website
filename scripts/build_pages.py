@@ -47,12 +47,8 @@ PAGES = {
         <p>The Brent crude oil price that yacht fuel follows, its change over the day, week, month and year, and which way the market is heading.</p>
       </a>
       <a class="card" href="tools/fuel-calculator.html">
-        <h3>Yacht fuel calculator</h3>
-        <p>Sea-route distance, time and fuel for a superyacht passage, with reserve, quantity to order, cost and refuelling stops.</p>
-      </a>
-      <a class="card" href="tools/fuel-converter.html">
-        <h3>Fuel converter</h3>
-        <p>Quantities in litres, gallons and tonnes with temperature correction, and prices per litre, gallon and tonne in seven currencies.</p>
+        <h3>Yacht fuel calculator and converter</h3>
+        <p>Passage distance, fuel, reserve, cost and refuelling stops for a superyacht voyage, and a converter for fuel quantities and prices in any unit and currency.</p>
       </a>
       <a class="card" href="products.html">
         <h3>Products and specifications</h3>
@@ -166,10 +162,11 @@ PAGES = {
         script="assets/js/glossary.js",
     ),
     "tools/fuel-converter.html": dict(
-        current="Fuel converter",
+        current="Calculator and Converter",
         title="Fuel Converter: Litres, Gallons, Tonnes and Fuel Prices per Unit | Revolution Fuel",
         desc="Convert superyacht fuel quantities between litres, US and imperial gallons, cubic metres and tonnes with API gravity and temperature correction, and fuel prices per litre, gallon and tonne in USD, EUR, GBP, CAD, AUD, NZD and JPY.",
         body="""  <main>
+    <nav class="section-nav" aria-label="Calculator and converter"><a href="fuel-calculator.html">Fuel calculator</a><a href="fuel-converter.html" aria-current="page">Fuel converter</a></nav>
     <h1>Fuel converter</h1>
     <p>Convert superyacht fuel quantities and prices between the units and currencies used around the world: litres, US and imperial gallons, cubic metres and tonnes, per-litre, per-gallon and per-tonne prices in seven currencies.</p>
     <div class="tabs" role="tablist" aria-label="Converter">
@@ -265,13 +262,14 @@ PAGES = {
         script="assets/js/converters.js",
     ),
     "tools/fuel-calculator.html": dict(
-        current="Fuel calculator",
+        current="Calculator and Converter",
         title="Yacht Fuel Calculator for Superyachts: Passage Fuel, Range and Cost | Revolution Fuel",
         desc="Free yacht fuel calculator for superyachts: sea-route distance between ports, time underway, fuel for main engines and generators, reserve, how much yacht fuel to order, cost and refuelling stops.",
         head_extra="""
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>""",
         body="""  <main class="calc-page">
+    <nav class="section-nav" aria-label="Calculator and converter"><a href="fuel-calculator.html" aria-current="page">Fuel calculator</a><a href="fuel-converter.html">Fuel converter</a></nav>
     <h1>Yacht fuel calculator</h1>
     <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. The calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
     <section class="route-panel">
