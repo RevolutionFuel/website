@@ -27,7 +27,9 @@ People search in many different ways, and each page should use the main phrasing
 
 Product wording: write "auto gas oil (AGO) to EN 590 specifications", not "diesel to the EN 590 standard (AGO)".
 - **duty-free yacht fuel X** or **tax-free yacht fuel X**, wherever the tax status allows it
-- the place's other names where they exist (Sint Maarten / Saint-Martin, Gran Canaria / Las Palmas)
+- the place's other names, local spellings and codes where they exist (St Maarten / Sint Maarten / SXM / Saint-Martin, Gran Canaria / Las Palmas). Lead with the name most people search for: on Saint Martin most deliveries are on the Dutch side, so the page leads with "St Maarten (SXM)".
+
+Where the name people search for differs from the database name, set `seo_name` on the country, island, cruising area or port (e.g. "St Maarten (SXM) and Saint Martin"). It replaces the name in the page title, heading and Google description.
 
 How to use them:
 

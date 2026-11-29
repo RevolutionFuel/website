@@ -436,6 +436,11 @@ def supply_rows(site, sup):
     return rows
 
 
+def sname(entity):
+    """The name used in titles, headings and search descriptions: seo_name if set (e.g. 'St Maarten (SXM)')."""
+    return (entity.get("seo_name") or "").strip() or entity["name"]
+
+
 def short_products(site, ids):
     """Short product names (MGO, AGO, ULSD) for titles and descriptions."""
     out = []
@@ -651,7 +656,7 @@ def build(site):
                     or site.islands[p["island_id"]].get("country_id") is None]
         intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} in {esc(c['name'])}: "
                  f"{type_summary(ports)}.")
-        body = [f'    <h1>Yacht fuel in {esc(c["name"])}</h1>',
+        body = [f'    <h1>Yacht fuel in {esc(sname(c))}</h1>',
                 intro_block(c, f'    <p class="lead">{intro}</p>'),
                 supply_box(site, site.supply_for_group(c, c, ports)),
                 actions(c["name"]),
@@ -685,7 +690,7 @@ def build(site):
         body.append(all_fields(site, [(f"Country: {c['name']}", c, None)]
                                + ([(f"Island: {site.islands[merged]['name']}", site.islands[merged], None)] if merged else [])))
         csup = site.supply_for_group(c, c, ports)
-        page(path, seo_title(c['name'], csup), seo_desc(site, csup, c['name'], len(ports)),
+        page(path, seo_title(sname(c), csup), seo_desc(site, csup, sname(c), len(ports)),
              "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)])
         search_index.append({"n": c["name"], "p": path, "t": "Country"})
 
@@ -701,7 +706,7 @@ def build(site):
         intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} on "
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
-        body = [f'    <h1>Yacht fuel in {esc(i["name"])}</h1>',
+        body = [f'    <h1>Yacht fuel in {esc(sname(i))}</h1>',
                 intro_block(i, f'    <p class="lead">{intro}</p>'),
                 supply_box(site, isup),
                 actions(i["name"]),
@@ -722,7 +727,7 @@ def build(site):
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
-        page(path, seo_title(i['name'], isup), seo_desc(site, isup, i['name'], len(ports)),
+        page(path, seo_title(sname(i), isup), seo_desc(site, isup, sname(i), len(ports)),
              "\n".join(body), crumbs)
         search_index.append({"n": i["name"], "p": path, "t": "Island", "c": cnames})
 
@@ -731,7 +736,7 @@ def build(site):
         a = site.areas[aid]
         ports = site.by_area[aid]
         countries = sorted({p["country_id"] for p in ports}, key=lambda c: site.countries[c]["name"])
-        phrase = area_phrase(a["name"])
+        phrase = area_phrase(sname(a))
         groups = defaultdict(list)
         for p in ports:
             groups[p["country_id"]].append(p)
@@ -751,7 +756,7 @@ def build(site):
                 end_actions(a),
                 all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]
         asup = site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)
-        page(path, seo_title(a['name'], asup), seo_desc(site, asup, a['name'], len(ports), phrase),
+        page(path, seo_title(sname(a), asup), seo_desc(site, asup, sname(a), len(ports), phrase),
              "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)])
         search_index.append({"n": a["name"], "p": path, "t": "Cruising area"})
 
@@ -787,7 +792,7 @@ def build(site):
         type_word = p["location_type"].lower()
         isl_name = site.islands[iid]["name"] if iid and iid not in site.merged_island else None
         place = ", ".join(x for x in (isl_name, c["name"]) if x and norm(x) != norm(p["name"])) or c["name"]
-        title_name = p["name"] if norm(p["name"]) != norm(pname) else f'{p["name"]} {p["location_type"].lower()}'
+        title_name = sname(p) if norm(p["name"]) != norm(pname) else f'{sname(p)} {p["location_type"].lower()}'
 
         body = [f'    <h1>{esc(p["name"])}</h1>',
                 intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
