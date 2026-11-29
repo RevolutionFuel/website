@@ -39,8 +39,8 @@ PAGES = {
     </div>
     <div class="cards">
       <a class="card" href="guide/">
-        <h3>Yacht Fuel Guide</h3>
-        <p>Superyacht fuel grades, specifications, prices, taxes, bunkering and claims.</p>
+        <h3>Yacht Fuel Guide and Glossary</h3>
+        <p>Superyacht fuel grades, prices, taxes, bunkering and claims, with plain-English definitions of marine fuel and lubricant terms.</p>
       </a>
       <a class="card" href="tools/market-prices.html">
         <h3>Yacht fuel market prices</h3>
@@ -61,10 +61,6 @@ PAGES = {
       <a class="card" href="ports.html">
         <h3>Ports &amp; locations</h3>
         <p>Marinas, fuel docks, anchorages and shipyards we deliver to.</p>
-      </a>
-      <a class="card" href="glossary.html">
-        <h3>Glossary</h3>
-        <p>Plain-English definitions of marine fuel and lubricant terms.</p>
       </a>
     </div>
   </main>""",
@@ -155,11 +151,12 @@ PAGES = {
         script="assets/js/ports.js",
     ),
     "glossary.html": dict(
-        current="Glossary",
+        current="Guide and Glossary",
         title="Yacht Fuel Glossary | Revolution Fuel",
         desc="Plain-English definitions of marine fuel, bunkering and lubricant terms for superyacht captains, engineers and managers.",
         body="""  <main>
-    <h1>Glossary</h1>
+    <p class="crumbs"><a href="guide/">Yacht Fuel Guide</a></p>
+    <h1>Yacht fuel glossary</h1>
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search terms and definitions" aria-label="Search glossary">
     </div>

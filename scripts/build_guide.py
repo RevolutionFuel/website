@@ -146,7 +146,7 @@ def main():
         body = f"      <h1>{html.escape(p['title'])}</h1>\n{body_html}"
         (OUT / p["file"]).write_text(
             PAGE.format(head=head("../", f"{html.escape(strip_number(p['title']))} | Yacht Fuel Guide | Revolution Fuel", html.escape(desc_for(p))),
-                        header=header("../", "Yacht Fuel Guide"), footer=footer("../"),
+                        header=header("../", "Guide and Glossary"), footer=footer("../"),
                         toc=toc(p["file"]), body=body, pager=pager),
             encoding="utf-8",
         )
@@ -162,11 +162,11 @@ def main():
       <ol class="guide-contents">
 {cards}
       </ol>
-      <p>Looking for a term? See the <a href="../glossary.html">glossary</a>.</p>"""
+      <p>Looking for a term? The <a href="../glossary.html">yacht fuel glossary</a> gives plain-English definitions of marine fuel, bunkering and lubricant terms.</p>"""
     (OUT / "index.html").write_text(
         PAGE.format(head=head("../", "Yacht Fuel Guide: Fuelling Superyachts | Revolution Fuel",
                              "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management."),
-                        header=header("../", "Yacht Fuel Guide"), footer=footer("../"),
+                        header=header("../", "Guide and Glossary"), footer=footer("../"),
                         toc=toc("index.html"), body=index_body, pager=""),
         encoding="utf-8",
     )
