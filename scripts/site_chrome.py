@@ -19,7 +19,7 @@ def v(path):
     return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
-NAV = [("Home", ""), ("Ports", "yacht-fuel/"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/"), ("About us", "about.html")]
+NAV = [("Ports", "yacht-fuel/"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/"), ("About us", "about.html")]
 
 
 def head(prefix, title, description):
@@ -43,8 +43,8 @@ def header(prefix, current):
     nav = "\n".join(links)
     return f"""  <div class="dev-banner">Development site: work in progress, not the live Revolution Fuel website.</div>
   <header class="site">
-    <a class="brand" href="{prefix or './'}">
-      <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel" width="147" height="40">
+    <a class="brand" href="{prefix or './'}" title="Home"{' aria-current="page"' if current == "Home" else ""}>
+      <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
       <span class="tagline">{TAGLINE}</span>
     </a>
     <nav aria-label="Main">
@@ -60,6 +60,10 @@ def footer(prefix):
         <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel" width="118" height="32">
         <p class="tagline">{TAGLINE}</p>
       </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="{prefix or './'}">Home</a>
+        <a href="{prefix}about.html">About us</a>
+      </nav>
       <div>
         <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
         <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
