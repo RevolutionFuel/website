@@ -65,7 +65,7 @@ PAGES = {
     "about.html": dict(
         current="About us",
         title="About Revolution Fuel: Independent Superyacht Fuel Supplier Since 2016",
-        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with 50 years of combined experience, more than 200 trusted suppliers, over 250 clients in 115 countries and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
+        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with over 40 years of combined experience, more than 200 trusted suppliers, over 250 clients in 115 countries and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
         body="""  <main>
     <section class="hero">
       <h1>Yacht fuel, handled properly, anywhere in the world</h1>
@@ -79,7 +79,7 @@ PAGES = {
       <li><strong>115</strong><span>countries supplied</span></li>
       <li><strong>200+</strong><span>trusted suppliers</span></li>
       <li><strong>250+</strong><span>yachts who rely on us</span></li>
-      <li><strong>50</strong><span>years&rsquo; combined experience in yacht fuel</span></li>
+      <li><strong data-experience="2001,2008">{EXPERIENCE}</strong><span>years&rsquo; combined experience in yacht fuel</span></li>
       <li><strong>2016</strong><span>a fully independent company</span></li>
       <li><strong>150 million+</strong><span>litres of fuel supplied</span></li>
       <li><strong>24/7</strong><span>support, wherever you are</span></li>
@@ -154,7 +154,7 @@ PAGES = {
           <div>
           <h3>Barnaby Skipwith</h3>
           <p class="role">Co-founder &middot; Yacht fuel and lubricants specialist</p>
-          <p>A leader in superyacht fuelling, respected for his technical expertise, precise communication and the detailed logistical and regulatory information he gives yachts worldwide.</p>
+          <p>Barnaby has worked in yacht fuel since 2001. A leader in superyacht fuelling, he is respected for his technical expertise, precise communication and the detailed logistical and regulatory information he gives yachts worldwide.</p>
           <p class="contact"><a href="mailto:barnaby@revolutionfuel.com">barnaby@revolutionfuel.com</a><br><a href="tel:+447554534317">+44 7554 534 317</a> &middot; <a href="https://wa.me/447554534317" rel="noopener">WhatsApp</a></p>
           </div>
         </article>
@@ -163,7 +163,7 @@ PAGES = {
           <div>
           <h3>John Sipson</h3>
           <p class="role">Co-founder &middot; Yacht fuel and lubricants specialist</p>
-          <p>Combines technical knowledge and logistical experience with a determination to find the best solution for every yacht, wherever it is fuelling.</p>
+          <p>John has worked in yacht fuel since 2008. He holds a degree in mathematics and was a manager at Lloyds Bank, then a compliance manager for a share registrar, before joining the industry. Away from work he is a keen motor cruiser, sailor and light aircraft pilot, and a Flag Officer of a cruising club in Bristol.</p>
           <p class="contact"><a href="mailto:john@revolutionfuel.com">john@revolutionfuel.com</a><br><a href="tel:+447399904444">+44 7399 904 444</a> &middot; <a href="https://wa.me/447399904444" rel="noopener">WhatsApp</a></p>
           </div>
         </article>
@@ -177,6 +177,7 @@ PAGES = {
       <div class="btn-row"><a class="btn btn-gold" href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">Make a fuel enquiry</a><a class="btn" href="tel:+442073837072">+44 20 7383 7072</a></div>
     </section>
   </main>""",
+        script="assets/js/about.js",
     ),
     "products.html": dict(
         current="Products and Specs",
@@ -566,6 +567,14 @@ REDIRECTS = {
 }
 
 
+def experience(since_years, step=5):
+    """Combined years in the industry, rounded down to a step, e.g. 43 -> '40+'."""
+    import datetime
+    year = datetime.date.today().year
+    total = sum(year - y for y in since_years)
+    return f"{total // step * step}+"
+
+
 def stamp_images(body, prefix):
     """Add a content hash to local image links so a replaced photo shows straight away."""
     import re
@@ -585,7 +594,7 @@ def main():
 </head>
 <body>
 {header(prefix, p["current"])}
-{stamp_images(p["body"], prefix)}
+{stamp_images(p["body"].replace("{EXPERIENCE}", experience([2001, 2008])), prefix)}
 {footer(prefix)}
 {script}</body>
 </html>
