@@ -91,7 +91,7 @@ PAGES = {
       </div>
       <div class="story-photos">
         <img src="assets/img/team/john-london.webp" width="480" height="600" alt="John Sipson by the Thames in London" loading="lazy">
-        <img src="assets/img/team/barnaby-london.webp" width="480" height="600" alt="Barnaby Skipwith by the Thames in London" loading="lazy">
+        <img src="assets/img/team/barnaby-london.webp" width="480" height="600" alt="Barnaby Skipwith by the Thames in London, smiling" loading="lazy">
       </div>
     </section>
 
