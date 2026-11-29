@@ -108,8 +108,8 @@ PAGES = {
         </article>
         <article class="why">
           <span class="why-num">2</span>
-          <h3>Every specification checked</h3>
-          <p>We provide the product specification for every delivery and point out anything that could matter for your engines or your cruising area. Where we need to confirm that fuel meets a legal or equipment requirement, we arrange independent analysis before delivery, so there are no surprises on the day.</p>
+          <h3>Expert eyes on every specification</h3>
+          <p>Fuel quality varies from port to port. We review the specification and delivery standards for every supply and flag anything that could affect your engines, equipment or compliance in your cruising area, so you can buy with confidence.</p>
         </article>
         <article class="why">
           <span class="why-num">3</span>
