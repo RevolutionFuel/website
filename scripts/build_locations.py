@@ -85,6 +85,7 @@ def load(use_fixture):
         "local_regions": rest("local_regions", "*"),
         "products": rest("products", "id,public_name,public_visible,canonical_id"),
         "ports": rest("ports", "*", "&is_current=eq.true"),
+        "old_ports": rest("ports", "id,name,slug", "&is_current=eq.false"),
     }
 
 
@@ -128,7 +129,7 @@ def plural(n, one, many=None):
 
 TYPE_PLURAL = {"Port": "ports", "Marina": "marinas", "Shipyard": "shipyards",
                "Fuel Dock": "fuel docks", "Anchorage": "anchorages"}
-DELIVERY_WORDS = {"Truck": "road tanker", "Barge": "bunker barge", "Pipe": "fuel dock or pipeline"}
+DELIVERY_WORDS = {"Truck": "road tanker", "Barge": "bunker barge", "Pipe": "pipeline"}
 PIN = {"Port": "pin-port.svg", "Marina": "pin-marina.svg", "Anchorage": "pin-anchorage.svg",
        "Shipyard": "pin-shipyard.svg", "Fuel Dock": "pin-fuel-dock.svg"}
 
@@ -168,6 +169,7 @@ class Site:
         self.islands = {i["id"]: i for i in data["islands"]}
         self.areas = {r["id"]: r for r in data["local_regions"]}
         self.products = {p["id"]: p for p in data["products"]}
+        self.old_ports = {p["id"]: p for p in data.get("old_ports", [])}
         self.ports = [p for p in data["ports"] if p["country_id"] in self.countries]
         for p in self.ports:
             p["name"] = p["name"].strip()
@@ -410,7 +412,7 @@ def type_summary(ports):
     return join_words(plural(counts[t], t.lower(), TYPE_PLURAL[t]) for t in order if counts[t])
 
 
-DELIVERY_LABEL = {"Truck": "Road tanker", "Barge": "Bunker barge", "Pipe": "Fuel dock or pipeline"}
+DELIVERY_LABEL = {"Truck": "Road tanker", "Barge": "Bunker barge", "Pipe": "Pipeline"}
 
 
 def supply_rows(site, sup):
@@ -574,7 +576,7 @@ def build(site):
                           and p["island_id"] != merged}, key=lambda i: site.islands[i]["name"])
         mainland = [p for p in ports if not p["island_id"] or p["island_id"] == merged
                     or site.islands[p["island_id"]].get("country_id") is None]
-        intro = (f"Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), 'location')} in {esc(c['name'])}: "
+        intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} in {esc(c['name'])}: "
                  f"{type_summary(ports)}.")
         body = [f'    <h1>Yacht fuel in {esc(c["name"])}</h1>',
                 intro_block(c, f'    <p class="lead">{intro}</p>'),
@@ -623,7 +625,7 @@ def build(site):
         countries = sorted({p["country_id"] for p in ports}, key=lambda c: site.countries[c]["name"])
         shared = i.get("country_id") is None
         cnames = join_words(site.countries[c]["name"] for c in countries)
-        intro = (f"Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), 'location')} on "
+        intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} on "
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
         body = [f'    <h1>Yacht fuel in {esc(i["name"])}</h1>',
@@ -668,7 +670,7 @@ def build(site):
             + '<ul class="loc-list">' + "".join(port_row(site, p, True) for p in groups[c]) + "</ul>"
             for c in countries)
         body = [f'    <h1>Yacht fuel {esc(phrase)}</h1>',
-                intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel delivery at {plural(len(ports), "location")} '
+                intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), "location")} '
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
                 supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
                 actions(a["name"]),
@@ -692,6 +694,9 @@ def build(site):
                              c["name"]) if x]
         aid = p.get("local_region_id")
         facts = [("Type", esc(p["location_type"])), ("Location", esc(", ".join(where)))]
+        former = site.old_ports.get(p.get("previous_name_id"))
+        if former:
+            facts.append(("Formerly", esc(former["name"])))
         if iid and iid in site.island_path and kind != "island" and iid not in site.merged_island:
             facts.append(("Island", link(site.island_path[iid], site.islands[iid]["name"])))
         if aid in site.area_path:
@@ -713,7 +718,7 @@ def build(site):
         title_name = p["name"] if norm(p["name"]) != norm(pname) else f'{p["name"]} {p["location_type"].lower()}'
 
         body = [f'    <h1>{esc(p["name"])}</h1>',
-                intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel delivery to {esc(p["name"])}, '
+                intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
                 f'{"a " + type_word if type_word != "anchorage" else "an anchorage"} in {esc(place)}. '
                 f'For the full picture, including other fuelling locations nearby, see '
                 f'{link(ppath, "yacht fuel in " + pname)}.</p>'),
@@ -738,6 +743,8 @@ def build(site):
              f"Details, nearby fuelling locations and enquiries with Revolution Fuel.",
              "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld)
         search_index.append({"n": p["name"], "p": path, "t": p["location_type"], "c": place})
+        if former:
+            search_index.append({"n": former["name"], "p": path, "t": p["location_type"], "c": f"now {p['name']}, {place}"})
 
     # ---- hub
     by_region = defaultdict(list)
@@ -756,7 +763,7 @@ def build(site):
                     for aid, path in sorted(site.area_path.items(), key=lambda t: site.areas[t[0]]["name"]))
     n_ports, n_countries = len(site.ports), len(site.country_path)
     hub = f"""    <h1>Yacht fuel worldwide</h1>
-    <p class="lead">Revolution Fuel arranges superyacht fuel delivery at {n_ports:,} fuelling locations in {n_countries} countries:
+    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {n_ports:,} fuelling locations in {n_countries} countries:
     {type_summary(site.ports)}. Search for a place, or browse by region.</p>
     <div class="toolbar"><input id="loc-search" type="search" placeholder="Search ports, marinas, islands and countries" aria-label="Search locations" autocomplete="off"></div>
     <ul id="loc-results" class="loc-list results" hidden></ul>
@@ -778,6 +785,25 @@ def build(site):
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE_URL}yacht-fuel/{p}</loc></url>\n" for p in dict.fromkeys(paths))
         + "</urlset>\n", encoding="utf-8")
+
+    # Old names forward to the renamed location's page (only where the old address is free).
+    taken = {OUT / x for x in paths}
+    for p in site.ports:
+        former = site.old_ports.get(p.get("previous_name_id"))
+        if not former or not former.get("slug"):
+            continue
+        new = site.port_path[p["id"]]
+        old = new.rsplit("/", 2)[0] + "/" + former["slug"] + "/" if new.count("/") > 1 else former["slug"] + "/"
+        if OUT / old in taken or (OUT / old / "index.html").exists():
+            continue
+        depth = old.count("/")
+        target = "../" * depth + new
+        (OUT / old).mkdir(parents=True, exist_ok=True)
+        (OUT / old / "index.html").write_text(
+            f'<!DOCTYPE html>\n<html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<title>{esc(former["name"])} is now {esc(p["name"])}</title><link rel="canonical" href="{SITE_URL}yacht-fuel/{new}">'
+            f'<meta http-equiv="refresh" content="0; url={target}"></head><body><p>{esc(former["name"])} is now '
+            f'<a href="{target}">{esc(p["name"])}</a>.</p></body></html>\n', encoding="utf-8")
 
     stats = dict(countries=len(site.country_path),
                  islands=sum(1 for i in site.island_path if i not in site.merged_island),

@@ -393,8 +393,8 @@
   },
   {
    "id": "p3",
-   "name": "Antigua Yacht Club Marina",
-   "slug": "antigua-yacht-club-marina",
+   "name": "Antigua Superyacht Marina",
+   "slug": "antigua-superyacht-marina",
    "location_type": "Marina",
    "city": "Falmouth Harbour",
    "country_id": "c-ag",
@@ -406,7 +406,8 @@
    "product_ids": [],
    "delivery_methods": [],
    "tax_types": [],
-   "tax_guidance": null
+   "tax_guidance": null,
+   "previous_name_id": "old-aycm"
   },
   {
    "id": "p4",
@@ -934,6 +935,13 @@
    "delivery_methods": [],
    "tax_types": [],
    "tax_guidance": null
+  }
+ ],
+ "old_ports": [
+  {
+   "id": "old-aycm",
+   "name": "Antigua Yacht Club Marina",
+   "slug": "antigua-yacht-club-marina"
   }
  ]
 }
