@@ -4,7 +4,7 @@ const GAUGE_SYMBOL = 'FX:UKOIL';   // TVC:UKOIL isn't licensed for the rating wi
 const css = getComputedStyle(document.documentElement);
 const PURPLE = css.getPropertyValue('--rf-purple').trim() || '#1F064F';
 const FONT = getComputedStyle(document.body).fontFamily;
-const TITLE_ROW = 34;   // px of the symbol-overview header holding the symbol name
+const TITLE_ROW = 40;   // px of the symbol-overview header holding the symbol name
 
 // Range key -> [widget date range, bar interval]
 const RANGES = {
