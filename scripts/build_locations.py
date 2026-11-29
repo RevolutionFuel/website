@@ -486,7 +486,7 @@ def seo_desc(site, sup, name, n_ports=None, in_phrase=None):
 
 def seo_title(name, sup=None):
     tax = tax_phrase(sup or {})
-    tail = f"{tax[0].upper() + tax[1:]} Superyacht Fuel and Bunkers" if tax else "Superyacht Fuel and Bunkers"
+    tail = f"{tax[0].upper() + tax[1:]} Superyacht Fuel Bunkers" if tax else "Superyacht Fuel Bunkers"
     return f"Yacht Fuel {name} | {tail} | Revolution Fuel"
 
 
