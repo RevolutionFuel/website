@@ -4,7 +4,8 @@
 // main-map pins (transit hub pin, standard pin); every other location uses the
 // "a location's own map" round markers, so it is clear they are outside it.
 // Port pages: the page's own location is the large standard pin; every other
-// location is a round marker (gold for transit hubs, blue for the rest).
+// location is a round marker (gold for transit hubs, blue for the rest); the current
+// weather there sits top right (weather.js).
 //
 // The map is the page header: the heading sits over its top left and the key facts
 // over its bottom left (on narrow screens they sit below the map instead).
@@ -20,7 +21,8 @@
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
 // by scripts/build_locations.py).
 
-import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=cfe02f64';
+import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=19eaebaa';
+import { addWeather } from './weather.js?v=4ca54b23';
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
@@ -95,6 +97,9 @@ async function build(el) {
     m.addTo(cluster && !p.hub ? cluster : map);        // hubs are never grouped
     markers.set(p.path, m);
   }
+
+  // A location's own page: the current weather there, top right
+  if (self) addWeather(map, self.lat, self.lon);
 
   // The starting view
   if ((isGroup || all) && inside.length) {

@@ -1,9 +1,9 @@
 // Shared map module for every map on the site: base layers, brand markers, popups.
 //
 // Base layers follow the trade system's proven setup (handover, 30 Nov 2026):
-// Leaflet 1.9.4, with MapTiler Ocean drawn by MapLibre GL (vector, loaded only
-// when first shown), OpenStreetMap "Street" as the alternative and automatic
-// fallback, and OpenSeaMap sea marks on top.
+// Leaflet 1.9.4, with MapTiler Ocean drawn by MapLibre GL (vector), OpenStreetMap
+// "Street" as the automatic fallback if Ocean can't load, and OpenSeaMap sea marks
+// on top. There is no layer switch.
 //
 // Markers are the brand marker pack (brand/03_Brand_pack/map-pins/, sizes and
 // usage in Brand_Colour_Palette_and_Map_Pins.md section 4). Teardrop pins anchor
@@ -18,7 +18,6 @@ const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
 const MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl';
 const MAPLIBRE_LEAFLET_JS = 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
 const CLUSTER = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/';
-const BASE_PREF = 'rf-map-base';     // remembers Street or Ocean per device
 
 const ROOT = new URL('../../', import.meta.url);
 const PINS = new URL('brand/03_Brand_pack/map-pins/', ROOT);
@@ -145,9 +144,7 @@ function addBaseLayers(map) {
     attribution: 'Sea marks &copy; <a href="https://www.openseamap.org" target="_blank" rel="noopener">OpenSeaMap</a> contributors',
     maxZoom: 18, zIndex: 5,
   });
-  let pref = 'ocean';
-  try { pref = localStorage.getItem(BASE_PREF) || 'ocean'; } catch { /* storage blocked */ }
-  (pref === 'street' ? street : ocean).addTo(map);
+  ocean.addTo(map);
   seamarks.addTo(map);
 
   // The MapTiler logo is required on the free plan while Ocean is showing.
@@ -162,20 +159,11 @@ function addBaseLayers(map) {
 
   // Never leave a blank map: if Ocean can't load, switch to Street without
   // overwriting the visitor's saved choice.
-  let fallingBack = false;
   ocean.on('fail', () => {
     if (!map.hasLayer(ocean)) return;
-    fallingBack = true;
     map.removeLayer(ocean); street.addTo(map); logo.remove();
-    fallingBack = false;
   });
-  map.on('baselayerchange', e => {
-    const isOcean = e.layer === ocean;
-    if (isOcean) logo.addTo(map); else logo.remove();
-    if (fallingBack) return;
-    try { localStorage.setItem(BASE_PREF, isOcean ? 'ocean' : 'street'); } catch { /* storage blocked */ }
-  });
-  L.control.layers({ Ocean: ocean, Street: street }, { 'Sea marks': seamarks }, { position: 'topright', collapsed: true }).addTo(map);
+  // No layer switch: every map shows Ocean with sea marks (Street only as the fallback).
 }
 
 // A map in `el`. By default zooming is only with the on-screen + and - buttons

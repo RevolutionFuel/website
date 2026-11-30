@@ -18,6 +18,7 @@ on:
       - assets/js/location-map.js
       - assets/js/rf-map.js
       - assets/js/ports-map.js
+      - assets/js/weather.js
 
 permissions:
   contents: write
