@@ -559,22 +559,23 @@ body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
 .leaflet-control-layers-expanded { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
 .leaflet-tooltip { font: inherit; font-size: 0.8rem; color: var(--rf-purple-900); border-color: var(--line); }
 .maptiler-logo img { display: block; }
-/* Current weather on a location's own map, top right (assets/js/weather.js) */
+/* Current weather on a location's own map, top right, straight on the map with the same
+   soft glow as the heading (assets/js/weather.js) */
+.leaflet-top.leaflet-right .rf-weather { margin: 1.1rem 1.5rem 0 0; }
 .rf-weather {
-  background: rgb(255 255 255 / 0.95); border-radius: 10px; border-top: 3px solid var(--rf-gold-300);
-  box-shadow: 0 4px 16px rgb(31 6 79 / 0.2); padding: 0.55rem 0.8rem 0.6rem; min-width: 11.5rem;
-  color: var(--rf-purple-900); font-size: 0.8rem; line-height: 1.3;
+  color: var(--rf-purple-900); font-size: 0.82rem; line-height: 1.3; text-align: right;
+  text-shadow: 0 0 2px #fff, 0 0 6px #fff, 0 0 12px rgb(255 255 255 / 0.9), 0 0 22px rgb(255 255 255 / 0.7);
 }
-@supports (backdrop-filter: blur(4px)) { .rf-weather { background: rgb(255 255 255 / 0.85); backdrop-filter: blur(6px); } }
-.rf-weather.loading { min-width: 0; color: var(--muted); }
-.wx-main { display: flex; align-items: center; gap: 0.5rem; }
+.rf-weather.loading { color: var(--muted); }
+.rf-weather svg { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px rgb(255 255 255 / 0.9)); }
+.wx-main { display: flex; align-items: center; justify-content: flex-end; gap: 0.45rem; }
 .wx-main svg { flex: none; }
-.wx-temp { font-size: 1.5rem; font-weight: 800; line-height: 1.05; }
-.wx-cond { font-weight: 600; color: var(--rf-neutral-700); }
-.wx-wind { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.45rem; padding-top: 0.45rem; border-top: 1px solid var(--line); }
+.wx-temp { font-size: 2rem; font-weight: 800; line-height: 1; }
+.wx-cond { font-weight: 700; }
+.wx-wind { display: flex; align-items: center; justify-content: flex-end; gap: 0.4rem; margin-top: 0.35rem; }
 .wx-arrow { flex: none; }
-.wx-wind strong { font-size: 0.9rem; }
-.wx-wind span { color: var(--rf-neutral-700); }
-.wx-force { color: var(--muted); font-size: 0.74rem; }
-@media (max-width: 760px) { .rf-weather { min-width: 0; padding: 0.45rem 0.6rem; } .wx-temp { font-size: 1.25rem; } }
+.wx-wind strong { font-size: 0.95rem; }
+.wx-wind span { font-weight: 600; }
+.wx-force { font-weight: 600; font-size: 0.76rem; color: var(--rf-neutral-800); }
+@media (max-width: 760px) { .leaflet-top.leaflet-right .rf-weather { margin: 0.6rem 0.6rem 0 0; } .wx-temp { font-size: 1.4rem; } }
 @media print { .loc-map, .loc-hero .map-key { display: none; } .loc-hero { height: auto; } .loc-hero-top, .loc-hero-bottom { text-shadow: none; } }
