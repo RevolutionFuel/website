@@ -10,8 +10,8 @@
 // over its bottom left (on narrow screens they sit below the map instead).
 //
 // The all-locations map (the Ports page, {"focus": "all"}): every location with the
-// main-map pins. Transit hubs always show; other locations group into numbered
-// badges until zoomed in. When the map is ready, .loc-map fires 'rfmap:ready' with
+// main-map pins, at 2/3 size (grouping into numbered badges is available but off).
+// When the map is ready, .loc-map fires 'rfmap:ready' with
 // { map, markers (by page path), show(path) } for the page's own script.
 //
 // The page says what it is about in data-map on .loc-map, e.g.
@@ -20,13 +20,15 @@
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
 // by scripts/build_locations.py).
 
-import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=3aa7c023';
+import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=cfe02f64';
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
 const GROUP_MAX_ZOOM = 11;
-// All-locations map: group ordinary locations into numbered badges until zoomed in.
-const CLUSTER_ALL = true;
+// All-locations map: group ordinary locations into numbered badges until zoomed in
+// (off for now, 30 Nov 2026), and draw its pins at 2/3 of their standard size.
+const CLUSTER_ALL = false;
+const ALL_SCALE = 2 / 3;
 const PORT_MAX_ZOOM = 13;
 // Fit the starting view into the part of the map between the heading (top left)
 // and the facts (bottom left), with more room at the top because pins stand up from their point.
@@ -88,7 +90,7 @@ async function build(el) {
     if (p === self) kind = 'ownPin';
     else if (all || (isGroup && p.groups.includes(cfg.key))) kind = p.hub ? 'hubPin' : 'pin';
     else kind = p.hub ? 'hubRound' : 'other';
-    const m = L.marker([p.lat, p.lon], { icon: markerIcon(kind, p.type), title: p.name, alt: p.name, zIndexOffset: markerZ(kind) * 10, riseOnHover: true })
+    const m = L.marker([p.lat, p.lon], { icon: markerIcon(kind, p.type, all ? ALL_SCALE : 1), title: p.name, alt: p.name, zIndexOffset: markerZ(kind) * 10, riseOnHover: true })
       .bindPopup(popupHtml(p, base, p === self), { closeButton: false, autoPanPadding: [20, 20] });
     m.addTo(cluster && !p.hub ? cluster : map);        // hubs are never grouped
     markers.set(p.path, m);

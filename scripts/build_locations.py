@@ -949,8 +949,7 @@ def build(site):
                     for aid, path in sorted(site.area_path.items(), key=lambda t: site.areas[t[0]]["name"]))
     n_ports, n_countries = len(site.ports), len(site.country_path)
     key_items = [map_key_item("pin-hub-port.svg", "Transit hubs", "k-hub-pin"),
-                 map_key_item("pin-port.svg", "Fuelling locations", "k-pin"),
-                 '<li><span class="rf-cluster k-cluster"><span>12</span></span>Several locations: zoom in to see them</li>']
+                 map_key_item("pin-port.svg", "Fuelling locations", "k-pin")]
     hero = f"""  <section class="loc-hero ports-hero" aria-label="Map of every yacht fuelling location">
     <div class="loc-map" data-defer data-map="{esc(json.dumps({"focus": "all", "key": ""}), quote=True)}" data-src="{{P}}yacht-fuel/{MAP_DATA}{dv}"></div>
     <div class="loc-hero-inner">

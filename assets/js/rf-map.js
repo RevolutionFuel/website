@@ -39,14 +39,15 @@ export const MARKERS = {
 };
 
 const iconCache = new Map();
-export function markerIcon(kind, locationType) {
+// scale: draw the marker smaller or larger than its standard map size (the Ports map uses 2/3).
+export function markerIcon(kind, locationType, scale = 1) {
   const t = TYPE_KEY[locationType] || 'port';       // unknown or blank types use the Port artwork
-  const key = `${kind}:${t}`;
+  const key = `${kind}:${t}:${scale}`;
   if (iconCache.has(key)) return iconCache.get(key);
   const m = MARKERS[kind];
-  const [w, h] = m.size;
-  const anchor = m.round ? [w / 2, h / 2] : m.anchor;
-  const top = m.round ? 0 : m.top;
+  const [w, h] = m.size.map(x => x * scale);
+  const anchor = m.round ? [w / 2, h / 2] : m.anchor.map(x => x * scale);
+  const top = m.round ? 0 : m.top * scale;
   const icon = L.icon({
     iconUrl: new URL(m.file.replace('{t}', t), PINS).href,
     iconSize: [w, h], iconAnchor: anchor,
