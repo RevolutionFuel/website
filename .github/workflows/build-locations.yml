@@ -13,6 +13,10 @@ on:
       - scripts/build_locations.py
       - scripts/site_chrome.py
       - .github/workflows/build-locations.yml
+      # the pages carry version stamps of these files, so rebuild when they change
+      - assets/css/site.css
+      - assets/js/location-map.js
+      - assets/js/rf-map.js
 
 permissions:
   contents: write

@@ -1,6 +1,6 @@
 # Brand Colour Palette & Map Pins
 
-**Agreed:** 29 September 2026 (John)
+**Agreed:** 29 September 2026 (John); map marker pack 30 November 2026
 **Design canvas:** "Design" artifact (claude.ai) — artboards *Colour palette* and *Pins v3: purple and gold* (now the final pins)
 
 ---
@@ -48,32 +48,70 @@ Neutral is a grey with a faint purple tint, for backgrounds, borders and body te
 | White on Blue 500 | 3.3 : 1 | **Large text only** |
 | Gold 300 on white | 1.7 : 1 | **Never for text** — use Gold 700 (`#7F5609`, 6.5 : 1) for gold-coloured text on white |
 
-## 4. Map pins for delivery location types — FINAL (29 Sep 2026)
+## 4. Map pins for delivery location types
 
-One pin per `ports.location_type` (SVGs in `map-pins/`, PNGs at 1x/2x/3x of a 36 px-wide pin in `map-pins/png/`):
+**Standard pins: FINAL (29 Sep 2026). Full marker pack (hub pins and round markers): agreed 30 Nov 2026 (John).**
 
-| Type | File | Artwork |
+Each design comes in five artworks, one per `ports.location_type`. SVGs are in `map-pins/`; PNGs at 1x/2x/3x of each design's map size are in `map-pins/png/`, with `contact-sheet.png` showing the whole set. Unknown or blank types fall back to the Port artwork.
+
+| Type | Artwork | File key |
 |---|---|---|
-| Port | `pin-port.svg` | Revolution Fuel propeller mark (from the logo, no wordmark) |
-| Marina | `pin-marina.svg` | Motor yacht alongside a dock |
-| Anchorage | `pin-anchorage.svg` | Anchor |
-| Shipyard | `pin-shipyard.svg` | Tower crane lifting a motor yacht (compact version: short jib, narrow base) |
-| Fuel Dock | `pin-fuel-dock.svg` | Fuel pump meter cabinet (no nozzle/pistol) |
+| Port | Revolution Fuel propeller mark (from the logo, no wordmark) | `port` |
+| Marina | Motor yacht alongside a dock | `marina` |
+| Anchorage | Anchor | `anchorage` |
+| Shipyard | Tower crane lifting a motor yacht (compact version: short jib, narrow base) | `shipyard` |
+| Fuel Dock | Fuel pump meter cabinet (no nozzle/pistol) | `fuel-dock` |
 
-**Styling — all palette colours:**
+### 4.1 The designs and where they are used
+
+`transit_hub` is a yes/no flag on `ports`, separate from `location_type`, so every hub design comes in all five artworks.
+
+| Map | Marker | Design | SVG | Map size | Anchor |
+|---|---|---|---|---|---|
+| Main map (all locations) | Transit hubs | Transit hub pin: gold body, purple artwork, purple-gold-purple double rule | `pin-hub-{type}.svg` | 40 px pin body (image 47 × 58 px) | Tip (23.3, 53.8) |
+| Main map (all locations) | All other locations | Standard pin: purple body, gold artwork, gold outline | `pin-{type}.svg` | 32 px (image 32 × 41 px) | Tip (16, 40.3) |
+| A location's own map (location pages) | The location the page is about | Standard pin, large: the standard pin drawn bigger | `pin-{type}.svg` | 40 px (image 40 × 52 px) | Tip (20, 50.4) |
+| A location's own map | Nearby transit hubs | Transit hub, round: gold disc, purple artwork, double rule | `round-hub-{type}.svg` | 28 px across the outer ring (image 29.3 px square) | Centre |
+| A location's own map | Other nearby locations | Other location, round: Ocean Blue disc, white artwork, white rim | `round-other-{type}.svg` | 20 px | Centre |
+| Not yet assigned | — | Standard pin, round: the standard style as a disc | `round-{type}.svg` | 32 px | Centre |
+
+On a location's own map the sizes step down 40 → 28 → 20 px, so the page's own location is always the focus; the teardrop means "this place" and a disc means "another place you could go".
+
+PNG names: `pin-{type}`, `pin-{type}-large`, `pin-hub-{type}`, `round-hub-{type}`, `round-other-{type}`, `round-{type}`, each `@1x`, `@2x`, `@3x`. The standard pin PNGs are now 32 px wide at 1x (previously 36 px).
+
+### 4.2 Styling
+
+**Standard pin and standard round (all palette colours):**
 - Teardrop pin; body Purple 900 `#1F064F` with a faint radial sheen from Purple 800 `#341D6D` top-left
 - Artwork in gold, vertical shading Gold 200 `#FBDBA1` → Gold 300 `#F7BF4A` → Gold 500 `#C48F26`
 - Thin outline Gold 300 `#F7BF4A` (1.5 units on a 48-wide pin)
 - Drop shadow tinted Purple 900 at 40% (`feDropShadow` dy 1.5, blur 1.2)
 - Each icon is scaled to fill the round head as much as possible: fitted by its minimum enclosing circle at 90% of the head radius, not by its bounding box
 - Pin viewBox `0 0 48 62`, head centre (24, 24), radius 22.5, tip at (24, 60.5); anchor point is the tip
+- Round version: viewBox `0 0 48 48`, the same head circle, artwork and outline, no tail
 
-**How they're built:**
+**Transit hub pin and transit hub round (inverted colours):**
+- Body in gold with a soft light sheen top-left: radial Gold 100 `#FEEED2` → Gold 200 `#FBDBA1` → Gold 300 `#F7BF4A` → Gold 400 `#DFA839`
+- Artwork in purple, Purple 700 `#493689` at the top shading to Purple 900 `#1F064F`
+- Double rule: Purple 900 outline (2.5 units), Gold 300 band, Purple 900 outer line; 4.25 units of ring outside the body in all
+- Drop shadow tinted Purple 900 at 50%
+- Pin viewBox `0 0 56 70` (the 48 × 62 pin moved 4 units in to make room for the rings), tip at (28, 64.5); round viewBox `0 0 56 56`, centre (28, 28), outer ring diameter 53.5 units
+
+**Other location, round:**
+- Body Ocean Blue: radial Blue 400 `#5AABF0` → Blue 500 `#0093EB` → Blue 600 `#0476BE`
+- Artwork white, slightly smaller than in the other designs (fitted to 36 of the 48 units) so it has room at 20 px
+- White rim (3 units), drop shadow Purple 900 at 35%
+- viewBox `0 0 48 48`
+
+### 4.3 How they are built
+
 - Artwork is an SVG mask over a gold gradient rect, so cut-outs (windows, display panels) are true holes and the gradient runs across the whole head in pin coordinates
-- Each standalone SVG file prefixes its ids (`rf-port-…`, `rf-marina-…`) so all five can be inlined on one page without clashing
+- Each standalone SVG file prefixes its ids by design and type (`rf-port-…`, `rf-hub-port-…`, `rf-hubr-port-…`, `rf-other-port-…`, `rf-round-port-…`), so all 25 can be inlined on one page without clashing
 - The Port pin's propeller was traced to a vector path from an embedded PDF logo; the exact EPS-derived path is now available in the rebuilt logo set and could replace it
+- Hub and round markers are generated from the standard pin SVGs (same artwork masks), so a change to an artwork carries through to every design
+- PNGs are rendered from the SVGs with `rsvg-convert`
 
-**Suggested, not yet agreed:** selected state (≈25% larger with a soft gold glow); cluster badge for busy areas (purple circle, gold count, same outline).
+**Suggested, not yet agreed:** selected state (a soft gold glow or ring, with no size change, so it does not look like a hub); cluster badge for busy areas (purple circle, gold count, same outline). Hubs should stay out of clusters on the main map so they are visible at world zoom.
 
 ## 5. Where they're used in the trade system
 

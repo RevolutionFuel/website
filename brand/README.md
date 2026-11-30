@@ -8,7 +8,7 @@ Prepared 28 November 2026 for the new website project (revolutionfuel.com). This
 |---|---|
 | `01_Original_logo_files/` | The designer's original EPS files — **see the note in that folder: these need to be dropped in by John**, the copies attached to the earlier conversation are no longer available to Claude. |
 | `02_Vector_logo_set_rebuilt/` | Clean SVGs rebuilt from the original EPS artwork: horizontal lockup, propeller mark alone, stacked wordmark alone — each in purple, white and black — plus a 512 app icon (square and rounded), favicon PNGs and a `.ico`. PNG exports in `png/`. |
-| `03_Brand_pack/` | The agreed colour palette (`Brand_Colour_Palette_and_Map_Pins.md`) with CSS and JSON colour tokens, and the five map pins for delivery-location types as SVG with 1x/2x/3x PNGs. |
+| `03_Brand_pack/` | The agreed colour palette (`Brand_Colour_Palette_and_Map_Pins.md`) with CSS and JSON colour tokens, and the map marker pack for delivery-location types (standard pins, transit hub pins and round markers, five artworks each) as SVG with 1x/2x/3x PNGs. |
 | `04_Animated_logo/` | The animated logo: the logo-only intro page with its tuning panel, the front-page hero mock-up (page + `hero.mp4`), the single-file preview that was sent to colleagues, the extracted vector data (`logo-data.js`) and the agreed animation settings (`animation-settings.json`). |
 | `05_Project_notes/` | The two project documents that record the decisions: the animated-logo build notes and the palette/pins notes. Worth adding to the website project's knowledge as they are. |
 
@@ -65,4 +65,5 @@ Agreed brief: the front page opens black; the propeller spins anticlockwise thro
 - 17 Sep 2026 — logo EPS files received; animated intro built; John tuned the timings in the Tune panel and the values were baked in.
 - 19 Sep 2026 — hero video received; front-page mock-up built; loop made native at John's request; sweep 1.6 s and pop 0.25; single-file preview produced for colleagues; size and SEO questions answered (summarised above).
 - 29 Sep 2026 — brand colour palette agreed and map pins finalised (in the trade system project; pins live on its Ports Map).
+- 30 Nov 2026 — map marker pack agreed: transit hub pins, round transit hubs, round other-location markers and round standard markers added (website project).
 - 28 Nov 2026 — this handover package assembled.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Anchorage (other location)">
+<title>Anchorage (other location)</title>
+<defs>
+<radialGradient id="rf-other-anchorage-body" gradientUnits="userSpaceOnUse" cx="16" cy="12" r="40"><stop offset="0" stop-color="#5AABF0"/><stop offset="0.55" stop-color="#0093EB"/><stop offset="1" stop-color="#0476BE"/></radialGradient>
+<linearGradient id="rf-other-anchorage-ink" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="42"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF4FD"/></linearGradient>
+<filter id="rf-other-anchorage-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#1F064F" flood-opacity="0.35"/></filter>
+<mask id="rf-other-anchorage-art" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="62"><svg x="6" y="6" width="36" height="36" viewBox="0.08 -0.71 63.77 63.77" fill="#fff"><circle cx="32" cy="10" r="5.5" fill="none" stroke="#fff" style="stroke-width: 4"></circle><rect x="29.5" y="15" width="5" height="40" rx="2"></rect><rect x="18" y="21" width="28" height="5" rx="2.5"></rect><path d="M11.5 37 Q13 54.5 32 55.5 Q51 54.5 52.5 37" fill="none" stroke="#fff" style="stroke-width: 5; stroke-linecap: round"></path><path d="M5 41 L11.5 29.5 L18 41 Z"></path><path d="M59 41 L52.5 29.5 L46 41 Z"></path></svg></mask>
+</defs>
+<g filter="url(#rf-other-anchorage-shadow)"><path d="M24 1.5 A22.5 22.5 0 1 1 23.99 1.5 Z" fill="url(#rf-other-anchorage-body)" stroke="#FFFFFF" stroke-width="3"/><rect x="3" y="3" width="42" height="42" fill="url(#rf-other-anchorage-ink)" mask="url(#rf-other-anchorage-art)"/></g>
+</svg>

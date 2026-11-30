@@ -23,6 +23,7 @@ page). Ports link up to their island/country with that wording, and a port that 
 name as its island or country and is its only port points Google to the parent (canonical).
 """
 import datetime
+import hashlib
 import html
 import json
 import math
@@ -37,6 +38,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from site_chrome import ROOT, SITE_URL, footer, head, header, v  # noqa: E402
 
 OUT = ROOT / "yacht-fuel"
+for _a in sys.argv:                      # --out=DIR: build somewhere else (local testing; never commit fixture pages)
+    if _a.startswith("--out="):
+        OUT = Path(_a[6:]).resolve()
 # Temporary: show every database field at the bottom of each location page, for reviewing the data.
 SHOW_ALL_FIELDS = True
 SUPPLY = "product_ids,delivery_methods,tax_types,tax_guidance"
@@ -645,12 +649,90 @@ def hubs_block(site, places, title="Nearest transit hubs"):
     return f'    <section class="loc-section"><h2>{title}</h2><ul class="loc-list compact">{items}</ul></section>\n'
 
 
+# ---------------------------------------------------------------- maps
+
+TYPE_ORDER = ["Port", "Marina", "Anchorage", "Shipyard", "Fuel Dock"]
+MAP_DATA = "map-data.json"
+PIN_DIR = "{P}brand/03_Brand_pack/map-pins/"
+
+
+def map_data(site):
+    """Every location with a position, for the maps on the location pages (assets/js/location-map.js).
+    Each location lists the pages it belongs to (its country, island and cruising area pages),
+    so a country, island or area map can tell its own locations from the rest."""
+    keys, key_index = [], {}
+
+    def key(path):
+        if path not in key_index:
+            key_index[path] = len(keys)
+            keys.append(path)
+        return key_index[path]
+
+    rows = []
+    for p in site.ports:
+        if p.get("latitude") is None or p.get("longitude") is None:
+            continue
+        groups = {site.country_path[p["country_id"]]}
+        iid = p.get("island_id")
+        if iid in site.island_path:
+            groups.add(site.island_path[iid])
+        if p.get("local_region_id") in site.area_path:
+            groups.add(site.area_path[p["local_region_id"]])
+        isl = site.islands[iid]["name"] if iid and iid not in site.merged_island else None
+        c = site.countries[p["country_id"]]["name"]
+        place = ", ".join(x for x in (isl, c) if x and norm(x) != norm(p["name"])) or c
+        t = p["location_type"] if p["location_type"] in TYPE_ORDER else "Port"
+        rows.append([p["name"], round(float(p["latitude"]), 5), round(float(p["longitude"]), 5),
+                     TYPE_ORDER.index(t), 1 if p.get("transit_hub") else 0, site.port_path[p["id"]], place,
+                     sorted(key(g) for g in groups)])
+    return json.dumps({"t": TYPE_ORDER, "k": keys, "p": rows}, ensure_ascii=False, separators=(",", ":"))
+
+
+def map_key_item(file, label, cls):
+    return f'<li><img class="{cls}" src="{PIN_DIR}{file}" alt="">{label}</li>'
+
+
+def map_block(site, focus, key, label, key_items, data_version):
+    """The map section: the map itself (drawn by assets/js/location-map.js when it scrolls into view) and its key."""
+    cfg = esc(json.dumps({"focus": focus, "key": key}), quote=True)
+    return (f'    <section class="loc-section loc-map-section" aria-label="{esc(label, quote=True)}">\n'
+            f'      <div class="loc-map" data-map="{cfg}" data-src="{{P}}yacht-fuel/{MAP_DATA}{data_version}"></div>\n'
+            f'      <ul class="map-key">{"".join(key_items)}</ul>\n'
+            f'      <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>\n'
+            f'    </section>')
+
+
+def group_map(site, key, phrase, ports, data_version):
+    """phrase: where the page is about, as it reads in a sentence ('in Greece', 'on the French Riviera')."""
+    hubs = any(p.get("transit_hub") for p in ports)
+    items = [map_key_item("pin-port.svg", f"Fuelling locations {esc(phrase)}", "k-pin")]
+    if hubs:
+        items.append(map_key_item("pin-hub-port.svg", f"Transit hubs {esc(phrase)}", "k-hub-pin"))
+    items += [map_key_item("round-hub-port.svg", "Other transit hubs", "k-hub-round"),
+              map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
+    return map_block(site, "group", key, f"Map of yacht fuelling locations {phrase}", items, data_version)
+
+
+def port_map(site, p, data_version):
+    if p.get("latitude") is None:
+        return ""
+    own = PIN.get(p["location_type"], PIN["Port"])
+    items = [map_key_item(own, esc(p["name"]), "k-own"),
+             map_key_item("round-hub-port.svg", "Transit hubs", "k-hub-round"),
+             map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
+    return map_block(site, "port", site.port_path[p["id"]], f"Map of {p['name']} and nearby yacht fuelling locations",
+                     items, data_version)
+
+
 def build(site):
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     search_index = []
     year = datetime.date.today().year
+    data = map_data(site)
+    (OUT / MAP_DATA).write_text(data, encoding="utf-8")
+    dv = "?v=" + hashlib.sha1(data.encode("utf-8")).hexdigest()[:8]
 
     # ---- countries
     for cid, path in site.country_path.items():
@@ -670,6 +752,7 @@ def build(site):
                 actions(c["name"]),
                 "" if (c.get("intro_text") or "").strip() else
                 f'    <p>Tell us where and when the yacht needs fuel, and we will come back with the options, prices and delivery arrangements for {esc(c["name"])}.</p>',
+                    group_map(site, path, f"in {c['name']}", ports, dv),
                 ]
         if islands:
             cards = "".join(
@@ -719,6 +802,7 @@ def build(site):
                 intro_block(i, f'    <p class="lead">{intro}</p>'),
                 supply_box(site, isup),
                 actions(i["name"]),
+                group_map(site, path, f"on {i['name']}", ports, dv),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(i["name"])}</h2><ul class="loc-list">'
                 + "".join(port_row(site, p) for p in ports) + "</ul></section>"]
         if shared:
@@ -759,6 +843,7 @@ def build(site):
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
                 supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
                 actions(a["name"]),
+                group_map(site, path, area_phrase(a["name"]), ports, dv),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(a["name"])}</h2>{lists}</section>',
                 hubs_block(site, ports),
                 guide_block(a),
@@ -813,6 +898,7 @@ def build(site):
                 f'{link(ppath, "yacht fuel in " + pname)}.</p>'),
                 f'    <table class="loc-facts">{rows}</table>',
                 actions(p["name"]),
+                port_map(site, p, dv),
                 f'    <section class="loc-section"><h2>Nearby yacht fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else "",
                 (f'    <p>More fuelling locations: {link(ppath, "yacht fuel in " + pname)}.</p>'
                  if (p.get("intro_text") or "").strip() else ""),

@@ -1,0 +1,103 @@
+// Map on each location page (country, island, cruising area and port pages).
+//
+// Country, island and cruising area pages: the locations in that place use the
+// main-map pins (transit hub pin, standard pin); every other location uses the
+// "a location's own map" round markers, so it is clear they are outside it.
+// Port pages: the page's own location is the large standard pin; every other
+// location is a round marker (gold for transit hubs, blue for the rest).
+//
+// The page says what it is about in data-map on .loc-map, e.g.
+//   {"focus": "group", "key": "france/"}           country, island or area page path
+//   {"focus": "port",  "key": "france/antibes/"}   port page path
+// and where the location data is in data-src (yacht-fuel/map-data.json, written
+// by scripts/build_locations.py). The map starts only when it scrolls into view,
+// so a visitor who never reaches it costs no map session.
+
+import { loadLeaflet, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=3e04869d';
+
+const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
+const NEAR_MAX_NM = 60;        // ... but only those within this distance
+const GROUP_MAX_ZOOM = 11;
+const PORT_MAX_ZOOM = 13;
+// Pins stand up from their point, and the layer switch sits top right, so leave more room at the top.
+const FIT = { paddingTopLeft: [30, 64], paddingBottomRight: [30, 24], animate: false };
+
+const rad = d => d * Math.PI / 180;
+function distNm(a, b) {
+  const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2
+    + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2;
+  return 2 * 3440.065 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+let dataPromise = null;
+function loadData(src) {
+  dataPromise ??= fetch(src).then(r => { if (!r.ok) throw new Error(`map data: ${r.status}`); return r.json(); })
+    .then(d => d.p.map(([name, lat, lon, t, hub, path, place, groups]) =>
+      ({ name, lat, lon, type: d.t[t], hub: !!hub, path, place, groups: groups.map(g => d.k[g]) })));
+  return dataPromise;
+}
+
+function popupHtml(p, base, isSelf) {
+  const kind = `${esc(p.type)}${p.hub ? ' &middot; <span class="map-hub">Transit hub</span>' : ''}`;
+  const name = isSelf ? `<strong>${esc(p.name)}</strong>` : `<a href="${base}${esc(p.path)}"><strong>${esc(p.name)}</strong></a>`;
+  return `<div class="map-pop">${name}<span>${kind}</span>${p.place ? `<span class="map-place">${esc(p.place)}</span>` : ''}`
+    + (isSelf ? '' : `<a class="map-more" href="${base}${esc(p.path)}">Yacht fuel at ${esc(p.name)} &rsaquo;</a>`) + '</div>';
+}
+
+async function build(el) {
+  const cfg = JSON.parse(el.dataset.map);
+  const base = new URL('./', new URL(el.dataset.src, location.href)).href;   // the yacht-fuel/ folder
+  const [places] = await Promise.all([loadData(el.dataset.src), loadLeaflet()]);
+  const map = createMap(el);
+  el.classList.add('ready');
+
+  const isGroup = cfg.focus === 'group';
+  const self = isGroup ? null : places.find(p => p.path === cfg.key);
+  const inside = isGroup ? places.filter(p => p.groups.includes(cfg.key)) : [];
+
+  for (const p of places) {
+    let kind;
+    if (p === self) kind = 'ownPin';
+    else if (isGroup && p.groups.includes(cfg.key)) kind = p.hub ? 'hubPin' : 'pin';
+    else kind = p.hub ? 'hubRound' : 'other';
+    L.marker([p.lat, p.lon], { icon: markerIcon(kind, p.type), title: p.name, alt: p.name, zIndexOffset: markerZ(kind) * 10, riseOnHover: true })
+      .bindPopup(popupHtml(p, base, p === self), { closeButton: false, autoPanPadding: [20, 20] })
+      .addTo(map);
+  }
+
+  // The starting view
+  if (isGroup && inside.length) {
+    const b = L.latLngBounds(inside.map(p => [p.lat, p.lon]));
+    if (inside.length === 1) map.setView(b.getCenter(), 10, { animate: false });
+    else map.fitBounds(b, { ...FIT, maxZoom: GROUP_MAX_ZOOM });
+  } else if (self) {
+    const near = places.filter(p => p !== self).map(p => [distNm(self, p), p])
+      .sort((a, b) => a[0] - b[0]).slice(0, NEAR_COUNT).filter(([d]) => d <= NEAR_MAX_NM).map(([, p]) => p);
+    if (near.length) {
+      // centre on the page's location, wide enough to show its neighbours on every side
+      const span = Math.max(...near.map(p => Math.max(Math.abs(p.lat - self.lat), Math.abs(p.lon - self.lon))));
+      map.fitBounds([[self.lat - span, self.lon - span], [self.lat + span, self.lon + span]],
+        { ...FIT, maxZoom: PORT_MAX_ZOOM });
+    } else {
+      map.setView([self.lat, self.lon], 10, { animate: false });
+    }
+  } else {
+    map.setView([30, 10], 2, { animate: false });
+  }
+}
+
+function start(el) {
+  build(el).catch(err => {
+    console.error(err);
+    el.classList.add('failed');
+    el.innerHTML = '<p class="map-error">The map could not load. Please check your connection and reload the page.</p>';
+  });
+}
+
+for (const el of document.querySelectorAll('.loc-map[data-map]')) {
+  if (!('IntersectionObserver' in window)) { start(el); continue; }
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(el); }
+  }, { rootMargin: '300px 0px' });
+  io.observe(el);
+}
