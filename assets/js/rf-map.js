@@ -17,6 +17,7 @@ const OCEAN_STYLE_URL = `https://api.maptiler.com/maps/ocean-v4/style.json?key=$
 const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
 const MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl';
 const MAPLIBRE_LEAFLET_JS = 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
+const CLUSTER = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/';
 const BASE_PREF = 'rf-map-base';     // remembers Street or Ocean per device
 
 const ROOT = new URL('../../', import.meta.url);
@@ -79,6 +80,22 @@ export function loadLeaflet() {
   loadCss(`${LEAFLET}.css`);
   leafletLoading ??= loadScript(`${LEAFLET}.js`).catch(e => { leafletLoading = null; throw e; });
   return leafletLoading;
+}
+
+// Marker clustering (the all-locations map): loaded only where it is used.
+let clusterLoading = null;
+export function loadCluster() {
+  if (L.markerClusterGroup) return Promise.resolve();
+  loadCss(`${CLUSTER}MarkerCluster.css`);
+  clusterLoading ??= loadScript(`${CLUSTER}leaflet.markercluster.js`).catch(e => { clusterLoading = null; throw e; });
+  return clusterLoading;
+}
+
+// Cluster badge: purple circle, gold count and gold outline, a little bigger for bigger groups.
+export function clusterIcon(cluster) {
+  const n = cluster.getChildCount();
+  const size = n < 10 ? 32 : n < 50 ? 38 : 44;
+  return L.divIcon({ html: `<span>${n}</span>`, className: 'rf-cluster', iconSize: [size, size] });
 }
 
 let maplibreLoading = null;

@@ -9,7 +9,7 @@ hidden (a hidden country hides its islands and ports; a hidden island hides its 
 so a hidden place simply never reaches this script, and its page disappears on the next build.
 
 Layout (all under yacht-fuel/):
-    index.html                                hub: every country, by world region, plus search
+    index.html                                Ports page: full-screen map of every location, search, and a list view by region
     <country>/                                country page
     <country>/<island>/                       island page
     <country>/<island>/<port>/                port on an island
@@ -948,20 +948,41 @@ def build(site):
     areas = "".join(f'<li>{link(path, site.areas[aid]["name"])} <span class="loc-count">{len(site.by_area[aid])}</span></li>'
                     for aid, path in sorted(site.area_path.items(), key=lambda t: site.areas[t[0]]["name"]))
     n_ports, n_countries = len(site.ports), len(site.country_path)
-    hub = f"""    <h1>Yacht fuel worldwide</h1>
+    key_items = [map_key_item("pin-hub-port.svg", "Transit hubs", "k-hub-pin"),
+                 map_key_item("pin-port.svg", "Fuelling locations", "k-pin"),
+                 '<li><span class="rf-cluster k-cluster"><span>12</span></span>Several locations: zoom in to see them</li>']
+    hero = f"""  <section class="loc-hero ports-hero" aria-label="Map of every yacht fuelling location">
+    <div class="loc-map" data-defer data-map="{esc(json.dumps({"focus": "all", "key": ""}), quote=True)}" data-src="{{P}}yacht-fuel/{MAP_DATA}{dv}"></div>
+    <div class="loc-hero-inner">
+      <div class="loc-hero-top">
+        <p class="loc-kind">{n_ports:,} locations in {n_countries} countries</p>
+        <h1>Yacht fuel worldwide</h1>
+        <div class="ports-search">
+          <input id="loc-search" type="search" placeholder="Search ports, marinas, islands and countries" aria-label="Search locations" autocomplete="off">
+          <div class="view-switch" role="group" aria-label="View">
+            <button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+        <ul id="loc-results" class="loc-list results" hidden></ul>
+      </div>
+      <div class="loc-hero-bottom"><ul class="map-key">{"".join(key_items)}</ul></div>
+    </div>
+    <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>
+    <script type="module" src="{{P}}assets/js/ports-map.js{v("assets/js/ports-map.js")}"></script>
+  </section>
+"""
+    hub = f"""    <div class="ports-lists">
     <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {n_ports:,} fuelling locations in {n_countries} countries:
     {type_summary(site.ports)}. Search for a place, or browse by region.</p>
-    <div class="toolbar"><input id="loc-search" type="search" placeholder="Search ports, marinas, islands and countries" aria-label="Search locations" autocomplete="off"></div>
-    <ul id="loc-results" class="loc-list results" hidden></ul>
     <div class="regions">
 {chr(10).join(blocks)}
     </div>
-    <section class="loc-section"><h2>Cruising areas</h2><ul class="loc-list columns">{areas}</ul></section>"""
+    <section class="loc-section"><h2>Cruising areas</h2><ul class="loc-list columns">{areas}</ul></section>
+    </div>"""
     page("", "Yacht Fuel Worldwide: Ports, Marinas and Islands | Revolution Fuel",
          f"Superyacht fuel delivery at {n_ports:,} ports, marinas, fuel docks and shipyards in {n_countries} countries. "
          f"Find yacht fuel by country, island or cruising area.",
-         hub + f'\n    <script type="module" src="{{P}}assets/js/locations.js{v("assets/js/locations.js")}"></script>',
-         [("Yacht fuel worldwide", None)])
+         hub, [("Yacht fuel worldwide", None)], hero=hero)
     (OUT / "search-index.json").write_text(json.dumps(search_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # sitemap of every location page (robots.txt keeps the dev site out of search engines until launch)

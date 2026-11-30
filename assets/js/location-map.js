@@ -9,13 +9,18 @@
 // The map is the page header: the heading sits over its top left and the key facts
 // over its bottom left (on narrow screens they sit below the map instead).
 //
+// The all-locations map (the Ports page, {"focus": "all"}): every location with the
+// main-map pins. Transit hubs always show; other locations group into numbered
+// badges until zoomed in. When the map is ready, .loc-map fires 'rfmap:ready' with
+// { map, markers (by page path), show(path) } for the page's own script.
+//
 // The page says what it is about in data-map on .loc-map, e.g.
 //   {"focus": "group", "key": "france/"}           country, island or area page path
 //   {"focus": "port",  "key": "france/antibes/"}   port page path
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
 // by scripts/build_locations.py).
 
-import { loadLeaflet, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=2d6ab04a';
+import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=3471f74f';
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
@@ -60,27 +65,35 @@ function popupHtml(p, base, isSelf) {
 async function build(el) {
   const cfg = JSON.parse(el.dataset.map);
   const base = new URL('./', new URL(el.dataset.src, location.href)).href;   // the yacht-fuel/ folder
+  const all = cfg.focus === 'all';
   const [places] = await Promise.all([loadData(el.dataset.src), loadLeaflet()]);
+  if (all) await loadCluster();
   const map = createMap(el);
   const FIT = fitOptions(el);
   el.classList.add('ready');
 
   const isGroup = cfg.focus === 'group';
-  const self = isGroup ? null : places.find(p => p.path === cfg.key);
-  const inside = isGroup ? places.filter(p => p.groups.includes(cfg.key)) : [];
+  const self = isGroup || all ? null : places.find(p => p.path === cfg.key);
+  const inside = isGroup ? places.filter(p => p.groups.includes(cfg.key)) : all ? places : [];
+  const cluster = all ? L.markerClusterGroup({
+    iconCreateFunction: clusterIcon, showCoverageOnHover: false, maxClusterRadius: 48,
+    disableClusteringAtZoom: 10, spiderfyOnMaxZoom: false, removeOutsideVisibleBounds: true,
+  }).addTo(map) : null;
+  const markers = new Map();
 
   for (const p of places) {
     let kind;
     if (p === self) kind = 'ownPin';
-    else if (isGroup && p.groups.includes(cfg.key)) kind = p.hub ? 'hubPin' : 'pin';
+    else if (all || (isGroup && p.groups.includes(cfg.key))) kind = p.hub ? 'hubPin' : 'pin';
     else kind = p.hub ? 'hubRound' : 'other';
-    L.marker([p.lat, p.lon], { icon: markerIcon(kind, p.type), title: p.name, alt: p.name, zIndexOffset: markerZ(kind) * 10, riseOnHover: true })
-      .bindPopup(popupHtml(p, base, p === self), { closeButton: false, autoPanPadding: [20, 20] })
-      .addTo(map);
+    const m = L.marker([p.lat, p.lon], { icon: markerIcon(kind, p.type), title: p.name, alt: p.name, zIndexOffset: markerZ(kind) * 10, riseOnHover: true })
+      .bindPopup(popupHtml(p, base, p === self), { closeButton: false, autoPanPadding: [20, 20] });
+    m.addTo(cluster && !p.hub ? cluster : map);        // hubs are never grouped
+    markers.set(p.path, m);
   }
 
   // The starting view
-  if (isGroup && inside.length) {
+  if ((isGroup || all) && inside.length) {
     const b = L.latLngBounds(inside.map(p => [p.lat, p.lon]));
     if (inside.length === 1) map.fitBounds(b.getCenter().toBounds(40000), { ...FIT, maxZoom: 10 });
     else map.fitBounds(b, { ...FIT, maxZoom: GROUP_MAX_ZOOM });
@@ -98,6 +111,16 @@ async function build(el) {
   } else {
     map.setView([30, 10], 2, { animate: false });
   }
+
+  // Zoom to a location and open its popup (used by the Ports page search).
+  const show = path => {
+    const m = markers.get(path);
+    if (!m) return false;
+    const open = () => { map.setView(m.getLatLng(), Math.max(map.getZoom(), 11), { animate: false }); m.openPopup(); };
+    if (cluster && cluster.hasLayer(m)) cluster.zoomToShowLayer(m, open); else open();
+    return true;
+  };
+  el.dispatchEvent(new CustomEvent('rfmap:ready', { detail: { map, markers, show } }));
 }
 
 function start(el) {
@@ -108,4 +131,9 @@ function start(el) {
   });
 }
 
-for (const el of document.querySelectorAll('.loc-map[data-map]')) start(el);
+// A page that may open with the map hidden (the Ports page's list view) marks it
+// data-defer and fires 'rfmap:start' on it once the map is showing.
+for (const el of document.querySelectorAll('.loc-map[data-map]')) {
+  if ('defer' in el.dataset) el.addEventListener('rfmap:start', () => start(el), { once: true });
+  else start(el);
+}

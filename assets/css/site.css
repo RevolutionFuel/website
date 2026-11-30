@@ -465,6 +465,58 @@ main.loc.with-hero { padding-top: 1.5rem; }
   dl.hero-facts dt { min-width: 8rem; }
 }
 
+/* ---------- Ports page (yacht-fuel/): full-screen map with the title, search and Map / List
+   switch over it; list view swaps the map for the region lists (assets/js/ports-map.js) ---------- */
+body[data-ports-view="map"] .ports-hero { height: calc(100dvh - var(--chrome-h, 155px)); min-height: 460px; }
+body[data-ports-view="map"] main.loc { display: none; }
+.ports-hero .loc-hero-top { max-width: min(40rem, 100%); }
+.ports-search { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; pointer-events: auto; text-shadow: none; }
+.ports-search input {
+  flex: 1 1 18rem; min-width: 0; font: inherit; font-size: 1rem; padding: 0.65rem 0.9rem;
+  border: 1px solid var(--rf-purple-200); border-radius: 8px; background: #fff; color: var(--ink);
+  box-shadow: 0 2px 10px rgb(31 6 79 / 0.15);
+}
+.ports-search input:focus { outline: 2px solid var(--rf-blue-500); outline-offset: 1px; }
+.view-switch { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid var(--rf-purple-900); box-shadow: 0 2px 10px rgb(31 6 79 / 0.15); }
+.view-switch button {
+  font: inherit; font-weight: 600; font-size: 0.92rem; padding: 0.55rem 1.1rem; border: 0; cursor: pointer;
+  background: #fff; color: var(--rf-purple-900);
+}
+.view-switch button + button { border-left: 1px solid var(--rf-purple-900); }
+.view-switch button[aria-pressed="true"] { background: var(--rf-purple-900); color: var(--rf-gold-300); }
+.view-switch button:focus-visible { outline: 2px solid var(--rf-blue-500); outline-offset: -2px; }
+#loc-results { margin: 0.5rem 0 0; text-shadow: none; pointer-events: auto; }
+#loc-results[hidden] { display: none; }
+body[data-ports-view="map"] #loc-results {
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgb(31 6 79 / 0.18);
+  max-height: min(22rem, 50vh); overflow: auto; padding: 0.25rem 0.6rem;
+}
+body[data-ports-view="map"] #loc-results li:last-child { border-bottom: 0; }
+/* List view: the map goes; the title, search and switch sit above the lists */
+body[data-ports-view="list"] .ports-hero { height: auto; background: none; border-bottom: 0; }
+body[data-ports-view="list"] .ports-hero .loc-map,
+body[data-ports-view="list"] .ports-hero .loc-hero-bottom { display: none; }
+body[data-ports-view="list"] .ports-hero .loc-hero-inner { padding-bottom: 0; }
+body[data-ports-view="list"] .ports-hero .loc-hero-top { text-shadow: none; max-width: none; }
+body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
+/* Cluster badge: a group of locations on the all-locations map */
+.rf-cluster, .leaflet-marker-icon.rf-cluster {
+  display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--rf-purple-800), var(--rf-purple-900) 60%);
+  border: 2px solid var(--rf-gold-300); box-shadow: 0 1px 4px rgb(31 6 79 / 0.45);
+  color: var(--rf-gold-300); font-weight: 800; font-size: 0.85rem; text-shadow: none;
+}
+.rf-cluster span { line-height: 1; }
+.map-key .k-cluster { width: 22px; height: 22px; font-size: 0.62rem; display: inline-grid; flex: none; }
+@media (max-width: 760px) {
+  /* the Ports page keeps its text over the map on phones */
+  body[data-ports-view="map"] .ports-hero .loc-map { position: absolute; height: auto; border-bottom: 0; }
+  body[data-ports-view="map"] .ports-hero .loc-hero-inner { height: 100%; padding: 1rem 1rem 2.4rem; }
+  body[data-ports-view="map"] .ports-hero .loc-hero-top { text-shadow: var(--halo); }
+  .ports-hero h1 { font-size: 1.7rem; }
+  .ports-hero .loc-hero-bottom { display: none; }
+}
+
 /* Leaflet parts, in brand colours (shared by every map) */
 .leaflet-container { font: inherit; }
 .leaflet-container a.leaflet-popup-close-button { color: var(--rf-purple-900); }

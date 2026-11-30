@@ -17,6 +17,7 @@ on:
       - assets/css/site.css
       - assets/js/location-map.js
       - assets/js/rf-map.js
+      - assets/js/ports-map.js
 
 permissions:
   contents: write
