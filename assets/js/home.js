@@ -1,6 +1,6 @@
 // Front page: the Brent strip over the hero, the location search and map preview,
 // the mini voyage planner and fuel converter, and the glossary term of the day.
-import { overview, gauge } from './tv.js?v=dfb1496b';
+import { overview, gauge } from './tv.js?v=bef40055';
 import { VOLUME_UNITS, MASS_UNITS } from './units.js?v=c3e4d58d';
 import { supabase, esc } from './supabase.js?v=db21f6e7';
 
@@ -19,7 +19,7 @@ const narrow = matchMedia('(max-width: 700px)').matches;
 // The TradingView logo badges (and the gauge's symbol tag) are clipped off for now (hideLogo); John will put the
 // attribution back by hand later. Drawn 40 px taller so the chart keeps its height.
 document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 160, { dark: true, compact: true, hideLogo: true }));
-if (!narrow) gauge($('miniGauge'), 200, { dark: true, hideLogo: true });
+if (!narrow) gauge($('miniGauge'), 360, { dark: true, hideLogo: true, show: 126 });
 
 // ---------- Location search (same index as the Ports page)
 

@@ -8,7 +8,7 @@ const FONT = getComputedStyle(document.body).fontFamily;
 const TITLE_ROW = 40;         // px of the symbol-overview header holding the symbol name
 const TITLE_ROW_LARGE = 50;   // same, on the large chart (taller header)
 const GAUGE_TITLE_ROW = 50;   // px of the gauge header ("Technical Analysis for …")
-const GAUGE_TAG_ROW = 34;     // px below that holding the gauge's symbol tag
+const GAUGE_TAG_ROW = 40;     // px below that holding the gauge's symbol tag
 const LOGO_ROW = 40;          // px along the foot of the symbol overview holding the TradingView logo
 
 // Range key -> [widget date range, bar interval]
@@ -67,9 +67,12 @@ export function overview(host, key, height, { dark = false, compact = false, hid
 
 // Daily technical rating gauge.
 // hideLogo: also crop the symbol tag under the header (the TradingView logo is in the header).
-export function gauge(host, height, { dark = false, hideLogo = false } = {}) {
+// show: px to keep below the cropped top, clipping the rest (the front page keeps only the dial).
+// Draw it tall enough (about 360 px) that the widget doesn't scroll inside its frame.
+export function gauge(host, height, { dark = false, hideLogo = false, show = 0 } = {}) {
+  const top = GAUGE_TITLE_ROW + (hideLogo ? GAUGE_TAG_ROW : 0);
   mount(host, 'embed-widget-technical-analysis.js', {
     interval: '1D', width: '100%', height, isTransparent: true, symbol: GAUGE_SYMBOL,
     showIntervalTabs: false, displayMode: 'single', locale: 'en', colorTheme: dark ? 'dark' : 'light',
-  }, GAUGE_TITLE_ROW + (hideLogo ? GAUGE_TAG_ROW : 0));
+  }, top, show ? height - top - show : 0);
 }

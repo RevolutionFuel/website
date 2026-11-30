@@ -717,7 +717,7 @@ main.home .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 35%), linear-gradient(to top, transparent 0, #000 12%); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0, #000 35%), linear-gradient(to top, transparent 0, #000 12%); mask-composite: intersect; }
 .hh-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 0.55) 100%); pointer-events: none; }
-.hh-inner { position: relative; flex: 1; width: 100%; box-sizing: border-box; display: flex; align-items: center; padding-top: 3.5rem !important; padding-bottom: 10.5rem !important; }
+.hh-inner { position: relative; flex: 1; width: 100%; box-sizing: border-box; display: flex; align-items: center; padding-top: 3.5rem !important; padding-bottom: 12.5rem !important; }
 .hh-text { max-width: 31rem; }
 .hh-text h1 { color: #fff; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08; margin: 0 0 1rem; letter-spacing: -0.01em; }
 .hh-text p { color: var(--rf-purple-100); font-size: 1.08rem; margin: 0 0 0.7rem; }
@@ -726,7 +726,7 @@ main.home .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 /* the Brent strip sits straight on the video, with only a soft darkening at the foot for legibility */
 .hh-market { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 0.4rem; }
 .mk-title, .mk-label { text-shadow: 0 1px 6px rgb(0 0 0 / 0.8); }
-.mk-strip { display: grid; grid-template-columns: 13rem 1fr 1fr; gap: 0 1.25rem; align-items: start; padding-top: 0.7rem !important; padding-bottom: 0.3rem !important; }
+.mk-strip { display: grid; grid-template-columns: 13rem 1fr 1fr 14rem; gap: 0 1.25rem; align-items: start; padding-top: 0.7rem !important; padding-bottom: 0.3rem !important; }
 .mk-title { display: flex; flex-direction: column; gap: 0.1rem; text-decoration: none; padding-top: 0.15rem; }
 .mk-name { font-weight: 700; font-size: 1.05rem; color: #fff; }
 .mk-sub { font-size: 0.82rem; color: var(--rf-purple-200); }
@@ -735,10 +735,13 @@ main.home .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 .mk-tile { min-width: 0; }
 .mk-label { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rf-gold-200); }
 @media (max-width: 1100px) { .hh-text { max-width: 27rem; } }
-/* the direction gauge sits top right of the hero on wide screens, over the video */
-.hh-gauge { position: absolute; z-index: 1; top: 1.2rem; right: max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem)); width: 15rem; text-decoration: none; }
-.hh-gauge .mk-label { text-align: center; }
-@media (max-width: 1000px) { .mk-strip { grid-template-columns: 11rem 1fr 1fr; } .hh-gauge { display: none; } }
+/* the direction gauge: the dial only, cropped below it, with a key underneath */
+.mk-gauge { display: flex; flex-direction: column; align-items: stretch; text-decoration: none; }
+.mk-gauge #miniGauge { width: 100%; }
+.mk-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.7rem; font-size: 0.74rem; color: var(--rf-purple-100); text-shadow: 0 1px 6px rgb(0 0 0 / 0.8); margin-top: 0.1rem; }
+.mk-key .k-down { color: #FF8A8A; }
+.mk-key .k-up { color: var(--rf-blue-400); }
+@media (max-width: 1000px) { .mk-strip { grid-template-columns: 11rem 1fr 1fr; } .mk-gauge { display: none; } }
 @media (max-width: 760px) {
   .home-hero { min-height: 0; }
   .hh-video { width: 100%; height: 100%; opacity: 0.45; -webkit-mask-image: none; mask-image: none; }
