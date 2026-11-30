@@ -470,7 +470,7 @@ main.loc.with-hero { padding-top: 1.5rem; }
 body[data-ports-view="map"] .ports-hero { height: calc(100dvh - var(--chrome-h, 155px)); min-height: 460px; }
 body[data-ports-view="map"] main.loc { display: none; }
 .ports-hero .loc-hero-top { max-width: min(40rem, 100%); }
-.ports-search { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; pointer-events: auto; text-shadow: none; }
+.ports-search { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; max-width: 40rem; pointer-events: auto; text-shadow: none; }
 .ports-search input {
   flex: 1 1 18rem; min-width: 0; font: inherit; font-size: 1rem; padding: 0.65rem 0.9rem;
   border: 1px solid var(--rf-purple-200); border-radius: 8px; background: #fff; color: var(--ink);
@@ -511,7 +511,7 @@ body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
 @media (max-width: 760px) {
   /* the Ports page keeps its text over the map on phones */
   body[data-ports-view="map"] .ports-hero .loc-map { position: absolute; height: auto; border-bottom: 0; }
-  body[data-ports-view="map"] .ports-hero .loc-hero-inner { height: 100%; padding: 1rem 1rem 2.4rem; }
+  body[data-ports-view="map"] .ports-hero .loc-hero-inner { height: 100%; padding: 1rem 1.25rem 2.4rem; }
   body[data-ports-view="map"] .ports-hero .loc-hero-top { text-shadow: var(--halo); }
   .ports-hero h1 { font-size: 1.7rem; }
   .ports-hero .loc-hero-bottom { display: none; }
