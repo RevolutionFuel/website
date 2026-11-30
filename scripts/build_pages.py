@@ -8,7 +8,7 @@ has its own builder (scripts/build_guide.py).
 """
 from pathlib import Path
 
-from site_chrome import TAGLINE, footer, head, header, v
+from site_chrome import TAGLINE, cta_panel, footer, head, header, v
 import specs
 import forms
 import version_assets
@@ -231,7 +231,7 @@ PAGES = {
         <div class="items"></div>
       </section>
     </div>
-    <p class="cta">For a quotation, <a href="enquiry.html">make a fuel enquiry</a>, email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a>.</p>
+""" + cta_panel("", "Need a quotation?", "Tell us the port, the dates and roughly how much fuel the yacht needs, with any lubricants or other products, and we will come back with prices and delivery options.", ("Apply for a credit account", "credit-application.html")) + """
     <section class="spec-links">
       <h2>Fuel specifications</h2>
       <p>Typical minimum and maximum values for the main superyacht diesel grades, with test methods. A guide only: each delivery is supplied to the specification confirmed for it.</p>
@@ -269,6 +269,7 @@ PAGES = {
     </div>
     <p id="status" class="status">Loading…</p>
     <div id="glossary"></div>
+""" + cta_panel("", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices and delivery options.", ("Read the Yacht Fuel Guide", "guide/"), "cta-end") + """
   </main>""",
         script="assets/js/glossary.js",
     ),

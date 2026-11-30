@@ -15,7 +15,7 @@ import markdown
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_chrome import head, header, footer, TAGLINE  # noqa: E402
+from site_chrome import head, header, footer, cta_panel, TAGLINE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "content" / "yacht-fuel-guide.md"
@@ -79,6 +79,7 @@ PAGE = """<!DOCTYPE html>
     </aside>
     <article class="guide-body">
 {body}
+{cta}
 {pager}
     </article>
   </main>
@@ -149,7 +150,8 @@ def main():
         (OUT / p["file"]).write_text(
             PAGE.format(head=head("../", f"{html.escape(strip_number(p['title']))} | Yacht Fuel Guide | Revolution Fuel", html.escape(desc_for(p))),
                         header=header("../", "Guide and Glossary"), footer=footer("../"),
-                        toc=toc(p["file"]), body=body, pager=pager),
+                        toc=toc(p["file"]), body=body, pager=pager,
+                        cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),
             encoding="utf-8",
         )
 
@@ -169,7 +171,8 @@ def main():
         PAGE.format(head=head("../", "Yacht Fuel Guide: Fuelling Superyachts | Revolution Fuel",
                              "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management."),
                         header=header("../", "Guide and Glossary"), footer=footer("../"),
-                        toc=toc("index.html"), body=index_body, pager=""),
+                        toc=toc("index.html"), body=index_body, pager="",
+                        cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),
         encoding="utf-8",
     )
     print(f"Built {len(pages)} chapter pages + contents in {OUT.relative_to(ROOT)}/")

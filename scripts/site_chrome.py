@@ -91,3 +91,20 @@ def footer(prefix):
     </div>
   </footer>
   <script type="module" src="{prefix}assets/js/cta.js{v('assets/js/cta.js')}"></script>"""
+
+
+def cta_panel(prefix, title, text, second=("Plan a passage", "tools/fuel-calculator.html"), extra_class=""):
+    """The site-wide call-to-action panel (same look as on the location pages).
+    The enquiry form records which page it was opened from (assets/js/cta.js)."""
+    s_label, s_href = second
+    cls = f" {extra_class}" if extra_class else ""
+    return f"""    <section class="cta-panel{cls}">
+      <div>
+        <p class="cta-title">{title}</p>
+        <p>{text}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="{prefix}enquiry.html">Make a fuel enquiry</a>
+        <a class="btn btn-outline" href="{prefix}{s_href}">{s_label}</a>
+      </div>
+    </section>"""

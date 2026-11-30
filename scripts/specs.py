@@ -5,6 +5,7 @@ and the three grade pages, so they can never disagree. Values are HTML.
 Summarised from EN 590:2025, ISO 8217:2024 and ASTM D975; check against the
 official standards before relying on them.
 """
+from site_chrome import cta_panel
 
 GRADES = {
     "ago": dict(
@@ -286,6 +287,7 @@ def comparison_page():
       <li><strong>Edition:</strong> ask which edition of the standard the supplier is quoting, as limits change between editions.</li>
     </ul>
     <p>Grade pages: {links}. The <a href="../guide/03-yacht-fuel-specifications-and-standards.html">Yacht Fuel Guide</a> explains each property in more detail.</p>
+{cta_panel("../", "Need fuel to a particular specification?", "Tell us the port, the dates, the quantity and any limits the engine manufacturer sets, and we will confirm what we can supply there.")}
     {DISCLAIMER}
   </main>"""
     return dict(
@@ -333,7 +335,7 @@ def grade_page(g):
       {info["checks"]}
     </ul>
     <p>Compare {info["short"]} with the other grades in the <a href="fuel-specifications.html">specification comparison table</a>, or see {others}. The <a href="../guide/{info["guide"]}">Yacht Fuel Guide</a> covers {info["short"]} in more detail.</p>
-    <p class="cta">Need {info["short"]} delivered to a yacht? <a href="../enquiry.html">Make a fuel enquiry</a>, email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a>.</p>
+{cta_panel("../", "Need " + info["short"] + " delivered to a yacht?", "Tell us the port, the dates and roughly how much, and we will come back with prices, delivery options and the specification we can supply there.")}
     {DISCLAIMER}
   </main>"""
     return dict(current="Products and Specs", title=info["title"], desc=info["desc"], body=body)

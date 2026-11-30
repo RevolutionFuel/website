@@ -93,8 +93,7 @@ ENQUIRY_BODY = f"""  <main class="form-page">
         text("agentPhone", "Agent phone", kind="tel"), cls="three"),
 )}
 {step("Yacht and contact", "The yacht and your details", "",
-    row(text("yachtName", "Yacht name", req=True, contact="yacht"),
-        text("nextPort", "Next port after fuelling", hint="Helps us check duty-free eligibility.")),
+    text("yachtName", "Yacht name", req=True, contact="yacht", wide=True),
     row(text("name", "Your name", req=True, contact="name", attrs='autocomplete="name"'),
         select("role", "Your role", ["Captain", "Chief engineer", "Engineer", "Yacht manager", "Owner's representative", "Purser", "Yacht agent", "Other"])),
     row(text("email", "Email", kind="email", req=True, contact="email", attrs='autocomplete="email"'),
