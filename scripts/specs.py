@@ -333,7 +333,7 @@ def grade_page(g):
       {info["checks"]}
     </ul>
     <p>Compare {info["short"]} with the other grades in the <a href="fuel-specifications.html">specification comparison table</a>, or see {others}. The <a href="../guide/{info["guide"]}">Yacht Fuel Guide</a> covers {info["short"]} in more detail.</p>
-    <p class="cta">Need {info["short"]} delivered to a yacht? Email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a>.</p>
+    <p class="cta">Need {info["short"]} delivered to a yacht? <a href="../enquiry.html">Make a fuel enquiry</a>, email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a>.</p>
     {DISCLAIMER}
   </main>"""
     return dict(current="Products and Specs", title=info["title"], desc=info["desc"], body=body)

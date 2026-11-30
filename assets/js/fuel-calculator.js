@@ -7,6 +7,7 @@
 
 import { supabase } from './supabase.js?v=db21f6e7';
 import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
+import { savePlan } from './cta.js?v=407d5335';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
@@ -24,6 +25,7 @@ const $ = id => document.getElementById(id);
 const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : 0; };
 const fmt = (n, dp = 0) => Number.isFinite(n)
   ? n.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp }) : '–';
+const fmt1 = n => (Number.isFinite(n) ? n.toLocaleString('en-GB', { maximumFractionDigits: 1 }) : '–');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // ---------- geometry ----------
@@ -41,7 +43,7 @@ function sampleLeg(a, b) {
 
 // ---------- state ----------
 let ports = [];                      // { name, country, lat, lon }
-let lastPlan = null;                 // summary of the current plan, for the enquiry email
+let lastPlan = null;                 // summary of the current plan, for the enquiry form
 const route = { from: null, to: null, waypoints: [] };   // each point: { lat, lon, label }
 let map, routeLine, markers = [], stopMarkers = [];
 
@@ -384,7 +386,6 @@ function calculate() {
   const out = $('results');
   if (!(nm > 0) || !(speed > 0)) {
     lastPlan = null;
-    $('enquire').href = enquiryHref();
     out.innerHTML = '<p class="hint">Results appear once there is a distance and a cruising speed.</p>';
     $('speedTable').innerHTML = ''; $('stops').innerHTML = '';
     return;
@@ -496,7 +497,7 @@ function calculate() {
       .bindTooltip(`${h.name}, ${h.country} (transit hub)`).addTo(map)));
   }
   $('stops').innerHTML = html;
-  $('enquire').href = enquiryHref();
+  storePlan();
 }
 
 // ---------- wiring ----------
@@ -517,27 +518,92 @@ $('from').addEventListener('change', () => setEnd('from'));
 $('to').addEventListener('change', () => setEnd('to'));
 $('clearWaypoints').addEventListener('click', () => { route.waypoints = []; update(false); });
 $('print').addEventListener('click', () => window.print());
-function enquiryHref() {
-  const p = lastPlan;
-  const lines = ['Hello Revolution Fuel,', '', 'Please quote for fuel for the passage below.', '',
-    'Yacht name: ', 'Delivery port: ', 'Delivery date / window: ', 'Fuel grade (e.g. MGO, EN 590): ', ''];
-  let subject = 'Fuel enquiry';
-  if (p) {
-    subject = `Fuel enquiry: ${p.from || 'departure'} to ${p.to || 'destination'}`;
-    lines.push('Passage plan (from the Revolution Fuel yacht fuel calculator):',
-      `Route: ${p.from || '-'} to ${p.to || '-'}`,
-      `Distance: ${fmt(p.nm)} nm${p.routed ? ' (sea route)' : ''}, about ${p.time} at ${fmt(p.speed, 1)} knots`,
-      `Fuel needed including ${fmt(p.reservePct)}% reserve: ${fmt(p.total)} ${p.unit}`,
-      `Fuel on board: ${fmt(p.onBoard)} ${p.unit}` + (p.capacity ? `, usable tank capacity ${fmt(p.capacity)} ${p.unit}` : ''),
-      `Quantity to order: ${fmt(p.order)} ${p.unit} (about ${fmt(p.orderT, 2)} t at ${fmt(p.density)} kg/m3)`);
-    if (!p.fits) lines.push(`Still needed at a refuelling stop: ${fmt(p.short)} ${p.unit}`);
-    if (p.stops.length) lines.push(`Suggested refuelling stops: ${p.stops.join('; ')}`);
-    lines.push('');
-  }
-  lines.push('Contact name and phone: ', '', 'Thank you');
-  const href = `mailto:fuel@revolutionfuel.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
-  return href;
+// ---------- the plan, for the enquiry form ----------
+// The latest plan is kept in this browser (assets/js/cta.js); the enquiry form
+// adds it to the email after the visitor's own details.
+function planUrl() {
+  const q = new URLSearchParams();
+  if ($('from').value.trim()) q.set('from', $('from').value.trim());
+  if ($('to').value.trim()) q.set('to', $('to').value.trim());
+  if (route.waypoints.length) q.set('wp', route.waypoints.map(w => `${w.lat.toFixed(3)},${w.lon.toFixed(3)}`).join(';'));
+  for (const [k, id] of URL_FIELDS) { const v = $(id).value; if (v !== '') q.set(k, v); }
+  return location.origin + location.pathname + '?' + q.toString();
 }
+function storePlan() {
+  const p = lastPlan;
+  if (!p || !(p.from || p.to)) return;
+  const unitCode = $('unit').value;
+  const f = [
+    ['Route', `${p.from || '–'} to ${p.to || '–'}${route.waypoints.length ? ` (via ${route.waypoints.length} waypoint${route.waypoints.length > 1 ? 's' : ''})` : ''}`],
+    ['Distance', `${fmt(p.nm)} nm${p.routed ? ' (sea route)' : ''}, about ${p.time} at ${fmt(p.speed, 1)} knots`],
+    ['Main engines', `${fmt1(num('mainBurn'), 1)} ${p.unit} per hour`],
+    ['Generators underway', `${fmt1(num('genUnderway'), 1)} ${p.unit} per hour`],
+    num('portDays') > 0 ? ['Time in port or at anchor', `${fmt1(num('portDays'), 1)} days, generators ${fmt1(num('portGenHours'), 1)} h/day at ${fmt1(num('portGenBurn'), 1)} ${p.unit} per hour`] : null,
+    ['Fuel needed incl. reserve', `${fmt(p.total)} ${p.unit} (${fmt(p.reservePct)}% reserve)`],
+    ['Fuel on board', `${fmt(p.onBoard)} ${p.unit}`],
+    p.capacity ? ['Usable tank capacity', `${fmt(p.capacity)} ${p.unit}`] : null,
+    ['Quantity to order', `${fmt(p.order)} ${p.unit} (about ${fmt(p.orderT, 2)} t at ${fmt(p.density)} kg/m³)`],
+    p.fits ? null : ['Still needed at a refuelling stop', `${fmt(p.short)} ${p.unit}`],
+    p.stops.length ? ['Suggested refuelling stops', p.stops.join('; ')] : null,
+    p.price > 0 ? ['Price used for the estimate', `${p.cur}${fmt(p.price, 2)} per ${p.unit.replace(/s$/, '')}`] : null,
+  ].filter(Boolean).map(([label, value]) => ({ label, value }));
+  savePlan({
+    title: 'Passage plan from the fuel calculator',
+    summary: `${p.from || 'Departure'} to ${p.to || 'destination'}: order ${fmt(p.order)} ${p.unit}`,
+    url: planUrl(), fields: f,
+    prefill: {
+      location: p.from || '', quantity: Math.round(p.order), unit: unitCode,
+      capacity: p.capacity ? Math.round(p.capacity) : '', onBoard: Math.round(p.onBoard) || '',
+    },
+  });
+}
+
+// ---------- the yacht's figures, kept for next time ----------
+// Consumption, tank and preference figures are saved in this browser as they are
+// typed, and filled in again on the next visit. "Forget my figures" clears them.
+const SAVED = 'rf.calc.yacht';
+const YACHT_FIELDS = ['unit', 'density', 'speed', 'mainBurn', 'genUnderway', 'portGenHours', 'portGenBurn', 'capacity', 'reserve', 'currency'];
+const URL_FIELDS = [['speed', 'speed'], ['dist', 'distanceOverride'], ['unit', 'unit'], ['dens', 'density'], ['main', 'mainBurn'],
+  ['gen', 'genUnderway'], ['pd', 'portDays'], ['pgh', 'portGenHours'], ['pgb', 'portGenBurn'], ['onb', 'onBoard'],
+  ['cap', 'capacity'], ['res', 'reserve'], ['price', 'price'], ['cur', 'currency']];
+function saveFigures() {
+  const o = {};
+  for (const id of YACHT_FIELDS) o[id] = $(id).value;
+  try { localStorage.setItem(SAVED, JSON.stringify(o)); } catch { /* private browsing */ }
+  showSaved(true);
+}
+function showSaved(on) {
+  $('savedNote').hidden = !on;
+  if (on) $('forgotNote').hidden = true;
+}
+function setUnitLabels() {
+  document.querySelectorAll('[data-unit]').forEach(l => { l.textContent = VOLUME_UNITS[$('unit').value].word; });
+}
+// Fill fields from saved figures, then from a shared plan link (which wins).
+function restore() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(SAVED)); } catch { /* ignore */ }
+  if (saved) for (const id of YACHT_FIELDS) if (saved[id] != null && saved[id] !== '') $(id).value = saved[id];
+  showSaved(!!saved);
+  const q = new URLSearchParams(location.search);
+  for (const [k, id] of URL_FIELDS) if (q.has(k)) $(id).value = q.get(k);
+  if (q.has('from')) $('from').value = q.get('from');
+  if (q.has('to')) $('to').value = q.get('to');
+  if (q.has('wp')) {
+    route.waypoints = q.get('wp').split(';').map(s => s.split(',').map(Number))
+      .filter(([lat, lon]) => Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90)
+      .map(([lat, lon]) => ({ lat, lon, label: 'Waypoint' }));
+  }
+  if (!VOLUME_UNITS[$('unit').value]) $('unit').value = 'L';
+  setUnitLabels();
+  return q.has('from') || q.has('to');
+}
+$('forgetFigures').addEventListener('click', () => {
+  try { localStorage.removeItem(SAVED); } catch { /* ignore */ }
+  showSaved(false);
+  $('forgotNote').hidden = false;
+});
+
 let currentUnit = $('unit').value;
 const VOLUME_INPUTS = ['mainBurn', 'genUnderway', 'portGenBurn', 'onBoard', 'capacity'];
 $('unit').addEventListener('change', () => {
@@ -550,16 +616,23 @@ $('unit').addEventListener('change', () => {
   const p = parseFloat($('price').value);   // price per unit converts the other way
   if (Number.isFinite(p)) $('price').value = +(p / factor).toFixed(4);
   currentUnit = $('unit').value;
-  const labels = document.querySelectorAll('[data-unit]');
-  labels.forEach(l => { l.textContent = VOLUME_UNITS[$('unit').value].word; });
+  setUnitLabels();
+  saveFigures();
   calculate();
 });
 document.querySelectorAll('.calc-inputs input, .calc-inputs select').forEach(el => {
   if (['from', 'to', 'unit'].includes(el.id)) return;
   el.addEventListener('input', calculate);
   el.addEventListener('change', calculate);
+  if (YACHT_FIELDS.includes(el.id)) el.addEventListener('change', saveFigures);
 });
 
+const fromLink = restore();
+currentUnit = $('unit').value;
 initMap();
-loadPorts();
+loadPorts().then(() => {
+  if (!fromLink) return;
+  if ($('from').value) setEnd('from');
+  if ($('to').value) setEnd('to');
+});
 calculate();

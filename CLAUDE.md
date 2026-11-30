@@ -5,7 +5,7 @@
 - NEVER connect to, query, or store credentials for the trade system database (`dxaajzdolalessivlseg`). There is deliberately no sync between them.
 - The database holds public reference data only: ports, countries, islands, local regions, products, glossary. Never add orders, clients, suppliers, contacts, vessels or pricing.
 - Only the publishable key belongs in this repo. The service-role key and database password must never be committed.
-- RLS is on for every table, with a single "Public read" SELECT policy. Any new public table needs RLS and a read policy. Any user input (e.g. enquiry form) goes in a new insert-only table; never loosen existing policies.
+- RLS is on for every table, with a single "Public read" SELECT policy. Any new public table needs RLS and a read policy. Any user input (e.g. enquiry form) goes in a new insert-only table; never loosen existing policies. Enquiries and credit applications go in `website_submissions`, written only by the `submit-enquiry` Edge Function; the public key has no access to it at all. Never give it a public read policy.
 - `id` columns have no default: supply `gen_random_uuid()` on insert. There is no `updated_at` trigger; set it manually on edits.
 - Schema changes go through migrations.
 

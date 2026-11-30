@@ -19,7 +19,7 @@ def v(path):
     return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
-NAV = [("Ports", "yacht-fuel/"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/"), ("About us", "about.html")]
+NAV = [("Ports", "yacht-fuel/"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/"), ("About us", "about.html"), ("Make a fuel enquiry", "enquiry.html"), ("Apply for a credit account", "credit-application.html")]
 
 
 def head(prefix, title, description):
@@ -48,6 +48,7 @@ def header(prefix, current):
       <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
       <span class="tagline">{TAGLINE}</span>
     </a>
+    <a class="header-cta" href="{prefix}enquiry.html"{' aria-current="page"' if current == "Make a fuel enquiry" else ""}><span class="long">Make a fuel enquiry</span><span class="short">Enquire</span></a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
       <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
     </button>
@@ -76,6 +77,8 @@ def footer(prefix):
       <nav class="footer-links" aria-label="Footer">
         <a href="{prefix or './'}">Home</a>
         <a href="{prefix}about.html">About us</a>
+        <a href="{prefix}enquiry.html">Make a fuel enquiry</a>
+        <a href="{prefix}credit-application.html">Apply for a credit account</a>
       </nav>
       <div>
         <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
@@ -83,4 +86,5 @@ def footer(prefix):
         <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB</p>
       </div>
     </div>
-  </footer>"""
+  </footer>
+  <script type="module" src="{prefix}assets/js/cta.js{v('assets/js/cta.js')}"></script>"""

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from site_chrome import TAGLINE, footer, head, header, v
 import specs
+import forms
 import version_assets
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,6 +26,7 @@ PAGES = {
       <h1>Worldwide superyacht fuel and bunkering</h1>
       <p>Revolution Fuel helps captains, chief engineers, yacht managers and owners plan where to take fuel and arrange superyacht fuel delivery around the yacht&rsquo;s programme, at <span class="stat">more than 1,000 ports and marinas worldwide</span>.</p>
       <p>Diesel grades including MGO, AGO EN590 and ULSD, delivered by fuel dock, road tanker or bunker barge, with duty-free supply where the yacht qualifies.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="tools/fuel-calculator.html">Plan a passage</a></div>
     </section>
     <aside class="market-mini" aria-label="Oil market">
       <div class="mm-head"><span>Oil market: Brent crude</span><span class="mm-more">Market prices &rsaquo;</span></div>
@@ -59,6 +61,16 @@ PAGES = {
         <p>Marinas, fuel docks, anchorages and shipyards we deliver to.</p>
       </a>
     </div>
+    <section class="cta-panel home-cta">
+      <div>
+        <p class="cta-title">Need fuel for your next passage?</p>
+        <p>Tell us where and when the yacht needs fuel, and we will come back with prices, delivery options and the tax position for that location. Taking fuel regularly? Apply for a credit account and skip the prepayment.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a>
+        <a class="btn btn-outline" href="credit-application.html">Apply for a credit account</a>
+      </div>
+    </section>
   </main>""",
         script="assets/js/home.js",
     ),
@@ -71,7 +83,7 @@ PAGES = {
       <h1>Yacht fuel, handled properly, anywhere in the world</h1>
       <p>Revolution Fuel is an independent superyacht fuel company, headquartered in London. Because we are not tied to any supplier, we find the best fuel and price for each delivery, then look after every detail before, during and after it, at <span class="stat">more than 1,000 ports and marinas worldwide</span>.</p>
       <p>We remain on hand after the fuel is on board and the invoice is paid, and that long-term care is why so many captains, engineers and yacht managers have stayed with us year after year.</p>
-      <div class="btn-row"><a class="btn btn-gold" href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">Make a fuel enquiry</a></div>
+      <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a></div>
     </section>
 
     <ul class="about-stats" aria-label="Revolution Fuel in numbers">
@@ -174,7 +186,7 @@ PAGES = {
       <h2>Planning your next fuel stop?</h2>
       <p>Tell us where and when, and we will come back with clear options, prices and delivery details.</p>
       <p class="address"><strong>Head office:</strong> Revolution Fuel (Marine) Limited, Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</p>
-      <div class="btn-row"><a class="btn btn-gold" href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">Make a fuel enquiry</a><a class="btn" href="tel:+442073837072">+44 20 7383 7072</a></div>
+      <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a><a class="btn" href="tel:+442073837072">+44 20 7383 7072</a></div>
     </section>
   </main>""",
         script="assets/js/about.js",
@@ -219,7 +231,7 @@ PAGES = {
         <div class="items"></div>
       </section>
     </div>
-    <p class="cta">For a quotation, email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a> with the yacht, port, date, grade and quantity.</p>
+    <p class="cta">For a quotation, <a href="enquiry.html">make a fuel enquiry</a>, email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44&nbsp;20&nbsp;7383&nbsp;7072</a>.</p>
     <section class="spec-links">
       <h2>Fuel specifications</h2>
       <p>Typical minimum and maximum values for the main superyacht diesel grades, with test methods. A guide only: each delivery is supplied to the specification confirmed for it.</p>
@@ -402,6 +414,7 @@ PAGES = {
             <label><span>Generators underway (<span data-unit>litres</span> per hour) </span><input id="genUnderway" type="number" inputmode="decimal" min="0" step="any" value="25"></label>
           </div>
           <p class="hint">Example figures: replace them with the yacht&rsquo;s own, from the engine log or the builder&rsquo;s data.</p>
+          <p class="hint saved-note">The yacht&rsquo;s consumption, tank and reserve figures are saved in this browser as you enter them, ready for your next visit. <span id="savedNote" hidden><button type="button" id="forgetFigures" class="btn-link">Forget my figures</button></span><span id="forgotNote" hidden>Forgotten: they won&rsquo;t be filled in next time.</span></p>
         </fieldset>
         <fieldset>
           <legend>4. Time in port or at anchor</legend>
@@ -429,10 +442,10 @@ PAGES = {
         <h2>Results</h2>
         <div id="results"></div>
         <div class="btn-row">
-          <a id="enquire" class="btn btn-gold" href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">Make a fuel enquiry</a>
+          <a id="enquire" class="btn btn-gold" href="../enquiry.html" data-source="planner">Make a fuel enquiry</a>
           <button type="button" id="print" class="btn">Print this plan</button>
         </div>
-        <p class="hint">The enquiry opens an email to our fuel desk with this plan filled in; add the yacht&rsquo;s name, delivery port and dates.</p>
+        <p class="hint">The enquiry form adds this passage plan to your enquiry, so our fuel desk sees the route, consumption and quantity.</p>
       </section>
     </div>
     <section class="calc-extra">
@@ -454,7 +467,7 @@ PAGES = {
         <li><strong>Set the reserve</strong> you want to arrive with, as a percentage of the fuel needed. 10% is a common starting point; long ocean passages often carry more.</li>
         <li><strong>Add a price</strong> per unit to estimate the cost. The <a href="fuel-converter.html#price">fuel price converter</a> turns a quote per tonne or per gallon into the same unit.</li>
         <li><strong>Read the results:</strong> how much fuel to order, a breakdown by main engines, generators and reserve, the effect of going faster or slower, and any suggested refuelling stops.</li>
-        <li><strong>Print the plan or make a fuel enquiry.</strong> The enquiry button opens an email to our fuel desk with the plan filled in.</li>
+        <li><strong>Print the plan or make a fuel enquiry.</strong> The enquiry form includes the plan, so you only add the yacht, dates and contact details. The yacht&rsquo;s consumption and tank figures are remembered in your browser for next time.</li>
       </ol>
       <h3>Tips for superyacht fuel planning</h3>
       <ul>
@@ -533,11 +546,25 @@ PAGES = {
         <li>A falling market can take a little longer to show up in quotes, because suppliers price from recent purchases.</li>
         <li>Prices are quoted per tonne, per litre or per gallon in different currencies. The <a href="fuel-converter.html#price">fuel price converter</a> puts quotes on the same basis.</li>
       </ul>
-      <p>For a firm price for your next superyacht fuel delivery, <a href="mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry">make a fuel enquiry</a> and our team will come back with a quotation.</p>
+      <p>For a firm price for your next superyacht fuel delivery, <a href="../enquiry.html">make a fuel enquiry</a> and our team will come back with a quotation.</p>
     </section>
     <p class="disclaimer">Market data is provided by TradingView for information only and may be delayed. Brent crude oil is shown as a guide to market direction; it is not a fuel price or an offer. Yacht fuel is quoted separately for each delivery.</p>
   </main>""",
         script="assets/js/market.js",
+    ),
+    "enquiry.html": dict(
+        current="Make a fuel enquiry",
+        title="Make a Superyacht Fuel Enquiry | Revolution Fuel",
+        desc="Ask Revolution Fuel for prices and delivery options for yacht fuel at any port, marina or anchorage worldwide. A short step-by-step enquiry form.",
+        body=forms.ENQUIRY_BODY,
+        script="assets/js/forms.js",
+    ),
+    "credit-application.html": dict(
+        current="Apply for a credit account",
+        title="Apply for a Yacht Fuel Credit Account | Revolution Fuel",
+        desc="Apply for a Revolution Fuel credit account for superyacht fuel deliveries: company details, yachts covered, credit requested and references.",
+        body=forms.CREDIT_BODY,
+        script="assets/js/forms.js",
     ),
 }
 

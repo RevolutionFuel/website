@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Apply for a Yacht Fuel Credit Account | Revolution Fuel</title>
+  <meta name="description" content="Apply for a Revolution Fuel credit account for superyacht fuel deliveries: company details, yachts covered, credit requested and references.">
+  <meta name="theme-color" content="#1F064F">
+  <link rel="icon" href="brand/02_Vector_logo_set_rebuilt/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/02_Vector_logo_set_rebuilt/png/favicon-32.png">
+  <link rel="apple-touch-icon" href="brand/02_Vector_logo_set_rebuilt/png/favicon-180.png">
+  <link rel="stylesheet" href="assets/css/site.css?v=ff729ec2">
+</head>
+<body>
+  <div class="dev-banner">Development site: work in progress, not the live Revolution Fuel website.</div>
+  <header class="site">
+    <a class="brand" href="./" title="Home">
+      <img src="brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
+      <span class="tagline">Worldwide Superyacht Fuel and Bunkering</span>
+    </a>
+    <a class="header-cta" href="enquiry.html"><span class="long">Make a fuel enquiry</span><span class="short">Enquire</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="yacht-fuel/">Ports</a>
+      <a href="tools/market-prices.html">Market prices</a>
+      <a href="tools/fuel-calculator.html">Calculator and Converter</a>
+      <a href="products.html">Products and Specs</a>
+      <a href="guide/">Guide and Glossary</a>
+      <a href="about.html">About us</a>
+      <a href="enquiry.html">Make a fuel enquiry</a>
+      <a href="credit-application.html" aria-current="page">Apply for a credit account</a>
+    </nav>
+    <script>
+    (() => {                                   // open and close the menu
+      const btn = document.currentScript.parentElement.querySelector('.nav-toggle');
+      const set = open => { btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open); };
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+      document.addEventListener('click', e => { if (!e.target.closest('header.site')) set(false); });
+    })();
+    </script>
+  </header>
+  <main class="form-page">
+    <section class="form-head">
+      <h1>Apply for a credit account</h1>
+      <p>A credit account lets the yacht take fuel without prepaying for each delivery. Tell us about the company and the yachts it covers, and our accounts team will review the application and come back to you, usually within a few working days.</p>
+      <p class="hint">Have to hand: the company&rsquo;s registration details, the directors and beneficial owners, two trade references and your bank&rsquo;s name. We may ask for supporting documents, such as the certificate of incorporation or recent accounts, by email once we have your application.</p>
+      <noscript><p class="warning">This form needs JavaScript. Please email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> for a credit application form.</p></noscript>
+    </section>
+    <div id="contextBanner" class="context-banner" hidden></div>
+    <form id="rfForm" class="rf-form" data-kind="credit_application" novalidate>
+      <ol class="progress" id="progress"></ol>
+      <fieldset class="step" data-title="Company">
+        <legend>The company</legend>
+        <p class="step-intro">The legal entity that will be invoiced and responsible for payment.</p>
+        <label class="wide"><span>Registered company name <span class="req" aria-hidden="true">*</span></span><input name="legalName" type="text" data-label="Registered company name" required data-contact="company"></label><div class="row"><label><span>Trading name, if different</span><input name="tradingName" type="text" data-label="Trading name, if different"></label><label><span>Company registration number <span class="req" aria-hidden="true">*</span></span><input name="regNumber" type="text" data-label="Company registration number" required></label></div><div class="row"><label><span>Country of incorporation <span class="req" aria-hidden="true">*</span></span><input name="incorporated" type="text" data-label="Country of incorporation" required></label><label><span>VAT or tax number</span><input name="vatNumber" type="text" data-label="VAT or tax number"></label></div><label class="wide"><span>Registered address <span class="req" aria-hidden="true">*</span></span><textarea name="regAddress" rows="3" data-label="Registered address" required></textarea></label><label class="wide"><span>Invoice address, if different</span><textarea name="invoiceAddress" rows="3" data-label="Invoice address, if different"></textarea></label><div class="row"><label><span>Type of company <span class="req" aria-hidden="true">*</span></span><select name="business" data-label="Type of company" required ><option value="">Choose…</option><option>Yacht owning company</option><option>Yacht management company</option><option>Charter company</option><option>Yacht agency</option><option>Other</option></select></label><label><span>Years trading</span><input name="yearsTrading" type="number" data-label="Years trading" min="0" step="1" inputmode="numeric"></label></div><label class="wide"><span>Website</span><input name="companyWebsite" type="url" data-label="Website"><span class="hint">If the company has one.</span></label>
+      </fieldset>
+
+      <fieldset class="step" data-title="Yachts">
+        <legend>Yachts and ownership</legend>
+        
+        <label class="wide"><span>Yachts the account will cover <span class="req" aria-hidden="true">*</span></span><textarea name="yachts" rows="3" data-label="Yachts the account will cover" required data-contact="yacht"></textarea><span class="hint">For each yacht: name, IMO number and flag.</span></label><label class="wide"><span>Directors <span class="req" aria-hidden="true">*</span></span><textarea name="directors" rows="3" data-label="Directors" required></textarea><span class="hint">Full names.</span></label><label class="wide"><span>Ultimate beneficial owners (25% or more) <span class="req" aria-hidden="true">*</span></span><textarea name="owners" rows="3" data-label="Beneficial owners" required></textarea><span class="hint">Full names. Write &ldquo;as directors&rdquo; if they are the same people.</span></label><label class="wide"><span>Management company, if any</span><input name="manager" type="text" data-label="Management company, if any"><span class="hint">Name and contact.</span></label>
+      </fieldset>
+
+      <fieldset class="step" data-title="Credit">
+        <legend>Credit requested</legend>
+        
+        <div class="row"><label><span>Credit limit requested <span class="req" aria-hidden="true">*</span></span><input name="limit" type="number" data-label="Credit limit requested" required min="0" step="any" inputmode="decimal" data-unit="limitCurrency"></label><label><span>Currency</span><select name="limitCurrency" data-label="Currency" data-nosend><option>EUR</option><option>USD</option><option>GBP</option></select></label></div><div class="choices cols-3" role="group" aria-label="Payment terms requested" data-label="Payment terms requested" data-name="terms" data-required><p class="group-label">Payment terms requested <span class="req" aria-hidden="true">*</span></p><div class="opts"><label class="check"><input type="radio" name="terms" value="7 days"> <span>7 days</span></label><label class="check"><input type="radio" name="terms" value="14 days"> <span>14 days</span></label><label class="check"><input type="radio" name="terms" value="30 days"> <span>30 days</span></label></div></div><div class="row"><label><span>Estimated annual fuel spend</span><input name="annualSpend" type="text" data-label="Estimated annual fuel spend"><span class="hint">Approximate, in the same currency.</span></label><label><span>Typical delivery size</span><input name="typicalOrder" type="text" data-label="Typical delivery size"><span class="hint">For example: 40,000 litres.</span></label></div>
+      </fieldset>
+
+      <fieldset class="step" data-title="Accounts">
+        <legend>Accounts contact</legend>
+        <p class="step-intro">Who we should contact about invoices and payments.</p>
+        <div class="row"><label><span>Name <span class="req" aria-hidden="true">*</span></span><input name="accName" type="text" data-label="Accounts contact" required></label><label><span>Position</span><input name="accRole" type="text" data-label="Position"></label></div><div class="row"><label><span>Email <span class="req" aria-hidden="true">*</span></span><input name="accEmail" type="email" data-label="Accounts email" required></label><label><span>Phone</span><input name="accPhone" type="tel" data-label="Accounts phone"></label></div><label class="wide"><span>Email address for invoices, if different</span><input name="invoiceEmail" type="email" data-label="Email address for invoices, if different"></label><div class="choices cols-3" role="group" aria-label="Do invoices need a purchase order number?" data-label="Do invoices need a purchase order number?" data-name="poRequired"><p class="group-label">Do invoices need a purchase order number?</p><div class="opts"><label class="check"><input type="radio" name="poRequired" value="Yes"> <span>Yes</span></label><label class="check"><input type="radio" name="poRequired" value="No"> <span>No</span></label></div></div>
+      </fieldset>
+
+      <fieldset class="step" data-title="References">
+        <legend>References</legend>
+        <p class="step-intro">Two companies that have given the applicant credit, ideally in the yachting industry, and the company&rsquo;s bank. We will only contact them about this application.</p>
+        <p class="group-label">Trade reference 1 <span class="req" aria-hidden="true">*</span></p><div class="row"><label><span>Company <span class="req" aria-hidden="true">*</span></span><input name="ref1Company" type="text" data-label="Reference 1: company" required></label><label><span>Contact name <span class="req" aria-hidden="true">*</span></span><input name="ref1Contact" type="text" data-label="Reference 1: contact" required></label></div><div class="row"><label><span>Email <span class="req" aria-hidden="true">*</span></span><input name="ref1Email" type="email" data-label="Reference 1: email" required></label><label><span>Phone</span><input name="ref1Phone" type="tel" data-label="Reference 1: phone"></label></div><p class="group-label">Trade reference 2</p><div class="row"><label><span>Company</span><input name="ref2Company" type="text" data-label="Reference 2: company"></label><label><span>Contact name</span><input name="ref2Contact" type="text" data-label="Reference 2: contact"></label></div><div class="row"><label><span>Email</span><input name="ref2Email" type="email" data-label="Reference 2: email"></label><label><span>Phone</span><input name="ref2Phone" type="tel" data-label="Reference 2: phone"></label></div><p class="group-label">Bank</p><div class="row"><label><span>Bank name <span class="req" aria-hidden="true">*</span></span><input name="bankName" type="text" data-label="Bank name" required></label><label><span>Branch address</span><input name="bankBranch" type="text" data-label="Bank branch"></label></div><p class="hint">Please don&rsquo;t enter account numbers here. If we need a bank reference, we will ask you for the details your bank requires.</p>
+      </fieldset>
+
+      <fieldset class="step" data-title="Declaration">
+        <legend>Declaration</legend>
+        
+        <div class="row"><label><span>Your name <span class="req" aria-hidden="true">*</span></span><input name="name" type="text" data-label="Signed by" required data-contact="name" autocomplete="name"></label><label><span>Position <span class="req" aria-hidden="true">*</span></span><input name="position" type="text" data-label="Position" required></label></div><label class="wide"><span>Your email <span class="req" aria-hidden="true">*</span></span><input name="email" type="email" data-label="Your email" required data-contact="email" autocomplete="email"></label><label class="check"><input type="checkbox" name="decAccurate" data-label="Information is accurate and complete" value="Confirmed" required> <span>I confirm that the information in this application is accurate and complete, and that I am authorised to apply on the company&rsquo;s behalf. <span class="req" aria-hidden="true">*</span></span></label><label class="check"><input type="checkbox" name="decChecks" data-label="Credit checks authorised" value="Authorised" required> <span>I authorise Revolution Fuel to contact the references and bank above, and to make credit and identity checks on the company. <span class="req" aria-hidden="true">*</span></span></label><label class="check"><input type="checkbox" name="decTerms" data-label="Credit at Revolution Fuel&rsquo;s discretion, on its terms of sale" value="Accepted" required> <span>I understand that any credit is granted at Revolution Fuel&rsquo;s discretion and that deliveries are made on Revolution Fuel&rsquo;s terms and conditions of sale. <span class="req" aria-hidden="true">*</span></span></label>
+      </fieldset>
+
+      <fieldset class="step" data-title="Check and send" data-review>
+        <legend>Check and send</legend>
+        <p class="step-intro">Please check your answers. Use <strong>Back</strong>, or the steps above, to change anything.</p>
+        <div id="review" class="review"></div>
+        <div id="contextChoices"></div>
+        <label class="check consent"><input type="checkbox" name="consent" required> <span>I agree to Revolution Fuel using these details to assess this application. <span class="req" aria-hidden="true">*</span></span></label>
+        <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+        <p id="formError" class="warning" role="alert" hidden></p>
+      </fieldset>
+
+      <div class="form-nav">
+        <button type="button" class="btn btn-outline" id="backBtn">Back</button>
+        <button type="button" class="btn" id="nextBtn">Next</button>
+        <button type="submit" class="btn btn-gold" id="sendBtn">Send application</button>
+      </div>
+      <p class="hint autosave">Your answers are kept in this browser tab until you send them, so you can leave the page and come back.</p>
+    </form>
+    <section id="done" class="form-done" hidden tabindex="-1"></section>
+  </main>
+  <footer class="site">
+    <div class="inner">
+      <div>
+        <img src="brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel" width="118" height="32">
+        <p class="tagline">Worldwide Superyacht Fuel and Bunkering</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./">Home</a>
+        <a href="about.html">About us</a>
+        <a href="enquiry.html">Make a fuel enquiry</a>
+        <a href="credit-application.html">Apply for a credit account</a>
+      </nav>
+      <div>
+        <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
+        <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
+        <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB</p>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="assets/js/cta.js?v=407d5335"></script>
+  <script type="module" src="assets/js/forms.js?v=9fd61c38"></script>
+</body>
+</html>

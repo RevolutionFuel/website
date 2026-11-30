@@ -48,7 +48,7 @@ SUPPLY_FIELDS = ("product_ids", "delivery_methods", "tax_types", "tax_guidance")
 BRIEFS = ROOT / "scripts" / "briefs"   # local only (git-ignored): tax guidance for writing intros
 FIXTURE = ROOT / "scripts" / "fixtures" / "locations.json"
 SUPABASE_URL = "https://rcmnlpnahbqfczudrftl.supabase.co"
-ENQUIRY = "mailto:fuel@revolutionfuel.com?subject=Fuel%20enquiry"
+ENQUIRY = "{P}enquiry.html"
 NAV_CURRENT = "Ports"
 
 esc = html.escape
@@ -363,8 +363,10 @@ class Site:
 
 # ---------------------------------------------------------------- rendering
 
-def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""):
-    """hero: the map banner under the site header (see hero_block); it carries the breadcrumbs."""
+def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero="", kind=None):
+    """hero: the map banner under the site header (see hero_block); it carries the breadcrumbs.
+    kind: Country, Island, Cruising area or the port's location type; the page is then tagged
+    for the call-to-action module (assets/js/cta.js), which records the visit for enquiries."""
     depth = path.count("/") + 1          # every page is yacht-fuel/<path>index.html
     prefix = "../" * depth
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -378,6 +380,9 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""
         else f'<span aria-current="page">{esc(name)}</span>'
         for i, (name, href) in enumerate(crumbs))
     canon = f'\n  <link rel="canonical" href="{SITE_URL}yacht-fuel/{canonical}">' if canonical is not None else ""
+    if kind:
+        tag = {"name": crumbs[-1][0], "parents": ", ".join(n for n, _ in reversed(crumbs[1:-1])), "kind": kind}
+        canon += f'\n  <meta name="rf-location" content="{esc(json.dumps(tag, ensure_ascii=False), quote=True)}">'
     doc = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -634,11 +639,25 @@ def end_actions(entity):
 
 
 def actions(where, end=False):
-    # Placeholder: to be replaced by the site-wide call-to-action module.
-    return f"""    <div class="btn-row loc-actions{' loc-actions-end' if end else ''}">
-      <a class="btn btn-gold" href="{ENQUIRY}">Make a fuel enquiry</a>
-      <a class="btn" href="{{P}}tools/fuel-calculator.html">Plan a passage</a>
-    </div>"""
+    """Call-to-action panel (site-wide module: the enquiry form records which page it was opened from)."""
+    if end:
+        return f"""    <section class="cta-panel cta-end">
+      <p class="cta-title">Arranging fuel in {esc(where)}?</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="{ENQUIRY}">Make a fuel enquiry</a>
+        <a class="btn btn-outline" href="{{P}}tools/fuel-calculator.html">Plan a passage</a>
+      </div>
+    </section>"""
+    return f"""    <section class="cta-panel">
+      <div>
+        <p class="cta-title">Need fuel in {esc(where)}?</p>
+        <p>Tell us the yacht, the dates and roughly how much, and we will come back with prices and delivery options.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="{ENQUIRY}">Make a fuel enquiry</a>
+        <a class="btn btn-outline" href="{{P}}tools/fuel-calculator.html">Plan a passage</a>
+      </div>
+    </section>"""
 
 
 def hubs_block(site, places, title="Nearest transit hubs"):
@@ -799,7 +818,8 @@ def build(site):
         body.append(all_fields(site, [(f"Country: {c['name']}", c, None)]
                                + ([(f"Island: {site.islands[merged]['name']}", site.islands[merged], None)] if merged else [])))
         page(path, seo_title(sname(c), csup), seo_desc(site, csup, sname(c), len(ports)),
-             "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)], hero=hero)
+             "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)], hero=hero,
+             kind="Island" if merged else "Country")
         search_index.append({"n": c["name"], "p": path, "t": "Country"})
 
     # ---- islands (not merged into their country)
@@ -836,7 +856,7 @@ def build(site):
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
         page(path, seo_title(sname(i), isup), seo_desc(site, isup, sname(i), len(ports)),
-             "\n".join(body), crumbs, hero=hero)
+             "\n".join(body), crumbs, hero=hero, kind="Island")
         search_index.append({"n": i["name"], "p": path, "t": "Island", "c": cnames})
 
     # ---- cruising areas
@@ -865,7 +885,7 @@ def build(site):
                 end_actions(a),
                 all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]
         page(path, seo_title(sname(a), asup), seo_desc(site, asup, sname(a), len(ports), phrase),
-             "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)], hero=hero)
+             "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)], hero=hero, kind="Cruising area")
         search_index.append({"n": a["name"], "p": path, "t": "Cruising area"})
 
     # ---- ports
@@ -927,7 +947,8 @@ def build(site):
         psup = site.supply_for_port(p)
         page(path, f"Yacht Fuel {title_name}, {place} | Superyacht Bunkers | Revolution Fuel",
              seo_desc(site, psup, f"{title_name}, {place}"),
-             "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld, hero=hero)
+             "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld, hero=hero,
+             kind=p["location_type"])
         search_index.append({"n": p["name"], "p": path, "t": p["location_type"], "c": place})
         if former:
             search_index.append({"n": former["name"], "p": path, "t": p["location_type"], "c": f"now {p['name']}, {place}"})

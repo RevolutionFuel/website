@@ -19,6 +19,7 @@ on:
       - assets/js/rf-map.js
       - assets/js/ports-map.js
       - assets/js/weather.js
+      - assets/js/cta.js
 
 permissions:
   contents: write
