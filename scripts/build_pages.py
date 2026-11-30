@@ -21,24 +21,24 @@ PAGES = {
     "index.html": dict(
         current="Home",
         title=f"Revolution Fuel | {TAGLINE}",
-        desc="Superyacht fuel delivery and bunkering at more than 1,000 ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
+        desc="Superyacht fuel delivery and bunkering at more than 600 ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
         body=HOME_BODY,
         script=["assets/js/home.js", "assets/js/location-map.js"],
     ),
     "about.html": dict(
         current="About us",
         title="About Revolution Fuel: Independent Superyacht Fuel Supplier Since 2016",
-        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with over 40 years of combined experience, more than 200 trusted suppliers, over 250 clients in 115 countries and more than 150 million litres of yacht fuel supplied at over 1,000 ports and marinas worldwide.",
+        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with over 40 years of combined experience, more than 200 trusted suppliers, over 250 clients in 115 countries and more than 150 million litres of yacht fuel supplied at over 600 ports and marinas worldwide.",
         body="""  <main>
     <section class="hero">
       <h1>Yacht fuel, handled properly, anywhere in the world</h1>
-      <p>Revolution Fuel is an independent superyacht fuel company, headquartered in London. Because we are not tied to any supplier, we find the best fuel and price for each delivery, then look after every detail before, during and after it, at <span class="stat">more than 1,000 ports and marinas worldwide</span>.</p>
+      <p>Revolution Fuel is an independent superyacht fuel company, headquartered in London. Because we are not tied to any supplier, we find the best fuel and price for each delivery, then look after every detail before, during and after it, at <span class="stat">more than 600 ports and marinas worldwide</span>.</p>
       <p>We remain on hand after the fuel is on board and the invoice is paid, and that long-term care is why so many captains, engineers and yacht managers have stayed with us year after year.</p>
       <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a></div>
     </section>
 
     <ul class="about-stats" aria-label="Revolution Fuel in numbers">
-      <li><strong>1,000+</strong><span>ports and marinas covered worldwide</span></li>
+      <li><strong>600+</strong><span>ports and marinas covered worldwide</span></li>
       <li><strong>115</strong><span>countries supplied</span></li>
       <li><strong>200+</strong><span>trusted suppliers</span></li>
       <li><strong>250+</strong><span>yachts who rely on us</span></li>
@@ -148,7 +148,7 @@ PAGES = {
         desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol and gasoline, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
         body="""  <main>
     <h1>Products and specifications</h1>
-    <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 1,000 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
+    <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 600 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
     <p id="status" class="status">Loading…</p>
     <div id="catalogue" class="catalogue">
       <section data-group="fuels">
