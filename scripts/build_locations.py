@@ -694,21 +694,23 @@ def map_key_item(file, label, cls):
 
 
 def hero_block(focus, key, label, kind, title, facts, key_items, data_version, note=""):
-    """The page header: a full-width map (drawn by assets/js/location-map.js) with a card over it holding
-    the breadcrumbs, what the place is, the heading and its key facts, and the map key."""
+    """The page header: a full-width map (drawn by assets/js/location-map.js) with the breadcrumbs, what the
+    place is and the heading over its top left, and the key facts and map key over its bottom left."""
     cfg = esc(json.dumps({"focus": focus, "key": key}), quote=True)
     rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
     return (f'  <section class="loc-hero" aria-label="{esc(label, quote=True)}">\n'
             f'    <div class="loc-map" data-map="{cfg}" data-src="{{P}}yacht-fuel/{MAP_DATA}{data_version}"></div>\n'
             f'    <div class="loc-hero-inner">\n'
-            f'      <div class="loc-hero-card">\n'
+            f'      <div class="loc-hero-top">\n'
             f'        <nav class="crumbs" aria-label="Breadcrumb">{{CRUMBS}}</nav>\n'
             f'        <p class="loc-kind">{esc(kind)}</p>\n'
             f'        <h1>{esc(title)}</h1>\n'
             + (f'        <p class="loc-note">{note}</p>\n' if note else "")
+            + f'      </div>\n'
+            f'      <div class="loc-hero-bottom">\n'
             + (f'        <dl class="hero-facts">{rows}</dl>\n' if rows else "")
-            + f'        <ul class="map-key">{"".join(key_items)}</ul>\n'
-            f'      </div>\n'
+            + (f'        <ul class="map-key">{"".join(key_items)}</ul>\n' if key_items else "")
+            + f'      </div>\n'
             f'    </div>\n'
             f'    <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>\n'
             f'  </section>\n')

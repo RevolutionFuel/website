@@ -6,8 +6,8 @@
 // Port pages: the page's own location is the large standard pin; every other
 // location is a round marker (gold for transit hubs, blue for the rest).
 //
-// The map is the page header: a card with the heading and key facts sits over it
-// (on narrow screens the card sits below it instead).
+// The map is the page header: the heading sits over its top left and the key facts
+// over its bottom left (on narrow screens they sit below the map instead).
 //
 // The page says what it is about in data-map on .loc-map, e.g.
 //   {"focus": "group", "key": "france/"}           country, island or area page path
@@ -21,15 +21,18 @@ const NEAR_COUNT = 4;          // port pages: fit the view to the page's locatio
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
 const GROUP_MAX_ZOOM = 11;
 const PORT_MAX_ZOOM = 13;
-// Fit the starting view into the part of the map that is not under the header card,
-// with more room at the top because pins stand up from their point.
+// Fit the starting view into the part of the map between the heading (top left)
+// and the facts (bottom left), with more room at the top because pins stand up from their point.
 function fitOptions(el) {
-  const card = el.parentElement.querySelector('.loc-hero-card');
-  let left = 30;
-  if (card && getComputedStyle(el).position === 'absolute') {     // card sits over the map (wide screens)
-    left = Math.max(30, card.getBoundingClientRect().right - el.getBoundingClientRect().left + 30);
-  }
-  return { paddingTopLeft: [left, 64], paddingBottomRight: [60, 30], animate: false };
+  const over = getComputedStyle(el).position === 'absolute';      // text sits over the map (wide screens)
+  const box = el.getBoundingClientRect();
+  const top = el.parentElement.querySelector('.loc-hero-top');
+  const bottom = el.parentElement.querySelector('.loc-hero-bottom');
+  const padTop = over && top ? top.getBoundingClientRect().bottom - box.top + 56 : 64;
+  const padBottom = over && bottom && bottom.offsetHeight ? box.bottom - bottom.getBoundingClientRect().top + 16 : 30;
+  // never squeeze the map into less than 40% of its height
+  const spare = Math.max(0, padTop + padBottom - box.height * 0.6);
+  return { paddingTopLeft: [40, padTop - spare / 2], paddingBottomRight: [70, padBottom - spare / 2], animate: false };
 }
 
 const rad = d => d * Math.PI / 180;
