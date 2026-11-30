@@ -15,64 +15,15 @@ import version_assets
 
 ROOT = Path(__file__).resolve().parent.parent
 
+from home_page import HOME_BODY
+
 PAGES = {
     "index.html": dict(
         current="Home",
         title=f"Revolution Fuel | {TAGLINE}",
         desc="Superyacht fuel delivery and bunkering at more than 1,000 ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
-        body="""  <main>
-    <div class="hero-row">
-    <section class="hero">
-      <h1>Worldwide superyacht fuel and bunkering</h1>
-      <p>Revolution Fuel helps captains, chief engineers, yacht managers and owners plan where to take fuel and arrange superyacht fuel delivery around the yacht&rsquo;s programme, at <span class="stat">more than 1,000 ports and marinas worldwide</span>.</p>
-      <p>Diesel grades including MGO, AGO EN590 and ULSD, delivered by fuel dock, road tanker or bunker barge, with duty-free supply where the yacht qualifies.</p>
-      <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="tools/fuel-calculator.html">Plan a passage</a></div>
-    </section>
-    <aside class="market-mini" aria-label="Oil market">
-      <div class="mm-head"><span>Oil market: Brent crude</span><span class="mm-more">Market prices &rsaquo;</span></div>
-      <div class="mm-grid">
-        <div class="mm-tile"><span class="mm-label">24 hours</span><div data-mini="1D"></div></div>
-        <div class="mm-tile"><span class="mm-label">Week</span><div data-mini="5D"></div></div>
-        <div class="mm-gauge"><div id="miniGauge"></div></div>
-      </div>
-      <p class="mm-key">Gauge: Buy&nbsp;= <b class="mk-up">Bullish</b>, prices rising &middot; Neutral&nbsp;= <b class="mk-flat">Sideways</b> &middot; Sell&nbsp;= <b class="mk-down">Bearish</b>, prices easing</p>
-      <a class="mm-link" href="tools/market-prices.html" aria-label="Oil market prices: Brent crude oil chart and market direction"></a>
-    </aside>
-    </div>
-    <div class="cards">
-      <a class="card" href="guide/">
-        <h3>Yacht Fuel Guide and Glossary</h3>
-        <p>Superyacht fuel grades, prices, taxes, bunkering and claims, with plain-English definitions of marine fuel and lubricant terms.</p>
-      </a>
-      <a class="card" href="tools/market-prices.html">
-        <h3>Yacht fuel market prices</h3>
-        <p>The Brent crude oil price that yacht fuel follows, its change over the day, week, month and year, and which way the market is heading.</p>
-      </a>
-      <a class="card" href="tools/fuel-calculator.html">
-        <h3>Yacht fuel calculator and converter</h3>
-        <p>Passage distance, fuel, reserve, cost and refuelling stops for a superyacht voyage, and a converter for fuel quantities and prices in any unit and currency.</p>
-      </a>
-      <a class="card" href="products.html">
-        <h3>Products and specifications</h3>
-        <p>Marine gas oil, EN&nbsp;590 diesel, ULSD, alternative fuels, petrol, aviation fuel and lubricants, with typical fuel specifications.</p>
-      </a>
-      <a class="card" href="yacht-fuel/">
-        <h3>Ports &amp; locations</h3>
-        <p>Marinas, fuel docks, anchorages and shipyards we deliver to.</p>
-      </a>
-    </div>
-    <section class="cta-panel home-cta">
-      <div>
-        <p class="cta-title">Need fuel for your next passage?</p>
-        <p>Tell us where and when the yacht needs fuel, and we will come back with prices, delivery options and the tax position for that location. Taking fuel regularly? Apply for a credit account and skip the prepayment.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a>
-        <a class="btn btn-outline" href="credit-application.html">Apply for a credit account</a>
-      </div>
-    </section>
-  </main>""",
-        script="assets/js/home.js",
+        body=HOME_BODY,
+        script=["assets/js/home.js", "assets/js/location-map.js"],
     ),
     "about.html": dict(
         current="About us",
@@ -192,7 +143,7 @@ PAGES = {
         script="assets/js/about.js",
     ),
     "products.html": dict(
-        current="Products and Specs",
+        current="Products and specs",
         title="Superyacht Fuel, Lubricants and Fuel Specifications: MGO, EN 590, ULSD, HVO, GTL | Revolution Fuel",
         desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol and gasoline, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
         body="""  <main>
@@ -258,7 +209,7 @@ PAGES = {
         script="assets/js/products.js",
     ),
     "glossary.html": dict(
-        current="Guide and Glossary",
+        current="Guide and glossary",
         title="Yacht Fuel Glossary | Revolution Fuel",
         desc="Plain-English definitions of marine fuel, bunkering and lubricant terms for superyacht captains, engineers and managers.",
         body="""  <main>
@@ -274,13 +225,13 @@ PAGES = {
         script="assets/js/glossary.js",
     ),
     "tools/fuel-converter.html": dict(
-        current="Calculator and Converter",
+        current="Fuel converter",
         title="Fuel Converter: Litres, Gallons, Tonnes and Fuel Prices per Unit | Revolution Fuel",
         desc="Convert superyacht fuel quantities between litres, US and imperial gallons, cubic metres and tonnes with API gravity and temperature correction, and fuel prices per litre, gallon and tonne in USD, EUR, GBP, CAD, AUD, NZD and JPY.",
         body="""  <main>
-    <nav class="section-nav" aria-label="Calculator and converter"><a href="fuel-calculator.html">Fuel calculator</a><a href="fuel-converter.html" aria-current="page">Fuel converter</a></nav>
     <h1>Fuel converter</h1>
     <p>Convert superyacht fuel quantities and prices between the units and currencies used around the world: litres, US and imperial gallons, cubic metres and tonnes, per-litre, per-gallon and per-tonne prices in seven currencies.</p>
+    <p class="hint">Planning a passage? The <a href="fuel-calculator.html">voyage planner</a> works out the distance, fuel and cost.</p>
     <div class="tabs" role="tablist" aria-label="Converter">
       <button type="button" role="tab" id="tab-quantity" aria-controls="quantity" aria-selected="true">Quantity</button>
       <button type="button" role="tab" id="tab-price" aria-controls="price" aria-selected="false" tabindex="-1">Price</button>
@@ -374,16 +325,16 @@ PAGES = {
         script="assets/js/converters.js",
     ),
     "tools/fuel-calculator.html": dict(
-        current="Calculator and Converter",
-        title="Yacht Fuel Calculator for Superyachts: Passage Fuel, Range and Cost | Revolution Fuel",
+        current="Voyage planner",
+        title="Voyage Planner and Yacht Fuel Calculator for Superyachts: Passage Fuel, Range and Cost | Revolution Fuel",
         desc="Free yacht fuel calculator for superyachts: sea-route distance between ports, time underway, fuel for main engines and generators, reserve, how much yacht fuel to order, cost and refuelling stops.",
         head_extra="""
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>""",
         body="""  <main class="calc-page">
-    <nav class="section-nav" aria-label="Calculator and converter"><a href="fuel-calculator.html" aria-current="page">Fuel calculator</a><a href="fuel-converter.html">Fuel converter</a></nav>
-    <h1>Yacht fuel calculator</h1>
-    <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. The calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
+    <h1>Voyage planner</h1>
+    <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. This yacht fuel calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
+    <p class="hint">Need to convert litres, gallons or tonnes, or a price per unit? Use the <a href="fuel-converter.html">fuel converter</a>.</p>
     <section class="route-panel">
       <h2>1. Passage route</h2>
       <div class="calc-inputs route-inputs">
@@ -597,7 +548,9 @@ def main():
     version_assets.main()   # stamp import hashes first, so page script hashes are final
     for path, p in {**PAGES, **specs.pages()}.items():
         prefix = "../" * path.count("/")
-        script = f'  <script type="module" src="{prefix}{p["script"]}{v(p["script"])}"></script>\n' if p.get("script") else ""
+        srcs = p.get("script") or []
+        srcs = [srcs] if isinstance(srcs, str) else srcs
+        script = "".join(f'  <script type="module" src="{prefix}{src}{v(src)}"></script>\n' for src in srcs)
         html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>

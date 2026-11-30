@@ -1,6 +1,100 @@
-// Front page: compact Brent market panel (links to the oil market page).
-import { overview, gauge } from './tv.js?v=20ae0102';
+// Front page: the Brent strip over the hero, the location search and map preview,
+// the mini voyage planner and fuel converter, and the glossary term of the day.
+import { overview, gauge } from './tv.js?v=054440bf';
+import { VOLUME_UNITS, MASS_UNITS } from './units.js?v=c3e4d58d';
+import { supabase, esc } from './supabase.js?v=db21f6e7';
 
-document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 150));
-const g = document.getElementById('miniGauge');
-if (g) gauge(g, 290);
+const $ = id => document.getElementById(id);
+const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// ---------- Hero video: a still instead for reduced motion or data saver
+
+const video = document.querySelector('.hh-video');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+if (video && still) { video.removeAttribute('autoplay'); video.pause(); video.preload = 'none'; }
+
+// ---------- Brent strip (drawn only once the hero is on screen)
+
+const narrow = matchMedia('(max-width: 700px)').matches;
+document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 120, { dark: true }));
+if (!narrow) gauge($('miniGauge'), 200, { dark: true });
+
+// ---------- Location search (same index as the Ports page)
+
+let index = [];
+const RANK = { Country: 0, Island: 1, 'Cruising area': 2 };
+const input = $('homeSearch');
+const results = $('homeResults');
+const placeList = $('homePlaces');
+
+fetch('yacht-fuel/search-index.json').then(r => r.json()).then(d => {
+  index = d.map(x => ({ ...x, k: fold(`${x.n} ${x.c || ''}`) }));
+  // The planner understands port, island and country names.
+  const names = [...new Set(d.filter(x => x.t !== 'Cruising area').map(x => x.n))].sort((a, b) => a.localeCompare(b));
+  placeList.innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
+  render();
+}).catch(() => {});
+
+function render() {
+  const q = fold(input.value.trim());
+  if (q.length < 2) { results.hidden = true; results.innerHTML = ''; return; }
+  const words = q.split(/\s+/);
+  const found = index.filter(x => words.every(w => x.k.includes(w)))
+    .sort((a, b) => (RANK[a.t] ?? 3) - (RANK[b.t] ?? 3) || (fold(a.n).startsWith(q) ? 0 : 1) - (fold(b.n).startsWith(q) ? 0 : 1) || a.n.localeCompare(b.n))
+    .slice(0, 8);
+  results.innerHTML = found.length
+    ? found.map(x => `<li><a href="yacht-fuel/${esc(x.p)}">${esc(x.n)}</a> <span class="loc-type">${esc(x.t)}</span>${x.c ? `<span class="loc-where">${esc(x.c)}</span>` : ''}</li>`).join('')
+    : '<li class="none">No matching locations. We may still be able to supply there: <a href="enquiry.html">make a fuel enquiry</a>.</li>';
+  results.hidden = false;
+}
+input.addEventListener('input', render);
+input.addEventListener('focus', render);
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') { const a = results.querySelector('a'); if (a) { e.preventDefault(); a.click(); } }
+  if (e.key === 'Escape') { input.value = ''; render(); }
+});
+document.addEventListener('click', e => { if (!e.target.closest('.home-search')) results.hidden = true; });
+
+// ---------- Map preview: start it when it scrolls near the screen
+
+const mapEl = document.querySelector('.home-map');
+if (mapEl) {
+  const go = () => mapEl.dispatchEvent(new Event('rfmap:start'));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '300px' });
+    io.observe(mapEl);
+  } else go();
+}
+
+// ---------- Mini fuel converter (weight in air, no temperature correction)
+
+const fmt = (n, d = 0) => n.toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+function convert() {
+  const qty = parseFloat($('mcQty').value);
+  const unit = $('mcUnit').value;
+  const rho = parseFloat($('mcDens').value) - 1.1;            // kg/m³ in air
+  const out = $('mcOut');
+  if (!(qty >= 0)) { out.innerHTML = ''; return; }
+  const litres = unit === 'mt' ? qty * MASS_UNITS.mt.kg / rho * 1000 : qty * VOLUME_UNITS[unit].litres;
+  const tonnes = litres / 1000 * rho / 1000;
+  const rows = [
+    ['mt', 'Metric tonnes', tonnes, 2],
+    ['L', 'Litres', litres, 0],
+    ['usg', 'US gallons', litres / VOLUME_UNITS.usg.litres, 0],
+    ['ig', 'Imperial gallons', litres / VOLUME_UNITS.ig.litres, 0],
+    ['m3', 'Cubic metres', litres / 1000, 2],
+  ].filter(([code]) => code !== unit);
+  out.innerHTML = rows.map(([, label, val, d]) => `<div><dt>${label}</dt><dd>${fmt(val, d)}</dd></div>`).join('');
+}
+['mcQty', 'mcUnit', 'mcDens'].forEach(id => $(id).addEventListener('input', convert));
+convert();
+
+// ---------- Glossary: a term of the day
+
+supabase.from('glossary_terms').select('term, definition').then(({ data, error }) => {
+  if (error || !data?.length) return;
+  const day = Math.floor(Date.now() / 86400000);
+  const t = data.sort((a, b) => a.term.localeCompare(b.term))[day % data.length];
+  $('glossTerm').innerHTML = `<dt>${esc(t.term)}</dt><dd>${esc(t.definition)}</dd>`;
+  document.querySelector('.gloss-card .kicker').textContent = 'Glossary: term of the day';
+});

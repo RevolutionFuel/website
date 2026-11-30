@@ -19,7 +19,13 @@ def v(path):
     return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
-NAV = [("Ports", "yacht-fuel/"), ("Market prices", "tools/market-prices.html"), ("Calculator and Converter", "tools/fuel-calculator.html"), ("Products and Specs", "products.html"), ("Guide and Glossary", "guide/"), ("About us", "about.html"), ("Make a fuel enquiry", "enquiry.html"), ("Apply for a credit account", "credit-application.html")]
+# The main menu, in groups by what a visitor has come to do. Each label is also the
+# `current` value a page passes to header() to highlight itself.
+NAV = [
+    ("Get fuel", [("Fuel locations", "yacht-fuel/"), ("Make a fuel enquiry", "enquiry.html"), ("Apply for a credit account", "credit-application.html")]),
+    ("Plan", [("Voyage planner", "tools/fuel-calculator.html"), ("Fuel converter", "tools/fuel-converter.html"), ("Market prices", "tools/market-prices.html")]),
+    ("Learn", [("Products and specs", "products.html"), ("Guide and glossary", "guide/"), ("About us", "about.html")]),
+]
 
 
 def head(prefix, title, description):
@@ -37,11 +43,14 @@ def head(prefix, title, description):
 
 def header(prefix, current):
     """Site header: logo and tagline, with the menu behind a hamburger button."""
-    links = []
-    for label, href in NAV:
-        cur = ' aria-current="page"' if label == current else ""
-        links.append(f'      <a href="{prefix}{href or "./"}"{cur}>{label}</a>')
-    nav = "\n".join(links)
+    groups = []
+    for heading, items in NAV:
+        links = []
+        for label, href in items:
+            cur = ' aria-current="page"' if label == current else ""
+            links.append(f'        <a href="{prefix}{href or "./"}"{cur}>{label}</a>')
+        groups.append(f'      <div class="nav-group">\n        <span class="nav-heading">{heading}</span>\n' + "\n".join(links) + "\n      </div>")
+    nav = "\n".join(groups)
     return f"""  <div class="dev-banner">Development site: work in progress, not the live Revolution Fuel website.</div>
   <header class="site">
     <a class="brand" href="{prefix or './'}" title="Home"{' aria-current="page"' if current == "Home" else ""}>
@@ -49,7 +58,7 @@ def header(prefix, current):
       <span class="tagline">{TAGLINE}</span>
     </a>
     <a class="header-cta" href="{prefix}enquiry.html"{' aria-current="page"' if current == "Make a fuel enquiry" else ""}><span class="long">Make a fuel enquiry</span><span class="short">Enquire</span></a>
-    <a class="header-map" href="{prefix}yacht-fuel/#map" title="Map of fuelling locations" aria-label="Map of fuelling locations"{' aria-current="page"' if current == "Ports" else ""}>
+    <a class="header-map" href="{prefix}yacht-fuel/#map" title="Map of fuelling locations" aria-label="Map of fuelling locations"{' aria-current="page"' if current == "Fuel locations" else ""}>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
     </a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">

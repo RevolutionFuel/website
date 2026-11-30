@@ -49,7 +49,7 @@ BRIEFS = ROOT / "scripts" / "briefs"   # local only (git-ignored): tax guidance 
 FIXTURE = ROOT / "scripts" / "fixtures" / "locations.json"
 SUPABASE_URL = "https://rcmnlpnahbqfczudrftl.supabase.co"
 ENQUIRY = "{P}enquiry.html"
-NAV_CURRENT = "Ports"
+NAV_CURRENT = "Fuel locations"
 
 esc = html.escape
 

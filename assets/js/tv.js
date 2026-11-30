@@ -3,6 +3,7 @@ export const SYMBOL = 'TVC:UKOIL';
 const GAUGE_SYMBOL = 'FX:UKOIL';   // TVC:UKOIL isn't licensed for the rating widget
 const css = getComputedStyle(document.documentElement);
 const PURPLE = css.getPropertyValue('--rf-purple').trim() || '#1F064F';
+const GOLD = css.getPropertyValue('--rf-gold-300').trim() || '#F7BF4A';
 const FONT = getComputedStyle(document.body).fontFamily;
 const TITLE_ROW = 40;         // px of the symbol-overview header holding the symbol name
 const TITLE_ROW_LARGE = 50;   // same, on the large chart (taller header)
@@ -40,26 +41,28 @@ function mount(host, file, config, crop = 0) {
 }
 
 // Price, change over the range and an area chart.
-export function overview(host, key, height) {
+// dark: drawn over a dark background (the front-page hero), with a gold line.
+export function overview(host, key, height, { dark = false } = {}) {
   const [range, interval] = RANGES[key];
   const small = height < 200;
+  const line = dark ? GOLD : PURPLE;
   mount(host, 'embed-widget-symbol-overview.js', {
     symbols: [['Brent crude oil', `${SYMBOL}|${key}`]],
     dateRanges: [`${range}|${interval}`],
     hideDateRanges: true, hideMarketStatus: small, hideSymbolLogo: true,
     chartOnly: false, noTimeScale: small, scalePosition: small ? 'no' : 'right',
-    width: '100%', height, locale: 'en', colorTheme: 'light', isTransparent: true,
-    chartType: 'area', lineWidth: 2, lineColor: PURPLE,
-    topColor: rgba(PURPLE, 0.22), bottomColor: rgba(PURPLE, 0),
-    gridLineColor: rgba(PURPLE, 0.06), fontFamily: FONT, fontSize: '11',
+    width: '100%', height, locale: 'en', colorTheme: dark ? 'dark' : 'light', isTransparent: true,
+    chartType: 'area', lineWidth: 2, lineColor: line,
+    topColor: rgba(line, dark ? 0.3 : 0.22), bottomColor: rgba(line, 0),
+    gridLineColor: dark ? 'rgba(255, 255, 255, 0.06)' : rgba(PURPLE, 0.06), fontFamily: FONT, fontSize: '11',
     changeMode: 'price-and-percent', showVolume: false, showMA: false, valuesTracking: '1',
   }, small ? TITLE_ROW : TITLE_ROW_LARGE);
 }
 
 // Daily technical rating gauge.
-export function gauge(host, height) {
+export function gauge(host, height, { dark = false } = {}) {
   mount(host, 'embed-widget-technical-analysis.js', {
     interval: '1D', width: '100%', height, isTransparent: true, symbol: GAUGE_SYMBOL,
-    showIntervalTabs: false, displayMode: 'single', locale: 'en', colorTheme: 'light',
+    showIntervalTabs: false, displayMode: 'single', locale: 'en', colorTheme: dark ? 'dark' : 'light',
   }, GAUGE_TITLE_ROW);
 }
