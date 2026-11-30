@@ -10,7 +10,7 @@
   <link rel="icon" href="../brand/02_Vector_logo_set_rebuilt/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../brand/02_Vector_logo_set_rebuilt/png/favicon-32.png">
   <link rel="apple-touch-icon" href="../brand/02_Vector_logo_set_rebuilt/png/favicon-180.png">
-  <link rel="stylesheet" href="../assets/css/site.css?v=97f020b1">
+  <link rel="stylesheet" href="../assets/css/site.css?v=f1dd542a">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Yacht fuel worldwide"}]}</script>
 </head>
 <body>
@@ -29,13 +29,30 @@
       <a href="../about.html">About us</a>
     </nav>
   </header>
-  <main class="loc">
-    <nav class="crumbs" aria-label="Breadcrumb"><span aria-current="page">Yacht fuel worldwide</span></nav>
-    <h1>Yacht fuel worldwide</h1>
+  <section class="loc-hero ports-hero" aria-label="Map of every yacht fuelling location">
+    <div class="loc-map" data-defer data-map="{&quot;focus&quot;: &quot;all&quot;, &quot;key&quot;: &quot;&quot;}" data-src="../yacht-fuel/map-data.json?v=0346804d"></div>
+    <div class="loc-hero-inner">
+      <div class="loc-hero-top">
+        <p class="loc-kind">613 locations in 115 countries</p>
+        <h1>Yacht fuel worldwide</h1>
+        <div class="ports-search">
+          <input id="loc-search" type="search" placeholder="Search ports, marinas, islands and countries" aria-label="Search locations" autocomplete="off">
+          <div class="view-switch" role="group" aria-label="View">
+            <button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+        <ul id="loc-results" class="loc-list results" hidden></ul>
+      </div>
+      <div class="loc-hero-bottom"><ul class="map-key"><li><img class="k-hub-pin" src="../brand/03_Brand_pack/map-pins/pin-hub-port.svg" alt="">Transit hubs</li><li><img class="k-pin" src="../brand/03_Brand_pack/map-pins/pin-port.svg" alt="">Fuelling locations</li><li><span class="rf-cluster k-cluster"><span>12</span></span>Several locations: zoom in to see them</li></ul></div>
+    </div>
+    <script type="module" src="../assets/js/location-map.js?v=3ccff874"></script>
+    <script type="module" src="../assets/js/ports-map.js?v=977e2e72"></script>
+  </section>
+  <main class="loc with-hero">
+
+    <div class="ports-lists">
     <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at 613 fuelling locations in 115 countries:
     435 ports, 121 marinas, 23 fuel docks, 32 shipyards and 2 anchorages. Search for a place, or browse by region.</p>
-    <div class="toolbar"><input id="loc-search" type="search" placeholder="Search ports, marinas, islands and countries" aria-label="Search locations" autocomplete="off"></div>
-    <ul id="loc-results" class="loc-list results" hidden></ul>
     <div class="regions">
       <section class="region"><h2>Mediterranean</h2><ul class="loc-list columns"><li><a href="../yacht-fuel/albania/">Albania</a> <span class="loc-count">3</span></li><li><a href="../yacht-fuel/algeria/">Algeria</a> <span class="loc-count">2</span></li><li><a href="../yacht-fuel/croatia/">Croatia</a> <span class="loc-count">9</span></li><li><a href="../yacht-fuel/cyprus/">Cyprus</a> <span class="loc-count">1</span></li><li><a href="../yacht-fuel/egypt/">Egypt</a> <span class="loc-count">7</span></li><li><a href="../yacht-fuel/france/">France</a> <span class="loc-count">43</span></li><li><a href="../yacht-fuel/gibraltar/">Gibraltar</a> <span class="loc-count">5</span></li><li><a href="../yacht-fuel/greece/">Greece</a> <span class="loc-count">18</span></li><li><a href="../yacht-fuel/italy/">Italy</a> <span class="loc-count">68</span></li><li><a href="../yacht-fuel/malta/">Malta</a> <span class="loc-count">4</span></li><li><a href="../yacht-fuel/monaco/">Monaco</a> <span class="loc-count">10</span></li><li><a href="../yacht-fuel/montenegro/">Montenegro</a> <span class="loc-count">4</span></li><li><a href="../yacht-fuel/morocco/">Morocco</a> <span class="loc-count">3</span></li><li><a href="../yacht-fuel/spain/">Spain</a> <span class="loc-count">42</span></li><li><a href="../yacht-fuel/tunisia/">Tunisia</a> <span class="loc-count">3</span></li><li><a href="../yacht-fuel/turkey/">Turkey</a> <span class="loc-count">19</span></li></ul></section>
       <section class="region"><h2>Northern Europe and the Baltic</h2><ul class="loc-list columns"><li><a href="../yacht-fuel/belgium/">Belgium</a> <span class="loc-count">2</span></li><li><a href="../yacht-fuel/denmark/">Denmark</a> <span class="loc-count">1</span></li><li><a href="../yacht-fuel/estonia/">Estonia</a> <span class="loc-count">1</span></li><li><a href="../yacht-fuel/finland/">Finland</a> <span class="loc-count">1</span></li><li><a href="../yacht-fuel/germany/">Germany</a> <span class="loc-count">9</span></li><li><a href="../yacht-fuel/greenland/">Greenland</a> <span class="loc-count">2</span></li><li><a href="../yacht-fuel/iceland/">Iceland</a> <span class="loc-count">1</span></li><li><a href="../yacht-fuel/ireland/">Ireland</a> <span class="loc-count">3</span></li><li><a href="../yacht-fuel/latvia/">Latvia</a> <span class="loc-count">1</span></li><li><a href="../yacht-fuel/netherlands/">Netherlands</a> <span class="loc-count">15</span></li><li><a href="../yacht-fuel/norway/">Norway</a> <span class="loc-count">9</span></li><li><a href="../yacht-fuel/poland/">Poland</a> <span class="loc-count">1</span></li><li><a href="../yacht-fuel/sweden/">Sweden</a> <span class="loc-count">2</span></li><li><a href="../yacht-fuel/united-kingdom/">United Kingdom</a> <span class="loc-count">51</span></li></ul></section>
@@ -50,7 +67,7 @@
       <section class="region"><h2>Other</h2><ul class="loc-list columns"><li><a href="../yacht-fuel/guernsey/">Guernsey</a> <span class="loc-count">1</span></li></ul></section>
     </div>
     <section class="loc-section"><h2>Cruising areas</h2><ul class="loc-list columns"><li><a href="../yacht-fuel/areas/adriatic-sea/">Adriatic Sea</a> <span class="loc-count">16</span></li><li><a href="../yacht-fuel/areas/aegean-islands/">Aegean Islands</a> <span class="loc-count">8</span></li><li><a href="../yacht-fuel/areas/alaska/">Alaska</a> <span class="loc-count">6</span></li><li><a href="../yacht-fuel/areas/andaman-sea/">Andaman Sea</a> <span class="loc-count">3</span></li><li><a href="../yacht-fuel/areas/arctic/">Arctic</a> <span class="loc-count">4</span></li><li><a href="../yacht-fuel/areas/balearic-islands/">Balearic Islands</a> <span class="loc-count">8</span></li><li><a href="../yacht-fuel/areas/british-isles/">British Isles</a> <span class="loc-count">55</span></li><li><a href="../yacht-fuel/areas/california/">California</a> <span class="loc-count">4</span></li><li><a href="../yacht-fuel/areas/canary-islands/">Canary Islands</a> <span class="loc-count">7</span></li><li><a href="../yacht-fuel/areas/east-africa/">East Africa</a> <span class="loc-count">6</span></li><li><a href="../yacht-fuel/areas/east-atlantic/">East Atlantic</a> <span class="loc-count">14</span></li><li><a href="../yacht-fuel/areas/eastern-italy/">Eastern Italy</a> <span class="loc-count">5</span></li><li><a href="../yacht-fuel/areas/florida/">Florida</a> <span class="loc-count">20</span></li><li><a href="../yacht-fuel/areas/french-riviera/">French Riviera</a> <span class="loc-count">45</span></li><li><a href="../yacht-fuel/areas/greater-antilles/">Greater Antilles</a> <span class="loc-count">33</span></li><li><a href="../yacht-fuel/areas/ionian-islands/">Ionian Islands</a> <span class="loc-count">6</span></li><li><a href="../yacht-fuel/areas/italian-ligurian-riviera/">Italian / Ligurian Riviera</a> <span class="loc-count">31</span></li><li><a href="../yacht-fuel/areas/leeward-antilles/">Leeward Antilles</a> <span class="loc-count">3</span></li><li><a href="../yacht-fuel/areas/leeward-islands/">Leeward Islands</a> <span class="loc-count">28</span></li><li><a href="../yacht-fuel/areas/mid-atlantic-islands/">Mid Atlantic Islands</a> <span class="loc-count">5</span></li><li><a href="../yacht-fuel/areas/north-africa/">North Africa</a> <span class="loc-count">8</span></li><li><a href="../yacht-fuel/areas/panama-canal/">Panama Canal</a> <span class="loc-count">6</span></li><li><a href="../yacht-fuel/areas/southern-italy/">Southern Italy</a> <span class="loc-count">3</span></li><li><a href="../yacht-fuel/areas/west-africa/">West Africa</a> <span class="loc-count">3</span></li><li><a href="../yacht-fuel/areas/west-atlantic/">West Atlantic</a> <span class="loc-count">17</span></li><li><a href="../yacht-fuel/areas/windward-islands/">Windward Islands</a> <span class="loc-count">14</span></li></ul></section>
-    <script type="module" src="../assets/js/locations.js?v=22c2a77f"></script>
+    </div>
   </main>
   <footer class="site">
     <div class="inner">
