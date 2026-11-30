@@ -8,6 +8,8 @@ const FONT = getComputedStyle(document.body).fontFamily;
 const TITLE_ROW = 40;         // px of the symbol-overview header holding the symbol name
 const TITLE_ROW_LARGE = 50;   // same, on the large chart (taller header)
 const GAUGE_TITLE_ROW = 50;   // px of the gauge header ("Technical Analysis for …")
+const GAUGE_TAG_ROW = 34;     // px below that holding the gauge's symbol tag
+const LOGO_ROW = 40;          // px along the foot of the symbol overview holding the TradingView logo
 
 // Range key -> [widget date range, bar interval]
 const RANGES = {
@@ -19,13 +21,14 @@ function rgba(hex, a) {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
 
-function mount(host, file, config, crop = 0) {
+function mount(host, file, config, crop = 0, cropBottom = 0) {
   host.innerHTML = '';
   const box = document.createElement('div');
-  if (crop) {
-    // Hide the widget's title row by sliding the frame up inside a clipped box.
+  if (crop || cropBottom) {
+    // Hide the widget's title row by sliding the frame up inside a clipped box
+    // (and, with cropBottom, the strip along its foot that holds the TradingView logo).
     host.style.overflow = 'hidden';
-    host.style.height = `${config.height - crop}px`;
+    host.style.height = `${config.height - crop - cropBottom}px`;
     box.style.marginTop = `-${crop}px`;
   }
   box.className = 'tradingview-widget-container';
@@ -42,9 +45,12 @@ function mount(host, file, config, crop = 0) {
 
 // Price, change over the range and an area chart.
 // dark: drawn over a dark background (the front-page hero), with a gold line.
-export function overview(host, key, height, { dark = false } = {}) {
+// compact: the small layout (no time scale or price scale) at any height.
+// hideLogo: draw the widget taller and clip off its foot, where TradingView puts its logo
+// (front page, for now; see the note in assets/js/home.js).
+export function overview(host, key, height, { dark = false, compact = false, hideLogo = false } = {}) {
   const [range, interval] = RANGES[key];
-  const small = height < 200;
+  const small = compact || height < 200;
   const line = dark ? GOLD : PURPLE;
   mount(host, 'embed-widget-symbol-overview.js', {
     symbols: [['Brent crude oil', `${SYMBOL}|${key}`]],
@@ -56,13 +62,14 @@ export function overview(host, key, height, { dark = false } = {}) {
     topColor: rgba(line, dark ? 0.3 : 0.22), bottomColor: rgba(line, 0),
     gridLineColor: dark ? 'rgba(255, 255, 255, 0.06)' : rgba(PURPLE, 0.06), fontFamily: FONT, fontSize: '11',
     changeMode: 'price-and-percent', showVolume: false, showMA: false, valuesTracking: '1',
-  }, small ? TITLE_ROW : TITLE_ROW_LARGE);
+  }, small ? TITLE_ROW : TITLE_ROW_LARGE, hideLogo ? LOGO_ROW : 0);
 }
 
 // Daily technical rating gauge.
-export function gauge(host, height, { dark = false } = {}) {
+// hideLogo: also crop the symbol tag under the header (the TradingView logo is in the header).
+export function gauge(host, height, { dark = false, hideLogo = false } = {}) {
   mount(host, 'embed-widget-technical-analysis.js', {
     interval: '1D', width: '100%', height, isTransparent: true, symbol: GAUGE_SYMBOL,
     showIntervalTabs: false, displayMode: 'single', locale: 'en', colorTheme: dark ? 'dark' : 'light',
-  }, GAUGE_TITLE_ROW);
+  }, GAUGE_TITLE_ROW + (hideLogo ? GAUGE_TAG_ROW : 0));
 }
