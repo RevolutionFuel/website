@@ -71,12 +71,14 @@ HOME_BODY = f"""  <main class="home">
           <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="#plan">Plan a voyage</a></div>
         </div>
       </div>
+      <a class="hh-gauge" href="tools/market-prices.html" aria-label="Brent crude: market direction today">
+        <span class="mk-label">Brent direction today</span><div id="miniGauge"></div>
+      </a>
       <div class="hh-market" aria-label="Oil market: Brent crude">
         <div class="wrap mk-strip">
           <a class="mk-title" href="tools/market-prices.html"><span class="mk-name">Brent crude</span><span class="mk-sub">The oil price yacht fuel follows</span><span class="mk-more">Market prices &rsaquo;</span></a>
           <div class="mk-tile"><span class="mk-label">24 hours</span><div data-mini="1D"></div></div>
           <div class="mk-tile mk-week"><span class="mk-label">Week</span><div data-mini="5D"></div></div>
-          <div class="mk-tile mk-gauge"><span class="mk-label">Direction today</span><div id="miniGauge"></div></div>
         </div>
       </div>
     </section>
