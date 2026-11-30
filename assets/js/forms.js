@@ -141,33 +141,17 @@ const fromPlanner = launch?.source === 'planner';
 const visits = isEnquiry ? getVisits() : [];
 const placeText = v => [v.name, ...(v.parents || '').split(', ').filter(x => x && x !== v.name)].join(', ');
 
+// Always sent with an enquiry (sending the form implies agreement): the page it
+// was opened from, the locations viewed, and the passage plan when the form was
+// opened from the calculator or the plan was made in the last 48 hours.
 function context() {
   const ctx = {};
   if (launch) ctx.launchedFrom = { title: launch.title, url: launch.url, location: launch.location };
-  if ($('ctxVisits')?.checked) {
+  if (visits.length) {
     ctx.locations = visits.map(v => ({ name: v.name, parents: placeText(v).slice(v.name.length + 2), url: v.url, views: v.views, lastSeen: v.lastSeen }));
   }
-  if (plan && $('ctxPlan')?.checked) ctx.plan = { title: plan.title, url: plan.url, fields: plan.fields };
+  if (plan && (fromPlanner || Date.now() - plan.savedAt < 48 * 36e5)) ctx.plan = { title: plan.title, url: plan.url, fields: plan.fields };
   return ctx;
-}
-
-function renderContextChoices() {
-  const box = $('contextChoices');
-  if (!box) return;
-  let html = '';
-  if (launch?.title) {
-    html += `<p class="hint">Opened from: <a href="${esc(launch.url)}">${esc(launch.title)}</a>. We include this so we know which page you were on.</p>`;
-  }
-  if (visits.length) {
-    html += `<label class="check"><input type="checkbox" id="ctxVisits" checked> <span>Include the locations you looked at on our website: ${
-      visits.map(v => esc(placeText(v))).join('; ')}.</span></label>`;
-  }
-  if (plan) {
-    const on = fromPlanner || Date.now() - plan.savedAt < 48 * 36e5;
-    html += `<label class="check"><input type="checkbox" id="ctxPlan"${on ? ' checked' : ''}> <span>Include your passage plan from the fuel calculator (${
-      esc(plan.summary)}, ${ago(plan.savedAt)}).</span></label>`;
-  }
-  if (html) box.innerHTML = `<h3>Also send</h3>${html}`;
 }
 
 function renderReview() {
@@ -220,8 +204,6 @@ function prefill() {
       const t = UNIT_TEXT[p.unit];
       if (t) unit.value = [...unit.options].find(o => o.textContent === t)?.value || unit.value;
     }
-    setIfEmpty('capacity', p.capacity);
-    setIfEmpty('onBoard', p.onBoard);
     bits.push(`Your passage plan (${esc(plan.summary)}) will be added to this enquiry. We have filled in the departure port and quantity: change them if the fuel is needed somewhere else.`);
   } else if (launch?.locationName) {
     const where = launch.location ? placeText({ name: launch.locationName, parents: launch.location.split(', ').slice(1).join(', ') }) : launch.locationName;
@@ -307,15 +289,15 @@ function rememberForCredit(ref) {
   const val = n => form.querySelector(`[name="${n}"]`)?.value.trim() || '';
   const prev = readCredit() || { data: {}, yachts: [], refs: [] };
   const fresh = {
-    legalName: val('invoiceCompany'), invoiceAddress: val('invoiceAddress'), vatNumber: val('vatNumber'),
     name: val('name'), email: val('email'), position: val('role'),
+    currency: val('currency'),
     limitCurrency: ['EUR', 'USD', 'GBP'].includes(val('currency')) ? val('currency') : '',
   };
   const data = { ...prev.data };
   for (const [k, v] of Object.entries(fresh)) if (v) data[k] = v;
   const name = val('yachtName');
   const yachts = prev.yachts.filter(y => y.split(',')[0].trim().toLowerCase() !== name.toLowerCase());
-  if (name) yachts.push([name, val('imo') && `IMO ${val('imo')}`, val('flag')].filter(Boolean).join(', '));
+  if (name) yachts.push(name);
   const refs = [...new Set([...prev.refs, ref])].slice(-10);
   try { localStorage.setItem(CREDIT_KEY, JSON.stringify({ data, yachts, refs, savedAt: Date.now() })); } catch { /* ignore */ }
 }
@@ -330,7 +312,10 @@ function prefillCredit() {
     if (el.tagName === 'SELECT') { if (!draftKeys.has(k) && [...el.options].some(o => o.value === v)) el.value = v; }
     else if (!el.value) el.value = v;
   }
-  setIfEmpty('yachts', c.yachts.join('\n'));
+  // The most recent enquiry's yacht is the main one; any others go in "Other yachts".
+  const ys = [...c.yachts].reverse();
+  setIfEmpty('yachtName', ys[0]);
+  setIfEmpty('otherYachts', ys.slice(1).join('\n'));
   setIfEmpty('accName', c.data.name);
   setIfEmpty('accEmail', c.data.email);
   const banner = $('contextBanner');
@@ -348,7 +333,7 @@ function prefillCredit() {
 function done(ref, contact) {
   const box = $('done');
   // Offer the credit application unless they already have an account.
-  const hasAccount = isEnquiry && form.querySelector('[name="payment"]:checked')?.value === 'We have a Revolution Fuel credit account';
+  const hasAccount = false;   // the enquiry no longer asks about payment, so always offer it
   box.innerHTML = isEnquiry ? `
     <h2>Thank you${contact.name ? `, ${esc(contact.name.split(' ')[0])}` : ''}</h2>
     <p>Your enquiry is with our fuel desk. Your reference is <strong>${esc(ref)}</strong>.</p>
@@ -378,6 +363,5 @@ if (!isEnquiry) creditSaved = readCredit();
 prefill();
 prefillCredit();
 applyConditions();
-renderContextChoices();
 show(0, false);
 loadPlaces();

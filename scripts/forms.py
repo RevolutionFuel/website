@@ -59,8 +59,6 @@ REVIEW = """      <fieldset class="step" data-title="Check and send" data-review
         <legend>Check and send</legend>
         <p class="step-intro">Please check your answers. Use <strong>Back</strong>, or the steps above, to change anything.</p>
         <div id="review" class="review"></div>
-        <div id="contextChoices"></div>
-        <label class="check consent"><input type="checkbox" name="consent" required> <span>{CONSENT} <span class="req" aria-hidden="true">*</span></span></label>
         <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
         <p id="formError" class="warning" role="alert" hidden></p>
       </fieldset>
@@ -68,77 +66,44 @@ REVIEW = """      <fieldset class="step" data-title="Check and send" data-review
 
 UNITS = ["Litres", "Cubic metres (m³)", "US gallons", "Imperial gallons", "Metric tonnes"]
 
-PRODUCTS = [
-    "Marine gas oil (MGO)", "Auto gas oil (AGO) to EN 590", "Ultra-low sulphur diesel (ULSD)",
-    "Gasóleo Recreo (Spain)", "Low sulphur diesel (LSD)", "HVO renewable diesel",
-    "Petrol / gasoline", "Jet A-1 (helicopter)", "Not sure: please advise", "Other",
-]
-
 ENQUIRY_BODY = f"""  <main class="form-page">
     <section class="form-head">
       <h1>Make a fuel enquiry</h1>
-      <p>Tell us where and when the yacht needs fuel. We will come back with prices, delivery options and the tax position for that location. It takes about three minutes; only the starred questions are essential.</p>
+      <p>Tell us where and when the yacht needs fuel. We will come back with prices, delivery options and the tax position for that location. It takes about two minutes; only the starred questions are essential.</p>
       <noscript><p class="warning">This form needs JavaScript. Please email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44 20 7383 7072</a>.</p></noscript>
     </section>
     <div id="contextBanner" class="context-banner" hidden></div>
     <form id="rfForm" class="rf-form" data-kind="enquiry" novalidate>
       <ol class="progress" id="progress"></ol>
-{step("Delivery", "Where and when", "",
+{step("Delivery", "Where, when and how much", "",
     text("location", "Port, marina or anchorage", req=True, contact="location", send_label="Delivery location",
          attrs='list="placeList" autocomplete="off"', hint="Start typing to choose from our locations. Not settled yet? Name the area or the options you are considering.", wide=True),
     '<datalist id="placeList"></datalist>',
+    row(text("quantity", "Quantity", kind="number", hint="An estimate is fine.", attrs='min="0" step="any" inputmode="decimal" data-unit="qtyUnit"'),
+        select("qtyUnit", "Unit", UNITS, placeholder=None, attrs='data-nosend')),
     row(text("dateFrom", "Delivery date", kind="date", contact="date", send_label="Delivery date (earliest)"),
         text("dateTo", "Latest date, if flexible", kind="date", send_label="Latest date")),
     text("timing", "Preferred time or other timing notes", hint="For example: morning, before guests arrive on the 14th, or as soon as possible.", wide=True),
-    choices("position", "Where will the yacht be for fuelling?", ["Alongside a berth", "At anchor", "At a fuel dock", "In a shipyard", "Not sure yet"], cols=3),
-    text("berth", "Berth or anchorage details", hint="For example: the quay or berth number, or where she will anchor.", wide=True),
+    text("berth", "Berth/Location details, if already arranged (optional)", send_label="Berth/Location details",
+         hint="For example: the quay or berth number, or where she will anchor.", wide=True),
+    text("otherProducts", "Lubricants, fluids or other products (optional)", kind="textarea", send_label="Lubricants, fluids or other products", wide=True),
     '<p class="group-label">Yacht agent <span class="hint">(if one is appointed)</span></p>',
     row(text("agentName", "Agent name or company", send_label="Agent"),
         text("agentEmail", "Agent email", kind="email"),
         text("agentPhone", "Agent phone", kind="tel"), cls="three"),
 )}
-{step("Fuel", "Fuel and quantity", "",
-    choices("product", "Fuel grade", PRODUCTS, multi=True, req=True, cols=2,
-            hint="Tick all that apply. If you are not sure which grades are available there, we will advise."),
-    '<div data-show-if="product=Other">' + text("productOther", "Other product", wide=True) + "</div>",
-    row(text("quantity", "Quantity", kind="number", attrs='min="0" step="any" inputmode="decimal" data-unit="qtyUnit"'),
-        select("qtyUnit", "Unit", UNITS, placeholder=None, attrs='data-nosend')),
-    '<label class="check"><input type="checkbox" name="fill" data-label="Fill the tanks" value="Yes"> <span>Fill the tanks (we confirm the quantity nearer the time)</span></label>',
-    row(text("capacity", "Usable tank capacity", kind="number", attrs='min="0" step="any" inputmode="decimal" data-unit="qtyUnit"'),
-        text("onBoard", "Fuel on board now", kind="number", attrs='min="0" step="any" inputmode="decimal" data-unit="qtyUnit"')),
-    text("technical", "Pumping rate, bunker connections or other technical notes", kind="textarea", send_label="Technical notes", wide=True,
-         hint="For example: the maximum rate the yacht can take, filling point locations, or sample requirements."),
-    text("otherProducts", "Lubricants, fluids or other products", kind="textarea", wide=True),
-)}
-{step("Yacht", "The yacht", "",
+{step("Yacht and contact", "The yacht and your details", "",
     row(text("yachtName", "Yacht name", req=True, contact="yacht"),
-        select("vesselType", "Type", ["Motor yacht", "Sailing yacht", "Support vessel", "Other"])),
-    row(text("loa", "Length overall (m)", kind="number", attrs='min="0" step="any" inputmode="decimal"', send_label="LOA (m)"),
-        text("gt", "Gross tonnage", kind="number", attrs='min="0" step="any" inputmode="decimal"'),
-        text("imo", "IMO number", attrs='inputmode="numeric"', send_label="IMO"), cls="three"),
-    row(text("flag", "Flag"), text("nextPort", "Next port after fuelling", hint="Helps us check duty-free eligibility.")),
-    choices("use", "How is the yacht used?", ["Private", "Commercial (charter)", "Not sure"], cols=3),
-    '<div data-show-if="use=Commercial (charter)">'
-    + choices("onCharter", "Will she be operating commercially when the fuel is delivered?", ["Yes", "No", "Not sure"], cols=3) + "</div>",
-    select("customs", "VAT or customs status, if known", ["EU VAT paid", "Temporary admission", "Commercial / VAT exempt", "Not sure"]),
-)}
-{step("Billing", "Invoicing and payment", "",
-    text("invoiceCompany", "Company to invoice", contact="company", hint="Usually the yacht's owning or management company.", wide=True),
-    text("invoiceAddress", "Invoice address", kind="textarea", wide=True),
-    row(text("vatNumber", "VAT or company number"), text("poNumber", "Purchase order number, if needed", send_label="PO number")),
-    choices("payment", "Payment", ["Prepayment before delivery", "We have a Revolution Fuel credit account", "We would like to apply for credit", "Not sure"], req=True, cols=2),
-    '<p class="note" data-show-if="payment=We would like to apply for credit">You can <a href="credit-application.html" target="_blank" rel="noopener">apply for a credit account</a> now (it opens in a new tab, and this enquiry stays as it is), or we will send you the form.</p>',
-    select("currency", "Preferred currency", ["EUR", "USD", "GBP", "No preference"]),
-)}
-{step("Contact", "Your details", "",
+        text("nextPort", "Next port after fuelling", hint="Helps us check duty-free eligibility.")),
     row(text("name", "Your name", req=True, contact="name", attrs='autocomplete="name"'),
         select("role", "Your role", ["Captain", "Chief engineer", "Engineer", "Yacht manager", "Owner's representative", "Purser", "Yacht agent", "Other"])),
     row(text("email", "Email", kind="email", req=True, contact="email", attrs='autocomplete="email"'),
         text("phone", "Phone or WhatsApp", kind="tel", attrs='autocomplete="tel"', hint="With the country code.")),
-    choices("prefer", "Best way to reach you", ["Email", "Phone", "WhatsApp"], cols=3),
+    row(choices("prefer", "Best way to reach you", ["Email", "Phone", "WhatsApp"], cols=3),
+        select("currency", "Preferred currency", ["No preference", "EUR", "USD", "GBP"], placeholder=None)),
     text("notes", "Anything else we should know?", kind="textarea", send_label="Notes", wide=True),
 )}
-{REVIEW.replace("{CONSENT}", "I agree to Revolution Fuel using these details to reply to this enquiry.")}
+{REVIEW}
       <div class="form-nav">
         <button type="button" class="btn btn-outline" id="backBtn">Back</button>
         <button type="button" class="btn" id="nextBtn">Next</button>
@@ -170,9 +135,16 @@ CREDIT_BODY = f"""  <main class="form-page">
         text("yearsTrading", "Years trading", kind="number", attrs='min="0" step="1" inputmode="numeric"')),
     text("companyWebsite", "Website", kind="url", hint="If the company has one.", wide=True),
 )}
-{step("Yachts", "Yachts and ownership", "",
-    text("yachts", "Yachts the account will cover", kind="textarea", req=True, wide=True, contact="yacht",
-         hint="For each yacht: name, IMO number and flag."),
+{step("Yachts", "Yachts and ownership", "The yacht the account is for. You can add others below.",
+    row(text("yachtName", "Yacht name", req=True, contact="yacht"), text("imo", "IMO number", attrs='inputmode="numeric"', send_label="IMO")),
+    row(text("flag", "Flag"), text("loa", "Length overall (m)", kind="number", attrs='min="0" step="any" inputmode="decimal"', send_label="LOA (m)"),
+        text("gt", "Gross tonnage (GRT)", kind="number", attrs='min="0" step="any" inputmode="decimal"', send_label="GRT"), cls="three"),
+    choices("use", "How is the yacht used?", ["Private", "Commercial (charter)"], cols=3),
+    text("otherYachts", "Other yachts the account should cover (optional)", kind="textarea", wide=True,
+         hint="For each: name, IMO number, flag, length, gross tonnage, and private or commercial."),
+    text("yachtTechnical", "Tanks and fuelling details (optional)", kind="textarea", wide=True,
+         send_label="Tanks and fuelling details",
+         hint="For each yacht: usable tank capacity, typical fuel on board, maximum pumping rate, bunker connections or sample requirements."),
     text("directors", "Directors", kind="textarea", req=True, wide=True, hint="Full names."),
     text("owners", "Ultimate beneficial owners (25% or more)", kind="textarea", req=True, wide=True,
          send_label="Beneficial owners", hint="Full names. Write &ldquo;as directors&rdquo; if they are the same people."),
@@ -182,6 +154,7 @@ CREDIT_BODY = f"""  <main class="form-page">
     row(text("limit", "Credit limit requested", kind="number", req=True, attrs='min="0" step="any" inputmode="decimal" data-unit="limitCurrency"'),
         select("limitCurrency", "Currency", ["EUR", "USD", "GBP"], placeholder=None, attrs="data-nosend")),
     choices("terms", "Payment terms requested", ["7 days", "14 days", "30 days"], req=True, cols=3),
+    select("currency", "Preferred currency for invoices", ["No preference", "EUR", "USD", "GBP"], placeholder=None),
     row(text("annualSpend", "Estimated annual fuel spend", hint="Approximate, in the same currency."),
         text("typicalOrder", "Typical delivery size", hint="For example: 40,000 litres.")),
 )}
@@ -211,7 +184,7 @@ CREDIT_BODY = f"""  <main class="form-page">
     '<label class="check"><input type="checkbox" name="decChecks" data-label="Credit checks authorised" value="Authorised" required> <span>I authorise Revolution Fuel to contact the references and bank above, and to make credit and identity checks on the company. <span class="req" aria-hidden="true">*</span></span></label>',
     '<label class="check"><input type="checkbox" name="decTerms" data-label="Credit at Revolution Fuel&rsquo;s discretion, on its terms of sale" value="Accepted" required> <span>I understand that any credit is granted at Revolution Fuel&rsquo;s discretion and that deliveries are made on Revolution Fuel&rsquo;s terms and conditions of sale. <span class="req" aria-hidden="true">*</span></span></label>',
 )}
-{REVIEW.replace("{CONSENT}", "I agree to Revolution Fuel using these details to assess this application.")}
+{REVIEW}
       <div class="form-nav">
         <button type="button" class="btn btn-outline" id="backBtn">Back</button>
         <button type="button" class="btn" id="nextBtn">Next</button>
