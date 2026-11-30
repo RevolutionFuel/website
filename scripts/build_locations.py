@@ -985,7 +985,12 @@ def build(site):
         </div>
         <ul id="loc-results" class="loc-list results" hidden></ul>
       </div>
-      <div class="loc-hero-bottom"><ul class="map-key">{"".join(key_items)}</ul></div>
+      <div class="loc-hero-bottom">
+        <a class="btn btn-gold ports-plan" href="{{P}}tools/fuel-calculator.html">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="18" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="6" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.2 16.6c3-1.2 1.6-5.4 4.8-6.6 2.2-.8 3.6.2 5-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.2 2.6"/></svg>
+          Plan a passage</a>
+        <ul class="map-key">{"".join(key_items)}</ul>
+      </div>
     </div>
     <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>
     <script type="module" src="{{P}}assets/js/ports-map.js{v("assets/js/ports-map.js")}"></script>
