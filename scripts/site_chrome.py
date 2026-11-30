@@ -49,6 +49,9 @@ def header(prefix, current):
       <span class="tagline">{TAGLINE}</span>
     </a>
     <a class="header-cta" href="{prefix}enquiry.html"{' aria-current="page"' if current == "Make a fuel enquiry" else ""}><span class="long">Make a fuel enquiry</span><span class="short">Enquire</span></a>
+    <a class="header-map" href="{prefix}yacht-fuel/#map" title="Map of fuelling locations" aria-label="Map of fuelling locations"{' aria-current="page"' if current == "Ports" else ""}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+    </a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
       <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
     </button>

@@ -587,6 +587,13 @@ body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
 }
 .header-cta:hover { background: var(--rf-gold-400); }
 .header-cta, .nav-toggle { min-height: 2.5rem; display: inline-flex; align-items: center; }
+.header-map {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; min-height: 2.5rem;
+  color: var(--rf-gold-300); border: 1px solid var(--rf-purple-600); border-radius: 8px; margin-right: -0.75rem;
+}
+.header-map:hover, .header-map[aria-current="page"] { background: var(--rf-purple-800); border-color: var(--rf-gold-300); }
+.header-map:focus-visible { outline: 2px solid var(--rf-gold-300); outline-offset: 2px; }
+@media (max-width: 480px) { .header-map { margin-right: -0.25rem; width: 2.5rem; } }
 .header-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .header-cta[aria-current="page"] { background: transparent; color: var(--rf-gold-300); box-shadow: inset 0 0 0 1px var(--rf-gold-300); }
 .header-cta .short { display: none; }
@@ -683,3 +690,17 @@ main.form-page { max-width: 860px; }
 .credit-offer h3 { margin: 0 0 0.4rem; color: var(--rf-purple-900); font-size: 1.1rem; }
 .credit-offer p { margin: 0.3rem 0; }
 .context-banner .btn-link { margin: 0 0 0 0.3rem; font-size: inherit; }
+/* "Show my location" map button (rf-map.js), above the zoom buttons */
+.rf-locate { position: relative; }
+.rf-locate a { display: flex; align-items: center; justify-content: center; color: var(--rf-neutral-600); }
+.rf-locate.on a { color: var(--rf-blue-600); }
+.rf-locate.busy a svg { animation: rf-locate-spin 1.2s linear infinite; color: var(--rf-blue-600); }
+@keyframes rf-locate-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .rf-locate.busy a svg { animation: none; } }
+.rf-locate-note {
+  position: absolute; right: calc(100% + 8px); bottom: 0; width: 15rem; background: #fff; color: var(--ink);
+  font-size: 0.82rem; line-height: 1.35; padding: 0.5rem 0.65rem; border-radius: 6px; box-shadow: 0 2px 8px rgb(31 6 79 / 0.25);
+}
+.rf-locate-note[hidden] { display: none; }
+.leaflet-interactive.rf-me-dot { fill: var(--rf-blue-500); fill-opacity: 1; stroke: #fff; stroke-width: 3; filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.35)); }
+.leaflet-interactive.rf-me-accuracy, path.rf-me-accuracy { fill: var(--rf-blue-500); fill-opacity: 0.12; stroke: var(--rf-blue-500); stroke-opacity: 0.4; stroke-width: 1; }

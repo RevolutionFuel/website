@@ -96,3 +96,7 @@ document.addEventListener('click', e => { if (view === 'map' && !e.target.closes
 let start = location.hash === '#list' ? 'list' : 'map';
 if (!location.hash) { try { start = localStorage.getItem(VIEW_PREF) || 'map'; } catch { /* storage blocked */ } }
 setView(start, false);
+
+// The header map icon links to #map: switch to the map when already on this page.
+window.addEventListener('hashchange', () => { if (location.hash === '#map' || location.hash === '#list') setView(location.hash.slice(1)); });
+document.querySelector('.header-map')?.addEventListener('click', () => { if (location.hash === '#map') setView('map'); });

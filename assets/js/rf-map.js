@@ -172,7 +172,53 @@ function addBaseLayers(map) {
 // fingers move the map. A map that fills the window and has no page to scroll
 // (the Ports page) passes { freeZoom: true } to get wheel, pinch and double-click
 // zoom and one-finger dragging as well.
-export function createMap(el, { freeZoom = false, ...options } = {}) {
+// "Show my location" button, above the zoom buttons (like Google Maps): asks the
+// browser for the visitor's position, then shows about 100 miles around it, with
+// a blue dot where they are. Nothing is stored or sent anywhere.
+const LOCATE_RADIUS_M = 160934;      // 100 statute miles
+const TARGET_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+function addLocateControl(map) {
+  if (!('geolocation' in navigator)) return;
+  let layers = null;
+  const ctl = L.control({ position: 'bottomright' });
+  ctl.onAdd = () => {
+    const bar = L.DomUtil.create('div', 'leaflet-bar rf-locate');
+    const btn = L.DomUtil.create('a', '', bar);
+    btn.href = '#'; btn.setAttribute('role', 'button');
+    btn.title = 'Show my location'; btn.setAttribute('aria-label', 'Show my location');
+    btn.innerHTML = TARGET_SVG;
+    const note = L.DomUtil.create('div', 'rf-locate-note', bar);
+    note.setAttribute('role', 'status'); note.hidden = true;
+    const say = text => { note.textContent = text; note.hidden = !text; if (text) setTimeout(() => { note.hidden = true; }, 6000); };
+    L.DomEvent.disableClickPropagation(bar);
+    L.DomEvent.on(btn, 'click', e => {
+      L.DomEvent.preventDefault(e);
+      if (bar.classList.contains('busy')) return;
+      bar.classList.add('busy'); say('');
+      navigator.geolocation.getCurrentPosition(pos => {
+        bar.classList.remove('busy'); bar.classList.add('on');
+        const here = L.latLng(pos.coords.latitude, pos.coords.longitude);
+        layers?.remove();
+        layers = L.layerGroup([
+          ...(pos.coords.accuracy > 200 ? [L.circle(here, { radius: pos.coords.accuracy, className: 'rf-me-accuracy', interactive: false })] : []),
+          L.circleMarker(here, { radius: 7, className: 'rf-me-dot', interactive: true }).bindTooltip('You are here'),
+        ]).addTo(map);
+        map.flyToBounds(here.toBounds(LOCATE_RADIUS_M * 2), { duration: 1.2 });
+      }, err => {
+        bar.classList.remove('busy', 'on');
+        say(err.code === err.PERMISSION_DENIED
+          ? 'Location is blocked. Allow location for this site in your browser settings, then try again.'
+          : 'Your location could not be found just now. Please try again.');
+      }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+    });
+    // Moving the map away leaves the dot but turns the button back to grey, as on Google.
+    map.on('dragstart', () => bar.classList.remove('on'));
+    return bar;
+  };
+  ctl.addTo(map);
+}
+
+export function createMap(el, { freeZoom = false, locate = freeZoom, ...options } = {}) {
   const touch = L.Browser.mobile;
   const map = L.map(el, {
     worldCopyJump: true, minZoom: 2, maxZoom: 16, zoomSnap: 0.5,
@@ -181,6 +227,7 @@ export function createMap(el, { freeZoom = false, ...options } = {}) {
     dragging: freeZoom || !touch, ...options,
   });
   L.control.zoom({ position: 'bottomright' }).addTo(map);
+  if (locate) addLocateControl(map);       // added after the zoom buttons, so it sits above them
   map.attributionControl.setPrefix(false);
   addBaseLayers(map);
   if (touch && !freeZoom) {
