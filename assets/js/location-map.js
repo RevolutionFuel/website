@@ -20,11 +20,13 @@
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
 // by scripts/build_locations.py).
 
-import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=3471f74f';
+import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=3aa7c023';
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
 const GROUP_MAX_ZOOM = 11;
+// All-locations map: group ordinary locations into numbered badges until zoomed in.
+const CLUSTER_ALL = true;
 const PORT_MAX_ZOOM = 13;
 // Fit the starting view into the part of the map between the heading (top left)
 // and the facts (bottom left), with more room at the top because pins stand up from their point.
@@ -67,15 +69,15 @@ async function build(el) {
   const base = new URL('./', new URL(el.dataset.src, location.href)).href;   // the yacht-fuel/ folder
   const all = cfg.focus === 'all';
   const [places] = await Promise.all([loadData(el.dataset.src), loadLeaflet()]);
-  if (all) await loadCluster();
-  const map = createMap(el);
+  if (all && CLUSTER_ALL) await loadCluster();
+  const map = createMap(el, { freeZoom: all });
   const FIT = fitOptions(el);
   el.classList.add('ready');
 
   const isGroup = cfg.focus === 'group';
   const self = isGroup || all ? null : places.find(p => p.path === cfg.key);
   const inside = isGroup ? places.filter(p => p.groups.includes(cfg.key)) : all ? places : [];
-  const cluster = all ? L.markerClusterGroup({
+  const cluster = all && CLUSTER_ALL ? L.markerClusterGroup({
     iconCreateFunction: clusterIcon, showCoverageOnHover: false, maxClusterRadius: 48,
     disableClusteringAtZoom: 10, spiderfyOnMaxZoom: false, removeOutsideVisibleBounds: true,
   }).addTo(map) : null;
@@ -97,6 +99,8 @@ async function build(el) {
     const b = L.latLngBounds(inside.map(p => [p.lat, p.lon]));
     if (inside.length === 1) map.fitBounds(b.getCenter().toBounds(40000), { ...FIT, maxZoom: 10 });
     else map.fitBounds(b, { ...FIT, maxZoom: GROUP_MAX_ZOOM });
+    // the whole world fits at the lowest zoom; start one step closer, still centred on the locations
+    if (all) map.setZoom(map.getZoom() + 1, { animate: false });
   } else if (self && !isGroup) {
     const near = places.filter(p => p !== self).map(p => [distNm(self, p), p])
       .sort((a, b) => a[0] - b[0]).slice(0, NEAR_COUNT).filter(([d]) => d <= NEAR_MAX_NM).map(([, p]) => p);

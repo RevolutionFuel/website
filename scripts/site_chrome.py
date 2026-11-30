@@ -36,6 +36,7 @@ def head(prefix, title, description):
 
 
 def header(prefix, current):
+    """Site header: logo and tagline, with the menu behind a hamburger button."""
     links = []
     for label, href in NAV:
         cur = ' aria-current="page"' if label == current else ""
@@ -47,9 +48,21 @@ def header(prefix, current):
       <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
       <span class="tagline">{TAGLINE}</span>
     </a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" aria-label="Main">
 {nav}
     </nav>
+    <script>
+    (() => {{                                   // open and close the menu
+      const btn = document.currentScript.parentElement.querySelector('.nav-toggle');
+      const set = open => {{ btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open); }};
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', e => {{ if (e.key === 'Escape') set(false); }});
+      document.addEventListener('click', e => {{ if (!e.target.closest('header.site')) set(false); }});
+    }})();
+    </script>
   </header>"""
 
 

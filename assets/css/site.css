@@ -36,10 +36,34 @@ header.site .tagline {
   color: var(--rf-gold-300); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
   text-transform: uppercase; border-left: 1px solid var(--rf-purple-600); padding-left: 1rem; max-width: 13rem; line-height: 1.3;
 }
-header.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-header.site nav a { color: var(--rf-purple-100); text-decoration: none; padding: 0.4rem 0.75rem; border-radius: 6px; }
+/* Menu: behind a hamburger button; opens as a panel under the header, right-aligned */
+header.site { position: relative; z-index: 1100; flex-wrap: nowrap; }
+.nav-toggle {
+  display: inline-flex; align-items: center; gap: 0.6rem; flex: none; cursor: pointer;
+  font: inherit; font-weight: 600; color: #fff; background: none;
+  border: 1px solid var(--rf-purple-600); border-radius: 8px; padding: 0.5rem 0.8rem;
+}
+.nav-toggle:hover, .nav-toggle[aria-expanded="true"] { background: var(--rf-purple-800); border-color: var(--rf-gold-300); }
+.nav-toggle:focus-visible { outline: 2px solid var(--rf-gold-300); outline-offset: 2px; }
+.nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after {
+  display: block; width: 20px; height: 2px; background: var(--rf-gold-300); border-radius: 2px; transition: transform 0.15s, opacity 0.15s;
+}
+.nav-toggle-bars { position: relative; }
+.nav-toggle-bars::before, .nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
+.nav-toggle-bars::before { top: -6px; }
+.nav-toggle-bars::after { top: 6px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+header.site nav {
+  display: none; position: absolute; top: 100%; right: 1rem; min-width: 15rem; flex-direction: column; gap: 0.1rem;
+  background: var(--rf-purple-900); padding: 0.5rem; border-radius: 0 0 10px 10px; box-shadow: 0 10px 24px rgb(31 6 79 / 0.35);
+}
+body.nav-open header.site nav { display: flex; }
+header.site nav a { color: var(--rf-purple-100); text-decoration: none; padding: 0.6rem 0.85rem; border-radius: 6px; }
 header.site nav a:hover { color: #fff; background: var(--rf-purple-800); }
 header.site nav a[aria-current="page"] { color: var(--rf-purple-900); background: var(--rf-gold-300); }
+@media (max-width: 560px) { .nav-toggle-label { display: none; } header.site nav { left: 0; right: 0; border-radius: 0; } }
 
 /* ---------- Footer ---------- */
 footer.site { background: var(--rf-purple-900); color: var(--rf-purple-100); padding: 2rem 1.5rem; margin-top: 3rem; }
@@ -235,7 +259,7 @@ td .type img { width: 20px; height: auto; }
 @media (max-width: 860px) { .route-inputs { grid-template-columns: 1fr; } .map { height: 320px; } }
 
 @media print {
-  .dev-banner, header.site nav, footer.site, .crumbs, .btn, .btn-row, .btn-row + .hint, .btn-link, .leaflet-control-container { display: none !important; }
+  .dev-banner, header.site nav, .nav-toggle, footer.site, .crumbs, .btn, .btn-row, .btn-row + .hint, .btn-link, .leaflet-control-container { display: none !important; }
   header.site { background: none; padding: 0 0 1rem; }
   header.site .brand img { content: url("../../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_purple.svg"); }
   header.site .tagline { color: var(--rf-purple-900); border-color: var(--rf-purple-900); }
@@ -467,8 +491,10 @@ main.loc.with-hero { padding-top: 1.5rem; }
 
 /* ---------- Ports page (yacht-fuel/): full-screen map with the title, search and Map / List
    switch over it; list view swaps the map for the region lists (assets/js/ports-map.js) ---------- */
-body[data-ports-view="map"] .ports-hero { height: calc(100dvh - var(--chrome-h, 155px)); min-height: 460px; }
-body[data-ports-view="map"] main.loc { display: none; }
+/* map view: the map fills the window below the header and the page itself doesn't scroll */
+body[data-ports-view="map"] { height: 100dvh; overflow: hidden; }
+body[data-ports-view="map"] .ports-hero { height: calc(100dvh - var(--chrome-h, 110px)); min-height: 0; border-bottom: 0; }
+body[data-ports-view="map"] main.loc, body[data-ports-view="map"] footer.site { display: none; }
 .ports-hero .loc-hero-top { max-width: min(40rem, 100%); }
 .ports-search { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; max-width: 40rem; pointer-events: auto; text-shadow: none; }
 .ports-search input {
