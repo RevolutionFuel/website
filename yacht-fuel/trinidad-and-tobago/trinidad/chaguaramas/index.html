@@ -10,7 +10,7 @@
   <link rel="icon" href="../../../../brand/02_Vector_logo_set_rebuilt/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../../../brand/02_Vector_logo_set_rebuilt/png/favicon-32.png">
   <link rel="apple-touch-icon" href="../../../../brand/02_Vector_logo_set_rebuilt/png/favicon-180.png">
-  <link rel="stylesheet" href="../../../../assets/css/site.css?v=f60ad1ce">
+  <link rel="stylesheet" href="../../../../assets/css/site.css?v=5bdf3dca">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Yacht fuel worldwide", "item": "https://revolutionfuel.github.io/website/yacht-fuel/"}, {"@type": "ListItem", "position": 2, "name": "Trinidad and Tobago", "item": "https://revolutionfuel.github.io/website/yacht-fuel/trinidad-and-tobago/"}, {"@type": "ListItem", "position": 3, "name": "Trinidad", "item": "https://revolutionfuel.github.io/website/yacht-fuel/trinidad-and-tobago/trinidad/"}, {"@type": "ListItem", "position": 4, "name": "Chaguaramas"}]}, {"@context": "https://schema.org", "@type": "Place", "name": "Chaguaramas", "address": {"@type": "PostalAddress", "addressCountry": "TT", "addressLocality": "Port of Spain"}, "geo": {"@type": "GeoCoordinates", "latitude": 10.6807963, "longitude": -61.6295282}}]</script>
 </head>
 <body>
@@ -20,7 +20,10 @@
       <img src="../../../../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
       <span class="tagline">Worldwide Superyacht Fuel and Bunkering</span>
     </a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" aria-label="Main">
       <a href="../../../../yacht-fuel/" aria-current="page">Ports</a>
       <a href="../../../../tools/market-prices.html">Market prices</a>
       <a href="../../../../tools/fuel-calculator.html">Calculator and Converter</a>
@@ -28,9 +31,18 @@
       <a href="../../../../guide/">Guide and Glossary</a>
       <a href="../../../../about.html">About us</a>
     </nav>
+    <script>
+    (() => {                                   // open and close the menu
+      const btn = document.currentScript.parentElement.querySelector('.nav-toggle');
+      const set = open => { btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open); };
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+      document.addEventListener('click', e => { if (!e.target.closest('header.site')) set(false); });
+    })();
+    </script>
   </header>
   <section class="loc-hero" aria-label="Map of Chaguaramas and nearby yacht fuelling locations">
-    <div class="loc-map" data-map="{&quot;focus&quot;: &quot;port&quot;, &quot;key&quot;: &quot;trinidad-and-tobago/trinidad/chaguaramas/&quot;}" data-src="../../../../yacht-fuel/map-data.json?v=fb6f0176"></div>
+    <div class="loc-map" data-map="{&quot;focus&quot;: &quot;port&quot;, &quot;key&quot;: &quot;trinidad-and-tobago/trinidad/chaguaramas/&quot;}" data-src="../../../../yacht-fuel/map-data.json?v=2d19bd2e"></div>
     <div class="loc-hero-inner">
       <div class="loc-hero-top">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../yacht-fuel/">Yacht fuel worldwide</a> &rsaquo; <a href="../../../../yacht-fuel/trinidad-and-tobago/">Trinidad and Tobago</a> &rsaquo; <a href="../../../../yacht-fuel/trinidad-and-tobago/trinidad/">Trinidad</a> &rsaquo; <span aria-current="page">Chaguaramas</span></nav>
@@ -42,7 +54,7 @@
         <ul class="map-key"><li><img class="k-own" src="../../../../brand/03_Brand_pack/map-pins/pin-port.svg" alt="">Chaguaramas</li><li><img class="k-hub-round" src="../../../../brand/03_Brand_pack/map-pins/round-hub-port.svg" alt="">Transit hubs</li><li><img class="k-other" src="../../../../brand/03_Brand_pack/map-pins/round-other-port.svg" alt="">Other fuelling locations</li></ul>
       </div>
     </div>
-    <script type="module" src="../../../../assets/js/location-map.js?v=3ccff874"></script>
+    <script type="module" src="../../../../assets/js/location-map.js?v=48bc09cc"></script>
   </section>
   <main class="loc with-hero">
 
