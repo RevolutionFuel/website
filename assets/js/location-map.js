@@ -74,7 +74,8 @@ async function build(el) {
   const all = cfg.focus === 'all';
   const [places] = await Promise.all([loadData(el.dataset.src), loadLeaflet()]);
   if (all && CLUSTER_ALL) await loadCluster();
-  const map = createMap(el, { freeZoom: all });
+  // {"freeZoom": false} in data-map keeps the all-locations map from zooming on scroll (the front page).
+  const map = createMap(el, { freeZoom: cfg.freeZoom ?? all });
   const FIT = fitOptions(el);
   el.classList.add('ready');
 

@@ -100,7 +100,7 @@ HOME_BODY = f"""  <main class="home">
         </div>
         <div class="hs-visual">
           <div class="home-map-box">
-            <div class="loc-map home-map" data-defer data-map="{{&quot;focus&quot;: &quot;all&quot;, &quot;key&quot;: &quot;&quot;}}" data-src="yacht-fuel/map-data.json"></div>
+            <div class="loc-map home-map" data-defer data-map="{{&quot;focus&quot;: &quot;all&quot;, &quot;key&quot;: &quot;&quot;, &quot;freeZoom&quot;: false}}" data-src="yacht-fuel/map-data.json"></div>
           </div>
         </div>
       </div>
