@@ -6,21 +6,31 @@
 // Port pages: the page's own location is the large standard pin; every other
 // location is a round marker (gold for transit hubs, blue for the rest).
 //
+// The map is the page header: a card with the heading and key facts sits over it
+// (on narrow screens the card sits below it instead).
+//
 // The page says what it is about in data-map on .loc-map, e.g.
 //   {"focus": "group", "key": "france/"}           country, island or area page path
 //   {"focus": "port",  "key": "france/antibes/"}   port page path
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
-// by scripts/build_locations.py). The map starts only when it scrolls into view,
-// so a visitor who never reaches it costs no map session.
+// by scripts/build_locations.py).
 
-import { loadLeaflet, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=3e04869d';
+import { loadLeaflet, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=2d6ab04a';
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
 const GROUP_MAX_ZOOM = 11;
 const PORT_MAX_ZOOM = 13;
-// Pins stand up from their point, and the layer switch sits top right, so leave more room at the top.
-const FIT = { paddingTopLeft: [30, 64], paddingBottomRight: [30, 24], animate: false };
+// Fit the starting view into the part of the map that is not under the header card,
+// with more room at the top because pins stand up from their point.
+function fitOptions(el) {
+  const card = el.parentElement.querySelector('.loc-hero-card');
+  let left = 30;
+  if (card && getComputedStyle(el).position === 'absolute') {     // card sits over the map (wide screens)
+    left = Math.max(30, card.getBoundingClientRect().right - el.getBoundingClientRect().left + 30);
+  }
+  return { paddingTopLeft: [left, 64], paddingBottomRight: [60, 30], animate: false };
+}
 
 const rad = d => d * Math.PI / 180;
 function distNm(a, b) {
@@ -49,6 +59,7 @@ async function build(el) {
   const base = new URL('./', new URL(el.dataset.src, location.href)).href;   // the yacht-fuel/ folder
   const [places] = await Promise.all([loadData(el.dataset.src), loadLeaflet()]);
   const map = createMap(el);
+  const FIT = fitOptions(el);
   el.classList.add('ready');
 
   const isGroup = cfg.focus === 'group';
@@ -68,9 +79,9 @@ async function build(el) {
   // The starting view
   if (isGroup && inside.length) {
     const b = L.latLngBounds(inside.map(p => [p.lat, p.lon]));
-    if (inside.length === 1) map.setView(b.getCenter(), 10, { animate: false });
+    if (inside.length === 1) map.fitBounds(b.getCenter().toBounds(40000), { ...FIT, maxZoom: 10 });
     else map.fitBounds(b, { ...FIT, maxZoom: GROUP_MAX_ZOOM });
-  } else if (self) {
+  } else if (self && !isGroup) {
     const near = places.filter(p => p !== self).map(p => [distNm(self, p), p])
       .sort((a, b) => a[0] - b[0]).slice(0, NEAR_COUNT).filter(([d]) => d <= NEAR_MAX_NM).map(([, p]) => p);
     if (near.length) {
@@ -79,7 +90,7 @@ async function build(el) {
       map.fitBounds([[self.lat - span, self.lon - span], [self.lat + span, self.lon + span]],
         { ...FIT, maxZoom: PORT_MAX_ZOOM });
     } else {
-      map.setView([self.lat, self.lon], 10, { animate: false });
+      map.fitBounds(L.latLng(self.lat, self.lon).toBounds(30000), { ...FIT, maxZoom: 10 });
     }
   } else {
     map.setView([30, 10], 2, { animate: false });
@@ -94,10 +105,4 @@ function start(el) {
   });
 }
 
-for (const el of document.querySelectorAll('.loc-map[data-map]')) {
-  if (!('IntersectionObserver' in window)) { start(el); continue; }
-  const io = new IntersectionObserver(entries => {
-    if (entries.some(e => e.isIntersecting)) { io.disconnect(); start(el); }
-  }, { rootMargin: '300px 0px' });
-  io.observe(el);
-}
+for (const el of document.querySelectorAll('.loc-map[data-map]')) start(el);

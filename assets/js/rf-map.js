@@ -160,21 +160,21 @@ function addBaseLayers(map) {
   L.control.layers({ Ocean: ocean, Street: street }, { 'Sea marks': seamarks }, { position: 'topright', collapsed: true }).addTo(map);
 }
 
-// A map in `el`. The wheel only zooms once the map has been clicked or focused,
-// so scrolling down the page doesn't get caught by the map; on touch screens one
-// finger scrolls the page and two fingers move and zoom the map.
+// A map in `el`. Zooming is only with the on-screen + and - buttons (bottom right):
+// no mouse wheel, double-click, box or pinch zoom, so scrolling the page never
+// zooms the map. On touch screens one finger scrolls the page and two fingers
+// move the map.
 export function createMap(el, options = {}) {
   const touch = L.Browser.mobile;
   const map = L.map(el, {
     worldCopyJump: true, minZoom: 2, maxZoom: 16, zoomSnap: 0.5,
-    scrollWheelZoom: false, dragging: !touch, ...options,
+    zoomControl: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, touchZoom: false,
+    dragging: !touch, ...options,
   });
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
   map.attributionControl.setPrefix(false);
   addBaseLayers(map);
-  map.on('focus click', () => map.scrollWheelZoom.enable());
-  map.on('blur', () => map.scrollWheelZoom.disable());
   if (touch) {
-    // two fingers: move the map as well as zoom it
     el.addEventListener('touchstart', e => { if (e.touches.length > 1) map.dragging.enable(); }, { passive: true });
     el.addEventListener('touchend', e => { if (e.touches.length === 0) map.dragging.disable(); }, { passive: true });
   }

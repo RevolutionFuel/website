@@ -363,7 +363,8 @@ class Site:
 
 # ---------------------------------------------------------------- rendering
 
-def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None):
+def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""):
+    """hero: the map banner under the site header (see hero_block); it carries the breadcrumbs."""
     depth = path.count("/") + 1          # every page is yacht-fuel/<path>index.html
     prefix = "../" * depth
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -385,8 +386,8 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None):
 </head>
 <body>
 {header(prefix, NAV_CURRENT)}
-  <main class="loc">
-    <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
+{hero.replace("{CRUMBS}", crumb_html).replace("{P}", prefix) if hero else ""}  <main class="loc{' with-hero' if hero else ''}">
+{"" if hero else f'    <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>'}
 {body.replace("{P}", prefix)}
   </main>
 {footer(prefix)}
@@ -692,36 +693,52 @@ def map_key_item(file, label, cls):
     return f'<li><img class="{cls}" src="{PIN_DIR}{file}" alt="">{label}</li>'
 
 
-def map_block(site, focus, key, label, key_items, data_version):
-    """The map section: the map itself (drawn by assets/js/location-map.js when it scrolls into view) and its key."""
+def hero_block(focus, key, label, kind, title, facts, key_items, data_version, note=""):
+    """The page header: a full-width map (drawn by assets/js/location-map.js) with a card over it holding
+    the breadcrumbs, what the place is, the heading and its key facts, and the map key."""
     cfg = esc(json.dumps({"focus": focus, "key": key}), quote=True)
-    return (f'    <section class="loc-section loc-map-section" aria-label="{esc(label, quote=True)}">\n'
-            f'      <div class="loc-map" data-map="{cfg}" data-src="{{P}}yacht-fuel/{MAP_DATA}{data_version}"></div>\n'
-            f'      <ul class="map-key">{"".join(key_items)}</ul>\n'
-            f'      <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>\n'
-            f'    </section>')
+    rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
+    return (f'  <section class="loc-hero" aria-label="{esc(label, quote=True)}">\n'
+            f'    <div class="loc-map" data-map="{cfg}" data-src="{{P}}yacht-fuel/{MAP_DATA}{data_version}"></div>\n'
+            f'    <div class="loc-hero-inner">\n'
+            f'      <div class="loc-hero-card">\n'
+            f'        <nav class="crumbs" aria-label="Breadcrumb">{{CRUMBS}}</nav>\n'
+            f'        <p class="loc-kind">{esc(kind)}</p>\n'
+            f'        <h1>{esc(title)}</h1>\n'
+            + (f'        <p class="loc-note">{note}</p>\n' if note else "")
+            + (f'        <dl class="hero-facts">{rows}</dl>\n' if rows else "")
+            + f'        <ul class="map-key">{"".join(key_items)}</ul>\n'
+            f'      </div>\n'
+            f'    </div>\n'
+            f'    <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>\n'
+            f'  </section>\n')
 
 
-def group_map(site, key, phrase, ports, data_version):
-    """phrase: where the page is about, as it reads in a sentence ('in Greece', 'on the French Riviera')."""
-    hubs = any(p.get("transit_hub") for p in ports)
+def supply_facts(site, sup):
+    return [(k, chips(val)) for k, val in supply_rows(site, sup)]
+
+
+def group_hero(site, key, kind, title, phrase, ports, sup, data_version):
+    """Country, island and cruising area pages. phrase: where the page is about, as it reads in a
+    sentence ('in Greece', 'on the French Riviera')."""
     items = [map_key_item("pin-port.svg", f"Fuelling locations {esc(phrase)}", "k-pin")]
-    if hubs:
+    if any(p.get("transit_hub") for p in ports):
         items.append(map_key_item("pin-hub-port.svg", f"Transit hubs {esc(phrase)}", "k-hub-pin"))
     items += [map_key_item("round-hub-port.svg", "Other transit hubs", "k-hub-round"),
               map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
-    return map_block(site, "group", key, f"Map of yacht fuelling locations {phrase}", items, data_version)
+    return hero_block("group", key, f"Map of yacht fuelling locations {phrase}", kind, title,
+                      supply_facts(site, sup), items, data_version)
 
 
-def port_map(site, p, data_version):
-    if p.get("latitude") is None:
-        return ""
+def port_hero(site, p, kind, title, facts, note, data_version):
     own = PIN.get(p["location_type"], PIN["Port"])
     items = [map_key_item(own, esc(p["name"]), "k-own"),
              map_key_item("round-hub-port.svg", "Transit hubs", "k-hub-round"),
              map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
-    return map_block(site, "port", site.port_path[p["id"]], f"Map of {p['name']} and nearby yacht fuelling locations",
-                     items, data_version)
+    has_map = p.get("latitude") is not None
+    return hero_block("port" if has_map else "none", site.port_path[p["id"]],
+                      f"Map of {p['name']} and nearby yacht fuelling locations", kind, title, facts, items if has_map else [],
+                      data_version, note)
 
 
 def build(site):
@@ -745,14 +762,13 @@ def build(site):
                     or site.islands[p["island_id"]].get("country_id") is None]
         intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} in {esc(c['name'])}: "
                  f"{type_summary(ports)}.")
-        body = [kind_label("Island" if merged else "Country"),
-                f'    <h1>Yacht fuel in {esc(sname(c))}</h1>',
-                intro_block(c, f'    <p class="lead">{intro}</p>'),
-                supply_box(site, site.supply_for_group(c, c, ports)),
+        csup = site.supply_for_group(c, c, ports)
+        hero = group_hero(site, path, "Island" if merged else "Country", f"Yacht fuel in {sname(c)}",
+                          f"in {c['name']}", ports, csup, dv)
+        body = [intro_block(c, f'    <p class="lead">{intro}</p>'),
                 actions(c["name"]),
                 "" if (c.get("intro_text") or "").strip() else
                 f'    <p>Tell us where and when the yacht needs fuel, and we will come back with the options, prices and delivery arrangements for {esc(c["name"])}.</p>',
-                    group_map(site, path, f"in {c['name']}", ports, dv),
                 ]
         if islands:
             cards = "".join(
@@ -780,9 +796,8 @@ def build(site):
         body += [hubs_block(site, ports), guide_block(c), visitor_block(c), end_actions(c)]
         body.append(all_fields(site, [(f"Country: {c['name']}", c, None)]
                                + ([(f"Island: {site.islands[merged]['name']}", site.islands[merged], None)] if merged else [])))
-        csup = site.supply_for_group(c, c, ports)
         page(path, seo_title(sname(c), csup), seo_desc(site, csup, sname(c), len(ports)),
-             "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)])
+             "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)], hero=hero)
         search_index.append({"n": c["name"], "p": path, "t": "Country"})
 
     # ---- islands (not merged into their country)
@@ -797,12 +812,10 @@ def build(site):
         intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} on "
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
-        body = [kind_label(f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}"),
-                f'    <h1>Yacht fuel in {esc(sname(i))}</h1>',
-                intro_block(i, f'    <p class="lead">{intro}</p>'),
-                supply_box(site, isup),
+        hero = group_hero(site, path, f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}",
+                          f"Yacht fuel in {sname(i)}", f"on {i['name']}", ports, isup, dv)
+        body = [intro_block(i, f'    <p class="lead">{intro}</p>'),
                 actions(i["name"]),
-                group_map(site, path, f"on {i['name']}", ports, dv),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(i["name"])}</h2><ul class="loc-list">'
                 + "".join(port_row(site, p) for p in ports) + "</ul></section>"]
         if shared:
@@ -821,7 +834,7 @@ def build(site):
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
         page(path, seo_title(sname(i), isup), seo_desc(site, isup, sname(i), len(ports)),
-             "\n".join(body), crumbs)
+             "\n".join(body), crumbs, hero=hero)
         search_index.append({"n": i["name"], "p": path, "t": "Island", "c": cnames})
 
     # ---- cruising areas
@@ -837,22 +850,20 @@ def build(site):
             (f'<h3>{link(site.country_path[c], site.countries[c]["name"])}</h3>' if len(countries) > 1 else "")
             + '<ul class="loc-list">' + "".join(port_row(site, p, True) for p in groups[c]) + "</ul>"
             for c in countries)
-        body = [kind_label("Cruising area" + (f" in {site.countries[countries[0]]['name']}" if len(countries) == 1 else "")),
-                f'    <h1>Yacht fuel {esc(phrase)}</h1>',
-                intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), "location")} '
+        asup = site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)
+        hero = group_hero(site, path, "Cruising area" + (f" in {site.countries[countries[0]]['name']}" if len(countries) == 1 else ""),
+                          f"Yacht fuel {phrase}", area_phrase(a["name"]), ports, asup, dv)
+        body = [intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), "location")} '
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
-                supply_box(site, site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)),
                 actions(a["name"]),
-                group_map(site, path, area_phrase(a["name"]), ports, dv),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(a["name"])}</h2>{lists}</section>',
                 hubs_block(site, ports),
                 guide_block(a),
                 visitor_block(a),
                 end_actions(a),
                 all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]
-        asup = site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)
         page(path, seo_title(sname(a), asup), seo_desc(site, asup, sname(a), len(ports), phrase),
-             "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)])
+             "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)], hero=hero)
         search_index.append({"n": a["name"], "p": path, "t": "Cruising area"})
 
     # ---- ports
@@ -865,22 +876,20 @@ def build(site):
                              site.islands[iid]["name"] if iid and iid not in site.merged_island else None,
                              c["name"]) if x]
         aid = p.get("local_region_id")
-        facts = [("Type", esc(p["location_type"])), ("Location", esc(", ".join(where)))]
+        # Facts in the header card: type and location are in the line above the heading.
+        facts = []
         former = site.old_ports.get(p.get("previous_name_id"))
-        if former:
-            facts.append(("Formerly", esc(former["name"])))
-        if iid and iid in site.island_path and kind != "island" and iid not in site.merged_island:
+        if iid and iid in site.island_path and iid not in site.merged_island:
             facts.append(("Island", link(site.island_path[iid], site.islands[iid]["name"])))
-        if aid in site.area_path:
-            facts.append(("Cruising area", link(site.area_path[aid], site.areas[aid]["name"])))
         if p.get("latitude") is not None:
             facts.append(("Position", f'{abs(p["latitude"]):.4f}&deg;{"N" if p["latitude"] >= 0 else "S"}, '
-                                      f'{abs(p["longitude"]):.4f}&deg;{"E" if p["longitude"] >= 0 else "W"} '
-                                      f'(<a href="https://www.google.com/maps?q={p["latitude"]},{p["longitude"]}" rel="noopener" target="_blank">map</a>)'))
-        if p.get("transit_hub"):
-            facts.append(("Transit hub", "Yes: a key refuelling stop on long passages"))
-        facts += [(k, chips(val)) for k, val in supply_rows(site, site.supply_for_port(p))]
-        rows = "".join(f"<tr><th scope=\"row\">{k}</th><td>{val}</td></tr>" for k, val in facts)
+                                      f'{abs(p["longitude"]):.4f}&deg;{"E" if p["longitude"] >= 0 else "W"}'))
+        if aid in site.area_path:
+            facts.append(("Cruising area", link(site.area_path[aid], site.areas[aid]["name"])))
+        facts += supply_facts(site, site.supply_for_port(p))
+        note = " ".join(x for x in (
+            '<span class="hub-badge">Transit hub</span> A key refuelling stop on long passages.' if p.get("transit_hub") else "",
+            f'Formerly {esc(former["name"])}.' if former else "") if x)
         near = site.nearest(p)
         near_html = "".join(f'<li>{link(site.port_path[q["id"]], q["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
                             for d, q in near)
@@ -890,15 +899,13 @@ def build(site):
         title_name = sname(p) if norm(p["name"]) != norm(pname) else f'{sname(p)} {p["location_type"].lower()}'
 
         on = f"on {isl_name}, {c['name']}" if isl_name else (f"in {p['city']}, {c['name']}" if p.get("city") and norm(p["city"]) != norm(p["name"]) else f"in {c['name']}")
-        body = [kind_label(f"{p['location_type'][0].upper() + p['location_type'][1:].lower()} {on}"),
-                f'    <h1>{esc(title_name)}</h1>',
-                intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
+        hero = port_hero(site, p, f"{p['location_type'][0].upper() + p['location_type'][1:].lower()} {on}",
+                         title_name, facts, note, dv)
+        body = [intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
                 f'{"a " + type_word if type_word != "anchorage" else "an anchorage"} in {esc(place)}. '
                 f'For the full picture, including other fuelling locations nearby, see '
                 f'{link(ppath, "yacht fuel in " + pname)}.</p>'),
-                f'    <table class="loc-facts">{rows}</table>',
                 actions(p["name"]),
-                port_map(site, p, dv),
                 f'    <section class="loc-section"><h2>Nearby yacht fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else "",
                 (f'    <p>More fuelling locations: {link(ppath, "yacht fuel in " + pname)}.</p>'
                  if (p.get("intro_text") or "").strip() else ""),
@@ -918,7 +925,7 @@ def build(site):
         psup = site.supply_for_port(p)
         page(path, f"Yacht Fuel {title_name}, {place} | Superyacht Bunkers | Revolution Fuel",
              seo_desc(site, psup, f"{title_name}, {place}"),
-             "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld)
+             "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld, hero=hero)
         search_index.append({"n": p["name"], "p": path, "t": p["location_type"], "c": place})
         if former:
             search_index.append({"n": former["name"], "p": path, "t": p["location_type"], "c": f"now {p['name']}, {place}"})
