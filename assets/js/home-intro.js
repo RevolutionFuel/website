@@ -112,7 +112,7 @@ function place() {
   const stuck = L.end - L.stick;                // scroll position where the hero sticks
   hero.style.setProperty('--cover', clamp((scrollY - stuck) / L.vh, 0, 1).toFixed(3));
   globeVisible = scrollY < L.end + L.heroH;
-  backdrop.style.visibility = globeVisible ? '' : 'hidden';
+  if (!globePaused) backdrop.style.visibility = globeVisible ? '' : 'hidden';
 
   if (!scrolled && p > 0.01) { scrolled = true; startGlobe(); openingDone(); }
 }
@@ -120,7 +120,7 @@ function place() {
 // The move between the first screen and the hero is played, not dragged: a scroll, swipe
 // or key press there scrolls the page to the other end over MOVE_SECONDS. (The scrollbar
 // still works directly; the move then simply follows it.)
-let anim = null, settle = false, lastWheel = 0, touchY = null;
+let anim = null, settle = false, lastWheel = 0, touchY = null, locked = false;
 function animateTo(y) {
   if (anim) return;
   const from = scrollY, dist = Math.abs(y - from);
@@ -131,6 +131,7 @@ function animateTo(y) {
 const inMove = () => scrollY < L.end - 1;
 const atOrInMove = () => scrollY > 0 && scrollY <= L.end + 1;
 function onWheel(e) {
+  if (locked) return;                            // past the hero: home-sections.js has the page
   const gap = e.timeStamp - lastWheel; lastWheel = e.timeStamp;
   if (anim) { e.preventDefault(); return; }
   if (settle && gap < 200) { e.preventDefault(); return; }   // the tail of a trackpad flick after the move
@@ -139,6 +140,7 @@ function onWheel(e) {
   else if (e.deltaY < 0 && atOrInMove()) { e.preventDefault(); animateTo(0); }
 }
 function onKey(e) {
+  if (locked) return;
   if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
   const down = ['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
   const up = ['ArrowUp', 'PageUp', 'Home'].includes(e.key) || (e.key === ' ' && e.shiftKey);
@@ -147,6 +149,7 @@ function onKey(e) {
   else if (up && atOrInMove()) { e.preventDefault(); animateTo(0); }
 }
 function onTouchMove(e) {
+  if (locked) return;
   if (anim) { e.preventDefault(); return; }
   if (touchY === null) return;
   const dy = touchY - e.touches[0].clientY;
@@ -160,9 +163,16 @@ if (intro) {
   addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
   addEventListener('touchmove', onTouchMove, { passive: false });
 }
-hint?.addEventListener('click', () => animateTo(L.end));
+hint?.addEventListener('click', () => { if (!locked) animateTo(L.end); });
 // for assets/js/home-sections.js, which pages through the sections below the hero
-window.rfHomeIntro = { end: () => L.end, busy: () => !!anim };
+// lock(): once the hero is reached the opening is over for good (no way back up to it);
+// globe(false): the hero is covered, so stop drawing the globe.
+let globePaused = false;
+window.rfHomeIntro = {
+  end: () => L.end, busy: () => !!anim,
+  lock: () => { locked = true; if (hint) hint.style.display = 'none'; },
+  globe: on => { globePaused = !on; backdrop.style.visibility = on ? '' : 'hidden'; },
+};
 
 // ---------------------------------------------------------------- the globe
 
@@ -296,13 +306,13 @@ function frame(now) {
     if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
     // the globe fades in as the logo finishes (or as soon as the visitor scrolls)
     if (ready && !globeOn && (t >= END || p > 0.01 || !intro)) showGlobe(now);
-    if (ready && globeOn && globeVisible) camera((now - globeT0) / 1000);
+    if (ready && globeOn && globeVisible && !globePaused) camera((now - globeT0) / 1000);
   } else if (ready && !globeOn) showGlobe(now);
   if (anim) {
     const u = clamp((now - anim.t0) / anim.dur, 0, 1);
     scrollTo({ top: Math.round(lerp(anim.from, anim.to, ease(u))), behavior: 'instant' });
     place();                         // move the logo and hero in the same frame as the page, not one behind
-    if (u >= 1) { anim = null; settle = true; }
+    if (u >= 1) { anim = null; settle = true; if (anim === null && scrollY >= L.end - 1) document.dispatchEvent(new Event('rf:hero-reached')); }
   }
   raf = requestAnimationFrame(frame);
 }
