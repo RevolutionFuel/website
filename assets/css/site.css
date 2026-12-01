@@ -422,6 +422,14 @@ table.all-fields .empty { color: var(--muted); font-style: italic; }
   /* a soft light glow behind text on the map, so it reads over land, sea and pins */
   --halo: 0 0 2px #fff, 0 0 6px #fff, 0 0 12px rgb(255 255 255 / 0.9), 0 0 22px rgb(255 255 255 / 0.7);
 }
+/* Small text over the map gets a crisp white outline round each letter as well as the glow
+   (the usual map-label halo), so it reads over deep sea, contour lines and pins. */
+.loc-hero .crumbs, .loc-hero .loc-kind, .loc-hero .loc-note, dl.hero-facts dt, dl.hero-facts dd,
+.loc-hero .map-key li, .rf-weather .wx-cond, .rf-weather .wx-wind, .rf-weather .wx-temp {
+  -webkit-text-stroke: 4px #fff; paint-order: stroke fill;
+}
+.loc-hero h1 { -webkit-text-stroke: 6px #fff; paint-order: stroke fill; }
+dl.hero-facts ul.chips li, .loc-hero .hub-badge, .ports-search, #loc-results, .ports-plan { -webkit-text-stroke: 0; }
 .loc-map { position: absolute; inset: 0; z-index: 0; background: var(--rf-blue-50); }
 .loc-map:not(.ready):not(.failed)::after {
   content: "Loading map\2026"; position: absolute; inset: 0; display: grid; place-items: center;
@@ -437,16 +445,19 @@ table.all-fields .empty { color: var(--muted); font-style: italic; }
 }
 .loc-hero-inner a, .loc-hero-inner .chips li { pointer-events: auto; }
 .loc-hero-top, .loc-hero-bottom { max-width: min(46rem, 75%); text-shadow: var(--halo); }
-.loc-hero .crumbs { font-size: 0.85rem; color: var(--rf-neutral-700); margin: 0 0 0.4rem; }
-.loc-hero .crumbs a { color: var(--rf-blue-700); font-weight: 600; }
-.loc-hero .loc-kind { margin: 0 0 0.15rem; color: var(--rf-purple-700); }
+.loc-hero .crumbs { font-size: 0.9rem; font-weight: 600; color: var(--rf-purple-900); margin: 0 0 0.4rem; }
+.loc-hero .crumbs a { color: var(--rf-blue-700); font-weight: 700; }
+/* links on the map: the letter outline would hide a normal underline, so draw it as a border */
+.loc-hero .crumbs a, dl.hero-facts dd a { text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+.loc-hero .crumbs a:hover, dl.hero-facts dd a:hover { color: var(--rf-purple-900); }
+.loc-hero .loc-kind { margin: 0 0 0.15rem; color: var(--rf-purple-900); font-weight: 800; }
 .loc-hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
 .loc-hero .loc-note { margin: 0.5rem 0 0; font-size: 0.95rem; font-weight: 600; color: var(--rf-purple-900); }
 .loc-hero .loc-note .hub-badge { text-shadow: none; }
 dl.hero-facts { margin: 0; display: grid; gap: 0.45rem; }
 dl.hero-facts > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; min-height: 1.9rem; }
 dl.hero-facts dt {
-  min-width: 9.5rem; margin: 0; line-height: 1.2; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+  min-width: 10.5rem; margin: 0; line-height: 1.2; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
   color: var(--rf-purple-900);
 }
 dl.hero-facts dd { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--rf-purple-900); }
@@ -458,15 +469,16 @@ dl.hero-facts ul.chips li {
 }
 .loc-hero .map-key {
   list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin: 0.8rem 0 0; padding: 0;
-  font-size: 0.8rem; font-weight: 600; color: var(--rf-neutral-800);
+  font-size: 0.88rem; font-weight: 700; color: var(--rf-purple-900);
 }
 .map-key li { display: flex; align-items: center; gap: 0.4rem; }
 .map-key img { flex: none; }
-.map-key .k-own { height: 22px; }
-.map-key .k-pin { height: 19px; }
-.map-key .k-hub-pin { height: 22px; }
-.map-key .k-hub-round { height: 15px; }
-.map-key .k-other { height: 12px; }
+.map-key .k-own { height: 26px; }
+.map-key .k-pin { height: 22px; }
+.map-key .k-hub-pin { height: 26px; }
+.map-key .k-hub-round { height: 18px; }
+.map-key .k-other { height: 14px; }
+.map-key img { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #fff); }
 main.loc.with-hero { padding-top: 1.5rem; }
 /* Narrow screens: the map on top, the heading and facts below it */
 @media (max-width: 760px) {
@@ -474,6 +486,8 @@ main.loc.with-hero { padding-top: 1.5rem; }
   .loc-map { position: relative; height: 300px; border-bottom: 1px solid var(--line); }
   .loc-hero-inner { height: auto; padding: 1rem 1.25rem 0; }
   .loc-hero-top, .loc-hero-bottom { max-width: none; text-shadow: none; }
+  .loc-hero-top *, .loc-hero-bottom * { -webkit-text-stroke: 0; }
+  .map-key img { filter: none; }
   dl.hero-facts dt { min-width: 8rem; }
 }
 
@@ -512,6 +526,7 @@ body[data-ports-view="list"] .ports-hero .loc-map,
 body[data-ports-view="list"] .ports-hero .loc-hero-bottom { display: none; }
 body[data-ports-view="list"] .ports-hero .loc-hero-inner { padding-bottom: 0; }
 body[data-ports-view="list"] .ports-hero .loc-hero-top { text-shadow: none; max-width: none; }
+body[data-ports-view="list"] .ports-hero .loc-hero-top * { -webkit-text-stroke: 0; }
 body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
 /* Plan a passage button, bottom left of the Ports map */
 .ports-plan {
@@ -533,6 +548,7 @@ body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
   body[data-ports-view="map"] .ports-hero .loc-map { position: absolute; height: auto; border-bottom: 0; }
   body[data-ports-view="map"] .ports-hero .loc-hero-inner { height: 100%; padding: 1rem 1.25rem 2.4rem; }
   body[data-ports-view="map"] .ports-hero .loc-hero-top { text-shadow: var(--halo); }
+  body[data-ports-view="map"] .ports-hero .loc-hero-top .loc-kind, body[data-ports-view="map"] .ports-hero h1 { -webkit-text-stroke: 4px #fff; }
   .ports-hero h1 { font-size: 1.7rem; }
   .ports-hero .loc-hero-bottom .map-key { display: none; }
 }
@@ -570,7 +586,7 @@ body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
 .wx-arrow { flex: none; }
 .wx-wind strong { font-size: 0.95rem; }
 .wx-wind span { font-weight: 600; }
-.wx-force { font-weight: 600; font-size: 0.76rem; color: var(--rf-neutral-800); }
+.wx-force { font-weight: 700; font-size: 0.8rem; color: var(--rf-purple-900); }
 @media (max-width: 760px) { .leaflet-top.leaflet-right .rf-weather { margin: 0.6rem 0.6rem 0 0; } .wx-temp { font-size: 1.4rem; } }
 @media print { .loc-map, .loc-hero .map-key { display: none; } .loc-hero { height: auto; } .loc-hero-top, .loc-hero-bottom { text-shadow: none; } }
 
