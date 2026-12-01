@@ -31,7 +31,7 @@ PAGES = {
         head_extra=f"""
   <link rel="modulepreload" href="assets/js/logo-intro.js{v('assets/js/logo-intro.js')}">
   <link rel="modulepreload" href="assets/js/globe-path.js{v('assets/js/globe-path.js')}">""",
-        script=["assets/js/home-intro.js", "assets/js/home.js", "assets/js/location-map.js"],
+        script=["assets/js/home-intro.js", "assets/js/home.js", "assets/js/home-sections.js", "assets/js/location-map.js"],
     ),
     "about.html": dict(
         current="About us",

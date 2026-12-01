@@ -931,3 +931,19 @@ body.home { background: var(--bg); }
 @media (max-width: 760px) {
   .home .hh-shade { background: linear-gradient(180deg, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.55) 70%, rgb(31 6 79 / 0.8)); }
 }
+
+/* ---------- Front page: full-screen sections (assets/js/home-sections.js) ----------
+   Each section fills the screen below the header. As the page scrolls, the next section
+   slides up over the one before, which stays put, drifts back a little and dims. Taller
+   sections scroll fully first (the script gives them a negative sticky top). Only with
+   the script running and motion allowed (html.home-stack); otherwise the sections simply scroll. */
+.home-after > .home-sec { min-height: calc(100vh - var(--hdr-h, 72px)); min-height: calc(100svh - var(--hdr-h, 72px));
+  display: flex; flex-direction: column; justify-content: center; }
+.home-after > .home-sec > .wrap { width: 100%; }
+.home-stack .home-after > .home-sec { position: sticky; overflow: clip; box-shadow: 0 -18px 40px rgb(0 0 0 / 0.22); }
+.home-stack .home-after > .home-sec > .wrap { transform: translateY(calc(var(--cover, 0) * -48px));
+  transform-origin: 50% 0; will-change: transform; }
+.home-stack .home-after > .home-sec::after { content: ""; position: absolute; inset: 0; background: #000; pointer-events: none;
+  opacity: calc(var(--cover, 0) * 0.45); }
+.home-stack .home-after > .home-cta { position: relative; z-index: 1; }
+@media print { .home-stack .home-after > .home-sec { position: static; } }

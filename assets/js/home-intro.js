@@ -32,7 +32,13 @@ const MOVE_SECONDS = 1.6;                        // the animated move between th
 
 const body = document.body;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const saveData = !!navigator.connection?.saveData;
+// No globe on data saver or on low-end devices (2 GB memory or 2 cores or fewer): the black backdrop stays.
+const saveData = !!navigator.connection?.saveData
+  || (navigator.deviceMemory && navigator.deviceMemory <= 2)
+  || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+// The globe is redrawn every frame, so its pixel density is capped: a phone at 3x would otherwise
+// draw about 14 times the pixels of a 1x laptop screen. 1.5x on phones and 2x elsewhere still look sharp.
+const GLOBE_DPR = Math.min(devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1.5 : 2);
 const intro = body.classList.contains('intro');   // class set by the inline script at the top of the page
 
 const header = document.querySelector('header.site');
@@ -249,7 +255,7 @@ async function startGlobe() {
   map = new mapboxgl.Map({
     container: mapEl, style: STYLE, projection: 'globe', interactive: false, attributionControl: false,
     center: [PATH.lon[0], PATH.lat[0]], zoom: 3.8, pitch: PATH.pitch[0], bearing: PATH.bearing[0], fadeDuration: 0,
-    pixelRatio: (devicePixelRatio || 1) * VIEW_SCALE      // drawn sharper to make up for the CSS enlargement
+    pixelRatio: GLOBE_DPR * VIEW_SCALE      // drawn sharper to make up for the CSS enlargement
   });
   applyFov();
   map.on('style.load', () => {
