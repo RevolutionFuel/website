@@ -1,8 +1,8 @@
 """The front page body (index.html), used by build_pages.py.
 
 Sections, top to bottom: the opening (animated logo on black, then the live Mapbox
-globe with every delivery location; scrolling moves the logo into the header and the
-globe into the hero: assets/js/home-intro.js), the hero (heading and a Brent crude
+globe with every delivery location; the first scroll moves the logo into the header
+and brings the hero in over the globe: assets/js/home-intro.js), the hero (heading and a Brent crude
 strip over its foot), then one section per part of the site, each giving a taste of the
 page it leads to: fuel locations (search and map), the voyage planner and fuel
 converter (working mini versions), products, the guide and glossary, and why
@@ -103,11 +103,10 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
         <g id="word"><g id="L-g0"><use id="Lg-g0" class="glow" href="#g0" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g0" href="#g0" fill="#fff" opacity="0"/></g><g id="L-g1"><use id="Lg-g1" class="glow" href="#g1" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g1" href="#g1" fill="#fff" opacity="0"/></g><g id="L-g2"><use id="Lg-g2" class="glow" href="#g2" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g2" href="#g2" fill="#fff" opacity="0"/></g><g id="L-g3"><use id="Lg-g3" class="glow" href="#g3" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g3" href="#g3" fill="#fff" opacity="0"/></g><g id="L-g4"><use id="Lg-g4" class="glow" href="#g4" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g4" href="#g4" fill="#fff" opacity="0"/></g><g id="L-g5"><use id="Lg-g5" class="glow" href="#g5" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g5" href="#g5" fill="#fff" opacity="0"/></g><g id="L-g6"><use id="Lg-g6" class="glow" href="#g6" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g6" href="#g6" fill="#fff" opacity="0"/></g><g id="L-g7"><use id="Lg-g7" class="glow" href="#g7" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g7" href="#g7" fill="#fff" opacity="0"/></g><g id="L-g8"><use id="Lg-g8" class="glow" href="#g8" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g8" href="#g8" fill="#fff" opacity="0"/></g><g id="L-g9"><use id="Lg-g9" class="glow" href="#g9" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g9" href="#g9" fill="#fff" opacity="0"/></g><g id="L-g10"><use id="Lg-g10" class="glow" href="#g10" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g10" href="#g10" fill="#fff" opacity="0"/></g><g id="L-g11"><use id="Lg-g11" class="glow" href="#g11" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g11" href="#g11" fill="#fff" opacity="0"/></g><g id="L-g12"><use id="Lg-g12" class="glow" href="#g12" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g12" href="#g12" fill="#fff" opacity="0"/></g><g id="L-g13"><use id="Lg-g13" class="glow" href="#g13" fill="#fff" filter="url(#bloom)" opacity="0"/><use id="Ls-g13" href="#g13" fill="#fff" opacity="0"/></g></g>
       </svg>
   </div>
-  <div class="home-intro" aria-hidden="true"><span class="hi-hint">Scroll</span></div>
+  <span class="hi-hint" aria-hidden="true">Scroll</span>
   <main class="home">
 
     <section class="home-hero" aria-labelledby="home-h1">
-      <div class="hh-globe-slot" aria-hidden="true"></div>
       <div class="hh-shade" aria-hidden="true"></div>
       <div class="wrap hh-inner">
         <div class="hh-text">

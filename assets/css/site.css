@@ -859,10 +859,12 @@ main.home .home-cta { margin: 3rem 0 0; }
 
 /* ---------- Front-page opening (assets/js/home-intro.js) ----------
    body.home: the header is fixed with the logo in its centre, and the live globe
-   sits on a fixed layer (.hi-backdrop) under the hero. body.intro (added unless the
-   visitor prefers reduced motion): a black screen (.home-intro) comes first, with the
-   animated logo (.hi-logo); scrolling it away brings the header, logo and hero in. */
+   sits on a fixed layer (.hi-backdrop) behind the hero as its background. body.intro
+   (added unless the visitor prefers reduced motion): the animated logo (.hi-logo)
+   plays on black; the first scroll sets off one move that brings the header, logo
+   and hero in. html.hi-hold keeps the page still until that move has finished. */
 body.home { background: var(--bg); }
+html.hi-hold, html.hi-hold body { overflow: hidden; }
 .home .dev-banner { position: relative; z-index: 1050; }
 .home header.site { position: fixed; top: 0; left: 0; right: 0; }
 .home header.site .tagline { display: none; }
@@ -873,13 +875,15 @@ body.home { background: var(--bg); }
 }
 .home main.home { position: relative; z-index: 1; }
 .home .home-hero { background: transparent; min-height: max(660px, 100vh); min-height: max(660px, 100svh); padding-top: var(--hdr-h, 72px); box-sizing: border-box; }
-.home .hh-globe-slot { position: absolute; top: 0; right: 0; width: 54%; height: 100%; pointer-events: none; }
+/* the globe fills the hero: shade it behind the text on the left and the Brent strip at the foot */
+.home .hh-shade { background:
+  linear-gradient(90deg, rgb(0 0 0 / 0.72) 0, rgb(0 0 0 / 0.5) 32%, rgb(0 0 0 / 0) 62%),
+  linear-gradient(180deg, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.7) 100%); }
 .home [id], .home .home-sec { scroll-margin-top: calc(var(--hdr-h, 72px) + 0.5rem); }
 
 .hi-backdrop { position: fixed; top: 0; left: 0; right: 0; height: 100vh; z-index: 0; background: #000; overflow: hidden; will-change: transform; }
-.hi-mask { position: absolute; inset: 0; -webkit-mask-composite: source-in; mask-composite: intersect; }
-.hi-globe { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 50% 50%; opacity: 0; will-change: transform; }
-.hi-backdrop .hi-globe { transition: none; }
+.hi-mask { position: absolute; inset: 0; }
+.hi-globe { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 50% 50%; opacity: 0; }
 .hi-backdrop:not(.globe-on) .hi-globe { opacity: 0 !important; }
 .hi-backdrop.globe-on .hi-mask { animation: hi-fade 3.2s ease both; }
 .hi-backdrop.globe-on .hi-globe { opacity: 1; }
@@ -894,23 +898,24 @@ body.home { background: var(--bg); }
 .hi-credits .mapboxgl-ctrl-logo { margin: 0; }
 .hi-backdrop:not(.globe-on) .hi-credits { visibility: hidden; }
 
-.hi-logo { display: none; }
-.home-intro { display: none; }
+.hi-logo, .hi-hint { display: none; }
 .intro .hi-logo { display: block; position: fixed; left: 0; top: 0; z-index: 1150; transform-origin: 0 0; pointer-events: none; will-change: transform, opacity; }
 .intro .hi-logo svg { display: block; height: auto; overflow: visible; filter: drop-shadow(0 6px 28px rgb(0 0 0 / 0.6)); }
 .intro .hi-logo .glow { mix-blend-mode: screen; }
-.intro .home-intro { display: block; position: relative; z-index: 1; height: 100vh; height: 100svh; }
-.hi-hint { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); color: rgb(255 255 255 / 0.75); font-size: 0.8rem;
-  letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding-bottom: 1.6rem; }
-.hi-hint::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 10px; height: 10px; margin-left: -6px;
+.intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 2rem; transform: translateX(-50%); cursor: pointer;
+  color: rgb(255 255 255 / 0.75); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 2.1rem; }
+.hi-hint::after { content: ""; position: absolute; left: 50%; bottom: 0.5rem; width: 10px; height: 10px; margin-left: -6px;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: hi-bob 1.8s ease-in-out infinite; }
 @keyframes hi-bob { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }
 
-/* while the opening runs, the header fades in over the second half of the scroll, and
-   its own logo appears only as the moving one lands on it */
+/* while the opening runs: the header fades in, its own logo appears only as the moving
+   one lands on it, and the hero text rises into place */
 .intro header.site { background: rgb(31 6 79 / var(--hdr-o, 0)); }
 .intro header.site > :not(.brand) { opacity: var(--hdr-o, 0); }
 .intro header.site:not(.hdr-live) { pointer-events: none; }
 .intro header.site .brand img { opacity: var(--brand-o, 0); }
-.intro .home-hero .hh-inner, .intro .home-hero .hh-market, .intro .home-hero .hh-shade { opacity: var(--hero-o, 0); }
-@media (max-width: 760px) { .home .hh-globe-slot { width: 100%; } }
+.intro .home-hero .hh-inner, .intro .home-hero .hh-market { opacity: var(--hero-o, 0); transform: translateY(var(--hero-y, 48px)); }
+.intro .home-hero .hh-shade { opacity: var(--hero-o, 0); }
+@media (max-width: 760px) {
+  .home .hh-shade { background: linear-gradient(180deg, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.55) 70%, rgb(31 6 79 / 0.8)); }
+}
