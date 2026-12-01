@@ -883,7 +883,9 @@ html.hi-hold, html.hi-hold body { overflow: hidden; }
 
 .hi-backdrop { position: fixed; top: 0; left: 0; right: 0; height: 100vh; z-index: 0; background: #000; overflow: hidden; will-change: transform; }
 .hi-mask { position: absolute; inset: 0; }
-.hi-globe { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 50% 50%; opacity: 0; }
+/* the globe enlarged 25% from the top-left corner (the right and bottom are cropped); home-intro.js renders it
+   at 1.25x resolution to stay sharp: change both together (VIEW_SCALE there) */
+.hi-globe { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; transform: scale(1.25); opacity: 0; }
 .hi-backdrop:not(.globe-on) .hi-globe { opacity: 0 !important; }
 .hi-backdrop.globe-on .hi-mask { animation: hi-fade 6.4s ease both; }
 /* the globe a little darker: a black veil over the map (cheaper than a filter on the WebGL canvas) */

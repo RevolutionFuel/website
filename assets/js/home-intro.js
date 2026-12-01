@@ -22,6 +22,7 @@ const STYLE = 'mapbox://styles/mapbox/satellite-v9';
 const LOOP_SECONDS = 40;                        // the 30 s Earth Studio path played at 75% speed
 const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 30 px across at 1.0
 const ZOOM_OUT = Math.log2(1 / 0.9);             // globe shown 10% smaller than the Earth Studio framing
+const VIEW_SCALE = 1.25;                         // matches the scale(1.25) on .hi-globe in site.css
 const GLOBE_DELAY = cfg.videoDelay + 2;        // seconds after the logo starts (7 s); the fade itself is 6.4 s, in site.css
 
 const body = document.body;
@@ -203,7 +204,8 @@ async function startGlobe() {
   sizeMap();
   map = new mapboxgl.Map({
     container: mapEl, style: STYLE, projection: 'globe', interactive: false, attributionControl: false,
-    center: [PATH.lon[0], PATH.lat[0]], zoom: 3.8, pitch: PATH.pitch[0], bearing: PATH.bearing[0], fadeDuration: 0
+    center: [PATH.lon[0], PATH.lat[0]], zoom: 3.8, pitch: PATH.pitch[0], bearing: PATH.bearing[0], fadeDuration: 0,
+    pixelRatio: (devicePixelRatio || 1) * VIEW_SCALE      // drawn sharper to make up for the CSS enlargement
   });
   applyFov();
   map.on('style.load', () => {
