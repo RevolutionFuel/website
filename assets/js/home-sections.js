@@ -1,8 +1,8 @@
-// Front page: below the hero, every section fills the screen, and a scroll, swipe or key
-// press moves smoothly to the next one (or back), so the page never rests between two
-// sections. A section taller than the screen (usually on phones) scrolls normally until
-// its end is reached; the next gesture then moves on. If the page does come to rest between
-// sections (a fast flick, the scrollbar, a link), it settles to the nearer one.
+// Front page: below the hero, every section fills the screen (scaled to fit if need be), and
+// the first scroll, swipe or key press of a gesture plays one smooth move to the next section
+// (or back), like the move from the opening to the hero. The page never scrolls by itself in
+// between; the rest of a trackpad flick is swallowed. Only the footer area scrolls normally.
+// If the scrollbar or a link leaves the page between two sections, it moves to the nearer one.
 //
 // The opening above the hero (logo, globe and the move down to the hero) is handled by
 // home-intro.js, which exposes window.rfHomeIntro; this script takes over from the hero down.
@@ -70,8 +70,13 @@ function step(now) {
   else { anim = null; settleUntil = performance.now() + 250; }
 }
 
+// Only the footer area at the very end scrolls natively; everywhere else every gesture is a move.
+const freeHere = () => { const [a, b] = stops[current()]; return b > a + 2; };
+// Maps, fields and menus keep their own touch and wheel handling.
+const ownInput = t => t?.closest?.('.loc-map, .leaflet-container, input, textarea, select, .home-results, nav');
+
 // One gesture: down (+1) or up (-1). Returns true if it moved the page (so the browser's own
-// scroll should be cancelled), false if the section still has room to scroll natively.
+// scroll should be cancelled), false if the page is in the footer area and can scroll natively.
 function gesture(dir) {
   const i = current(), [a, b] = stops[i];
   if (dir > 0) {
@@ -88,23 +93,30 @@ function gesture(dir) {
 function onWheel(e) {
   if (e.defaultPrevented || e.ctrlKey || intro()?.busy?.()) return;
   const gap = e.timeStamp - lastWheel; lastWheel = e.timeStamp;
-  if (!inPaged()) return;
+  if (!inPaged() || !e.deltaY) return;
+  const free = freeHere();
   if (anim) { e.preventDefault(); return; }
-  // the tail of a trackpad flick after a move: swallow it rather than moving again
+  // the rest of a trackpad flick after a move: swallow it rather than moving again
   if (performance.now() < settleUntil && gap < 200) {
     settleUntil = performance.now() + 250; e.preventDefault(); return;
   }
-  if (Math.abs(e.deltaY) < 2) return;
-  if (gesture(Math.sign(e.deltaY))) e.preventDefault();
+  // the first wheel event of a gesture starts the move; the page itself never scrolls
+  if (gesture(Math.sign(e.deltaY)) || !free) e.preventDefault();
 }
 
-let touchY = null;
+// Touch: the page never follows the finger; a swipe of a few pixels starts the move.
+let touchY = null, touchFree = false;
+function onTouchStart(e) {
+  touchY = ownInput(e.target) || e.touches.length > 1 ? null : e.touches[0].clientY;
+  touchFree = stops.length ? freeHere() : true;
+}
 function onTouchMove(e) {
-  if (!inPaged() || intro()?.busy?.()) return;
+  if (!inPaged() || intro()?.busy?.() || e.defaultPrevented) return;
   if (anim) { e.preventDefault(); return; }
   if (touchY === null) return;
   const dy = touchY - e.touches[0].clientY;
-  if (Math.abs(dy) < 12) return;
+  if (!touchFree) e.preventDefault();
+  if (Math.abs(dy) < 8) return;
   if (gesture(Math.sign(dy))) { e.preventDefault(); touchY = null; }
 }
 
@@ -114,7 +126,7 @@ function onKey(e) {
   const up = ['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
   if (!down && !up) return;
   if (anim) { e.preventDefault(); return; }
-  if (gesture(down ? 1 : -1)) e.preventDefault();
+  if (gesture(down ? 1 : -1) || !freeHere()) e.preventDefault();
 }
 
 // After any scroll comes to rest (a flick in a tall section, the scrollbar, a link),
@@ -156,7 +168,7 @@ function start() {
   document.fonts?.ready.then(queueMeasure);
   if ('ResizeObserver' in window) new ResizeObserver(queueMeasure).observe(after);
   addEventListener('wheel', onWheel, { passive: false });
-  addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchstart', onTouchStart, { passive: true });
   addEventListener('touchmove', onTouchMove, { passive: false });
   addEventListener('keydown', onKey);
   addEventListener('scroll', onScroll, { passive: true });
