@@ -216,8 +216,8 @@ function pin(color) {
 
 // Every fuelling location, under the route: transit hubs as gold round hub markers
 // (22 px; 28 px when they are on the route), other locations as small purple dots.
-// They sit in their own pane below the route line and the user's pins, and clicking
-// one shows its name rather than adding a waypoint.
+// They sit in their own pane below the route line and the user's pins. Clicking one
+// adds a waypoint exactly at that location, named after it.
 const HUB_SCALE = 22 / 28;
 let hubMarkers = new Map();
 function drawLocations() {
@@ -226,16 +226,22 @@ function drawLocations() {
   const css = getComputedStyle(document.documentElement);
   const purple = css.getPropertyValue('--rf-purple-900').trim() || '#1F064F';
   const dots = L.layerGroup().addTo(map);
+  const addStop = p => () => {
+    route.waypoints.push({ lat: p.lat, lon: p.lon, label: `${p.name}, ${p.country}` });
+    update(true);
+  };
   for (const p of ports) {
     if (p.hub) {
       const m = L.marker([p.lat, p.lon], { icon: markerIcon('hubGold', p.type, HUB_SCALE), title: p.name, alt: p.name,
         zIndexOffset: -1000, keyboard: false })
-        .bindTooltip(`${esc(p.name)}, ${esc(p.country)} (transit hub)`).addTo(map);
+        .bindTooltip(`${esc(p.name)}, ${esc(p.country)} (transit hub): click to add as a waypoint`)
+        .on('click', addStop(p)).addTo(map);
       hubMarkers.set(p, m);
     } else {
       L.circleMarker([p.lat, p.lon], { pane: 'locations', radius: 3.5, color: '#fff', weight: 1, fillColor: purple,
         fillOpacity: 1, bubblingMouseEvents: false })
-        .bindTooltip(`${esc(p.name)}, ${esc(p.country)}`).addTo(dots);
+        .bindTooltip(`${esc(p.name)}, ${esc(p.country)}: click to add as a waypoint`)
+        .on('click', addStop(p)).addTo(dots);
     }
   }
 }
@@ -278,7 +284,7 @@ function drawRoute(fit) {
     const m = L.marker([p.lat, p.lon], { icon: pin(isEnd ? purple : gold), draggable: !isEnd, title: p.label }).addTo(map);
     if (!isEnd) {
       const wi = route.waypoints.indexOf(p);
-      m.bindPopup(`Waypoint ${wi + 1}<br><button type="button" class="btn-link" data-remove="${wi}">Remove</button>`);
+      m.bindPopup(`Waypoint ${wi + 1}${p.label && p.label !== 'Waypoint' ? `: ${esc(p.label)}` : ''}<br><button type="button" class="btn-link" data-remove="${wi}">Remove</button>`);
       m.on('dragend', e => { p.lat = e.target.getLatLng().lat; p.lon = e.target.getLatLng().lng; update(false); });
     } else {
       m.bindTooltip(p.label);
