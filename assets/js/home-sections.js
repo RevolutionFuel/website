@@ -18,9 +18,26 @@ const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 // Stops, top to bottom: [start, end] scroll positions where the page may rest. A section that
 // fits the screen has start == end; a taller one can rest anywhere from its top to its foot.
 let stops = [], hdr = 0, vh = 0;
+
+// Every section must fit the screen. site.css makes phones compact; if a section's content
+// is still taller than the space below the header, scale it down (CSS zoom, via --fit).
+function fit(view) {
+  for (const s of secs) {
+    const wrap = s.querySelector(':scope > .wrap');
+    if (!wrap) continue;
+    s.style.setProperty('--fit', '1');
+    const cs = getComputedStyle(s);
+    const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const need = wrap.getBoundingClientRect().height + pad;
+    const f = need > view ? Math.max(0.6, Math.floor((view - pad) / (need - pad) * 1000) / 1000) : 1;
+    s.style.setProperty('--fit', String(f));
+  }
+}
+
 function measure() {
   vh = innerHeight;
   hdr = document.querySelector('header.site')?.offsetHeight || 0;
+  fit(vh - hdr);
   const view = vh - hdr, max = document.documentElement.scrollHeight - vh;
   const top = el => el.getBoundingClientRect().top + scrollY - hdr;
   const heroEnd = intro()?.end?.() ?? top(document.querySelector('.home-hero'));
@@ -115,12 +132,29 @@ function onScroll() {
   }, 140);
 }
 
+// Phones: the planner and the converter share one screen as two tabs.
+const planGrid = document.querySelector('.plan-grid');
+planGrid?.querySelectorAll('.plan-tabs [data-tab]').forEach(btn => btn.addEventListener('click', () => {
+  planGrid.dataset.show = btn.dataset.tab;
+  planGrid.querySelectorAll('.plan-tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+  queueMeasure();
+}));
+
+let mq = 0;
+function queueMeasure() { if (!mq) mq = requestAnimationFrame(() => { mq = 0; measure(); }); }
+
 function start() {
-  if (still || !secs.length || !window.rfHomeIntro) return;
+  if (!secs.length) return;
+  if (still || !window.rfHomeIntro) {            // no paging, but sections still made to fit
+    const fitOnly = () => fit(innerHeight - (document.querySelector('header.site')?.offsetHeight || 0));
+    fitOnly(); addEventListener('resize', fitOnly); addEventListener('load', fitOnly);
+    return;
+  }
   measure();
-  addEventListener('resize', measure);
-  addEventListener('load', measure);
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(after);
+  addEventListener('resize', queueMeasure);
+  addEventListener('load', queueMeasure);
+  document.fonts?.ready.then(queueMeasure);
+  if ('ResizeObserver' in window) new ResizeObserver(queueMeasure).observe(after);
   addEventListener('wheel', onWheel, { passive: false });
   addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
   addEventListener('touchmove', onTouchMove, { passive: false });

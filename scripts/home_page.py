@@ -136,7 +136,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
         <div class="hs-copy">
           <p class="kicker">Fuel locations</p>
           <h2 id="h-locations">Where do you need fuel?</h2>
-          <p>We arrange yacht fuel and superyacht bunker deliveries at ports, marinas, fuel docks, anchorages and shipyards in 115 countries: the busy Mediterranean and Caribbean harbours, and the remote islands where fuel is hardest to arrange. Every location has its own page with the products available, how fuel reaches the yacht, and the tax position.</p>
+          <p>We arrange yacht fuel and superyacht bunker deliveries at ports, marinas, fuel docks, anchorages and shipyards in 115 countries: the busy Mediterranean and Caribbean harbours, and the remote islands where fuel is hardest to arrange.<span class="sm-hide"> Every location has its own page with the products available, how fuel reaches the yacht, and the tax position.</span></p>
           <div class="home-search">
             <label for="homeSearch" class="visually-hidden">Find a location</label>
             <input id="homeSearch" type="search" placeholder="Port, marina, island or country" autocomplete="off" aria-controls="homeResults">
@@ -157,8 +157,12 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
     </section>
 
     <section class="home-sec hs-plan" id="plan" aria-label="Plan">
-      <div class="wrap plan-grid">
-        <div class="plan-card">
+      <div class="wrap plan-grid" data-show="plan">
+        <div class="plan-tabs" role="tablist" aria-label="Plan">
+          <button type="button" role="tab" data-tab="plan" aria-selected="true">Voyage planner</button>
+          <button type="button" role="tab" data-tab="conv" aria-selected="false">Fuel converter</button>
+        </div>
+        <div class="plan-card" data-card="plan">
           <p class="kicker">Voyage planner</p>
           <h2>Plan the passage</h2>
           <p>Enter where the yacht is leaving from and where it is heading. The planner works out a sea route around land, then the fuel and cost for the passage using the yacht&rsquo;s own figures.</p>
@@ -175,7 +179,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
             <button class="btn btn-gold" type="submit">Plan the passage</button>
           </form>
         </div>
-        <div class="plan-card">
+        <div class="plan-card" data-card="conv">
           <p class="kicker">Fuel converter</p>
           <h2>Litres, gallons or tonnes?</h2>
           <p>Suppliers quote in litres, gallons, cubic metres or tonnes. Convert a quantity here; the full converter adds temperature correction, API gravity and prices per unit in seven currencies.</p>

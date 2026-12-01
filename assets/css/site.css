@@ -933,9 +933,72 @@ body.home { background: var(--bg); }
 }
 
 /* ---------- Front page: full-screen sections (assets/js/home-sections.js) ----------
-   Each section fills the screen below the header. Scrolling, swiping or pressing a key
-   moves smoothly to the next section; a section taller than the screen (phones) scrolls
-   normally until its end is reached. */
+   Each section fills the screen below the header and is made to fit it: no section scrolls.
+   Phones get tighter type and spacing, fewer extras, and the planner and converter as tabs.
+   If a section still doesn't fit (very small or short screens), home-sections.js scales its
+   content down with --fit. Scrolling, swiping or a key press moves smoothly to the next. */
 .home-after > .home-sec { min-height: calc(100vh - var(--hdr-h, 72px)); min-height: calc(100svh - var(--hdr-h, 72px));
-  display: flex; flex-direction: column; justify-content: center; }
-.home-after > .home-sec > .wrap { width: 100%; }
+  display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+.home-after > .home-sec > .wrap { width: 100%; zoom: var(--fit, 1); }
+.plan-tabs { display: none; }
+@media (max-width: 860px) {        /* tablets and phones: the planner and converter as two tabs */
+  .plan-tabs { display: flex; gap: 0.3rem; background: rgb(0 0 0 / 0.25); border-radius: 10px; padding: 0.25rem; }
+  .plan-tabs button { flex: 1; font: inherit; font-size: 0.88rem; font-weight: 700; padding: 0.5rem; border: 0; border-radius: 8px; background: none; color: var(--rf-purple-100); cursor: pointer; }
+  .plan-tabs button[aria-selected="true"] { background: var(--rf-gold-300); color: var(--rf-purple-900); }
+  .plan-grid[data-show="plan"] [data-card="conv"], .plan-grid[data-show="conv"] [data-card="plan"] { display: none; }
+}
+
+@media (max-width: 760px) {
+  .home-after > .home-sec { padding: 1.1rem 0; }
+  main.home .home-after .wrap { padding: 0 1rem; }
+  .home-sec .kicker { font-size: 0.68rem; margin-bottom: 0.15rem; }
+  .home-sec h2 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .home-sec p, .home-sec .lead { font-size: 0.9rem; line-height: 1.45; }
+  .sm-hide { display: none; }
+  .home-sec .btn { padding: 0.55rem 0.9rem; font-size: 0.9rem; }
+
+  /* locations: search, a few examples and the map */
+  .hs-split { gap: 0.9rem; }
+  .home-search { margin: 0.7rem 0 0.6rem; }
+  .home-search input { font-size: 1rem; padding: 0.6rem 0.8rem 0.6rem 2.4rem; }
+  .examples-label { font-size: 0.78rem; margin-bottom: 0.25rem; }
+  .examples { margin-bottom: 0.7rem; gap: 0.3rem; }
+  .examples li:nth-child(n+7) { display: none; }
+  .examples a { font-size: 0.8rem; padding: 0.2rem 0.6rem; }
+  .home-map-box { height: 34svh; min-height: 170px; border-radius: 12px; }
+
+  /* plan: one card at a time (tabs: see the 860px rule below) */
+  .plan-grid { gap: 0.7rem; }
+  .plan-card { padding: 1rem; border-radius: 12px; }
+  .plan-card > p { margin-bottom: 0.8rem; }
+  .plan-points { gap: 0.35rem; margin-bottom: 0.8rem; }
+  .plan-points li { font-size: 0.78rem; padding: 0.4rem 0.55rem; }
+  .plan-points b { font-size: 0.66rem; }
+  .mini-plan, .mini-conv, .mc-row { gap: 0.55rem; }
+  .plan-card input, .plan-card select { padding: 0.5rem 0.65rem; }
+  .mc-out dd { font-size: 1.05rem; }
+  .hs-plan .text-link { margin-top: 0.6rem; font-size: 0.9rem; }
+
+  /* products: titles only, two columns */
+  .prod-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.9rem; }
+  .prod-tile { padding: 0.7rem 0.75rem; border-radius: 10px; }
+  .prod-tile h3 { font-size: 0.9rem; margin: 0 0 0.25rem; }
+  .prod-tile p { display: none; }
+  .tile-more { font-size: 0.75rem; }
+
+  /* guide: chapter titles, no glossary card */
+  .chapters { grid-template-columns: 1fr; gap: 0.4rem; margin: 0.8rem 0; }
+  .chapters a { padding: 0.55rem 0.7rem; gap: 0.6rem; border-radius: 10px; }
+  .chapters a > span:last-child > span { display: none; }
+  .chapters b { margin: 0; font-size: 0.92rem; }
+  .ch-no { font-size: 1.1rem; }
+  .gloss-card { display: none; }
+
+  /* why: stats in a row of two, smaller */
+  .why-split { gap: 1rem; }
+  .why-stats { gap: 0.6rem; }
+  .why-stats li { font-size: 0.8rem; padding-top: 0.35rem; }
+  .why-stats b { font-size: 1.35rem; }
+  .credit-strip { margin-top: 1.2rem; padding: 0.8rem 1rem; gap: 0.6rem; }
+  .credit-strip p { font-size: 0.85rem; }
+}
