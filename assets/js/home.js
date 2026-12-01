@@ -7,11 +7,7 @@ import { supabase, esc } from './supabase.js?v=db21f6e7';
 const $ = id => document.getElementById(id);
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-// ---------- Hero video: a still instead for reduced motion or data saver
-
-const video = document.querySelector('.hh-video');
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-if (video && still) { video.removeAttribute('autoplay'); video.pause(); video.preload = 'none'; }
+// (The opening logo and globe are in home-intro.js.)
 
 // ---------- Brent strip (drawn only once the hero is on screen)
 

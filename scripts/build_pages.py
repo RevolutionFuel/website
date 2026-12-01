@@ -23,7 +23,8 @@ PAGES = {
         title=f"Revolution Fuel | {TAGLINE}",
         desc="Superyacht fuel delivery and bunkering at more than 600 ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
         body=HOME_BODY,
-        script=["assets/js/home.js", "assets/js/location-map.js"],
+        body_class="home",
+        script=["assets/js/home-intro.js", "assets/js/home.js", "assets/js/location-map.js"],
     ),
     "about.html": dict(
         current="About us",
@@ -556,7 +557,7 @@ def main():
 <head>
 {head(prefix, p["title"], p["desc"])}{p.get("head_extra", "")}
 </head>
-<body>
+<body{' class="' + p["body_class"] + '"' if p.get("body_class") else ""}>
 {header(prefix, p["current"])}
 {stamp_images(p["body"].replace("{EXPERIENCE}", experience([2001, 2008])), prefix)}
 {footer(prefix)}
