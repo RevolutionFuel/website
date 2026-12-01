@@ -20,10 +20,6 @@
 body { margin: 0; line-height: 1.55; display: flex; flex-direction: column; min-height: 100vh; }
 a { color: var(--link); }
 
-.dev-banner {
-  background: var(--rf-gold-300); color: var(--rf-purple-900); text-align: center;
-  font-size: 0.85rem; padding: 0.35rem 1rem;
-}
 
 /* ---------- Header ---------- */
 header.site {
@@ -263,7 +259,7 @@ td .type img { width: 20px; height: auto; }
 @media (max-width: 860px) { .route-inputs { grid-template-columns: 1fr; } .map { height: 320px; } }
 
 @media print {
-  .dev-banner, header.site nav, .nav-toggle, footer.site, .crumbs, .btn, .btn-row, .btn-row + .hint, .btn-link, .leaflet-control-container { display: none !important; }
+  header.site nav, .nav-toggle, footer.site, .crumbs, .btn, .btn-row, .btn-row + .hint, .btn-link, .leaflet-control-container { display: none !important; }
   header.site { background: none; padding: 0 0 1rem; }
   header.site .brand img { content: url("../../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_purple.svg"); }
   header.site .tagline { color: var(--rf-purple-900); border-color: var(--rf-purple-900); }
@@ -865,7 +861,6 @@ main.home .home-cta { margin: 3rem 0 0; }
    the hero text up over the globe and the logo into the header. The hero text is
    always visible (only moved), so search engines see it as ordinary content. */
 body.home { background: var(--bg); }
-.home .dev-banner { position: relative; z-index: 1050; }
 .home header.site { position: fixed; top: 0; left: 0; right: 0; }
 .home header.site .tagline { display: none; }
 /* logo in the centre of the header; on a phone there's no room beside the buttons, so it stays on the left */
