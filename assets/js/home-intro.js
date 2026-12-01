@@ -223,7 +223,23 @@ async function startGlobe() {
     map.setFog({ 'range': [0.8, 8], 'color': 'rgba(186, 210, 235, 0.9)', 'high-color': '#245bde', 'horizon-blend': 0.03, 'space-color': '#000000', 'star-intensity': 0 });
     addPins().catch(() => {});
   });
-  map.on('load', () => { camera(0); ready = true; });
+  map.on('load', () => warmUp().then(() => { camera(0); ready = true; }));
+}
+
+// Before the globe is shown, run the camera quickly through the whole rotation so the
+// tiles for every view download in one go: the first turn is then smooth, and the
+// page's network goes quiet early instead of fetching tiles for the first 40 s.
+// Capped at 3 s; anything not fetched by then simply loads as the globe turns.
+const WARM_KEYS = 12, WARM_MAX_MS = 3000;
+function idleOr(ms) {
+  return new Promise(res => { const tm = setTimeout(res, ms); map.once('idle', () => { clearTimeout(tm); res(); }); });
+}
+async function warmUp() {
+  const stop = performance.now() + WARM_MAX_MS;
+  for (let i = 0; i < WARM_KEYS && performance.now() < stop; i++) {
+    camera(i * LOOP_SECONDS / WARM_KEYS);
+    await idleOr(Math.max(50, Math.min(450, stop - performance.now())));
+  }
 }
 let ready = false;
 
