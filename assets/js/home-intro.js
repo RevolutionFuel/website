@@ -1,19 +1,18 @@
 // Front-page opening.
 //
-// 1. The animated logo plays on black (logo-intro.js).
-// 2. Seven seconds in (Mapbox is downloaded at once but only started when the logo has
-//    finished drawing, so it can't make the logo stutter), the live Mapbox globe with every delivery location fades in
+// 1. The animated logo plays on black (logo-intro.js). Mapbox is downloaded at once and
+//    started during the logo's slow fill stage, where a brief hitch is least noticeable,
+//    so the map and a whole rotation's tiles are ready when the logo has finished.
+// 2. As the logo finishes, the live Mapbox globe with every delivery location fades in
 //    behind it (camera path from John's Earth Studio comp, see globe-path.js).
-// 3. The visitor's first scroll, swipe or key press (or, failing that, a timer 5 s after
-//    the logo has finished) sets off one smooth move: the logo
-//    rises into the centre of the header, the header appears, and the hero heading,
-//    buttons and Brent strip rise into place over the globe, which stays as the hero's
-//    background. The page is held still during the move, then scrolls on as normal,
-//    the globe leaving with the hero.
+// 3. The hero text is ordinary, visible page content waiting just below the first screen
+//    (so search engines see it). Scrolling the first screen height brings it up over
+//    the globe with a little parallax, while the logo rises into the centre of the
+//    header and the header fades in. Everything follows the scroll position; nothing
+//    moves on a timer. The globe stays as the hero's background and leaves with it.
 //
-// With reduced motion, or if the page opens part-way down, there is no opening: the
-// finished logo is in the header and the hero shows straight away. Without
-// JavaScript the page is the ordinary hero.
+// With reduced motion there is no opening: the finished logo is in the header and the
+// hero shows straight away. Without JavaScript the page is the ordinary hero.
 import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=730e2091';
 import { PATH } from './globe-path.js?v=5a8b362c';
 
@@ -25,13 +24,13 @@ const LOOP_SECONDS = 40;                        // the 30 s Earth Studio path pl
 const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 30 px across at 1.0
 const ZOOM_OUT = Math.log2(1 / 0.9);             // globe shown 10% smaller than the Earth Studio framing
 const VIEW_SCALE = 1.25;                         // matches the scale(1.25) on .hi-globe in site.css
-const GLOBE_DELAY = cfg.videoDelay + 2;        // seconds after the logo starts (7 s); the fade itself is 6.4 s, in site.css
+const MAP_START = 2.2;                           // seconds after the logo starts: Mapbox starts during the slow fill
+const PARALLAX = 80;                             // px the hero text lags behind at the start of the scroll
 
 const body = document.body;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const saveData = !!navigator.connection?.saveData;
-let intro = body.classList.contains('intro') && scrollY < 10;   // class set by the inline script at the top of the page
-if (!intro) body.classList.remove('intro');
+const intro = body.classList.contains('intro');   // class set by the inline script at the top of the page
 
 const header = document.querySelector('header.site');
 const brandImg = header.querySelector('.brand img');
@@ -42,9 +41,8 @@ const mapEl = document.getElementById('globeMap');
 const logoLayer = document.querySelector('.hi-logo');
 const logoSvg = document.getElementById('introLogo');
 const hint = document.querySelector('.hi-hint');
+const spacer = document.querySelector('.home-intro');
 
-const AUTO_SECONDS = 5;                         // with no scroll, the move starts on its own this long after the logo has finished
-const MOVE_SECONDS = 1.6;                       // length of the move into the header and hero
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, u) => a + (b - a) * u;
 const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
@@ -61,9 +59,11 @@ function measure() {
   const hdrH = header.offsetHeight, heroH = hero.offsetHeight;
   const br = brandImg.getBoundingClientRect();
   const bH = Math.max(vh, heroH);
+  const end = intro ? hero.getBoundingClientRect().top + scrollY : 0;      // where the hero has arrived
+  const start = intro ? spacer.getBoundingClientRect().top + scrollY : 0;
   const phone = vw <= 760;
   const w0 = Math.min(vw <= 640 ? vw * 0.78 : Math.min(vw * 0.34, 720), vw - 32);
-  L = { vw, vh, bH, heroH, phone, w0, bx: br.left + br.width / 2, by: br.top + br.height / 2, bw: br.width,
+  L = { vw, vh, bH, heroH, phone, w0, start, end, bx: br.left + br.width / 2, by: br.top + br.height / 2, bw: br.width,
         cx1: vw / 2, cy1: vh / 2 };            // the globe stays centred behind the hero
   document.documentElement.style.setProperty('--hdr-h', hdrH + 'px');
   logoSvg.style.width = w0 + 'px';
@@ -72,62 +72,37 @@ function measure() {
   if (map) { sizeMap(); map.resize(); applyFov(); }
 }
 
-// ---------------------------------------------------------------- the move
+// ---------------------------------------------------------------- the scroll
 
-let p = intro ? 0 : 1, moveT0 = 0, moving = false;
-const root = document.documentElement;
-if (intro) { root.classList.add('hi-hold'); history.scrollRestoration = 'manual'; }
-
-function go() {
-  if (moving || p >= 1) return;
-  moving = true; moveT0 = performance.now();
-  startGlobe();
-  // the globe comes in now if it hasn't yet
-  if (ready && !globeOn) showGlobe(performance.now());
-  removeTriggers();
-}
-let touchY = null;
-const onWheel = e => { e.preventDefault(); if (e.deltaY > 0) go(); };
-const onKey = e => { if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End', 'Enter', 'Tab'].includes(e.key)) { e.preventDefault(); go(); } };
-const onTouchStart = e => { touchY = e.touches[0].clientY; };
-const onTouchMove = e => { e.preventDefault(); if (touchY !== null && touchY - e.touches[0].clientY > 8) go(); };
-function addTriggers() {
-  addEventListener('wheel', onWheel, { passive: false });
-  addEventListener('keydown', onKey);
-  addEventListener('touchstart', onTouchStart, { passive: true });
-  addEventListener('touchmove', onTouchMove, { passive: false });
-  hint?.addEventListener('click', go);
-}
-function removeTriggers() {
-  removeEventListener('wheel', onWheel); removeEventListener('keydown', onKey);
-  removeEventListener('touchstart', onTouchStart); removeEventListener('touchmove', onTouchMove);
-}
+let p = intro ? 0 : 1, scrolled = !intro;
 
 function place() {
   if (!L.vw) return;                            // not measured yet (first frame)
+  p = intro ? clamp((scrollY - L.start) / Math.max(1, L.end - L.start), 0, 1) : 1;
   const e = ease(p);
-  const extra = Math.max(0, scrollY);           // the globe leaves with the hero
+  const extra = Math.max(0, scrollY - L.end);   // past the hero's arrival: the globe leaves with it
 
   backdrop.style.transform = `translate3d(0, ${-extra}px, 0)`;
   globeEl.style.opacity = L.phone ? lerp(1, 0.5, e).toFixed(3) : '';
 
-  // header, then hero text rising into place; the logo lands last
-  const hdr = smooth(0.35, 0.85, p), land = smooth(0.86, 1, p), txt = smooth(0.3, 1, p);
+  // header fades in over the second half; the logo lands last; the hero text catches up
+  const hdr = smooth(0.35, 0.85, p), land = smooth(0.86, 1, p);
   header.style.setProperty('--hdr-o', hdr.toFixed(3));
   header.style.setProperty('--brand-o', land.toFixed(3));
   header.classList.toggle('hdr-live', hdr > 0.5);
-  hero.style.setProperty('--hero-o', txt.toFixed(3));
-  hero.style.setProperty('--hero-y', ((1 - txt) * 48).toFixed(1) + 'px');
+  hero.style.setProperty('--hero-y', ((1 - e) * PARALLAX).toFixed(1) + 'px');
 
   // logo: centre of the screen → centre of the header
   const cx = lerp(L.vw / 2, L.bx, e), cy = lerp(L.vh / 2, L.by, e), w = lerp(L.w0, L.bw, e);
   logoLayer.style.transform = `translate3d(${cx - w / 2}px, ${cy - w * 173 / 636 / 2}px, 0) scale(${w / L.w0})`;
   logoLayer.style.opacity = (1 - land).toFixed(3);
   logoLayer.style.visibility = land >= 1 ? 'hidden' : '';
-  if (hint) { hint.style.opacity = (introDone ? 1 - smooth(0, 0.15, p) : 0).toFixed(3); hint.style.pointerEvents = p > 0 || !introDone ? 'none' : ''; }
+  if (hint) { hint.style.opacity = (introDone ? 1 - smooth(0, 0.12, p) : 0).toFixed(3); hint.style.pointerEvents = p > 0.05 || !introDone ? 'none' : ''; }
 
   globeVisible = extra < L.bH;                  // stop drawing the globe once it has scrolled away
+  if (!scrolled && p > 0.01) { scrolled = true; startGlobe(); openingDone(); }
 }
+hint?.addEventListener('click', () => scrollTo({ top: L.end, behavior: still ? 'auto' : 'smooth' }));
 
 // ---------------------------------------------------------------- the globe
 
@@ -256,17 +231,13 @@ function showGlobe(now) { globeOn = true; globeT0 = now; backdrop.classList.add(
 function frame(now) {
   const t = (now - t0) / 1000;
   if (!still) {
-    if (!introDone && t >= END) { introDone = true; place(); startGlobe(); }
-    if (intro && !moving && p === 0 && t >= END + AUTO_SECONDS) go();   // the hero comes in for visitors who just watch
+    if (t >= MAP_START) startGlobe();
+    if (!introDone && t >= END) { introDone = true; place(); }
     if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
-    if (ready && !globeOn && (t >= GLOBE_DELAY || !intro)) showGlobe(now);
+    // the globe fades in as the logo finishes (or as soon as the visitor scrolls)
+    if (ready && !globeOn && (t >= END || p > 0.01 || !intro)) showGlobe(now);
     if (ready && globeOn && globeVisible) camera((now - globeT0) / 1000);
   } else if (ready && !globeOn) showGlobe(now);
-  if (moving) {
-    p = clamp((now - moveT0) / 1000 / MOVE_SECONDS, 0, 1);
-    place();
-    if (p >= 1) { moving = false; root.classList.remove('hi-hold'); openingDone(); }
-  }
   raf = requestAnimationFrame(frame);
 }
 
@@ -275,7 +246,6 @@ function frame(now) {
 if (still) drawLogo(END + 0.5);               // finished logo; the globe shows one still frame
 else if (!intro) drawLogo(END + 0.5);
 requestAnimationFrame(() => { measure(); place(); });   // before the first paint, once the page is laid out
-if (intro) addTriggers();
 addEventListener('resize', () => { measure(); place(); });
 new ResizeObserver(() => { measure(); place(); }).observe(hero);   // e.g. once the Brent charts have drawn
 addEventListener('scroll', place, { passive: true });
@@ -283,4 +253,5 @@ if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); place();
 function openingDone() { window.rfOpeningDone = true; document.dispatchEvent(new Event('rf:opening-done')); }
 if (!saveData) { preloadMapbox(); loadPins(); }
 if (!intro) { startGlobe(); openingDone(); }   // no opening: everything starts now
+// (with the opening, the Brent charts and glossary wait for the first scroll: openingDone in place())
 raf = requestAnimationFrame(frame);

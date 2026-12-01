@@ -1,8 +1,8 @@
 """The front page body (index.html), used by build_pages.py.
 
 Sections, top to bottom: the opening (animated logo on black, then the live Mapbox
-globe with every delivery location; the first scroll moves the logo into the header
-and brings the hero in over the globe: assets/js/home-intro.js), the hero (heading and a Brent crude
+globe with every delivery location; scrolling brings the hero up over the globe and
+the logo into the header: assets/js/home-intro.js), the hero (heading and a Brent crude
 strip over its foot), then one section per part of the site, each giving a taste of the
 page it leads to: fuel locations (search and map), the voyage planner and fuel
 converter (working mini versions), products, the guide and glossary, and why
@@ -104,6 +104,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
       </svg>
   </div>
   <span class="hi-hint" aria-hidden="true">Scroll</span>
+  <div class="home-intro" aria-hidden="true"></div>
   <main class="home">
 
     <section class="home-hero" aria-labelledby="home-h1">

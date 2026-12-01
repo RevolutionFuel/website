@@ -861,10 +861,10 @@ main.home .home-cta { margin: 3rem 0 0; }
    body.home: the header is fixed with the logo in its centre, and the live globe
    sits on a fixed layer (.hi-backdrop) behind the hero as its background. body.intro
    (added unless the visitor prefers reduced motion): the animated logo (.hi-logo)
-   plays on black; the first scroll sets off one move that brings the header, logo
-   and hero in. html.hi-hold keeps the page still until that move has finished. */
+   plays on a first screen (.home-intro) above the hero; scrolling it away brings
+   the hero text up over the globe and the logo into the header. The hero text is
+   always visible (only moved), so search engines see it as ordinary content. */
 body.home { background: var(--bg); }
-html.hi-hold, html.hi-hold body { overflow: hidden; }
 .home .dev-banner { position: relative; z-index: 1050; }
 .home header.site { position: fixed; top: 0; left: 0; right: 0; }
 .home header.site .tagline { display: none; }
@@ -887,7 +887,7 @@ html.hi-hold, html.hi-hold body { overflow: hidden; }
    at 1.25x resolution to stay sharp: change both together (VIEW_SCALE there) */
 .hi-globe { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; transform: scale(1.25); opacity: 0; }
 .hi-backdrop:not(.globe-on) .hi-globe { opacity: 0 !important; }
-.hi-backdrop.globe-on .hi-mask { animation: hi-fade 6.4s ease both; }
+.hi-backdrop.globe-on .hi-mask { animation: hi-fade 6.4s linear both; }
 /* the globe a little darker: a black veil over the map (cheaper than a filter on the WebGL canvas) */
 .hi-mask::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 0.25); pointer-events: none; }
 .hi-backdrop.globe-on .hi-globe { opacity: 1; }
@@ -905,7 +905,7 @@ html.hi-hold, html.hi-hold body { overflow: hidden; }
    Mapbox's terms require them on a public page: remove this line before launch. */
 .hi-credits { display: none; }
 
-.hi-logo, .hi-hint { display: none; }
+.hi-logo, .hi-hint, .home-intro { display: none; }
 .intro .hi-logo { display: block; position: fixed; left: 0; top: 0; z-index: 1150; transform-origin: 0 0; pointer-events: none; will-change: transform, opacity; }
 /* no drop-shadow: it was recomputed every frame over the whole logo and made it stutter; the darkened globe keeps the white logo legible */
 .intro .hi-logo svg { display: block; height: auto; overflow: visible; }
@@ -916,14 +916,14 @@ html.hi-hold, html.hi-hold body { overflow: hidden; }
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: hi-bob 1.8s ease-in-out infinite; }
 @keyframes hi-bob { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }
 
-/* while the opening runs: the header fades in, its own logo appears only as the moving
-   one lands on it, and the hero text rises into place */
+/* while the first screen scrolls away: the header fades in, its own logo appears only as
+   the moving one lands on it, and the hero text rises into place */
 .intro header.site { background: rgb(31 6 79 / var(--hdr-o, 0)); }
 .intro header.site > :not(.brand) { opacity: var(--hdr-o, 0); }
 .intro header.site:not(.hdr-live) { pointer-events: none; }
 .intro header.site .brand img { opacity: var(--brand-o, 0); }
-.intro .home-hero .hh-inner, .intro .home-hero .hh-market { opacity: var(--hero-o, 0); transform: translateY(var(--hero-y, 48px)); }
-.intro .home-hero .hh-shade { opacity: var(--hero-o, 0); }
+.intro .home-intro { display: block; position: relative; z-index: 1; height: 100vh; height: 100svh; }
+.intro .home-hero .hh-inner { transform: translateY(var(--hero-y, 80px)); }   /* parallax: catches up as the first screen scrolls away */
 @media (max-width: 760px) {
   .home .hh-shade { background: linear-gradient(180deg, rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.55) 70%, rgb(31 6 79 / 0.8)); }
 }
