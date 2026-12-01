@@ -1015,7 +1015,6 @@ html.deck body { overscroll-behavior: none; }
 .deck .home-after, .deck footer.site { transform: translate3d(0, var(--deck-y, 0px), 0); will-change: transform;
   transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
 .deck footer.site { position: relative; z-index: 2; margin-top: 0; }
-.deck .home-after { padding-bottom: 3rem; }     /* the footer's gap, inside the moving content so the hero never shows through */
 .deck .home-hero::after { transition: opacity 0.9s ease; }
 .deck-instant .home-after, .deck-instant footer.site, .deck-instant .home-hero::after { transition: none !important; }
 
@@ -1031,3 +1030,34 @@ html.deck body { overscroll-behavior: none; }
   .home .hh-text .btn { padding: 0.6rem 1rem; font-size: 0.92rem; }
 }
 @media (max-width: 760px) and (max-height: 760px) { .home .hh-text p + p { display: none; } }
+
+/* Front page closing slide: the call to action and the company's details, like the back
+   cover of a brochure. It takes the place of the site footer on the front page. */
+main.home ~ footer.site { display: none; }
+.hs-close { background: radial-gradient(120% 80% at 50% 0%, var(--rf-purple-700), var(--rf-purple-900) 55%, #12032f); color: var(--rf-purple-100); text-align: center; }
+.hs-close .wrap { display: flex; flex-direction: column; align-items: center; }
+.close-logo { height: 56px; width: auto; margin-bottom: 2.2rem; }
+.hs-close h2 { color: #fff; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.1; margin: 0 0 1rem; max-width: 18ch; width: fit-content; }
+.close-lead { font-size: 1.12rem; max-width: 36rem; margin: 0 0 1.8rem; color: var(--rf-purple-100); }
+.close-actions { justify-content: center; margin: 0 0 3rem; }
+.close-contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; width: 100%; max-width: 54rem;
+  padding: 1.6rem 0; border-top: 1px solid rgb(255 255 255 / 0.15); border-bottom: 1px solid rgb(255 255 255 / 0.15); }
+.close-contact > div { display: flex; flex-direction: column; gap: 0.3rem; }
+.close-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--rf-gold-300); }
+.close-contact a { color: #fff; font-weight: 600; text-decoration: none; }
+.close-contact a:hover { text-decoration: underline; }
+.close-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; margin: 1.6rem 0 0; font-size: 0.92rem; }
+.close-links a { color: var(--rf-purple-100); text-decoration: none; }
+.close-links a:hover { color: #fff; text-decoration: underline; }
+.close-tag { margin: 1.4rem 0 0; font-size: 0.82rem; font-weight: 600; color: var(--rf-gold-300); }
+@media (max-width: 760px) {
+  .close-logo { height: 40px; margin-bottom: 1.2rem; }
+  .hs-close h2 { font-size: 1.6rem; margin-bottom: 0.6rem; }
+  .close-lead { font-size: 0.92rem; margin-bottom: 1.1rem; }
+  .close-actions { margin-bottom: 1.4rem; }
+  .close-contact { grid-template-columns: 1fr; gap: 0.7rem; padding: 1rem 0; }
+  .close-contact > div { gap: 0.1rem; }
+  .close-contact span:not(.close-label), .close-contact a { font-size: 0.88rem; }
+  .close-links { gap: 0.3rem 1rem; margin-top: 1rem; font-size: 0.82rem; }
+  .close-tag { margin-top: 0.9rem; font-size: 0.75rem; }
+}

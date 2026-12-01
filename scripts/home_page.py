@@ -266,16 +266,25 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
       </div>
     </section>
 
-    <div class="wrap">
-    <section class="cta-panel home-cta">
-      <div>
-        <p class="cta-title">Need fuel for your next passage?</p>
-        <p>Tell us where and when the yacht needs fuel, and we will come back with prices, delivery options and the tax position for that location.</p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a>
+    <section class="home-sec hs-close" aria-labelledby="h-close">
+      <div class="wrap">
+        <img class="close-logo" src="brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel" width="220" height="60">
+        <h2 id="h-close">Need fuel for your next passage?</h2>
+        <p class="close-lead">Tell us where and when the yacht needs fuel, and we will come back with prices, delivery options and the tax position for that location.</p>
+        <div class="btn-row close-actions">
+          <a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a>
+          <a class="btn btn-on-dark" href="tools/fuel-calculator.html">Plan a passage</a>
+        </div>
+        <div class="close-contact">
+          <div><span class="close-label">Email</span><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></div>
+          <div><span class="close-label">Call us, 24/7</span><a href="tel:+442073837072">+44 20 7383 7072</a></div>
+          <div><span class="close-label">Head office</span><span>Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB</span></div>
+        </div>
+        <nav class="close-links" aria-label="Site">
+          <a href="yacht-fuel/">Ports</a><a href="tools/market-prices.html">Market prices</a><a href="tools/fuel-calculator.html">Calculator and converter</a><a href="products.html">Products and specs</a><a href="guide/">Yacht Fuel Guide</a><a href="glossary.html">Glossary</a><a href="about.html">About us</a><a href="credit-application.html">Credit account</a>
+        </nav>
+        <p class="close-tag">Worldwide Superyacht Fuel and Bunkering</p>
       </div>
     </section>
-    </div>
     </div>
   </main>"""
