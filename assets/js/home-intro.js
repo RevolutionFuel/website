@@ -4,7 +4,8 @@
 // 2. Seven seconds in (Mapbox is downloaded at once but only started when the logo has
 //    finished drawing, so it can't make the logo stutter), the live Mapbox globe with every delivery location fades in
 //    behind it (camera path from John's Earth Studio comp, see globe-path.js).
-// 3. The visitor's first scroll, swipe or key press sets off one smooth move: the logo
+// 3. The visitor's first scroll, swipe or key press (or, failing that, a timer 5 s after
+//    the logo has finished) sets off one smooth move: the logo
 //    rises into the centre of the header, the header appears, and the hero heading,
 //    buttons and Brent strip rise into place over the globe, which stays as the hero's
 //    background. The page is held still during the move, then scrolls on as normal,
@@ -42,6 +43,7 @@ const logoLayer = document.querySelector('.hi-logo');
 const logoSvg = document.getElementById('introLogo');
 const hint = document.querySelector('.hi-hint');
 
+const AUTO_SECONDS = 5;                         // with no scroll, the move starts on its own this long after the logo has finished
 const MOVE_SECONDS = 1.6;                       // length of the move into the header and hero
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -234,6 +236,7 @@ function frame(now) {
   const t = (now - t0) / 1000;
   if (!still) {
     if (!introDone && t >= END) { introDone = true; place(); startGlobe(); }
+    if (intro && !moving && p === 0 && t >= END + AUTO_SECONDS) go();   // the hero comes in for visitors who just watch
     if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
     if (ready && !globeOn && (t >= GLOBE_DELAY || !intro)) showGlobe(now);
     if (ready && globeOn && globeVisible) camera((now - globeT0) / 1000);
