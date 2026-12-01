@@ -1,44 +1,131 @@
-// Front page: each section fills the screen and, as you scroll, the next one slides up over it
-// while it drifts back and dims a little (the same move as the hero; see site.css,
-// "Full-screen sections").
+// Front page: below the hero, every section fills the screen, and a scroll, swipe or key
+// press moves smoothly to the next one (or back), so the page never rests between two
+// sections. A section taller than the screen (usually on phones) scrolls normally until
+// its end is reached; the next gesture then moves on. If the page does come to rest between
+// sections (a fast flick, the scrollbar, a link), it settles to the nearer one.
 //
-// Each section is position: sticky. A section taller than the screen sticks only once its
-// foot reaches the bottom of the screen (a negative top), so nothing is ever hidden before
-// it has been read. This script sets that top, and --cover (0 to 1: how much of the section
-// the next one has covered) for the dimming and drift. It only reads layout on resize, and
-// only writes two custom properties per section on scroll.
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+// The opening above the hero (logo, globe and the move down to the hero) is handled by
+// home-intro.js, which exposes window.rfHomeIntro; this script takes over from the hero down.
+const MOVE_MS = 900;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const intro = () => window.rfHomeIntro;
 const after = document.querySelector('.home-after');
-const secs = after ? [...after.children].filter(el => el.matches('.home-sec')) : [];
+const secs = after ? [...after.querySelectorAll(':scope > .home-sec')] : [];
 
-let vh = 0, hdr = 0, raf = 0;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 
-function layout() {
+// Stops, top to bottom: [start, end] scroll positions where the page may rest. A section that
+// fits the screen has start == end; a taller one can rest anywhere from its top to its foot.
+let stops = [], hdr = 0, vh = 0;
+function measure() {
   vh = innerHeight;
   hdr = document.querySelector('header.site')?.offsetHeight || 0;
-  for (const s of secs) s.style.top = Math.min(hdr, vh - s.offsetHeight) + 'px';
-  update();
+  const view = vh - hdr, max = document.documentElement.scrollHeight - vh;
+  const top = el => el.getBoundingClientRect().top + scrollY - hdr;
+  const heroEnd = intro()?.end?.() ?? top(document.querySelector('.home-hero'));
+  stops = [[heroEnd, heroEnd]];
+  secs.forEach(s => { const t = top(s); stops.push([t, Math.max(t, t + s.offsetHeight - view)]); });
+  // the call to action and footer below the last section
+  const lastEnd = stops[stops.length - 1][1];
+  if (max > lastEnd + 2) stops.push([Math.min(max, lastEnd + view), max]);
+  stops = stops.map(([a, b]) => [Math.round(clamp(a, 0, max)), Math.round(clamp(b, 0, max))]);
+}
+const inPaged = () => stops.length && scrollY >= stops[0][0] - 2;
+function current() {             // index of the stop the page is at or just past
+  let i = 0;
+  for (let k = 0; k < stops.length; k++) if (scrollY >= stops[k][0] - 2) i = k;
+  return i;
 }
 
-function update() {
-  raf = 0;
-  const span = Math.max(1, vh - hdr);
-  secs.forEach((s, i) => {
-    const next = s.nextElementSibling;
-    if (!next) return;
-    const cover = Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / span));
-    s.style.setProperty('--cover', cover.toFixed(3));
-  });
+let anim = null, settleUntil = 0, lastWheel = 0;
+function moveTo(y) {
+  y = Math.round(y);
+  if (Math.abs(y - scrollY) < 2) return;
+  anim = { from: scrollY, to: y, t0: performance.now() };
+  requestAnimationFrame(step);
+}
+function step(now) {
+  if (!anim) return;
+  const u = clamp((now - anim.t0) / MOVE_MS, 0, 1);
+  scrollTo({ top: Math.round(anim.from + (anim.to - anim.from) * ease(u)), behavior: 'instant' });
+  if (u < 1) requestAnimationFrame(step);
+  else { anim = null; settleUntil = performance.now() + 250; }
+}
+
+// One gesture: down (+1) or up (-1). Returns true if it moved the page (so the browser's own
+// scroll should be cancelled), false if the section still has room to scroll natively.
+function gesture(dir) {
+  const i = current(), [a, b] = stops[i];
+  if (dir > 0) {
+    if (scrollY < b - 2) return false;                 // more of this section below: scroll normally
+    if (i + 1 < stops.length) moveTo(stops[i + 1][0]);
+    return true;
+  }
+  if (scrollY > a + 2) return false;                   // more of this section above
+  if (i === 0) return false;                           // at the hero: home-intro.js takes it from here
+  moveTo(stops[i - 1][1]);
+  return true;
+}
+
+function onWheel(e) {
+  if (e.defaultPrevented || e.ctrlKey || intro()?.busy?.()) return;
+  const gap = e.timeStamp - lastWheel; lastWheel = e.timeStamp;
+  if (!inPaged()) return;
+  if (anim) { e.preventDefault(); return; }
+  // the tail of a trackpad flick after a move: swallow it rather than moving again
+  if (performance.now() < settleUntil && gap < 200) {
+    settleUntil = performance.now() + 250; e.preventDefault(); return;
+  }
+  if (Math.abs(e.deltaY) < 2) return;
+  if (gesture(Math.sign(e.deltaY))) e.preventDefault();
+}
+
+let touchY = null;
+function onTouchMove(e) {
+  if (!inPaged() || intro()?.busy?.()) return;
+  if (anim) { e.preventDefault(); return; }
+  if (touchY === null) return;
+  const dy = touchY - e.touches[0].clientY;
+  if (Math.abs(dy) < 12) return;
+  if (gesture(Math.sign(dy))) { e.preventDefault(); touchY = null; }
+}
+
+function onKey(e) {
+  if (e.target.closest?.('input, textarea, select, [contenteditable]') || !inPaged()) return;
+  const down = ['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
+  const up = ['ArrowUp', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+  if (!down && !up) return;
+  if (anim) { e.preventDefault(); return; }
+  if (gesture(down ? 1 : -1)) e.preventDefault();
+}
+
+// After any scroll comes to rest (a flick in a tall section, the scrollbar, a link),
+// make sure the page is not left between two sections.
+let restTimer = 0;
+function onScroll() {
+  if (anim) return;
+  clearTimeout(restTimer);
+  restTimer = setTimeout(() => {
+    if (anim || !inPaged() || intro()?.busy?.()) return;
+    const i = current(), [, b] = stops[i];
+    if (scrollY <= b + 2 || i + 1 >= stops.length) return;
+    const next = stops[i + 1][0];
+    moveTo(scrollY - b < next - scrollY ? b : next);
+  }, 140);
 }
 
 function start() {
-  if (!secs.length || still.matches) return;
-  document.documentElement.classList.add('home-stack');
-  layout();
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  addEventListener('resize', layout);
-  // sections change height as maps, prices and fonts load
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(layout); secs.forEach(s => ro.observe(s)); }
+  if (still || !secs.length || !window.rfHomeIntro) return;
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(after);
+  addEventListener('wheel', onWheel, { passive: false });
+  addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', onTouchMove, { passive: false });
+  addEventListener('keydown', onKey);
+  addEventListener('scroll', onScroll, { passive: true });
 }
 
 start();

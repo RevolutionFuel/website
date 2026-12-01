@@ -15,7 +15,7 @@
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
-import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=730e2091';
+import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=1f262411';
 import { PATH } from './globe-path.js?v=5a8b362c';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
@@ -162,6 +162,8 @@ if (intro) {
   addEventListener('touchmove', onTouchMove, { passive: false });
 }
 hint?.addEventListener('click', () => animateTo(L.end));
+// for assets/js/home-sections.js, which pages through the sections below the hero
+window.rfHomeIntro = { end: () => L.end, busy: () => !!anim };
 
 // ---------------------------------------------------------------- the globe
 

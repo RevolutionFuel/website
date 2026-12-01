@@ -100,8 +100,22 @@ function angleAt(t){
 }
 
 /* ==================== render one frame at time t (pure) ==================== */
+// Only attributes that actually change are written: every write makes the browser redraw
+// the whole logo (masks, gradients, blur filters), which made the intro stutter on phones.
+const last = new WeakMap();
+function set(el, name, value){
+  let m = last.get(el);
+  if (!m) { m = {}; last.set(el, m); }
+  if (m[name] === value) return;
+  m[name] = value;
+  el.setAttribute(name, value);
+}
+function show(el, on){                     // glow layers are blurred and blended: off when not in use
+  set(el, 'display', on ? 'inline' : 'none');
+}
+
 function render(t){
-  propG.setAttribute('transform', 'rotate(' + angleAt(t).toFixed(3) + ' ' + HUB.x + ' ' + HUB.y + ')');
+  set(propG, 'transform', 'rotate(' + angleAt(t).toFixed(3) + ' ' + HUB.x + ' ' + HUB.y + ')');
 
   const pIn = phase(t, cfg.outlineIn), pOut = phase(t, cfg.outlineOut);
   for (const b of blades){
@@ -110,23 +124,23 @@ function render(t){
     else if (pIn > 0)  off =  b.len * (1 - easeInOut(pIn));
     else               off =  b.len;
     const v = off.toFixed(2);
-    for (const el of b.els) el.setAttribute('stroke-dashoffset', v);
+    for (const el of b.els) set(el, 'stroke-dashoffset', v);
   }
 
   const pF = phase(t, cfg.fill);
   if (pF <= 0){
-    fillEl.setAttribute('fill-opacity', '0');
-    for (const g of grads) g.setAttribute('r', '0.01');
-    rimG.setAttribute('stroke', 'url(#revealRim)'); gapCut.setAttribute('stroke', 'url(#revealCut)');
-    fillEl.setAttribute('fill', 'url(#reveal)');
+    set(fillEl, 'fill-opacity', '0');
+    for (const g of grads) set(g, 'r', '0.01');
+    set(rimG, 'stroke', 'url(#revealRim)'); set(gapCut, 'stroke', 'url(#revealCut)');
+    set(fillEl, 'fill', 'url(#reveal)');
   } else if (pF >= 1){
-    fillEl.setAttribute('fill', '#fff'); fillEl.setAttribute('fill-opacity', '1');
-    rimG.setAttribute('stroke', '#fff'); gapCut.setAttribute('stroke', '#000');
+    set(fillEl, 'fill', '#fff'); set(fillEl, 'fill-opacity', '1');
+    set(rimG, 'stroke', '#fff'); set(gapCut, 'stroke', '#000');
   } else {
-    fillEl.setAttribute('fill', 'url(#reveal)'); fillEl.setAttribute('fill-opacity', '1');
-    rimG.setAttribute('stroke', 'url(#revealRim)'); gapCut.setAttribute('stroke', 'url(#revealCut)');
+    set(fillEl, 'fill', 'url(#reveal)'); set(fillEl, 'fill-opacity', '1');
+    set(rimG, 'stroke', 'url(#revealRim)'); set(gapCut, 'stroke', 'url(#revealCut)');
     const r = Math.max(0.01, R_MAX * easeOut(pF)).toFixed(2);
-    for (const g of grads) g.setAttribute('r', r);
+    for (const g of grads) set(g, 'r', r);
   }
 
   letters.forEach((l, i) => {
@@ -134,9 +148,11 @@ function render(t){
     const body = easeOut(clamp(u / 0.3, 0, 1));
     const bloom = u <= 0 ? 0 : (u < 0.22 ? easeOut(u / 0.22) : 1 - easeInOut((u - 0.22) / 0.78));
     const s = 1 + cfg.text.pop * (1 - easeOut(clamp(u / 0.7, 0, 1)));
-    l.sharp.setAttribute('opacity', body.toFixed(3));
-    l.glow.setAttribute('opacity', (bloom * cfg.text.bloom).toFixed(3));
-    l.g.setAttribute('transform',
+    set(l.sharp, 'opacity', body.toFixed(3));
+    const glow = bloom * cfg.text.bloom;
+    show(l.glow, glow > 0.002);
+    set(l.glow, 'opacity', glow.toFixed(3));
+    set(l.g, 'transform',
       'translate(' + l.cx + ' ' + l.cy + ') scale(' + s.toFixed(4) + ') translate(' + (-l.cx) + ' ' + (-l.cy) + ')');
   });
 }
