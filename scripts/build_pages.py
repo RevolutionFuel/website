@@ -6,6 +6,7 @@ Usage (from the repository root):
 Edit page content here, not in the generated .html files. The Yacht Fuel Guide
 has its own builder (scripts/build_guide.py).
 """
+import re
 from pathlib import Path
 
 from site_chrome import TAGLINE, cta_panel, footer, head, header, v
@@ -156,37 +157,36 @@ PAGES = {
         body="""  <main>
     <h1>Products and specifications</h1>
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 600 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
-    <p id="status" class="status">Loading…</p>
     <div id="catalogue" class="catalogue">
       <section data-group="fuels">
         <h2>Marine and diesel fuels</h2>
         <p>Diesel grades for main engines and generators, supplied to the specification agreed for each delivery. Compare the grades in the <a href="tools/fuel-specifications.html">specification table</a>.</p>
-        <div class="items"></div>
+        <div class="items"><!--data:products-fuels--><!--/data:products-fuels--></div>
       </section>
       <section data-group="alternative">
         <h2>Alternative fuels</h2>
         <p>Renewable and synthetic diesels that may suit existing engines with the manufacturer&rsquo;s approval, and fuels for yachts designed to use them. The <a href="guide/02-types-of-yacht-fuel-conventional-alternative-and-emerging-fuels.html#22-alternative-and-emerging-fuels">Yacht Fuel Guide</a> explains what to check before changing fuel.</p>
-        <div class="items"></div>
+        <div class="items"><!--data:products-alternative--><!--/data:products-alternative--></div>
       </section>
       <section data-group="petrol">
         <h2>Petrol / Gasoline</h2>
         <p>For tenders, personal watercraft and other petrol equipment on board. European grades are rated by research octane number (RON); US gasoline grades are rated by anti-knock index (AKI), the figure on US pumps, so the numbers are lower for similar fuel: regular 87 AKI is roughly equivalent to 91&ndash;92 RON. When ordering, state the octane rating and the rating system the equipment manufacturer uses, and any limit on ethanol content.</p>
-        <div class="items"></div>
+        <div class="items"><!--data:products-petrol--><!--/data:products-petrol--></div>
       </section>
       <section data-group="aviation">
         <h2>Aviation fuels</h2>
         <p>For yachts equipped to refuel helicopters. Confirm the aircraft&rsquo;s required grade with each enquiry.</p>
-        <div class="items"></div>
+        <div class="items"><!--data:products-aviation--><!--/data:products-aviation--></div>
       </section>
       <section data-group="lubricants">
         <h2>Lubricants and greases</h2>
         <p>Engine oils, gear oils, hydraulic fluids and greases, including environmentally acceptable lubricants (EAL). Select a range to see the products.</p>
-        <div class="items"></div>
+        <div class="items"><!--data:products-lubricants--><!--/data:products-lubricants--></div>
       </section>
       <section data-group="fluids">
         <h2>Fluids and additives</h2>
         <p>Urea for exhaust treatment, coolants and fuel treatment.</p>
-        <div class="items"></div>
+        <div class="items"><!--data:products-fluids--><!--/data:products-fluids--></div>
       </section>
     </div>
 """ + cta_panel("", "Need a quotation?", "Tell us the port, the dates and roughly how much fuel the yacht needs, with any lubricants or other products, and we will come back with prices and delivery options.", ("Apply for a credit account", "credit-application.html")) + """
@@ -213,7 +213,6 @@ PAGES = {
       </div>
     </section>
   </main>""",
-        script="assets/js/products.js",
     ),
     "glossary.html": dict(
         current="Guide and glossary",
@@ -225,8 +224,8 @@ PAGES = {
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search terms and definitions" aria-label="Search glossary">
     </div>
-    <p id="status" class="status">Loading…</p>
-    <div id="glossary"></div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="glossary"><!--data:glossary--><!--/data:glossary--></div>
 """ + cta_panel("", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices and delivery options.", ("Read the Yacht Fuel Guide", "guide/"), "cta-end") + """
   </main>""",
         script="assets/js/glossary.js",
@@ -551,6 +550,18 @@ def stamp_images(body, prefix):
                   lambda m: f'src="{m.group(1)}{m.group(2)}{v(m.group(2))}"', body)
 
 
+DATA_BLOCK = re.compile(r"<!--data:([a-z-]+)-->.*?<!--/data:\1-->", re.S)
+
+
+def keep_data_blocks(html, out):
+    """Pages with lists built from the database (glossary, products) carry them between
+    <!--data:name--> markers, filled by scripts/build_data_pages.py. Keep what is there."""
+    if not out.exists():
+        return html
+    old = {m.group(1): m.group(0) for m in DATA_BLOCK.finditer(out.read_text(encoding="utf-8"))}
+    return DATA_BLOCK.sub(lambda m: old.get(m.group(1), m.group(0)), html)
+
+
 def main():
     version_assets.main()   # stamp import hashes first, so page script hashes are final
     for path, p in {**PAGES, **specs.pages()}.items():
@@ -572,7 +583,7 @@ def main():
 """
         out = ROOT / path
         out.parent.mkdir(exist_ok=True)
-        out.write_text(html, encoding="utf-8")
+        out.write_text(keep_data_blocks(html, out), encoding="utf-8")
     for path, target in REDIRECTS.items():
         (ROOT / path).write_text(f"""<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex">

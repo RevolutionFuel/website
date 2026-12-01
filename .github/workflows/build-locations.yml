@@ -1,4 +1,5 @@
-# Rebuilds the yacht fuel location pages (yacht-fuel/) from the Supabase database.
+# Rebuilds the yacht fuel location pages (yacht-fuel/), and the glossary and product lists in
+# glossary.html and products.html, from the Supabase database.
 # Runs every hour, on demand ("Run workflow" button in the Actions tab), and when the builder changes.
 # Hidden places (e.g. under sanctions) are not readable publicly, so their pages drop out on the next run.
 name: Build location pages
@@ -11,6 +12,7 @@ on:
     branches: [main]
     paths:
       - scripts/build_locations.py
+      - scripts/build_data_pages.py
       - scripts/site_chrome.py
       - .github/workflows/build-locations.yml
       # the pages carry version stamps of these files, so rebuild when they change
@@ -38,11 +40,13 @@ jobs:
           python-version: "3.12"
       - name: Build pages from the database
         run: python3 scripts/build_locations.py
+      - name: Write the glossary and product catalogue into their pages
+        run: python3 scripts/build_data_pages.py
       - name: Commit if anything changed
         run: |
           git config user.name "Revolution Fuel location builder"
           git config user.email "actions@users.noreply.github.com"
-          git add -A yacht-fuel scripts/location-data-report.md
+          git add -A yacht-fuel scripts/location-data-report.md glossary.html products.html
           if git diff --cached --quiet; then
             echo "No changes."
           else

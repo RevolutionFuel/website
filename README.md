@@ -14,7 +14,8 @@ Development build of the new Revolution Fuel website, hosted on GitHub Pages whi
 |---|---|
 | `index.html` | Home |
 | `ports.html` | `ports` joined to `countries`, current and visible ports only |
-| `glossary.html` | `glossary_terms`, grouped by category |
+| `glossary.html` | `glossary_terms`, grouped by category, written into the page by `scripts/build_data_pages.py` (hourly, in the location pages workflow) so search engines see every term; `assets/js/glossary.js` only filters |
+| `products.html` | `products` where `public_visible`, written into the page by `scripts/build_data_pages.py` (same workflow) |
 | `tools/` | Folder name kept for URLs only; the Tools section is retired. Pages: market prices (`assets/js/market.js`, TradingView widgets via `assets/js/tv.js`), fuel calculator, fuel converter with Quantity and Price tabs (`assets/js/converters.js` loading `fuel-converter.js` and `price-converter.js`, exchange rates from api.frankfurter.dev), and the specification pages generated from `scripts/specs.py` (shown under Products). `tools/index.html` and `tools/price-converter.html` are redirects. Shared unit maths in `assets/js/units.js` |
 | `guide/` | Yacht Fuel Guide, generated from `content/yacht-fuel-guide.md` |
 | `enquiry.html`, `credit-application.html` | Step-by-step fuel enquiry and credit account forms (`scripts/forms.py`, `assets/js/forms.js`); see *Enquiries* below |
