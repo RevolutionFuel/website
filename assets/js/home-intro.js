@@ -6,10 +6,12 @@
 // 2. As the logo finishes, the live Mapbox globe with every delivery location fades in
 //    behind it (camera path from John's Earth Studio comp, see globe-path.js).
 // 3. The hero text is ordinary, visible page content waiting just below the first screen
-//    (so search engines see it). Scrolling the first screen height brings it up over
-//    the globe with a little parallax, while the logo rises into the centre of the
-//    header and the header fades in. Everything follows the scroll position; nothing
-//    moves on a timer. The globe stays as the hero's background and leaves with it.
+//    (so search engines see it). The first scroll, swipe or key press plays one smooth
+//    1.6 s move: the page scrolls itself down to the hero, which rises over the globe with
+//    a little parallax, while the logo flies into the centre of the header and the header
+//    fades in. Scrolling back up from the hero plays it in reverse.
+// 4. The hero then stays put (sticky) and the rest of the page slides up over it, the
+//    hero dimming as it's covered; the globe stops drawing once it's hidden.
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
@@ -25,7 +27,8 @@ const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 
 const ZOOM_OUT = Math.log2(1 / 0.9);             // globe shown 10% smaller than the Earth Studio framing
 const VIEW_SCALE = 1.25;                         // matches the scale(1.25) on .hi-globe in site.css
 const MAP_START = 2.2;                           // seconds after the logo starts: Mapbox starts during the slow fill
-const PARALLAX = 80;                             // px the hero text lags behind at the start of the scroll
+const PARALLAX = 80;                             // px the hero text lags behind at the start of the move
+const MOVE_SECONDS = 1.6;                        // the animated move between the first screen and the hero
 
 const body = document.body;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,15 +62,17 @@ function measure() {
   const hdrH = header.offsetHeight, heroH = hero.offsetHeight;
   const br = brandImg.getBoundingClientRect();
   const bH = Math.max(vh, heroH);
-  const end = intro ? hero.getBoundingClientRect().top + scrollY : 0;      // where the hero has arrived
+  // where the hero has arrived: the foot of the first screen (the hero's own box moves once it sticks)
+  const end = intro ? spacer.getBoundingClientRect().bottom + scrollY : 0;
   const start = intro ? spacer.getBoundingClientRect().top + scrollY : 0;
   const phone = vw <= 760;
   const w0 = Math.min(vw <= 640 ? vw * 0.78 : Math.min(vw * 0.34, 720), vw - 32);
-  L = { vw, vh, bH, heroH, phone, w0, start, end, bx: br.left + br.width / 2, by: br.top + br.height / 2, bw: br.width,
+  const stick = Math.min(0, vh - heroH);        // a hero taller than the screen sticks once its foot is in view
+  L = { vw, vh, bH, heroH, phone, w0, start, end, stick, bx: br.left + br.width / 2, by: br.top + br.height / 2, bw: br.width,
         cx1: vw / 2, cy1: vh / 2 };            // the globe stays centred behind the hero
   document.documentElement.style.setProperty('--hdr-h', hdrH + 'px');
   logoSvg.style.width = w0 + 'px';
-  backdrop.style.height = bH + 'px';
+  hero.style.setProperty('--hero-top', stick + 'px');
   globeEl.style.width = vw + 'px'; globeEl.style.height = vh + 'px';
   if (map) { sizeMap(); map.resize(); applyFov(); }
 }
@@ -79,10 +84,8 @@ let p = intro ? 0 : 1, scrolled = !intro;
 function place() {
   if (!L.vw) return;                            // not measured yet (first frame)
   p = intro ? clamp((scrollY - L.start) / Math.max(1, L.end - L.start), 0, 1) : 1;
-  const e = ease(p);
-  const extra = Math.max(0, scrollY - L.end);   // past the hero's arrival: the globe leaves with it
+  const e = p;                                  // the move itself is eased in time (animateTo)
 
-  backdrop.style.transform = `translate3d(0, ${-extra}px, 0)`;
   globeEl.style.opacity = L.phone ? lerp(1, 0.5, e).toFixed(3) : '';
 
   // header fades in over the second half; the logo lands last; the hero text catches up
@@ -99,10 +102,60 @@ function place() {
   logoLayer.style.visibility = land >= 1 ? 'hidden' : '';
   if (hint) { hint.style.opacity = (introDone ? 1 - smooth(0, 0.12, p) : 0).toFixed(3); hint.style.pointerEvents = p > 0.05 || !introDone ? 'none' : ''; }
 
-  globeVisible = extra < L.bH;                  // stop drawing the globe once it has scrolled away
+  // the hero stays put and the rest of the page slides over it: dim it as it's covered,
+  // and stop drawing the globe once it's hidden
+  const stuck = L.end - L.stick;                // scroll position where the hero sticks
+  hero.style.setProperty('--cover', clamp((scrollY - stuck) / L.vh, 0, 1).toFixed(3));
+  globeVisible = scrollY < L.end + L.heroH;
+  backdrop.style.visibility = globeVisible ? '' : 'hidden';
+
   if (!scrolled && p > 0.01) { scrolled = true; startGlobe(); openingDone(); }
 }
-hint?.addEventListener('click', () => scrollTo({ top: L.end, behavior: still ? 'auto' : 'smooth' }));
+
+// The move between the first screen and the hero is played, not dragged: a scroll, swipe
+// or key press there scrolls the page to the other end over MOVE_SECONDS. (The scrollbar
+// still works directly; the move then simply follows it.)
+let anim = null, settle = false, lastWheel = 0, touchY = null;
+function animateTo(y) {
+  if (anim) return;
+  const from = scrollY, dist = Math.abs(y - from);
+  if (dist < 2) return;
+  anim = { from, to: y, t0: performance.now(), dur: 1000 * MOVE_SECONDS * Math.max(0.35, dist / Math.max(1, L.end - L.start)) };
+  startGlobe();
+}
+const inMove = () => scrollY < L.end - 1;
+const atOrInMove = () => scrollY > 0 && scrollY <= L.end + 1;
+function onWheel(e) {
+  const gap = e.timeStamp - lastWheel; lastWheel = e.timeStamp;
+  if (anim) { e.preventDefault(); return; }
+  if (settle && gap < 200) { e.preventDefault(); return; }   // the tail of a trackpad flick after the move
+  settle = false;
+  if (e.deltaY > 0 && inMove()) { e.preventDefault(); animateTo(L.end); }
+  else if (e.deltaY < 0 && atOrInMove()) { e.preventDefault(); animateTo(0); }
+}
+function onKey(e) {
+  if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  const down = ['ArrowDown', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
+  const up = ['ArrowUp', 'PageUp', 'Home'].includes(e.key) || (e.key === ' ' && e.shiftKey);
+  if (anim && (down || up)) { e.preventDefault(); return; }
+  if (down && inMove()) { e.preventDefault(); animateTo(L.end); }
+  else if (up && atOrInMove()) { e.preventDefault(); animateTo(0); }
+}
+function onTouchMove(e) {
+  if (anim) { e.preventDefault(); return; }
+  if (touchY === null) return;
+  const dy = touchY - e.touches[0].clientY;
+  if (Math.abs(dy) < 10) return;
+  if (dy > 0 && inMove()) { e.preventDefault(); touchY = null; animateTo(L.end); }
+  else if (dy < 0 && atOrInMove()) { e.preventDefault(); touchY = null; animateTo(0); }
+}
+if (intro) {
+  addEventListener('wheel', onWheel, { passive: false });
+  addEventListener('keydown', onKey);
+  addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', onTouchMove, { passive: false });
+}
+hint?.addEventListener('click', () => animateTo(L.end));
 
 // ---------------------------------------------------------------- the globe
 
@@ -238,6 +291,11 @@ function frame(now) {
     if (ready && !globeOn && (t >= END || p > 0.01 || !intro)) showGlobe(now);
     if (ready && globeOn && globeVisible) camera((now - globeT0) / 1000);
   } else if (ready && !globeOn) showGlobe(now);
+  if (anim) {
+    const u = clamp((now - anim.t0) / anim.dur, 0, 1);
+    scrollTo({ top: Math.round(lerp(anim.from, anim.to, ease(u))), behavior: 'instant' });
+    if (u >= 1) { anim = null; settle = true; }
+  }
   raf = requestAnimationFrame(frame);
 }
 

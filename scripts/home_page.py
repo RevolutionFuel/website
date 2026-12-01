@@ -129,6 +129,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
         </div>
       </div>
     </section>
+    <div class="home-after">
 
     <section class="home-sec hs-locations" aria-labelledby="h-locations">
       <div class="wrap hs-split">
@@ -262,5 +263,6 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
         <a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a>
       </div>
     </section>
+    </div>
     </div>
   </main>"""
