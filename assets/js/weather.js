@@ -7,7 +7,7 @@
 // an Open-Meteo API plan (add the key in FORECAST_URL) or switch to MET Norway through
 // a small caching proxy. Only fetchCurrent() needs changing for that.
 
-import { esc } from './rf-map.js?v=db9aa399';
+import { esc } from './rf-map.js?v=5cc22013';
 
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 const ATTRIBUTION = 'Weather &copy; <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)';

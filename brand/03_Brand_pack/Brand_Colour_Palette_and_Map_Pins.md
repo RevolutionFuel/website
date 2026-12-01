@@ -71,13 +71,14 @@ Each design comes in five artworks, one per `ports.location_type`. SVGs are in `
 | Main map (all locations) | Transit hubs | Transit hub pin: gold body, purple artwork, purple-gold-purple double rule | `pin-hub-{type}.svg` | 40 px pin body (image 47 × 58 px) | Tip (23.3, 53.8) |
 | Main map (all locations) | All other locations | Standard pin: purple body, gold artwork, gold outline | `pin-{type}.svg` | 32 px (image 32 × 41 px) | Tip (16, 40.3) |
 | A location's own map (location pages) | The location the page is about | Standard pin, large: the standard pin drawn bigger | `pin-{type}.svg` | 40 px (image 40 × 52 px) | Tip (20, 50.4) |
-| A location's own map | Nearby transit hubs | Transit hub, round: gold disc, purple artwork, double rule | `round-hub-{type}.svg` | 28 px across the outer ring (image 29.3 px square) | Centre |
+| A location's own map | Other transit hubs | Other transit hub, round: purple disc, white artwork, purple-white-purple double rule (from 1 Dec 2026; the gold version looked too like the place's own pins) | `round-hub-other-{type}.svg` | 28 px across the outer ring (image 29.3 px square) | Centre |
 | A location's own map | Other nearby locations | Other location, round: Ocean Blue disc, white artwork, white rim | `round-other-{type}.svg` | 20 px | Centre |
 | Not yet assigned | — | Standard pin, round: the standard style as a disc | `round-{type}.svg` | 32 px | Centre |
+| Not yet assigned | — | Transit hub, round (gold): gold disc, purple artwork, purple-gold-purple double rule; used for other transit hubs until 30 Nov 2026 | `round-hub-{type}.svg` | 28 px across the outer ring | Centre |
 
-On a location's own map the sizes step down 40 → 28 → 20 px, so the page's own location is always the focus; the teardrop means "this place" and a disc means "another place you could go".
+On a location's own map the sizes step down 40 → 28 → 20 px, so the page's own location is always the focus; the teardrop (and, on country, island and area maps, the gold-and-purple main pins) means "this place", and a disc means "another place you could go": purple-and-white for transit hubs, blue for the rest.
 
-PNG names: `pin-{type}`, `pin-{type}-large`, `pin-hub-{type}`, `round-hub-{type}`, `round-other-{type}`, `round-{type}`, each `@1x`, `@2x`, `@3x`. The standard pin PNGs are now 32 px wide at 1x (previously 36 px).
+PNG names: `pin-{type}`, `pin-{type}-large`, `pin-hub-{type}`, `round-hub-{type}`, `round-hub-other-{type}`, `round-other-{type}`, `round-{type}`, each `@1x`, `@2x`, `@3x`. The standard pin PNGs are now 32 px wide at 1x (previously 36 px).
 
 ### 4.2 Styling
 
@@ -97,6 +98,12 @@ PNG names: `pin-{type}`, `pin-{type}-large`, `pin-hub-{type}`, `round-hub-{type}
 - Drop shadow tinted Purple 900 at 50%
 - Pin viewBox `0 0 56 70` (the 48 × 62 pin moved 4 units in to make room for the rings), tip at (28, 64.5); round viewBox `0 0 56 56`, centre (28, 28), outer ring diameter 53.5 units
 
+**Other transit hub, round (purple and white):**
+- Body purple: radial Purple 700 `#493689` → Purple 800 `#341D6D` → Purple 900 `#1F064F`
+- Artwork white, shading to Purple 100 `#EAE6FE` at the bottom
+- Double rule: Purple 900 outline (2.5 units), white band, Purple 900 outer line; same geometry as the gold round hub (viewBox `0 0 56 56`)
+- Drop shadow tinted Purple 900 at 50%
+
 **Other location, round:**
 - Body Ocean Blue: radial Blue 400 `#5AABF0` → Blue 500 `#0093EB` → Blue 600 `#0476BE`
 - Artwork white, slightly smaller than in the other designs (fitted to 36 of the 48 units) so it has room at 20 px
@@ -106,7 +113,7 @@ PNG names: `pin-{type}`, `pin-{type}-large`, `pin-hub-{type}`, `round-hub-{type}
 ### 4.3 How they are built
 
 - Artwork is an SVG mask over a gold gradient rect, so cut-outs (windows, display panels) are true holes and the gradient runs across the whole head in pin coordinates
-- Each standalone SVG file prefixes its ids by design and type (`rf-port-…`, `rf-hub-port-…`, `rf-hubr-port-…`, `rf-other-port-…`, `rf-round-port-…`), so all 25 can be inlined on one page without clashing
+- Each standalone SVG file prefixes its ids by design and type (`rf-port-…`, `rf-hub-port-…`, `rf-hubr-port-…`, `rf-hubo-port-…`, `rf-other-port-…`, `rf-round-port-…`), so all 30 can be inlined on one page without clashing
 - The Port pin's propeller was traced to a vector path from an embedded PDF logo; the exact EPS-derived path is now available in the rebuilt logo set and could replace it
 - Hub and round markers are generated from the standard pin SVGs (same artwork masks), so a change to an artwork carries through to every design
 - PNGs are rendered from the SVGs with `rsvg-convert`

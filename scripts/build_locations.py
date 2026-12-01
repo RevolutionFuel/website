@@ -745,7 +745,7 @@ def group_hero(site, key, kind, title, phrase, ports, sup, data_version):
     items = [map_key_item("pin-port.svg", f"Fuelling locations {esc(phrase)}", "k-pin")]
     if any(p.get("transit_hub") for p in ports):
         items.append(map_key_item("pin-hub-port.svg", f"Transit hubs {esc(phrase)}", "k-hub-pin"))
-    items += [map_key_item("round-hub-port.svg", "Other transit hubs", "k-hub-round"),
+    items += [map_key_item("round-hub-other-port.svg", "Other transit hubs", "k-hub-round"),
               map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
     return hero_block("group", key, f"Map of yacht fuelling locations {phrase}", kind, title,
                       supply_facts(site, sup), items, data_version)
@@ -754,7 +754,7 @@ def group_hero(site, key, kind, title, phrase, ports, sup, data_version):
 def port_hero(site, p, kind, title, facts, note, data_version):
     own = PIN.get(p["location_type"], PIN["Port"])
     items = [map_key_item(own, esc(p["name"]), "k-own"),
-             map_key_item("round-hub-port.svg", "Transit hubs", "k-hub-round"),
+             map_key_item("round-hub-other-port.svg", "Transit hubs", "k-hub-round"),
              map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
     has_map = p.get("latitude") is not None
     return hero_block("port" if has_map else "none", site.port_path[p["id"]],
