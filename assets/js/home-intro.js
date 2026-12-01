@@ -1,7 +1,7 @@
 // Front-page opening.
 //
 // 1. The animated logo plays on black (logo-intro.js).
-// 2. Five seconds in, the live Mapbox globe with every delivery location fades in
+// 2. Seven seconds in, the live Mapbox globe with every delivery location fades in
 //    behind it (camera path from John's Earth Studio comp, see globe-path.js).
 // 3. Scrolling the first screen height moves the logo up into the centre of the
 //    header and slides the globe into its place in the hero, while the hero text,
@@ -20,6 +20,7 @@ const MAPBOX = 'https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl';
 const STYLE = 'mapbox://styles/mapbox/satellite-v9';
 const LOOP_SECONDS = 30;
 const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 30 px across at 1.0
+const GLOBE_DELAY = cfg.videoDelay + 2;        // seconds after the logo starts (7 s); the fade itself is 3.2 s, in site.css
 
 const body = document.body;
 const intro = body.classList.contains('intro');        // set by the inline script at the top of the page
@@ -221,8 +222,8 @@ function frame(now) {
   if (!still) {
     if (!introDone && t >= END) { introDone = true; place(); }
     if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
-    // the globe fades in at 5 s, or as soon as the visitor starts scrolling
-    if (ready && !globeOn && (t >= cfg.videoDelay || p > 0.03)) { globeOn = true; globeT0 = now; backdrop.classList.add('globe-on'); }
+    // the globe fades in at 7 s, or as soon as the visitor starts scrolling
+    if (ready && !globeOn && (t >= GLOBE_DELAY || p > 0.03)) { globeOn = true; globeT0 = now; backdrop.classList.add('globe-on'); }
     if (ready && globeOn && globeVisible) camera((now - globeT0) / 1000);
   } else if (ready && !globeOn) { globeOn = true; backdrop.classList.add('globe-on'); }
   if (progress() !== lastP) place();
