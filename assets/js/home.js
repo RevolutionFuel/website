@@ -2,20 +2,30 @@
 // the mini voyage planner and fuel converter, and the glossary term of the day.
 import { overview, gauge } from './tv.js?v=bef40055';
 import { VOLUME_UNITS, MASS_UNITS } from './units.js?v=c3e4d58d';
-import { supabase, esc } from './supabase.js?v=db21f6e7';
 
 const $ = id => document.getElementById(id);
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 // (The opening logo and globe are in home-intro.js.)
 
+// Heavy extras (the TradingView charts, the Supabase client) wait until the opening
+// has finished, so they don't make the logo and globe stutter on the first load.
+// home-intro.js runs first and fires 'rf:opening-done' (or sets rfOpeningDone).
+function afterOpening(fn) {
+  if (window.rfOpeningDone || !document.body.classList.contains('intro')) fn();
+  else document.addEventListener('rf:opening-done', fn, { once: true });
+}
+const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+
 // ---------- Brent strip (drawn only once the hero is on screen)
 
 const narrow = matchMedia('(max-width: 700px)').matches;
 // The TradingView logo badges (and the gauge's symbol tag) are clipped off for now (hideLogo); John will put the
 // attribution back by hand later. Drawn 40 px taller so the chart keeps its height.
-document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 160, { dark: true, compact: true, hideLogo: true }));
-if (!narrow) gauge($('miniGauge'), 360, { dark: true, hideLogo: true, show: 126 });
+afterOpening(() => {
+  document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 160, { dark: true, compact: true, hideLogo: true }));
+  if (!narrow) gauge($('miniGauge'), 360, { dark: true, hideLogo: true, show: 126 });
+});
 
 // ---------- Location search (same index as the Ports page)
 
@@ -89,10 +99,10 @@ convert();
 
 // ---------- Glossary: a term of the day
 
-supabase.from('glossary_terms').select('term, definition').then(({ data, error }) => {
+afterOpening(() => import('./supabase.js').then(({ supabase }) => supabase.from('glossary_terms').select('term, definition')).then(({ data, error }) => {
   if (error || !data?.length) return;
   const day = Math.floor(Date.now() / 86400000);
   const t = data.sort((a, b) => a.term.localeCompare(b.term))[day % data.length];
   $('glossTerm').innerHTML = `<dt>${esc(t.term)}</dt><dd>${esc(t.definition)}</dd>`;
   document.querySelector('.gloss-card .kicker').textContent = 'Glossary: term of the day';
-});
+}).catch(() => {}));

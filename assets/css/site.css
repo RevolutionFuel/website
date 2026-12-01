@@ -907,7 +907,8 @@ html.hi-hold, html.hi-hold body { overflow: hidden; }
 
 .hi-logo, .hi-hint { display: none; }
 .intro .hi-logo { display: block; position: fixed; left: 0; top: 0; z-index: 1150; transform-origin: 0 0; pointer-events: none; will-change: transform, opacity; }
-.intro .hi-logo svg { display: block; height: auto; overflow: visible; filter: drop-shadow(0 6px 28px rgb(0 0 0 / 0.6)); }
+/* no drop-shadow: it was recomputed every frame over the whole logo and made it stutter; the darkened globe keeps the white logo legible */
+.intro .hi-logo svg { display: block; height: auto; overflow: visible; }
 .intro .hi-logo .glow { mix-blend-mode: screen; }
 .intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 2rem; transform: translateX(-50%); cursor: pointer;
   color: rgb(255 255 255 / 0.75); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 2.1rem; }

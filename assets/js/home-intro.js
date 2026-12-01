@@ -1,7 +1,8 @@
 // Front-page opening.
 //
 // 1. The animated logo plays on black (logo-intro.js).
-// 2. Seven seconds in, the live Mapbox globe with every delivery location fades in
+// 2. Seven seconds in (Mapbox is downloaded at once but only started when the logo has
+//    finished drawing, so it can't make the logo stutter), the live Mapbox globe with every delivery location fades in
 //    behind it (camera path from John's Earth Studio comp, see globe-path.js).
 // 3. The visitor's first scroll, swipe or key press sets off one smooth move: the logo
 //    rises into the centre of the header, the header appears, and the hero heading,
@@ -75,6 +76,7 @@ if (intro) { root.classList.add('hi-hold'); history.scrollRestoration = 'manual'
 function go() {
   if (moving || p >= 1) return;
   moving = true; moveT0 = performance.now();
+  startGlobe();
   // the globe comes in now if it hasn't yet
   if (ready && !globeOn) showGlobe(performance.now());
   removeTriggers();
@@ -161,10 +163,15 @@ function camera(t) {
   map.jumpTo({ center: [((sample('lon', s) + 540) % 360) - 180, lat], pitch: sample('pitch', s), bearing: sample('bearing', s), zoom: zoomFor(sample('dist', s), lat) - ZOOM_OUT });
 }
 
+// Mapbox is downloaded straight away (preload: network only) but only run, and the map
+// built, once the logo has finished drawing, so its start-up work doesn't make the logo stutter.
+function preloadMapbox() {
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = MAPBOX + '.css'; document.head.appendChild(css);
+  const pre = document.createElement('link'); pre.rel = 'preload'; pre.as = 'script'; pre.href = MAPBOX + '.js'; document.head.appendChild(pre);
+}
 function loadMapbox() {
   return new Promise((res, rej) => {
     if (window.mapboxgl) return res();
-    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = MAPBOX + '.css'; document.head.appendChild(css);
     const js = document.createElement('script'); js.src = MAPBOX + '.js'; js.onload = res; js.onerror = rej; document.head.appendChild(js);
   });
 }
@@ -197,8 +204,10 @@ async function addPins() {
     if (!map.getLayer(id)) map.addLayer({ id, type: 'symbol', source: 'rf-locations', filter: ['==', ['get', 'hub'], hub], layout: layout(size) });
 }
 
+let globeStarted = false;
 async function startGlobe() {
-  loadPins();
+  if (globeStarted || saveData) return;
+  globeStarted = true;
   try { await loadMapbox(); } catch (e) { return; }      // no globe: the black backdrop stays
   mapboxgl.accessToken = MAPBOX_TOKEN;
   sizeMap();
@@ -224,7 +233,7 @@ function showGlobe(now) { globeOn = true; globeT0 = now; backdrop.classList.add(
 function frame(now) {
   const t = (now - t0) / 1000;
   if (!still) {
-    if (!introDone && t >= END) { introDone = true; place(); }
+    if (!introDone && t >= END) { introDone = true; place(); startGlobe(); }
     if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
     if (ready && !globeOn && (t >= GLOBE_DELAY || !intro)) showGlobe(now);
     if (ready && globeOn && globeVisible) camera((now - globeT0) / 1000);
@@ -232,7 +241,7 @@ function frame(now) {
   if (moving) {
     p = clamp((now - moveT0) / 1000 / MOVE_SECONDS, 0, 1);
     place();
-    if (p >= 1) { moving = false; root.classList.remove('hi-hold'); }
+    if (p >= 1) { moving = false; root.classList.remove('hi-hold'); openingDone(); }
   }
   raf = requestAnimationFrame(frame);
 }
@@ -247,5 +256,7 @@ addEventListener('resize', () => { measure(); place(); });
 new ResizeObserver(() => { measure(); place(); }).observe(hero);   // e.g. once the Brent charts have drawn
 addEventListener('scroll', place, { passive: true });
 if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); place(); });
-if (!saveData) startGlobe();
+function openingDone() { window.rfOpeningDone = true; document.dispatchEvent(new Event('rf:opening-done')); }
+if (!saveData) { preloadMapbox(); loadPins(); }
+if (!intro) { startGlobe(); openingDone(); }   // no opening: everything starts now
 raf = requestAnimationFrame(frame);
