@@ -21,6 +21,7 @@ const MAPBOX = 'https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl';
 const STYLE = 'mapbox://styles/mapbox/satellite-v9';
 const LOOP_SECONDS = 30;
 const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 30 px across at 1.0
+const ZOOM_OUT = Math.log2(1 / 0.9);             // globe shown 10% smaller than the Earth Studio framing
 const GLOBE_DELAY = cfg.videoDelay + 2;        // seconds after the logo starts (7 s); the fade itself is 3.2 s, in site.css
 
 const body = document.body;
@@ -156,7 +157,7 @@ function zoomFor(distR, lat) {
 }
 function camera(t) {
   const s = ((t % LOOP_SECONDS) / LOOP_SECONDS) * N, lat = sample('lat', s);
-  map.jumpTo({ center: [((sample('lon', s) + 540) % 360) - 180, lat], pitch: sample('pitch', s), bearing: sample('bearing', s), zoom: zoomFor(sample('dist', s), lat) });
+  map.jumpTo({ center: [((sample('lon', s) + 540) % 360) - 180, lat], pitch: sample('pitch', s), bearing: sample('bearing', s), zoom: zoomFor(sample('dist', s), lat) - ZOOM_OUT });
 }
 
 function loadMapbox() {
@@ -206,7 +207,7 @@ async function startGlobe() {
   });
   applyFov();
   map.on('style.load', () => {
-    map.setFog({ 'range': [0.8, 8], 'color': 'rgba(186, 210, 235, 0.9)', 'high-color': '#245bde', 'horizon-blend': 0.03, 'space-color': '#000005', 'star-intensity': 0.6 });
+    map.setFog({ 'range': [0.8, 8], 'color': 'rgba(186, 210, 235, 0.9)', 'high-color': '#245bde', 'horizon-blend': 0.03, 'space-color': '#000000', 'star-intensity': 0 });
     addPins().catch(() => {});
   });
   map.on('load', () => { camera(0); ready = true; });

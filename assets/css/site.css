@@ -897,6 +897,9 @@ html.hi-hold, html.hi-hold body { overflow: hidden; }
 .hi-credits a { color: inherit; pointer-events: auto; }
 .hi-credits .mapboxgl-ctrl-logo { margin: 0; }
 .hi-backdrop:not(.globe-on) .hi-credits { visibility: hidden; }
+/* TRIAL (1 Dec 2026): Mapbox logo and credits hidden to see the hero without them.
+   Mapbox's terms require them on a public page: remove this line before launch. */
+.hi-credits { display: none; }
 
 .hi-logo, .hi-hint { display: none; }
 .intro .hi-logo { display: block; position: fixed; left: 0; top: 0; z-index: 1150; transform-origin: 0 0; pointer-events: none; will-change: transform, opacity; }
