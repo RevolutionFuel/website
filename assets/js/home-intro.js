@@ -1,8 +1,8 @@
 // Front-page opening.
 //
-// 1. The animated logo plays on black (logo-intro.js). Mapbox is downloaded at once and
-//    started during the logo's slow fill stage, where a brief hitch is least noticeable,
-//    so the map and a whole rotation's tiles are ready when the logo has finished.
+// 1. The animated logo plays on black (logo-intro.js). Mapbox is downloaded at once but only
+//    started once the logo has finished drawing (its start-up work made the drawing stutter);
+//    the propeller keeps spinning smoothly meanwhile, as a CSS animation.
 // 2. As the logo finishes, the live Mapbox globe with every delivery location fades in
 //    behind it (camera path from John's Earth Studio comp, see globe-path.js).
 // 3. The hero text is ordinary, visible page content waiting just below the first screen
@@ -15,7 +15,7 @@
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
-import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=1f262411';
+import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=867f31da';
 import { PATH } from './globe-path.js?v=5a8b362c';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
@@ -26,7 +26,6 @@ const LOOP_SECONDS = 40;                        // the 30 s Earth Studio path pl
 const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 30 px across at 1.0
 const ZOOM_OUT = Math.log2(1 / 0.9);             // globe shown 10% smaller than the Earth Studio framing
 const VIEW_SCALE = 1.25;                         // matches the scale(1.25) on .hi-globe in site.css
-const MAP_START = 2.2;                           // seconds after the logo starts: Mapbox starts during the slow fill
 const PARALLAX = 80;                             // px the hero text lags behind at the start of the move
 const MOVE_SECONDS = 1.6;                        // the animated move between the first screen and the hero
 
@@ -271,7 +270,7 @@ async function startGlobe() {
 // tiles for every view download in one go: the first turn is then smooth, and the
 // page's network goes quiet early instead of fetching tiles for the first 40 s.
 // Capped at 3 s; anything not fetched by then simply loads as the globe turns.
-const WARM_KEYS = 12, WARM_MAX_MS = 3000;
+const WARM_KEYS = 12, WARM_MAX_MS = 1500;
 function idleOr(ms) {
   return new Promise(res => { const tm = setTimeout(res, ms); map.once('idle', () => { clearTimeout(tm); res(); }); });
 }
@@ -292,7 +291,7 @@ function showGlobe(now) { globeOn = true; globeT0 = now; backdrop.classList.add(
 function frame(now) {
   const t = (now - t0) / 1000;
   if (!still) {
-    if (t >= MAP_START) startGlobe();
+    if (t >= END) startGlobe();      // not before: Mapbox's start-up work made the logo's drawing stutter
     if (!introDone && t >= END) { introDone = true; place(); }
     if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
     // the globe fades in as the logo finishes (or as soon as the visitor scrolls)
@@ -302,6 +301,7 @@ function frame(now) {
   if (anim) {
     const u = clamp((now - anim.t0) / anim.dur, 0, 1);
     scrollTo({ top: Math.round(lerp(anim.from, anim.to, ease(u))), behavior: 'instant' });
+    place();                         // move the logo and hero in the same frame as the page, not one behind
     if (u >= 1) { anim = null; settle = true; }
   }
   raf = requestAnimationFrame(frame);

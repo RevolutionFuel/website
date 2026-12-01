@@ -115,7 +115,7 @@ function show(el, on){                     // glow layers are blurred and blende
 }
 
 function render(t){
-  set(propG, 'transform', 'rotate(' + angleAt(t).toFixed(3) + ' ' + HUB.x + ' ' + HUB.y + ')');
+  // the spin is a CSS animation on the propeller's own layer (.hi-prop in site.css), not drawn here
 
   const pIn = phase(t, cfg.outlineIn), pOut = phase(t, cfg.outlineOut);
   for (const b of blades){

@@ -13,7 +13,6 @@ const after = document.querySelector('.home-after');
 const secs = after ? [...after.querySelectorAll(':scope > .home-sec')] : [];
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const ease = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 
 // Stops, top to bottom: [start, end] scroll positions where the page may rest. A section that
 // fits the screen has start == end; a taller one can rest anywhere from its top to its foot.
@@ -55,19 +54,21 @@ function current() {             // index of the stop the page is at or just pas
   return i;
 }
 
+// The move itself is the browser's own smooth scroll: it runs on the graphics thread, so it
+// stays smooth even while the page is busy (a scroll driven frame by frame from script juddered).
 let anim = null, settleUntil = 0, lastWheel = 0;
 function moveTo(y) {
   y = Math.round(y);
   if (Math.abs(y - scrollY) < 2) return;
-  anim = { from: scrollY, to: y, t0: performance.now() };
-  requestAnimationFrame(step);
-}
-function step(now) {
-  if (!anim) return;
-  const u = clamp((now - anim.t0) / MOVE_MS, 0, 1);
-  scrollTo({ top: Math.round(anim.from + (anim.to - anim.from) * ease(u)), behavior: 'instant' });
-  if (u < 1) requestAnimationFrame(step);
-  else { anim = null; settleUntil = performance.now() + 250; }
+  const done = () => {
+    if (anim !== token) return;
+    anim = null; settleUntil = performance.now() + 250;
+  };
+  const token = {};
+  anim = token;
+  addEventListener('scrollend', done, { once: true });
+  setTimeout(done, MOVE_MS + 600);                 // browsers without scrollend
+  scrollTo({ top: y, behavior: 'smooth' });
 }
 
 // Only the footer area at the very end scrolls natively; everywhere else every gesture is a move.
@@ -152,8 +153,14 @@ planGrid?.querySelectorAll('.plan-tabs [data-tab]').forEach(btn => btn.addEventL
   queueMeasure();
 }));
 
-let mq = 0;
+let mq = 0, lastW = innerWidth, lastH = innerHeight;
 function queueMeasure() { if (!mq) mq = requestAnimationFrame(() => { mq = 0; measure(); }); }
+// Phones resize the screen as the address bar slides away; re-measuring then would shift the
+// stops mid-move. Only a real change (width, rotation, a big height change) re-measures.
+function onResize() {
+  if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;
+  lastW = innerWidth; lastH = innerHeight; queueMeasure();
+}
 
 function start() {
   if (!secs.length) return;
@@ -163,7 +170,7 @@ function start() {
     return;
   }
   measure();
-  addEventListener('resize', queueMeasure);
+  addEventListener('resize', onResize);
   addEventListener('load', queueMeasure);
   document.fonts?.ready.then(queueMeasure);
   if ('ResizeObserver' in window) new ResizeObserver(queueMeasure).observe(after);

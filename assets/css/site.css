@@ -904,6 +904,14 @@ body.home { background: var(--bg); }
 .intro .hi-logo { display: block; position: fixed; left: 0; top: 0; z-index: 1150; transform-origin: 0 0; pointer-events: none; will-change: transform, opacity; }
 /* no drop-shadow: it was recomputed every frame over the whole logo and made it stutter; the darkened globe keeps the white logo legible */
 .intro .hi-logo svg { display: block; height: auto; overflow: visible; }
+/* The propeller has its own small SVG, turned by a CSS animation on the graphics card: the spin
+   stays perfectly smooth however busy the page is (assets/js/logo-intro.js only draws its outline
+   and fill). Its viewBox is padded by 6 units so the outline strokes are never clipped. */
+.intro-logo-box { position: relative; }
+.hi-prop { position: absolute; left: calc(-6 / 636 * 100%); top: calc(-6 / 173 * 100%); width: calc(179 / 636 * 100%);
+  transform-origin: calc(91.45 / 179 * 100%) calc(91.14 / 185 * 100%); animation: rf-spin 1.6s linear infinite; will-change: transform; }
+.intro .hi-logo .hi-prop svg { width: 100%; }
+@keyframes rf-spin { to { transform: rotate(-360deg); } }
 .intro .hi-logo .glow { mix-blend-mode: screen; }
 .intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 2rem; transform: translateX(-50%); cursor: pointer;
   color: rgb(255 255 255 / 0.75); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 2.1rem; }
