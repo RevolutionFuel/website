@@ -453,6 +453,18 @@ def sname(entity):
     return (entity.get("seo_name") or "").strip() or entity["name"]
 
 
+THE_RE = re.compile(r"^(United |USA|Isle of |Netherlands|Bahamas|Maldives|Philippines|Seychelles|Gambia|Caribbean Netherlands)"
+                    r"|(Islands|Isles|Emirates|Republic|Antilles)$")
+
+
+def the_name(name):
+    """'the United Kingdom', 'the Bahamas', 'the British Virgin Islands (BVI)'; 'St Vincent and the Grenadines' unchanged."""
+    base = re.sub(r"\s*\(.*\)$", "", name)
+    if re.match(r"^(St |Saint |the )", base, re.I) or not THE_RE.search(base):
+        return name
+    return "the " + name
+
+
 def kind_label(text):
     """Small label above the heading saying what the page is: 'Island in Greece', 'Port on Mykonos, Greece'."""
     return f'    <p class="loc-kind">{esc(text)}</p>'
@@ -498,7 +510,7 @@ def seo_desc(site, sup, name, n_ports=None, in_phrase=None):
     methods = [DELIVERY_LABEL.get(m, m).lower() for m in (sup.get("delivery_methods") or [])]
     tax = tax_phrase(sup)
     what = join_words(prods) if prods else "marine gas oil and diesel"
-    first = f"Yacht fuel and superyacht bunkers {in_phrase or 'in ' + name}"
+    first = f"Yacht fuel and superyacht bunkers {in_phrase or 'in ' + the_name(name)}"
     first += f": {tax} {what}" if tax else f": {what}"
     if methods:
         first += " by " + join_words(methods)
@@ -784,7 +796,7 @@ def build(site):
         intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} in {esc(c['name'])}: "
                  f"{type_summary(ports)}.")
         csup = site.supply_for_group(c, c, ports)
-        hero = group_hero(site, path, "Island" if merged else "Country", f"Yacht fuel in {sname(c)}",
+        hero = group_hero(site, path, "Island" if merged else "Country", f"Yacht fuel in {the_name(sname(c))}",
                           f"in {c['name']}", ports, csup, dv)
         body = [intro_block(c, f'    <p class="lead">{intro}</p>'),
                 actions(c["name"]),
@@ -835,7 +847,7 @@ def build(site):
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
         hero = group_hero(site, path, f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}",
-                          f"Yacht fuel in {sname(i)}", f"on {i['name']}", ports, isup, dv)
+                          f"Yacht fuel in {the_name(sname(i))}", f"on {i['name']}", ports, isup, dv)
         body = [intro_block(i, f'    <p class="lead">{intro}</p>'),
                 actions(i["name"]),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(i["name"])}</h2><ul class="loc-list">'
