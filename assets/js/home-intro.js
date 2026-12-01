@@ -55,14 +55,17 @@ const rad = d => d * Math.PI / 180;
 
 let L = {};
 function measure() {
+  // all the reading first, then the writing: reading the layout straight after changing
+  // it makes the browser lay the page out twice ("forced reflow")
   const vw = innerWidth, vh = innerHeight;
-  document.documentElement.style.setProperty('--hdr-h', header.offsetHeight + 'px');
-  const heroH = hero.offsetHeight, bH = Math.max(vh, heroH);
+  const hdrH = header.offsetHeight, heroH = hero.offsetHeight;
+  const br = brandImg.getBoundingClientRect();
+  const bH = Math.max(vh, heroH);
   const phone = vw <= 760;
   const w0 = Math.min(vw <= 640 ? vw * 0.78 : Math.min(vw * 0.34, 720), vw - 32);
-  const br = brandImg.getBoundingClientRect();
   L = { vw, vh, bH, heroH, phone, w0, bx: br.left + br.width / 2, by: br.top + br.height / 2, bw: br.width,
         cx1: vw / 2, cy1: vh / 2 };            // the globe stays centred behind the hero
+  document.documentElement.style.setProperty('--hdr-h', hdrH + 'px');
   logoSvg.style.width = w0 + 'px';
   backdrop.style.height = bH + 'px';
   globeEl.style.width = vw + 'px'; globeEl.style.height = vh + 'px';
@@ -101,6 +104,7 @@ function removeTriggers() {
 }
 
 function place() {
+  if (!L.vw) return;                            // not measured yet (first frame)
   const e = ease(p);
   const extra = Math.max(0, scrollY);           // the globe leaves with the hero
 
@@ -212,6 +216,7 @@ async function startGlobe() {
   globeStarted = true;
   try { await loadMapbox(); } catch (e) { return; }      // no globe: the black backdrop stays
   mapboxgl.accessToken = MAPBOX_TOKEN;
+  if (!L.vw) measure();
   sizeMap();
   map = new mapboxgl.Map({
     container: mapEl, style: STYLE, projection: 'globe', interactive: false, attributionControl: false,
@@ -269,7 +274,7 @@ function frame(now) {
 
 if (still) drawLogo(END + 0.5);               // finished logo; the globe shows one still frame
 else if (!intro) drawLogo(END + 0.5);
-measure(); place();
+requestAnimationFrame(() => { measure(); place(); });   // before the first paint, once the page is laid out
 if (intro) addTriggers();
 addEventListener('resize', () => { measure(); place(); });
 new ResizeObserver(() => { measure(); place(); }).observe(hero);   // e.g. once the Brent charts have drawn

@@ -24,6 +24,12 @@ PAGES = {
         desc="Superyacht fuel delivery and bunkering at more than 600 ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
         body=HOME_BODY,
         body_class="home",
+        # The opening's logo and camera-path modules are fetched at once rather than only
+        # after home-intro.js has loaded and asked for them (they import nothing themselves,
+        # so their stamps here match the ones in home-intro.js's imports).
+        head_extra=f"""
+  <link rel="modulepreload" href="assets/js/logo-intro.js{v('assets/js/logo-intro.js')}">
+  <link rel="modulepreload" href="assets/js/globe-path.js{v('assets/js/globe-path.js')}">""",
         script=["assets/js/home-intro.js", "assets/js/home.js", "assets/js/location-map.js"],
     ),
     "about.html": dict(
