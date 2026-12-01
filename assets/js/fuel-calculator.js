@@ -4,10 +4,13 @@
 //
 // Distances are great-circle legs between the points the user sets. Leaflet
 // (window.L) is loaded by the page; map tiles are OpenStreetMap for development.
+// Every fuelling location shows on the map under the route: transit hubs as the
+// gold round hub marker, the rest as small purple dots.
 
 import { supabase } from './supabase.js?v=db21f6e7';
 import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
 import { savePlan } from './cta.js?v=407d5335';
+import { markerIcon } from './rf-map.js?v=a0cd40e5';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
@@ -61,13 +64,13 @@ function representative(list) {
 async function loadPorts() {
   const { data, error } = await supabase
     .from('ports')
-    .select('name, latitude, longitude, transit_hub, public_visibility, is_current, countries(name, aliases, public_hidden), islands(name, aliases)')
+    .select('name, location_type, latitude, longitude, transit_hub, public_visibility, is_current, countries(name, aliases, public_hidden), islands(name, aliases)')
     .eq('is_current', true);
   if (error) { console.error(error); return; }
   ports = data
     .filter(p => p.public_visibility !== 'hidden' && !p.countries?.public_hidden && p.latitude != null)
     .map(p => ({
-      name: p.name, country: p.countries?.name || '', lat: p.latitude, lon: p.longitude, hub: !!p.transit_hub,
+      name: p.name, type: p.location_type, country: p.countries?.name || '', lat: p.latitude, lon: p.longitude, hub: !!p.transit_hub,
       island: p.islands?.name || null, islandAliases: p.islands?.aliases || [], countryAliases: p.countries?.aliases || [],
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -209,6 +212,41 @@ function initMap() {
 
 function pin(color) {
   return L.divIcon({ className: 'rf-pin', html: `<span style="background:${color}"></span>`, iconSize: [16, 16], iconAnchor: [8, 8] });
+}
+
+// Every fuelling location, under the route: transit hubs as gold round hub markers
+// (22 px; 28 px when they are on the route), other locations as small purple dots.
+// They sit in their own pane below the route line and the user's pins, and clicking
+// one shows its name rather than adding a waypoint.
+const HUB_SCALE = 22 / 28;
+let hubMarkers = new Map();
+function drawLocations() {
+  if (!map || !ports.length) return;
+  map.createPane('locations').style.zIndex = 350;       // below the route line (400) and pins (600)
+  const css = getComputedStyle(document.documentElement);
+  const purple = css.getPropertyValue('--rf-purple-900').trim() || '#1F064F';
+  const dots = L.layerGroup().addTo(map);
+  for (const p of ports) {
+    if (p.hub) {
+      const m = L.marker([p.lat, p.lon], { icon: markerIcon('hubGold', p.type, HUB_SCALE), title: p.name, alt: p.name,
+        zIndexOffset: -1000, keyboard: false })
+        .bindTooltip(`${esc(p.name)}, ${esc(p.country)} (transit hub)`).addTo(map);
+      hubMarkers.set(p, m);
+    } else {
+      L.circleMarker([p.lat, p.lon], { pane: 'locations', radius: 3.5, color: '#fff', weight: 1, fillColor: purple,
+        fillOpacity: 1, bubblingMouseEvents: false })
+        .bindTooltip(`${esc(p.name)}, ${esc(p.country)}`).addTo(dots);
+    }
+  }
+}
+// Transit hubs on the current route show at full size, above the others.
+function highlightHubs(onRoute) {
+  const on = new Set(onRoute.map(h => h.name + '|' + h.country));
+  for (const [p, m] of hubMarkers) {
+    const hit = on.has(p.name + '|' + p.country);
+    m.setIcon(markerIcon('hubGold', p.type, hit ? 1 : HUB_SCALE));
+    m.setZIndexOffset(hit ? 500 : -1000);
+  }
 }
 
 // The points the user set: departure, their waypoints, destination.
@@ -358,6 +396,7 @@ function update(fit) {
 }
 
 function calculate() {
+  highlightHubs([]);
   const unit = VOLUME_UNITS[$('unit').value];
   const u = unit.word;
   const toL = v => v * unit.litres, fromL = l => l / unit.litres;
@@ -459,7 +498,6 @@ function calculate() {
   const fuelPerNm = (mainLph + genUnderwayLph) / speed;
   const rangeNm = capacityL > 0 && fuelPerNm > 0 ? (capacityL / (1 + reservePct / 100)) / fuelPerNm : 0;
   const css = getComputedStyle(document.documentElement);
-  const gold700 = css.getPropertyValue('--rf-gold-700').trim() || '#7F5609';
   const purple = css.getPropertyValue('--rf-purple-900').trim() || '#1F064F';
   const detour = c => c.detour < 5 ? 'on the route' : `about ${fmt(c.detour)} nm extra`;
   const hubTag = c => (c.hub ? ' <span class="tag">Transit hub</span>' : '');
@@ -493,9 +531,8 @@ function calculate() {
   if (hubsOnRoute.length) {
     html += `<h3>Key transit ports on this route</h3><ul class="stop-list">${hubsOnRoute.map(h =>
       `<li><strong>${esc(h.name)}</strong>, ${esc(h.country)} <span class="hint">${fmt(h.along)} nm along · ${detour(h)}</span></li>`).join('')}</ul>`;
-    hubsOnRoute.forEach(h => stopMarkers.push(L.circleMarker([h.lat, h.lon], { radius: 7, color: purple, weight: 3, fillColor: gold700, fillOpacity: 0.9 })
-      .bindTooltip(`${h.name}, ${h.country} (transit hub)`).addTo(map)));
   }
+  highlightHubs(hubsOnRoute);
   $('stops').innerHTML = html;
   storePlan();
 }
@@ -631,6 +668,8 @@ const fromLink = restore();
 currentUnit = $('unit').value;
 initMap();
 loadPorts().then(() => {
+  drawLocations();
+  calculate();
   if (!fromLink) return;
   if ($('from').value) setEnd('from');
   if ($('to').value) setEnd('to');

@@ -35,6 +35,8 @@ export const MARKERS = {
   ownPin:   { file: 'pin-{t}.svg',       size: [40, s(40, 48, 62)],          anchor: [20, 40 * 60.5 / 48],      top: 40 * 1.5 / 48,  z: 400 },
   hubRound: { file: 'round-hub-other-{t}.svg', size: [28 * 56 / 53.5, 28 * 56 / 53.5], round: true, z: 100 },
   other:    { file: 'round-other-{t}.svg', size: [20, 20], round: true, z: 0 },
+  // Passage planner: transit hubs (gold round hub)
+  hubGold:  { file: 'round-hub-{t}.svg', size: [28 * 56 / 53.5, 28 * 56 / 53.5], round: true, z: 100 },
 };
 
 const iconCache = new Map();
