@@ -76,6 +76,8 @@ Each design comes in five artworks, one per `ports.location_type`. SVGs are in `
 | Not yet assigned | — | Standard pin, round: the standard style as a disc | `round-{type}.svg` | 32 px | Centre |
 | Not yet assigned | — | Transit hub, round (gold): gold disc, purple artwork, purple-gold-purple double rule; used for other transit hubs until 30 Nov 2026 | `round-hub-{type}.svg` | 28 px across the outer ring | Centre |
 
+The Ports page's full-screen map draws the main-map pins at 2/3 of these sizes (transit hub pins 27 px, standard pins 21 px) so the whole world is readable at once; markers are scaled in `assets/js/rf-map.js` (`markerIcon(kind, type, scale)`), not redrawn.
+
 On a location's own map the sizes step down 40 → 28 → 20 px, so the page's own location is always the focus; the teardrop (and, on country, island and area maps, the gold-and-purple main pins) means "this place", and a disc means "another place you could go": purple-and-white for transit hubs, blue for the rest.
 
 PNG names: `pin-{type}`, `pin-{type}-large`, `pin-hub-{type}`, `round-hub-{type}`, `round-hub-other-{type}`, `round-other-{type}`, `round-{type}`, each `@1x`, `@2x`, `@3x`. The standard pin PNGs are now 32 px wide at 1x (previously 36 px).
