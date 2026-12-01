@@ -10,7 +10,7 @@ const LETTERS=[{"id": "g0", "ch": "R", "d": "M 207.54 79.85 L 207.54 15.57 L 235
 
 /* ==================== settings (seconds) — John's tuned intro, 17 Sep 2026; sweep 1.6 s and pop 0.25 from 19 Sep ==================== */
 const cfg = {
-  spinPeriod: 2.4,
+  spinPeriod: 1.6,
   outlineIn:  { start: 0.00, dur: 2.00 },
   fill:       { start: 2.10, dur: 3.00 },
   outlineOut: { start: 4.10, dur: 2.00 },

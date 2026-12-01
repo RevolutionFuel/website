@@ -12,17 +12,17 @@
 // With reduced motion, or if the page opens part-way down, there is no opening: the
 // finished logo is in the header and the hero shows straight away. Without
 // JavaScript the page is the ordinary hero.
-import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=1de9bcbd';
+import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=730e2091';
 import { PATH } from './globe-path.js?v=5a8b362c';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
 const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
 const MAPBOX = 'https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl';
 const STYLE = 'mapbox://styles/mapbox/satellite-v9';
-const LOOP_SECONDS = 30;
+const LOOP_SECONDS = 40;                        // the 30 s Earth Studio path played at 75% speed
 const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 30 px across at 1.0
 const ZOOM_OUT = Math.log2(1 / 0.9);             // globe shown 10% smaller than the Earth Studio framing
-const GLOBE_DELAY = cfg.videoDelay + 2;        // seconds after the logo starts (7 s); the fade itself is 3.2 s, in site.css
+const GLOBE_DELAY = cfg.videoDelay + 2;        // seconds after the logo starts (7 s); the fade itself is 6.4 s, in site.css
 
 const body = document.body;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
