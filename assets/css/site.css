@@ -493,6 +493,11 @@ main.loc.with-hero { padding-top: 1.5rem; }
 body[data-ports-view="map"] { height: 100dvh; overflow: hidden; }
 body[data-ports-view="map"] .ports-hero { height: calc(100dvh - var(--chrome-h, 110px)); min-height: 0; border-bottom: 0; }
 body[data-ports-view="map"] main.loc, body[data-ports-view="map"] footer.site { display: none; }
+/* TESTING (2 Dec 2026): the map's credits strip pushed just below the window (ports-map.js
+   measures it into --attr-h) and the zoom buttons raised to match. Delete before launch:
+   the map data providers require the credits to be visible. */
+body[data-ports-view="map"] .ports-hero .loc-map { bottom: calc(-1 * var(--attr-h, 0px)); }
+body[data-ports-view="map"] .ports-hero .leaflet-bottom .leaflet-control-zoom { margin-bottom: calc(10px + var(--attr-h, 0px)); }
 .ports-hero .loc-hero-top { max-width: min(40rem, 100%); }
 .ports-search { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; max-width: 40rem; pointer-events: auto; text-shadow: none; }
 .ports-search input {

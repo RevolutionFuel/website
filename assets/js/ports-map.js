@@ -25,6 +25,18 @@ let mapStarted = false;
 let mapApi = null;
 mapEl.addEventListener('rfmap:ready', e => { mapApi = e.detail; });
 
+// TESTING (2 Dec 2026): the map runs on past the bottom of the window by exactly the height of its
+// credits strip, so the strip sits just out of sight (the zoom buttons are raised to match).
+// The map's data providers require the credits on a public page: delete this block and the
+// matching TESTING rule in site.css before launch.
+mapEl.addEventListener('rfmap:ready', () => {
+  const credits = mapEl.querySelector('.leaflet-control-attribution');
+  if (!credits) return;
+  const fit = () => hero.style.setProperty('--attr-h', credits.offsetHeight + 'px');
+  fit();
+  new ResizeObserver(fit).observe(credits);
+});
+
 function setView(v, remember = true) {
   view = v === 'list' ? 'list' : 'map';
   document.body.dataset.portsView = view;
