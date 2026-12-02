@@ -279,8 +279,9 @@ async function startGlobe() {
 // Before the globe is shown, run the camera quickly through the whole rotation so the
 // tiles for every view download in one go: the first turn is then smooth, and the
 // page's network goes quiet early instead of fetching tiles for the first 40 s.
-// Capped at 3 s; anything not fetched by then simply loads as the globe turns.
-const WARM_KEYS = 12, WARM_MAX_MS = 1500;
+// Capped at 0.8 s so the globe isn't kept waiting; anything not fetched by then simply
+// loads as the globe turns.
+const WARM_KEYS = 12, WARM_MAX_MS = 800;
 function idleOr(ms) {
   return new Promise(res => { const tm = setTimeout(res, ms); map.once('idle', () => { clearTimeout(tm); res(); }); });
 }
@@ -297,11 +298,14 @@ let ready = false;
 
 let t0 = performance.now(), introDone = still || !intro, raf = 0;
 const END = introEnd();
+const MAP_LEAD = 0.8;                 // seconds before the logo finishes that Mapbox starts
 function showGlobe(now) { globeOn = true; globeT0 = now; backdrop.classList.add('globe-on'); }
 function frame(now) {
   const t = (now - t0) / 1000;
   if (!still) {
-    if (t >= END) startGlobe();      // not before: Mapbox's start-up work made the logo's drawing stutter
+    // Mapbox starts just before the logo finishes, once the letters are all in and only the outline
+    // is slowly fading (earlier, its start-up work made the logo's drawing stutter)
+    if (t >= END - MAP_LEAD) startGlobe();
     if (!introDone && t >= END) { introDone = true; place(); }
     if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
     // the globe fades in as the logo finishes (or as soon as the visitor scrolls)
