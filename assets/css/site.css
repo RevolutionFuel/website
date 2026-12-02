@@ -147,12 +147,16 @@ td .type img { width: 20px; height: auto; }
 .crumbs { margin: 0 0 0.5rem; font-size: 0.9rem; }
 .card-soon { opacity: 0.75; border-top-color: var(--rf-neutral-300); }
 .calc { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem; align-items: start; }
-.calc-inputs fieldset { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 1rem 1.25rem; margin: 0 0 1rem; }
+.calc-inputs fieldset { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 1rem 1.25rem; margin: 0 0 1rem; min-width: 0; }  /* fieldsets otherwise refuse to shrink below their contents */
 .calc-inputs legend { font-weight: 700; color: var(--rf-purple-900); padding: 0 0.4rem; }
-.calc-inputs .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.calc-inputs .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
 .calc-inputs .row.three { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
 .calc-inputs label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.88rem; color: var(--rf-neutral-700); }
 .calc-inputs input, .calc-inputs select { font: inherit; padding: 0.5rem 0.65rem; border: 1px solid var(--rf-neutral-300); border-radius: 6px; background: #fff; }
+/* text and number boxes fill their column and may shrink with it (:where keeps this weaker than
+   the fixed widths in the rates table) */
+.calc-inputs :where(input:not([type=checkbox], [type=radio]), select) { width: 100%; min-width: 0; box-sizing: border-box; }
+.calc-inputs label { min-width: 0; }
 .calc-inputs input:focus, .calc-inputs select:focus { outline: 2px solid var(--rf-blue-500); outline-offset: 1px; }
 .calc-inputs label.check { flex-direction: row; align-items: center; margin-top: 0.75rem; }
 .calc-results { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--rf-gold-300); border-radius: 10px; padding: 1rem 1.25rem; position: sticky; top: 1rem; }
@@ -257,6 +261,14 @@ td .type img { width: 20px; height: auto; }
 .btn { font: inherit; font-weight: 600; background: var(--rf-purple-900); color: #fff; border: 0; border-radius: 8px; padding: 0.6rem 1.1rem; cursor: pointer; margin-top: 0.75rem; }
 .btn:hover { background: var(--rf-purple-800); }
 @media (max-width: 860px) { .route-inputs { grid-template-columns: 1fr; } .map { height: 320px; } }
+/* TESTING (2 Dec 2026): the planner map's credits strip clipped off its foot (fuel-calculator.js
+   measures it into --attr-h); the map keeps its 420 / 320 px on the page. Delete before launch:
+   OpenStreetMap requires the credits to be visible. */
+@media screen {
+  #map.map { --map-h: 420px; height: calc(var(--map-h) + var(--attr-h, 0px)); margin-bottom: calc(-1 * var(--attr-h, 0px));
+    clip-path: inset(0 0 var(--attr-h, 0px) 0 round 8px); }
+}
+@media screen and (max-width: 860px) { #map.map { --map-h: 320px; } }
 
 @media print {
   header.site nav, .nav-toggle, footer.site, .crumbs, .btn, .btn-row, .btn-row + .hint, .btn-link, .leaflet-control-container { display: none !important; }

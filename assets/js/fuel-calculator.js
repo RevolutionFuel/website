@@ -208,6 +208,16 @@ function initMap() {
     route.waypoints.push({ lat: e.latlng.lat, lon: e.latlng.lng, label: 'Waypoint' });
     update(true);
   });
+  // TESTING (2 Dec 2026): the map is made taller by the height of its credits strip and that
+  // strip is clipped off (site.css), so the credits are out of sight while the map keeps its
+  // size on the page. OpenStreetMap requires the credits on a public page: delete this and the
+  // matching TESTING rule in site.css before launch.
+  const el = map.getContainer(), credits = el.querySelector('.leaflet-control-attribution');
+  if (credits) {
+    const fit = () => { el.style.setProperty('--attr-h', credits.offsetHeight + 2 + 'px'); map.invalidateSize(); };   // +2: the text's descenders
+    fit();
+    new ResizeObserver(fit).observe(credits);
+  }
 }
 
 function pin(color) {
