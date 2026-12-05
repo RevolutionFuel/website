@@ -1118,6 +1118,7 @@ main.home ~ footer.site { display: none; }
 
 /* TRIAL (5 Dec 2026): the "Tune globe" panel. Development only: remove before launch (TUNE_PANEL in globe-fx.js). */
 .fx-panel { position: fixed; left: 12px; bottom: 12px; z-index: 2000; font: 12px/1.35 system-ui, sans-serif; color: #fff; }
+.fx-bar { display: flex; gap: 6px; }
 .fx-toggle { background: rgb(31 6 79 / 0.92); color: var(--rf-gold-300); border: 1px solid var(--rf-gold-300); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
 .fx-body { margin-top: 8px; width: 270px; max-height: min(72vh, 640px); overflow: auto; background: rgb(14 3 36 / 0.94); border: 1px solid rgb(255 255 255 / 0.15); border-radius: 10px; padding: 10px 12px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.5); }
 .fx-note { margin: 0 0 6px; color: var(--rf-purple-200); }

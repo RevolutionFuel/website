@@ -138,9 +138,15 @@ function update() { applyCss(); applyMap(); save(); }
 function buildPanel() {
   const wrap = document.createElement('div');
   wrap.className = 'fx-panel';
-  wrap.innerHTML = `<button type="button" class="fx-toggle" aria-expanded="false">Tune globe</button><div class="fx-body" hidden></div>`;
+  wrap.innerHTML = `<div class="fx-bar"><button type="button" class="fx-toggle" aria-expanded="false">Tune globe</button><button type="button" class="fx-toggle fx-replay">Replay intro</button></div><div class="fx-body" hidden></div>`;
+  // Replay intro: back to the top and reload, so the logo animation plays again from the start
+  wrap.querySelector('.fx-replay').addEventListener('click', () => {
+    try { history.scrollRestoration = 'manual'; } catch (e) { /* older browsers */ }
+    scrollTo(0, 0);
+    location.reload();
+  });
   const body = wrap.querySelector('.fx-body');
-  const btn = wrap.querySelector('.fx-toggle');
+  const btn = wrap.querySelector('.fx-toggle:not(.fx-replay)');
   btn.addEventListener('click', () => { body.hidden = !body.hidden; btn.setAttribute('aria-expanded', String(!body.hidden)); });
   const render = () => {
     body.innerHTML = '<p class="fx-note">Trial panel: settings are kept in this browser only.</p>';
