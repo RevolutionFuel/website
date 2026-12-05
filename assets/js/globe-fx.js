@@ -13,16 +13,17 @@
 // into FX below. Remove the panel (TUNE_PANEL = false) before launch.
 export const TUNE_PANEL = true;
 
+// John's settings from the Tune panel, 5 Dec 2026
 export const FX = {
-  grade: { on: true, saturation: -0.15, contrast: 0.18, hue: 6, brightness: 0.95, tint: 0.18 },
-  space: { on: true, spaceColor: '#0a0320', stars: 0.18, haze: '#bad2eb', rim: '#f7bf4a', rimWidth: 0.06 },
-  vignette: { on: true, strength: 0.55, size: 45 },
-  grain: { on: true, amount: 0.12, moving: true },
+  grade: { on: true, saturation: 0.05, contrast: 0.35, hue: 2, brightness: 1, tint: 0.28 },
+  space: { on: true, spaceColor: '#4c339e', stars: 0.09, haze: '#bad2eb', rim: '#855b00', rimWidth: 0.045 },
+  vignette: { on: true, strength: 1, size: 58 },
+  grain: { on: false, amount: 0.23, moving: true },
   hubs: { on: true, glow: 0.7, speed: 1, twinkle: 0.25 },
-  flare: { on: true, x: 80, y: 20, size: 260, intensity: 0.7, streak: true, ghosts: true, drift: true },
+  flare: { on: true, x: 87, y: 18, size: 260, intensity: 0.7, streak: true, ghosts: false, drift: true },
 };
 
-const KEY = 'rf-globe-fx';
+const KEY = 'rf-globe-fx-2';
 const deep = o => JSON.parse(JSON.stringify(o));
 let fx = deep(FX);
 if (TUNE_PANEL) {

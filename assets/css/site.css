@@ -893,7 +893,8 @@ body.home { background: var(--bg); }
   linear-gradient(180deg, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.7) 100%); }
 .home [id], .home .home-sec { scroll-margin-top: calc(var(--hdr-h, 72px) + 0.5rem); }
 
-.hi-backdrop { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: 0; background: #000; overflow: hidden; will-change: transform; }
+/* the opening starts on Revolution Purple (5 Dec 2026), not black */
+.hi-backdrop { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh; z-index: 0; background: var(--rf-purple-900); overflow: hidden; will-change: transform; }
 .hi-mask { position: absolute; inset: 0; }
 /* the globe enlarged 25% from the top-left corner (the right and bottom are cropped); home-intro.js renders it
    at 1.25x resolution to stay sharp: change both together (VIEW_SCALE there) */
