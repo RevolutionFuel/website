@@ -17,6 +17,7 @@
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
 import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=867f31da';
 import { PATH } from './globe-path.js?v=5a8b362c';
+import { fxMap, fxTick } from './globe-fx.js?v=821d5fd7';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
 const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
@@ -271,7 +272,8 @@ async function startGlobe() {
   applyFov();
   map.on('style.load', () => {
     map.setFog({ 'range': [0.8, 8], 'color': 'rgba(186, 210, 235, 0.9)', 'high-color': '#245bde', 'horizon-blend': 0.03, 'space-color': '#000000', 'star-intensity': 0 });
-    addPins().catch(() => {});
+    // the cinematic finish (grade, space and rim, hub glow): globe-fx.js
+    addPins().catch(() => {}).then(() => fxMap(map));
   });
   map.on('load', () => warmUp().then(() => { camera(0); ready = true; }));
 }
@@ -310,7 +312,7 @@ function frame(now) {
     if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
     // the globe fades in as the logo finishes (or as soon as the visitor scrolls)
     if (ready && !globeOn && (t >= END || p > 0.01 || !intro)) showGlobe(now);
-    if (ready && globeOn && globeVisible && !globePaused) camera((now - globeT0) / 1000);
+    if (ready && globeOn && globeVisible && !globePaused) { camera((now - globeT0) / 1000); fxTick(now); }
   } else if (ready && !globeOn) showGlobe(now);
   if (anim) {
     const u = clamp((now - anim.t0) / anim.dur, 0, 1);

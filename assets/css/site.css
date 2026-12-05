@@ -1078,3 +1078,54 @@ main.home ~ footer.site { display: none; }
   .close-links { gap: 0.3rem 1rem; margin-top: 1rem; font-size: 0.82rem; }
   .close-tag { margin-top: 0.9rem; font-size: 0.75rem; }
 }
+
+/* ---------- Front-page globe: cinematic finish (assets/js/globe-fx.js) ----------
+   Layers over the globe, under the hero text: purple tint, vignette, lens glow, grain.
+   Their strengths come in as custom properties from globe-fx.js. */
+.hi-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hi-backdrop:not(.globe-on) .hi-fx { opacity: 0; }
+.hi-backdrop.globe-on .hi-fx { animation: hi-fade 6.4s linear both; }
+.fx-tint { position: absolute; inset: 0; background: var(--rf-purple-900); mix-blend-mode: soft-light; opacity: var(--tint, 0); }
+.fx-vignette { position: absolute; inset: 0; opacity: var(--vig, 0);
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, rgb(0 0 0 / 0) var(--vig-size, 45%), rgb(0 0 0 / 0.95) 100%); }
+/* lens glow: a warm core and halo, a thin horizontal streak, and ghosts along the line through the centre */
+.fx-flare { position: absolute; left: var(--fl-x, 80%); top: var(--fl-y, 20%); width: 0; height: 0; mix-blend-mode: screen;
+  opacity: calc(var(--fl-on, 0) * var(--fl-i, 0.7)); }
+.fx-flare i, .fx-ghosts i { position: absolute; display: block; border-radius: 50%; transform: translate(-50%, -50%); }
+.fl-core { left: 0; top: 0; width: calc(var(--fl-size) * 0.35); height: calc(var(--fl-size) * 0.35);
+  background: radial-gradient(circle, rgb(255 255 255 / 0.95) 0, rgb(255 236 200 / 0.7) 18%, rgb(247 191 74 / 0.25) 45%, rgb(247 191 74 / 0) 70%); }
+.fl-halo { left: 0; top: 0; width: var(--fl-size); height: var(--fl-size);
+  background: radial-gradient(circle, rgb(247 191 74 / 0.22) 0, rgb(247 191 74 / 0.08) 35%, rgb(90 171 240 / 0.06) 55%, rgb(90 171 240 / 0) 70%); }
+.fl-streak { left: 0; top: 0; width: calc(var(--fl-size) * 3.2); height: calc(var(--fl-size) * 0.035); border-radius: 50%; opacity: 0;
+  background: radial-gradient(ellipse at center, rgb(255 244 220 / 0.85) 0, rgb(160 200 255 / 0.35) 30%, rgb(160 200 255 / 0) 70%); }
+.fl-streak-on .fl-streak { opacity: 1; }
+.fx-ghosts { position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(var(--fl-on, 0) * var(--fl-i, 0.7)); }
+.fx-ghosts i { transition: opacity 0.3s; }
+.fx-ghosts i:nth-child(1) { background: radial-gradient(circle, rgb(247 191 74 / 0.22) 0, rgb(247 191 74 / 0.1) 55%, rgb(247 191 74 / 0) 70%); }
+.fx-ghosts i:nth-child(2) { background: radial-gradient(circle, rgb(90 171 240 / 0.18) 0, rgb(90 171 240 / 0.08) 60%, rgb(90 171 240 / 0) 70%); }
+.fx-ghosts i:nth-child(3) { background: radial-gradient(circle, rgb(90 171 240 / 0) 52%, rgb(150 120 255 / 0.12) 62%, rgb(247 191 74 / 0.08) 66%, rgb(247 191 74 / 0) 70%); }
+.fl-drift .fx-flare { animation: fl-drift 18s ease-in-out infinite alternate; }
+.fl-drift .fx-ghosts { animation: fl-ghost 18s ease-in-out infinite alternate; }
+@keyframes fl-drift { from { translate: -14px 6px; filter: brightness(0.9); } to { translate: 14px -6px; filter: brightness(1.12); } }
+@keyframes fl-ghost { from { translate: 10px -4px; } to { translate: -10px 4px; } }
+/* film grain: a small noise tile, shifted a few times a second when "moving" */
+.fx-grain { position: absolute; inset: -60px; opacity: var(--grain, 0); mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain-moving .fx-grain { animation: fx-grain 0.9s steps(6) infinite; }
+@keyframes fx-grain { 0% { translate: 0 0; } 20% { translate: -37px 21px; } 40% { translate: 23px -41px; } 60% { translate: -19px -13px; } 80% { translate: 41px 29px; } 100% { translate: 7px -33px; } }
+@media (prefers-reduced-motion: reduce) { .fx-grain, .fx-flare, .fx-ghosts { animation: none !important; } }
+
+/* TRIAL (5 Dec 2026): the "Tune globe" panel. Development only: remove before launch (TUNE_PANEL in globe-fx.js). */
+.fx-panel { position: fixed; left: 12px; bottom: 12px; z-index: 2000; font: 12px/1.35 system-ui, sans-serif; color: #fff; }
+.fx-toggle { background: rgb(31 6 79 / 0.92); color: var(--rf-gold-300); border: 1px solid var(--rf-gold-300); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.fx-body { margin-top: 8px; width: 270px; max-height: min(72vh, 640px); overflow: auto; background: rgb(14 3 36 / 0.94); border: 1px solid rgb(255 255 255 / 0.15); border-radius: 10px; padding: 10px 12px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.5); }
+.fx-note { margin: 0 0 6px; color: var(--rf-purple-200); }
+.fx-body fieldset { border: 0; border-top: 1px solid rgb(255 255 255 / 0.12); margin: 0; padding: 8px 0 6px; }
+.fx-body legend { font-weight: 700; color: var(--rf-gold-300); padding: 0; }
+.fx-row { display: grid; grid-template-columns: 82px 1fr 36px; align-items: center; gap: 6px; margin: 4px 0; }
+.fx-row input[type=range] { width: 100%; }
+.fx-row input[type=color] { width: 40px; height: 20px; padding: 0; border: 0; background: none; }
+.fx-row output { text-align: right; color: var(--rf-purple-100); font-variant-numeric: tabular-nums; }
+.fx-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.fx-actions button { flex: 1; background: var(--rf-purple-700); color: #fff; border: 0; border-radius: 6px; padding: 6px; font: inherit; cursor: pointer; }
+.fx-actions button:hover { background: var(--rf-purple-600); }
