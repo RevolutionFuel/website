@@ -97,7 +97,7 @@ function measure() {
 
 // Words of the h1, each in its own span, laid out at the h1's own font. Under the logo they sit on one
 // line about as wide as the logo; on the move each flies to where that word is in the h1 at the end.
-const TAG = [];
+const TAG = [], TAGM = {};
 if (intro && !still && tagEl && h1 && h1.firstChild && h1.firstChild.nodeType === 3) {
   h1.textContent.trim().split(/\s+/).forEach((w, i) => {
     if (i) tagEl.append(' ');
@@ -127,6 +127,24 @@ function measureTag() {
     w.ix = x0 + s0 * w.nx; w.iy = y0 + s0 * w.ny; w.is = s0;
     w.tx = rect.left; w.ty = rect.top - par + scrollY - L.end; w.ts = rect.width / w.nw;
   }
+  // The heading rises from below the screen over the move (D px: the scroll plus the parallax). The tagline
+  // is placed relative to it: the gap between them closes as the move goes on, easing to nothing, so the
+  // tagline joins the heading and rides it into place (and never gets there first and waits). Closing the
+  // gap no faster than the heading rises keeps it from ever moving down: that needs pe >= 1.25·gap/D.
+  const D = L.end - L.start + PARALLAX;
+  // The words move as one block: it reflows from the single line into the heading's lines around its
+  // own centre (so words never slide over each other), and that centre is what joins the heading.
+  const ic = TAG[0].iy, tc = (TAG[0].ty + TAG[TAG.length - 1].ty) / 2;
+  TAGM.gap = tc + D - ic; TAGM.pe = clamp(1.25 * TAGM.gap / D, 0.5, 0.95);   // gap: heading centre below the line at the start
+  for (const w of TAG) { w.dyi = w.iy - ic; w.dyt = w.ty - tc; }
+  TAGM.tc = tc;
+}
+// progress of a word towards the heading: fast at first, easing to a stop on it at pe (integral of 1 − smoothstep)
+const TAG_A = 0.6;
+function joinProgress(p, pe) {
+  const u = p / pe; if (u >= 1) return 1; if (u <= 0) return 0;
+  const w = clamp((u - TAG_A) / (1 - TAG_A), 0, 1);
+  return (u - (1 - TAG_A) * (w * w * w - w * w * w * w / 2)) / (1 - (1 - TAG_A) / 2);
 }
 // home-sections.js may scale the hero text to fit the screen (--hero-fit): measure again whenever it does
 let lastFit = '';
@@ -140,12 +158,12 @@ const tagEnd = () => tagBase === null ? Infinity : tagBase + logo.sec(tagCfg().d
 function placeTag() {
   if (!TAG.length || TAG[0].ix === undefined) return;
   const t = logo.time(), land = smooth(0.86, 1, p), force = smooth(0, 0.2, p);   // scrolling early brings it in at once
-  const n = TAG.length, lag = 0.03;
+  const rise = (L.end - scrollY) + (1 - p) * PARALLAX;       // how far below its final place the heading is now
+  const e = joinProgress(p, TAGM.pe);
   TAG.forEach((w, i) => {
     const r0 = tagBase === null ? 0 : clamp((t - tagBase - logo.sec(tagCfg().delay + tagCfg().step * i)) / Math.max(1e-3, logo.sec(tagCfg().dur)), 0, 1);
     const rv = 1 - Math.pow(1 - r0, 3), a = Math.max(rv, force);
-    const e = clamp((p - i * lag) / (1 - (n - 1) * lag), 0, 1);              // the words leave one after another
-    const x = lerp(w.ix, w.tx, e), y = lerp(w.iy, w.ty, e) + (1 - rv) * (1 - force) * 0.45 * w.nh * w.is, s = lerp(w.is, w.ts, e);
+    const x = lerp(w.ix, w.tx, e), y = TAGM.tc + rise - TAGM.gap * (1 - e) + lerp(w.dyi, w.dyt, e) + (1 - rv) * (1 - force) * 0.45 * w.nh * w.is, s = lerp(w.is, w.ts, e);
     w.el.style.transform = `translate3d(${(x - w.nx).toFixed(2)}px, ${(y - w.ny).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
     w.el.style.opacity = (a * (1 - land)).toFixed(3);
   });
