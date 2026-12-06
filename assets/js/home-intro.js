@@ -5,7 +5,7 @@
 //    at once but only started after the light pass (its start-up work made the drawing stutter);
 //    the propeller keeps spinning smoothly meanwhile, on the graphics card.
 // 2. The live globe with every delivery location fades in behind the logo on a bar line, the
-//    first from beat 15 once Mapbox is ready, over three bars (camera path from John's Earth
+//    first from beat 10 (the logo complete) once Mapbox is ready, over five bars (camera path from John's Earth
 //    Studio comp, see globe-path.js; its loop is a whole number of turns, so the globe, its
 //    glows and the propeller never drift apart).
 // 3. The hero text is ordinary, visible page content waiting just below the first screen
@@ -18,7 +18,7 @@
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
-import * as logo from './logo-intro.js?v=f00387f0';
+import * as logo from './logo-intro.js?v=4b4867fc';
 import { PATH } from './globe-path.js?v=5a8b362c';
 import { fxMap, fxTick } from './globe-fx.js?v=11304537';
 
@@ -311,6 +311,7 @@ let introDone = still || !intro, raf = 0;
 // The logo's own clock (it starts on the first frame drawn, and the dev-site adjuster can pause it).
 // The globe's cues are on the propeller's beat: it starts loading after the light pass, and enters
 // on a bar line, so its clock (camera loop, glows) starts exactly when the propeller is in its logo position.
+const HINT_AT = Math.ceil((logo.animEnd() - 0.01) / TEMPO.bar) * TEMPO.bar;
 const root = document.documentElement.style;
 root.setProperty('--turn', TEMPO.bar + 's');             // CSS rhythms (Scroll arrow, lens flare drift)
 root.setProperty('--globe-fade', TEMPO.fade + 's');
@@ -324,7 +325,7 @@ function frame(now) {
   if (!still) {
     const t = logo.tick(now);
     if (t >= TEMPO.load) startGlobe();
-    if (!introDone && t >= TEMPO.at) {                    // the Scroll hint arrives with the globe's bar line
+    if (!introDone && t >= HINT_AT) {                     // the Scroll hint arrives on the bar line after the logo's last effect
       introDone = true; place();
       if (hint) hint.style.setProperty('--hint-delay', (-(logo.poseClock() % TEMPO.bar)).toFixed(3) + 's');
     }

@@ -65,7 +65,7 @@ Total (beat grid): logo complete 4.8 s, light pass ends 6.0 s, globe from 7.2 s.
  "spark": {"on": true, "strength": 0.2, "tail": 30, "flare": 0.5}, "gold": {"on": true, "start": 8, "dur": 2},
  "haze": {"strength": 0.5, "start": 7, "dur": 5},
  "glint": {"on": true, "start": 10, "dur": 2.5, "width": 36, "strength": 0.8, "dim": 0.06, "angle": 22},
- "globe": {"load": 12.5, "at": 15, "fade": 15}, "minLinePx": 1}
+ "globe": {"load": 7.5, "at": 10, "fade": 25}, "minLinePx": 1}
 ```
 
 **How the engine works now:**
@@ -139,3 +139,5 @@ Spin: `afterIntro: 'settle'` eases the propeller to rest **exactly on its normal
 - John to fine-tune with **Adjust intro** on the dev site and send the settings (Copy settings) to make them the built-in defaults.
 - Decide behaviour on return visits (play every time vs. once per session).
 - Before launch: remove `assets/js/logo-tuner.js` from the front page's scripts (and the globe's trial panel, `TUNE_PANEL` in `globe-fx.js`).
+
+**Globe entrance moved earlier (6 Dec evening, John):** Mapbox now starts loading at beat 7.5 (just after Fuel lands); the globe enters on the first bar line from beat 10 (4.8 s, as the logo completes) once Mapbox is ready, and fades in over five bars (12 s). If Mapbox isn't ready by 4.8 s it waits for the next bar line (7.2 s). The Scroll hint stays on the bar line after the last logo effect (7.2 s). Mapbox's start-up now overlaps the gold warm-up and light pass; if that stutters on any device, move "Globe starts loading" back to beat 12.5.

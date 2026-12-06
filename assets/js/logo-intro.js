@@ -24,7 +24,7 @@ const LETTERS=[{"id": "g0", "ch": "R", "d": "M 207.54 79.85 L 207.54 15.57 L 235
 //   Bar 1  Draw   beats 0–5    the outline draws in, Revolution opens from the middle, the propeller spins up
 //   Bar 2  Fill   beats 5–10   the fill fades in, Fuel stamps on beat 7, the propeller warms to gold
 //   Bar 3  Shine  beats 10–15  the light pass; the camera settles on the bar line
-//   Bar 4  World  beats 15–30  (front page) the globe fades in, over three bars
+//   World  (front page) the globe fades in from the bar line at beat 10, over five bars
 export const DEFAULTS = {
   turn: 2.4,                              // tempo: seconds per propeller turn (one bar of five beats)
   outlineIn:  { start: 0, dur: 5 },       // the outline draws in over bar 1, closing on the bar line
@@ -54,8 +54,9 @@ export const DEFAULTS = {
   gold:  { on: true, start: 8, dur: 2 },                 // the propeller warms to Revolution Gold, done on the bar line
   haze:  { strength: 0.5, start: 7, dur: 5 },            // purple haze rises from Fuel's landing
   glint: { on: true, start: 10, dur: 2.5, width: 36, strength: 0.8, dim: 0.06, angle: 22 },   // light pass from the bar line
-  globe: { load: 12.5, at: 15, fade: 15 },               // front page only: Mapbox starts loading after the light pass, the globe
-                                                         // enters on the first bar line from beat 15 once ready, fading in over three bars
+  globe: { load: 7.5, at: 10, fade: 25 },               // front page only: Mapbox starts loading once Fuel has landed; the globe
+                                                         // enters on the first bar line from beat 10 (logo complete) once ready,
+                                                         // fading in over five bars
   minLinePx: 1.0                                         // never draw the outline thinner than this on screen (stops shimmer on phones)
 };
 const clone = o => JSON.parse(JSON.stringify(o));
