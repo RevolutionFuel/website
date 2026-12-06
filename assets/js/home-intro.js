@@ -1,11 +1,13 @@
 // Front-page opening.
 //
-// 1. The animated logo plays on black (logo-intro.js). Mapbox is downloaded at once but only
-//    started once the logo animation has completely finished, light pass included (its start-up
-//    work made the drawing stutter); the propeller keeps spinning smoothly meanwhile, on the
-//    graphics card.
-// 2. As soon as Mapbox is ready, the live globe with every delivery location fades in
-//    behind the logo (camera path from John's Earth Studio comp, see globe-path.js).
+// 1. The animated logo plays on black (logo-intro.js). Everything keeps time with the propeller:
+//    one turn is one bar of five beats (see the settings in logo-intro.js). Mapbox is downloaded
+//    at once but only started after the light pass (its start-up work made the drawing stutter);
+//    the propeller keeps spinning smoothly meanwhile, on the graphics card.
+// 2. The live globe with every delivery location fades in behind the logo on a bar line, the
+//    first from beat 15 once Mapbox is ready, over three bars (camera path from John's Earth
+//    Studio comp, see globe-path.js; its loop is a whole number of turns, so the globe, its
+//    glows and the propeller never drift apart).
 // 3. The hero text is ordinary, visible page content waiting just below the first screen
 //    (so search engines see it). The first scroll, swipe or key press plays one smooth
 //    1.6 s move: the page scrolls itself down to the hero, which rises over the globe with
@@ -16,15 +18,16 @@
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
-import * as logo from './logo-intro.js?v=842745d5';
+import * as logo from './logo-intro.js?v=062b7de9';
 import { PATH } from './globe-path.js?v=5a8b362c';
-import { fxMap, fxTick } from './globe-fx.js?v=05fc16bc';
+import { fxMap, fxTick } from './globe-fx.js?v=11304537';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
 const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
 const MAPBOX = 'https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl';
 const STYLE = 'mapbox://styles/mapbox/satellite-v9';
-const LOOP_SECONDS = 40;                        // the 30 s Earth Studio path played at 75% speed
+const TEMPO = logo.globePlan();                  // the logo's tempo and the globe's cues, in seconds
+const LOOP_SECONDS = 16 * TEMPO.bar;             // the 30 s Earth Studio path over sixteen turns of the propeller (38.4 s)
 const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 30 px across at 1.0
 const ZOOM_OUT = Math.log2(1 / 0.9);             // globe shown 10% smaller than the Earth Studio framing
 const VIEW_SCALE = 1.25;                         // matches the scale(1.25) on .hi-globe in site.css
@@ -288,8 +291,13 @@ const WARM_KEYS = 12, WARM_MAX_MS = 800;
 function idleOr(ms) {
   return new Promise(res => { const tm = setTimeout(res, ms); map.once('idle', () => { clearTimeout(tm); res(); }); });
 }
+// the warm-up uses the time left before the bar line the globe will enter on
+function nextEntrance() {
+  const t = logo.time(), at = Math.max(TEMPO.at, Math.ceil((t + 0.3) / TEMPO.bar) * TEMPO.bar);
+  return performance.now() + (at - t) * 1000 - 50;
+}
 async function warmUp() {
-  const stop = performance.now() + WARM_MAX_MS;
+  const stop = Math.min(performance.now() + WARM_MAX_MS, intro && !still ? Math.max(performance.now() + 250, nextEntrance()) : Infinity);
   for (let i = 0; i < WARM_KEYS && performance.now() < stop; i++) {
     camera(i * LOOP_SECONDS / WARM_KEYS);
     await idleOr(Math.max(50, Math.min(450, stop - performance.now())));
@@ -300,20 +308,36 @@ let ready = false;
 // ---------------------------------------------------------------- the loop
 
 let introDone = still || !intro, raf = 0;
-// the logo's own clock (it starts on the first frame drawn, and the dev-site adjuster can pause it)
-const END = logo.animEnd();           // every part of the logo animation has finished, light pass included
-function showGlobe(now) { globeOn = true; globeT0 = now; backdrop.classList.add('globe-on'); }
+// The logo's own clock (it starts on the first frame drawn, and the dev-site adjuster can pause it).
+// The globe's cues are on the propeller's beat: it starts loading after the light pass, and enters
+// on a bar line, so its clock (camera loop, glows) starts exactly when the propeller is in its logo position.
+const root = document.documentElement.style;
+root.setProperty('--turn', TEMPO.bar + 's');             // CSS rhythms (Scroll arrow, lens flare drift)
+root.setProperty('--globe-fade', TEMPO.fade + 's');
+function showGlobe(now, late = 0) {                       // late: seconds since the bar line it belongs to
+  globeOn = true; globeT0 = now - late * 1000;
+  backdrop.style.setProperty('--globe-delay', (-late).toFixed(3) + 's');
+  backdrop.classList.add('globe-on');
+}
+let lastPose = null;
 function frame(now) {
   if (!still) {
     const t = logo.tick(now);
-    // Mapbox starts once the logo animation has finished: earlier, its start-up work made the
-    // drawing (now the light pass) stutter. The propeller spins on the graphics card throughout.
-    if (t >= END) startGlobe();
-    if (!introDone && t >= END) { introDone = true; place(); }
+    if (t >= TEMPO.load) startGlobe();
+    if (!introDone && t >= TEMPO.at) {                    // the Scroll hint arrives with the globe's bar line
+      introDone = true; place();
+      if (hint) hint.style.setProperty('--hint-delay', (-(logo.poseClock() % TEMPO.bar)).toFixed(3) + 's');
+    }
     if (logoLayer.style.visibility !== 'hidden') logo.draw();
-    // the globe fades in once the logo has finished and Mapbox is ready (or as soon as the visitor scrolls)
-    if (ready && !globeOn && (t >= END || p > 0.01 || !intro)) showGlobe(now);
-    if (ready && globeOn && globeVisible && !globePaused) { camera((now - globeT0) / 1000); fxTick(now); }
+    // the globe enters on the first bar line from TEMPO.at once Mapbox is ready (or at once if the visitor scrolls)
+    const pose = logo.poseClock();
+    if (ready && !globeOn) {
+      if (p > 0.01 || !intro) showGlobe(now);
+      else if (t >= TEMPO.at && lastPose !== null && Math.floor(pose / TEMPO.bar) > Math.floor(lastPose / TEMPO.bar))
+        showGlobe(now, pose - Math.floor(pose / TEMPO.bar) * TEMPO.bar);
+    }
+    lastPose = pose;
+    if (ready && globeOn && globeVisible && !globePaused) { const g = (now - globeT0) / 1000; camera(g); fxTick(now, g, TEMPO.bar); }
   } else if (ready && !globeOn) showGlobe(now);
   if (anim) {
     const u = clamp((now - anim.t0) / anim.dur, 0, 1);

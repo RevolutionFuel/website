@@ -103,12 +103,13 @@ export function fxMap(m) {
   applyMap();
 }
 
-// Called every frame while the globe is drawing.
+// Called every frame while the globe is drawing: g = seconds since the globe entered (on a bar line),
+// bar = one propeller turn. The hubs pulse once per turn (at speed 1), widest on each bar line.
 let lastTwinkle = 0;
-export function fxTick(now) {
+export function fxTick(now, g = now / 1000, bar = 2.4) {
   if (!map || !fx.hubs.on) return;
-  const h = fx.hubs, t = now / 1000 * h.speed;
-  const pulse = 0.5 + 0.5 * Math.sin(t * 2.2);          // about one pulse every 3 s
+  const h = fx.hubs, t = g / bar * h.speed;             // in turns
+  const pulse = 0.5 + 0.5 * Math.cos(t * 2 * Math.PI);
   if (map.getLayer('rf-hub-glow')) {
     map.setPaintProperty('rf-hub-glow', 'circle-radius', 14 + 12 * pulse);
     map.setPaintProperty('rf-hub-glow', 'circle-opacity', h.glow * (0.35 + 0.4 * (1 - pulse)));
@@ -116,7 +117,7 @@ export function fxTick(now) {
   // twinkle: each ordinary pin dims and brightens on its own phase (set ~8 times a second)
   if (h.twinkle > 0 && now - lastTwinkle > 120 && map.getLayer('rf-pins-loc')) {
     lastTwinkle = now;
-    const phase = (t * 0.35) % 1;
+    const phase = t % 1;                                 // each pin twinkles once per turn, on its own phase
     map.setPaintProperty('rf-pins-loc', 'icon-opacity',
       ['-', 1, ['*', h.twinkle, ['abs', ['-', ['*', 2, ['%', ['+', ['%', ['*', ['abs', ['get', 'lat']], 7.31], 1], phase], 1]], 1]]]]);
   }

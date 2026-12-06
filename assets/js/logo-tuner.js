@@ -6,7 +6,7 @@
 // domain. Before launch, remove it from the front page's scripts in scripts/build_pages.py.
 //
 // Loaded before home-intro.js, so saved adjustments are in place before the first frame.
-import * as logo from './logo-intro.js?v=842745d5';
+import * as logo from './logo-intro.js?v=062b7de9';
 
 const DEV = /\.github\.io$/.test(location.hostname) || ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
 const KEY = 'rf-logo-intro-adjustments';
@@ -71,7 +71,15 @@ const CSS = `
 .lt-panel details[open]>summary::before{transform:rotate(45deg)}
 .lt-panel summary:hover{color:#e6e1f2}
 .lt-panel h5{margin:10px 0 2px;font-size:12px;font-weight:600;color:#e6e1f2}
-.lt-knob{display:grid;grid-template-columns:1fr 92px 54px;gap:8px;align-items:center;padding:3px 0}
+.lt-knob{display:grid;grid-template-columns:1fr 84px 86px;gap:8px;align-items:center;padding:3px 0}
+.lt-knob.lt-tempo{padding:6px 0 4px;font-weight:600}
+.lt-ruler{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 2px}
+.lt-ruler .lt-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;position:relative;padding-top:13px}
+.lt-ruler .lt-bar::before{content:attr(data-name);position:absolute;left:0;top:0;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#9a92b3}
+.lt-ruler i{display:block;height:8px;border-radius:2px;background:#241b3d}
+.lt-ruler i:first-child{background:#3a2d63}
+.lt-ruler i.on{background:#6c58c9}
+.lt-ruler i.now{background:#F7BF4A}
 .lt-knob input[type=range]{width:100%;min-width:0;accent-color:#9A83F4;margin:0}
 .lt-knob output{text-align:right;font-variant-numeric:tabular-nums;color:#9a92b3;white-space:nowrap}
 .lt-pick{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:3px 0}
@@ -103,70 +111,82 @@ const PANEL = `
     <select data-ref="speed" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option></select>
     <input data-ref="scrub" type="range" min="0" max="6" step="0.01" value="0" aria-label="Scrub the logo animation">
   </div>
+  <div class="lt-ruler" data-ref="ruler" aria-hidden="true"></div>
   <p class="lt-note" data-ref="note"></p>
+  ${knob('turn', 'Tempo: seconds per propeller turn', 'data-unit="s" min="1.6" max="4" step="0.05"', 'lt-tempo')}
   <label class="lt-tick lt-master"><input type="checkbox" data-key="polish"> Finishing effects (untick to compare with the plain version)</label>
-  <details open><summary>Finish</summary>
+  <details open><summary>Timing, in beats</summary>
+    <p class="lt-note">One propeller turn is one bar of five beats, one per blade. Big moments land on bar lines (0, 5, 10, 15), where the propeller is exactly in its logo position.</p>
+    <h5>Bar 1 · Draw</h5>
+    ${knob('outlineIn.start', 'Outline draws in — from beat', 'data-unit="b" min="0" max="10" step="0.5"')}
+    ${knob('outlineIn.dur', 'Outline draws in — beats', 'data-unit="b" min="1" max="10" step="0.5"')}
+    ${knob('rev.start', 'Revolution opens — from beat', 'data-unit="b" min="0" max="10" step="0.5"', 'lt-cs-only')}
+    ${knob('rev.dur', 'Revolution opens — beats', 'data-unit="b" min="1" max="10" step="0.5"', 'lt-cs-only')}
+    ${knob('spinUp', 'Propeller spin-up — beats (0 = off)', 'data-unit="b" min="0" max="10" step="0.5"', 'lt-pol')}
+    <h5>Bar 2 · Fill</h5>
+    ${knob('outlineOut.start', 'Fill and outline out — from beat', 'data-unit="b" min="0" max="12" step="0.5"')}
+    ${knob('outlineOut.dur', 'Fill and outline out — beats', 'data-unit="b" min="1" max="10" step="0.5"')}
+    ${knob('fill.start', 'Fill (own timing) — from beat', 'data-unit="b" min="0" max="12" step="0.5"', 'lt-own-only')}
+    ${knob('fill.dur', 'Fill (own timing) — beats', 'data-unit="b" min="1" max="10" step="0.5"', 'lt-own-only')}
+    ${knob('stamp.land', 'Fuel lands on beat', 'data-unit="b" min="2" max="15" step="0.5"', 'lt-cs-only')}
+    ${knob('stamp.drop', 'Fuel drop — beats', 'data-unit="b" min="0.2" max="2" step="0.05"', 'lt-cs-only')}
+    ${knob('gold.start', 'Gold warm-up — from beat', 'data-unit="b" min="0" max="15" step="0.5"', 'lt-pol')}
+    ${knob('gold.dur', 'Gold warm-up — beats', 'data-unit="b" min="0.5" max="10" step="0.5"', 'lt-pol')}
+    ${knob('haze.start', 'Purple haze — from beat', 'data-unit="b" min="0" max="15" step="0.5"', 'lt-pol')}
+    ${knob('haze.dur', 'Purple haze — beats', 'data-unit="b" min="0.5" max="15" step="0.5"', 'lt-pol')}
+    <h5>Bar 3 · Shine</h5>
+    ${knob('glint.start', 'Light pass — from beat', 'data-unit="b" min="0" max="20" step="0.5"', 'lt-pol')}
+    ${knob('glint.dur', 'Light pass — beats', 'data-unit="b" min="0.5" max="8" step="0.5"', 'lt-pol')}
+    ${knob('push.dur', 'Camera push-in — beats', 'data-unit="b" min="2" max="25" step="0.5"', 'lt-pol')}
+    <h5>Bar 4 · World</h5>
+    <p class="lt-note">The globe settings take effect on the next Replay, which reloads the page.</p>
+    ${knob('globe.load', 'Globe starts loading — at beat', 'data-unit="b" min="0" max="25" step="0.5"')}
+    ${knob('globe.at', 'Globe enters — first bar line from beat', 'data-unit="b" min="0" max="30" step="5"')}
+    ${knob('globe.fade', 'Globe fade-in — beats', 'data-unit="b" min="5" max="30" step="5"')}
+  </details>
+  <details><summary>Look</summary>
     <h5 class="lt-pol">Camera</h5>
     ${tick('push.on', 'Slow push-in on the whole logo')}
     ${knob('push.from', 'Starting size', 'data-pct="1" min="0.85" max="1" step="0.005"', 'lt-pol')}
-    ${knob('push.dur', 'Push-in length', 'data-unit="s" min="1" max="10" step="0.1"', 'lt-pol')}
-    <h5 class="lt-pol">Propeller weight</h5>
-    ${knob('spinUp', 'Spin-up from rest (0 = off)', 'data-unit="s" min="0" max="4" step="0.05"', 'lt-pol')}
+    <h5 class="lt-pol">Propeller</h5>
     ${tick('blur.on', 'Motion blur')}
     ${knob('blur.shutter', 'Blur amount', 'data-unit="s" min="0.005" max="0.12" step="0.005"', 'lt-pol')}
     ${knob('blur.ghosts', 'Blur copies (smoothness)', 'min="4" max="24" step="1"', 'lt-pol')}
-    <h5 class="lt-pol">Outline drawing tip</h5>
-    ${tick('spark.on', 'Bright leading point')}
+    ${tick('spark.on', 'Bright leading point on the outline')}
     ${knob('spark.strength', 'Brightness', 'min="0.2" max="2" step="0.05"', 'lt-pol')}
     ${knob('spark.tail', 'Glowing tail length', 'min="4" max="80" step="1"', 'lt-pol')}
     ${knob('spark.flare', 'Flare at the hub (0 = off)', 'min="0" max="1.5" step="0.05"', 'lt-pol')}
-    <h5 class="lt-pol">Fuel landing</h5>
-    ${knob('stamp.overshoot', 'Overshoot (0 = off)', 'data-pct="1" min="0" max="0.1" step="0.005"', 'lt-pol')}
-    ${knob('stamp.bounce', 'Bounce speed', 'data-unit="s" min="0.08" max="0.5" step="0.01"', 'lt-pol')}
-    ${knob('stamp.jolt', 'Jolt through the logo (0 = off)', 'data-unit="%" min="0" max="2" step="0.05"', 'lt-pol')}
-    <h5 class="lt-pol">Light pass</h5>
+    ${tick('gold.on', 'Warms to Revolution Gold')}
+    <h5 class="lt-cs-only">Lettering</h5>
+    ${knob('rev.feather', 'Revolution — soft edge', 'min="0.05" max="1.5" step="0.05"', 'lt-cs-only')}
+    ${knob('stamp.scale', 'Fuel — starting size', 'data-unit="×" min="1" max="3" step="0.05"', 'lt-cs-only')}
+    ${knob('stamp.flash', 'Fuel — impact flash', 'min="0" max="2" step="0.05"', 'lt-cs-only')}
+    ${knob('stamp.overshoot', 'Fuel — overshoot (0 = off)', 'data-pct="1" min="0" max="0.1" step="0.005"', 'lt-cs-only lt-pol')}
+    ${knob('stamp.bounce', 'Fuel — spring, beats per bounce', 'data-unit="b" min="0.25" max="1.5" step="0.05"', 'lt-cs-only lt-pol')}
+    ${knob('stamp.jolt', 'Jolt through the logo (0 = off)', 'data-unit="%" min="0" max="2" step="0.05"', 'lt-cs-only lt-pol')}
+    <h5 class="lt-pol">Light pass and haze</h5>
     ${tick('glint.on', 'One light pass over the finished logo')}
-    ${knob('glint.delay', 'Delay after logo completes', 'data-unit="s" min="-1" max="2" step="0.05"', 'lt-pol')}
-    ${knob('glint.dur', 'Length', 'data-unit="s" min="0.4" max="3" step="0.05"', 'lt-pol')}
     ${knob('glint.width', 'Band width', 'min="8" max="120" step="1"', 'lt-pol')}
     ${knob('glint.strength', 'Glow strength', 'min="0" max="1.5" step="0.05"', 'lt-pol')}
     ${knob('glint.dim', 'Logo dips while it passes', 'data-pct="1" min="0" max="0.4" step="0.01"', 'lt-pol')}
     ${knob('glint.angle', 'Slant', 'data-unit="°" min="-45" max="45" step="1"', 'lt-pol')}
-    <h5 class="lt-pol">Brand colour</h5>
-    ${tick('colour.gold', 'Propeller warms to Revolution Gold')}
-    ${knob('colour.goldStart', 'Starts (vs. fill complete)', 'data-unit="s" min="-2" max="2" step="0.05"', 'lt-pol')}
-    ${knob('colour.goldDur', 'Warm-up length', 'data-unit="s" min="0.2" max="3" step="0.05"', 'lt-pol')}
-    ${knob('colour.haze', 'Purple haze (0 = off)', 'min="0" max="1.5" step="0.05"', 'lt-pol')}
+    ${knob('haze.strength', 'Purple haze (0 = off)', 'min="0" max="1.5" step="0.05"', 'lt-pol')}
   </details>
-  <details><summary>Propeller timeline</summary>
-    ${knob('spinPeriod', 'Spin — seconds per turn', 'data-unit="s" min="0.8" max="6" step="0.1"')}
-    ${knob('outlineIn.start', 'Outline draws in — start', 'data-unit="s" min="0" max="3" step="0.05"')}
-    ${knob('outlineIn.dur', 'Outline draws in — length', 'data-unit="s" min="0.3" max="3" step="0.05"')}
-    ${knob('outlineOut.start', 'Outline draws out — start', 'data-unit="s" min="0" max="6" step="0.05"')}
-    ${knob('outlineOut.dur', 'Outline draws out — length', 'data-unit="s" min="0.3" max="3" step="0.05"')}
+  <details><summary>Propeller and fill style</summary>
     ${pick('fillStyle', 'Fill style', [['fade', 'fade in evenly'], ['radial', 'sweep out from centre']])}
     ${pick('fillTiming', 'Fill timing', [['outlineOut', 'same as outline drawing out'], ['own', 'own start and length']])}
     ${pick('fadeEase', 'Fade curve', [['easeInOut', 'ease in and out'], ['linear', 'steady (linear)'], ['easeIn', 'slow start'], ['easeOut', 'slow finish']], 'lt-fade-only')}
-    ${knob('fill.start', 'Fill — start', 'data-unit="s" min="0" max="6" step="0.05"', 'lt-own-only')}
-    ${knob('fill.dur', 'Fill — length', 'data-unit="s" min="0.3" max="4" step="0.05"', 'lt-own-only')}
     ${knob('strokeWidth', 'Outline thickness', 'min="1" max="5" step="0.1"')}
     ${knob('gap', 'Gap between fill and outline', 'min="0" max="4" step="0.1"')}
     ${pick('drawEdge', "Outline leaves the hub along the blade's", [['anticlockwise', 'anticlockwise edge'], ['clockwise', 'clockwise edge']])}
     ${pick('afterIntro', 'After the intro', [['spin', 'keep spinning'], ['settle', 'settle to rest']])}
-    ${knob('settleDur', 'Settle — roughly how long', 'data-unit="s" min="0.5" max="4" step="0.1"', 'lt-settle-only')}
+    ${knob('settle', 'Settle — roughly how many beats', 'data-unit="b" min="1" max="10" step="0.5"', 'lt-settle-only')}
   </details>
-  <details><summary>Lettering</summary>
-    ${pick('textMode', 'Lettering style', [['centreStamp', 'Revolution fades from centre, Fuel stamps in'], ['original', 'original (letter by letter)']])}
-    ${knob('revDelay', 'Revolution fade — delay after outline starts', 'data-unit="s" min="0" max="3" step="0.05"', 'lt-cs-only')}
-    ${knob('revFeather', 'Revolution fade — soft edge', 'min="0.05" max="1.5" step="0.05"', 'lt-cs-only')}
-    ${pick('stamp.after', 'Fuel stamp — counted from', [['revolution', 'end of Revolution fade'], ['fill', 'end of propeller fill']], 'lt-cs-only')}
-    ${knob('stamp.delay', 'Fuel stamp — delay', 'data-unit="s" min="-1" max="2" step="0.05"', 'lt-cs-only')}
-    ${knob('stamp.dur', 'Fuel stamp — length', 'data-unit="s" min="0.1" max="1" step="0.01"', 'lt-cs-only')}
-    ${knob('stamp.scale', 'Fuel stamp — starting size', 'data-unit="×" min="1" max="3" step="0.05"', 'lt-cs-only')}
-    ${knob('stamp.flash', 'Fuel stamp — impact flash', 'min="0" max="2" step="0.05"', 'lt-cs-only')}
-    ${knob('text.start', 'Letters — start', 'data-unit="s" min="0" max="4" step="0.05"', 'lt-orig-only')}
-    ${knob('text.spread', 'Sweep across — length', 'data-unit="s" min="0.2" max="3" step="0.05"', 'lt-orig-only')}
-    ${knob('text.flash', "Each letter's flash", 'data-unit="s" min="0.15" max="1.5" step="0.05"', 'lt-orig-only')}
+  <details><summary>Lettering style</summary>
+    ${pick('textMode', 'Lettering style', [['centreStamp', 'Revolution opens from centre, Fuel stamps in'], ['original', 'original (letter by letter)']])}
+    ${knob('text.start', 'Letters — from beat', 'data-unit="b" min="0" max="15" step="0.5"', 'lt-orig-only')}
+    ${knob('text.spread', 'Sweep across — beats', 'data-unit="b" min="0.5" max="8" step="0.5"', 'lt-orig-only')}
+    ${knob('text.flash', "Each letter's flash — beats", 'data-unit="b" min="0.25" max="3" step="0.125"', 'lt-orig-only')}
     ${knob('text.pop', 'Pop size', 'min="0" max="0.6" step="0.02"', 'lt-orig-only')}
     ${knob('text.bloom', 'Bloom strength', 'min="0" max="1.5" step="0.05"', 'lt-orig-only')}
     ${pick('textOrder', 'Order', [['wave', 'left → right, both lines'], ['sequential', 'Revolution, then Fuel']], 'lt-orig-only')}
@@ -215,8 +235,9 @@ function init(){
 
   const fmt = (k, v) => {
     if (k.dataset.pct) return (v * 100).toFixed(1).replace(/\.0$/, '') + '%';
-    const st = k.getAttribute('step') || '1', d = st.includes('.') ? st.split('.')[1].length : 0;
     const u = k.dataset.unit || '';
+    if (u === 'b') return String(Math.round(v * 100) / 100) + ' · ' + logo.sec(v).toFixed(2) + ' s';   // beats, and that in seconds
+    const st = k.getAttribute('step') || '1', d = st.includes('.') ? st.split('.')[1].length : 0;
     return (+v).toFixed(d) + (u === 's' || u === 'px' ? ' ' + u : u);
   };
   function syncKnobs(){
@@ -240,8 +261,18 @@ function init(){
       ? '<b>Using your adjustments.</b> Kept on this browser only, so visitors still see the built-in settings. Copy settings and send them to Claude to make them the defaults.'
       : 'Changes apply straight away and are kept on this browser only. Copy settings and send them to Claude to make them the defaults.';
   }
+  // the beat ruler: four bars of five beats, lit up to the current beat
+  const cells = [];
+  for (const name of ['Draw', 'Fill', 'Shine', 'World']){
+    const bar = document.createElement('div'); bar.className = 'lt-bar'; bar.dataset.name = name;
+    for (let k = 0; k < 5; k++){ const c = document.createElement('i'); bar.appendChild(c); cells.push(c); }
+    ref('ruler').appendChild(bar);
+  }
+  let lastBeat = -2;
   function syncTransport(){
-    clock.textContent = logo.time().toFixed(2) + ' s';
+    const b = Math.floor(logo.time() / logo.beat() + 1e-6);
+    if (b !== lastBeat){ lastBeat = b; cells.forEach((c, i) => { c.classList.toggle('on', i < b); c.classList.toggle('now', i === b); }); }
+    clock.textContent = logo.time().toFixed(2) + ' s · beat ' + Math.min(b, 99);
     scrub.max = logo.totalDuration().toFixed(2);
     if (!scrubbing) scrub.value = Math.min(logo.time(), +scrub.max);
     pp.textContent = logo.isPlaying() ? 'Pause' : 'Play';
@@ -256,8 +287,9 @@ function init(){
   ref('close').addEventListener('click', () => open(false));
 
   // replay: in place while the opening is on screen; once the visitor has moved on, reload at the top
+  const globeAtLoad = JSON.stringify([logo.cfg.globe, logo.cfg.turn]);
   ref('replay').addEventListener('click', () => {
-    if (scrollY > 2){
+    if (scrollY > 2 || JSON.stringify([logo.cfg.globe, logo.cfg.turn]) !== globeAtLoad){
       save();
       try { history.scrollRestoration = 'manual'; } catch (e) {}
       scrollTo(0, 0);

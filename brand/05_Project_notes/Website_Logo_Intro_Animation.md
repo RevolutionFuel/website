@@ -26,7 +26,17 @@ Horizontal lockup — propeller left, "Revolution" over "Fuel" on the right — 
 
 John's changes plus a set of finishing effects. Every effect can be switched off in the adjuster, and a master **Finishing effects** switch compares the whole thing against the plain version.
 
-**John's changes (6 Dec):**
+### Timing: one clock (6 Dec 2026, afternoon)
+
+John asked for the timing to be made coherent ("apply some number theory"). Everything now keeps time with the propeller:
+
+- **One turn = one bar of five beats**, one beat per blade. At 2.4 s per turn a beat is 0.48 s (125 bpm). All timings are stored in beats (`DEFAULTS` in `assets/js/logo-intro.js`), so the **tempo** setting speeds up or slows down the whole intro with every relationship kept.
+- **The propeller is exactly in its logo position on every bar line**, and a whole blade (72°) on from it on every beat: in keep-spinning mode it starts turned back by w·T/2 (the angle the spin-up "loses" against full speed), so after the spin-up its angle is exactly −360° × t / turn.
+- **Four bars:** Draw (beats 0–5: outline draws in, Revolution opens from beat 1, the propeller spins up; all three finish together on the bar line, with the hub flare) · Fill (5–10: fill and outline out over 4 beats, Fuel lands on beat 7 after a ⅔-beat drop, gold beats 8–10, logo complete on the bar line at 4.8 s) · Shine (10–15: light pass beats 10–12.5, the camera push settles on the bar line at 7.2 s) · World (the globe).
+- **The globe**: Mapbox starts loading at beat 12.5, after the light pass; the globe enters on the first bar line from beat 15 (7.2 s) once Mapbox is ready (the warm-up uses the time left before it), so it comes in exactly when the propeller is in its logo position, and fades in over three bars. The "Scroll" hint arrives on that bar line. The globe's camera loop is now 16 turns (38.4 s, was 40 s), the hub glows pulse once per turn (widest on the bar lines) and the pins twinkle once per turn, the Scroll arrow bobs once per turn, and the lens flare drifts there and back in 16 turns: the whole front page repeats exactly every 16 turns.
+- The Fuel spring and the logo's jolt share one period (½ beat); Fuel's impact flash lasts one beat.
+
+**John's changes (6 Dec, morning; timings since moved onto the beat grid above):**
 - The propeller fill **fades in evenly** (no longer a sweep from the hub), over exactly the window in which the outline draws out. The draw-out starts almost as soon as the draw-in finishes (1.9 s, a deliberate 0.1 s overlap).
 - **"Revolution"** fades in as one soft-edged gradient opening from the **middle of the word outwards** (not letter by letter), paced with the outline, starting 0.5 s after the outline.
 - **"Fuel" stamps in** as one word, 0.5 s after Revolution completes: it drops from 1.6× size, faint while large, and lands.
@@ -40,27 +50,28 @@ John's changes plus a set of finishing effects. Every effect can be switched off
 - **One light pass** across the finished logo (slanted band, 1.2 s, soft halo; the rest of the logo dips 6 % while it passes — 12 % made the gold look muddy).
 - Propeller **warms to Revolution Gold** (#F7BF4A) as the logo completes (it then lands on the header's gold-propeller lockup); faint **purple haze** behind (purple-500 → 900).
 
-Total: logo complete ≈ 4.75 s, light pass ends ≈ 6.15 s.
+Total (beat grid): logo complete 4.8 s, light pass ends 6.0 s, globe from 7.2 s.
 
-**Built-in settings (`DEFAULTS` in `assets/js/logo-intro.js`):**
+**Built-in settings (`DEFAULTS` in `assets/js/logo-intro.js`; timings in beats):**
 
 ```json
-{"spinPeriod": 2.4, "spinUp": 1.8, "outlineIn": {"start": 0, "dur": 2}, "outlineOut": {"start": 1.9, "dur": 2},
- "fill": {"start": 2.1, "dur": 3}, "fillStyle": "fade", "fillTiming": "outlineOut", "fadeEase": "easeInOut",
- "strokeWidth": 1, "gap": 1, "drawEdge": "anticlockwise", "afterIntro": "spin", "settleDur": 2.2,
- "textMode": "centreStamp", "revDelay": 0.5, "revFeather": 0.5,
- "stamp": {"after": "revolution", "delay": 0.5, "dur": 0.32, "scale": 1.6, "flash": 0.6, "overshoot": 0.03, "bounce": 0.2, "jolt": 0.4},
- "text": {"start": 3.65, "spread": 1.6, "flash": 0.3, "pop": 0.25, "bloom": 0.2}, "textOrder": "sequential",
- "polish": true, "push": {"on": true, "from": 0.955, "dur": 6}, "blur": {"on": true, "shutter": 0.035, "ghosts": 16},
- "spark": {"on": true, "strength": 1, "tail": 30, "flare": 0.5},
- "glint": {"on": true, "delay": 0.2, "dur": 1.2, "width": 36, "strength": 0.8, "dim": 0.06, "angle": 22},
- "colour": {"gold": true, "goldStart": -0.35, "goldDur": 1.2, "haze": 0.5}, "minLinePx": 1}
+{"turn": 2.4, "outlineIn": {"start": 0, "dur": 5}, "outlineOut": {"start": 5, "dur": 4}, "fill": {"start": 5, "dur": 4},
+ "fillStyle": "fade", "fillTiming": "outlineOut", "fadeEase": "easeInOut", "strokeWidth": 1, "gap": 1,
+ "drawEdge": "anticlockwise", "afterIntro": "spin", "settle": 5, "textMode": "centreStamp",
+ "rev": {"start": 1, "dur": 4, "feather": 0.5},
+ "stamp": {"land": 7, "drop": 0.67, "scale": 1.6, "flash": 0.6, "overshoot": 0.03, "bounce": 0.5, "jolt": 0.4},
+ "text": {"start": 7.5, "spread": 3.5, "flash": 0.625, "pop": 0.25, "bloom": 0.2}, "textOrder": "sequential",
+ "polish": true, "spinUp": 5, "push": {"on": true, "from": 0.955, "dur": 15}, "blur": {"on": true, "shutter": 0.035, "ghosts": 16},
+ "spark": {"on": true, "strength": 1, "tail": 30, "flare": 0.5}, "gold": {"on": true, "start": 8, "dur": 2},
+ "haze": {"strength": 0.5, "start": 7, "dur": 5},
+ "glint": {"on": true, "start": 10, "dur": 2.5, "width": 36, "strength": 0.8, "dim": 0.06, "angle": 22},
+ "globe": {"load": 12.5, "at": 15, "fade": 15}, "minLinePx": 1}
 ```
 
 **How the engine works now:**
 - **Two layers** in the same 636 × 173 lockup space: the propeller (`.hi-prop`, its own GPU layer, turned with a CSS `rotate()` about the hub, transform-origin following the camera) and the lettering (`#introLogo`). The haze is a CSS radial-gradient layer (`.hi-haze`). Turning the propeller never redraws it.
 - **Spin on the graphics card**: the script spins the propeller up from rest; as soon as it is at full speed (1.8 s) the rotation is handed to a Web Animation started at the timestamp of the last frame drawn (seamless). From then on the spin needs no script, so it stays smooth while Mapbox starts. Pausing or scrubbing in the adjuster takes it back without the propeller moving. Once the whole animation has finished, the logo is no longer redrawn at all.
-- **Mapbox** now starts once the whole logo animation has finished (≈ 6.15 s, light pass included) rather than 0.8 s before the old end: its start-up work would make the light pass stutter. The globe fades in as soon as it is ready (or at once if the visitor scrolls). The "Scroll" hint appears at the same moment.
+- **Mapbox** starts after the light pass (its start-up work would make the light pass stutter) and the globe enters on a bar line: see "Timing: one clock".
 - The light pass copies only the finished art of each layer (`propFill`, `word`); the propeller layer's band is counter-rotated so it stays fixed on screen.
 - Attributes are written only when their value changes; the logo's clock advances by real frame time but at most 50 ms per frame (a stall pauses rather than jumps) and starts on the first frame actually drawn (a background tab still gets the whole intro); the outline is never drawn thinner than 1 px on screen (phones); mask and filter regions are kept tight to the art (this alone took the light pass from 18 to 41 fps in a software-rendering test of the lab).
 - Reduced motion: no opening (as before); the engine's `finish()` draws the finished logo upright with no blur.

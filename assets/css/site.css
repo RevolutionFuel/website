@@ -900,7 +900,7 @@ body.home { background: var(--bg); }
    at 1.25x resolution to stay sharp: change both together (VIEW_SCALE there) */
 .hi-globe { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; transform: scale(1.25); opacity: 0; }
 .hi-backdrop:not(.globe-on) .hi-globe { opacity: 0 !important; }
-.hi-backdrop.globe-on .hi-mask { animation: hi-fade 6.4s linear both; }
+.hi-backdrop.globe-on .hi-mask { animation: hi-fade var(--globe-fade, 7.2s) linear var(--globe-delay, 0s) both; }   /* three turns of the propeller, from a bar line */
 /* the globe a little darker: a black veil over the map (cheaper than a filter on the WebGL canvas) */
 .hi-mask::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 0.25); pointer-events: none; }
 .hi-backdrop.globe-on .hi-globe { opacity: 1; }
@@ -938,7 +938,7 @@ body.home { background: var(--bg); }
 .intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 2rem; transform: translateX(-50%); cursor: pointer;
   color: rgb(255 255 255 / 0.75); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 2.1rem; }
 .hi-hint::after { content: ""; position: absolute; left: 50%; bottom: 0.5rem; width: 10px; height: 10px; margin-left: -6px;
-  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: hi-bob 1.8s ease-in-out infinite; }
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: hi-bob var(--turn, 2.4s) ease-in-out var(--hint-delay, 0s) infinite; }   /* one bob per propeller turn */
 @keyframes hi-bob { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }
 
 /* while the first screen scrolls away: the header fades in, its own logo appears only as
@@ -1089,7 +1089,7 @@ main.home ~ footer.site { display: none; }
    Their strengths come in as custom properties from globe-fx.js. */
 .hi-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .hi-backdrop:not(.globe-on) .hi-fx { opacity: 0; }
-.hi-backdrop.globe-on .hi-fx { animation: hi-fade 6.4s linear both; }
+.hi-backdrop.globe-on .hi-fx { animation: hi-fade var(--globe-fade, 7.2s) linear var(--globe-delay, 0s) both; }
 .fx-tint { position: absolute; inset: 0; background: var(--rf-purple-900); mix-blend-mode: soft-light; opacity: var(--tint, 0); }
 .fx-vignette { position: absolute; inset: 0; opacity: var(--vig, 0);
   background: radial-gradient(ellipse 75% 70% at 50% 50%, rgb(0 0 0 / 0) var(--vig-size, 45%), rgb(0 0 0 / 0.95) 100%); }
@@ -1109,8 +1109,8 @@ main.home ~ footer.site { display: none; }
 .fx-ghosts i:nth-child(1) { background: radial-gradient(circle, rgb(247 191 74 / 0.22) 0, rgb(247 191 74 / 0.1) 55%, rgb(247 191 74 / 0) 70%); }
 .fx-ghosts i:nth-child(2) { background: radial-gradient(circle, rgb(90 171 240 / 0.18) 0, rgb(90 171 240 / 0.08) 60%, rgb(90 171 240 / 0) 70%); }
 .fx-ghosts i:nth-child(3) { background: radial-gradient(circle, rgb(90 171 240 / 0) 52%, rgb(150 120 255 / 0.12) 62%, rgb(247 191 74 / 0.08) 66%, rgb(247 191 74 / 0) 70%); }
-.fl-drift .fx-flare { animation: fl-drift 18s ease-in-out infinite alternate; }
-.fl-drift .fx-ghosts { animation: fl-ghost 18s ease-in-out infinite alternate; }
+.fl-drift .fx-flare { animation: fl-drift calc(var(--turn, 2.4s) * 8) ease-in-out infinite alternate; }   /* there and back in sixteen turns: one globe loop */
+.fl-drift .fx-ghosts { animation: fl-ghost calc(var(--turn, 2.4s) * 8) ease-in-out infinite alternate; }
 @keyframes fl-drift { from { translate: -14px 6px; filter: brightness(0.9); } to { translate: 14px -6px; filter: brightness(1.12); } }
 @keyframes fl-ghost { from { translate: 10px -4px; } to { translate: -10px 4px; } }
 /* film grain: a small noise tile, shifted a few times a second when "moving" */
