@@ -54,6 +54,8 @@ export const DEFAULTS = {
   gold:  { on: true, start: 8, dur: 2 },                 // the propeller warms to Revolution Gold, done on the bar line
   haze:  { strength: 0.5, start: 7, dur: 5 },            // purple haze rises from Fuel's landing
   glint: { on: true, start: 10, dur: 2.5, width: 36, strength: 0.8, dim: 0.06, angle: 22 },   // light pass from the bar line
+  tag:   { delay: 5, step: 1, dur: 1.5 },                // front page only: the tagline comes in one word per beat, a bar after the
+                                                         // globe enters, each word over a beat and a half
   globe: { load: 7.5, at: 10, fade: 25 },               // front page only: Mapbox starts loading once Fuel has landed; the globe
                                                          // enters on the first bar line from beat 10 (logo complete) once ready,
                                                          // fading in over five bars

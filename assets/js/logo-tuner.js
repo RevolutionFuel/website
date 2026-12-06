@@ -6,7 +6,7 @@
 // domain. Before launch, remove it from the front page's scripts in scripts/build_pages.py.
 //
 // Loaded before home-intro.js, so saved adjustments are in place before the first frame.
-import * as logo from './logo-intro.js?v=4b4867fc';
+import * as logo from './logo-intro.js?v=21ca5822';
 
 const DEV = /\.github\.io$/.test(location.hostname) || ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
 const KEY = 'rf-logo-intro-adjustments';
@@ -143,6 +143,9 @@ const PANEL = `
     ${knob('globe.load', 'Globe starts loading — at beat', 'data-unit="b" min="0" max="25" step="0.5"')}
     ${knob('globe.at', 'Globe enters — first bar line from beat', 'data-unit="b" min="0" max="30" step="5"')}
     ${knob('globe.fade', 'Globe fade-in — beats', 'data-unit="b" min="5" max="30" step="5"')}
+    ${knob('tag.delay', 'Tagline — beats after the globe enters', 'data-unit="b" min="0" max="15" step="0.5"')}
+    ${knob('tag.step', 'Tagline — beats between words', 'data-unit="b" min="0.25" max="3" step="0.25"')}
+    ${knob('tag.dur', 'Tagline — each word comes in over', 'data-unit="b" min="0.25" max="4" step="0.25"')}
   </details>
   <details><summary>Look</summary>
     <h5 class="lt-pol">Camera</h5>

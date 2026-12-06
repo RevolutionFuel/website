@@ -201,6 +201,10 @@ function start() {
     return;
   }
   fit(innerHeight - (header?.offsetHeight || 0));
+  // the market strip fills in after the first scroll: fit the hero text again straight away, so it
+  // doesn't shrink just after the opening move lands (home-intro.js re-aims the tagline at it)
+  const strip = hero?.querySelector('.hh-market');
+  if (strip && window.ResizeObserver) new ResizeObserver(() => { if (!deck) fitHero(); }).observe(strip);
   // the deck starts as soon as the page reaches the hero, however it got there
   const check = () => { if (!deck && !intro.busy() && scrollY >= intro.end() - 1) enterDeck(); };
   addEventListener('scroll', check, { passive: true });

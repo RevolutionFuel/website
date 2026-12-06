@@ -932,6 +932,11 @@ body.home { background: var(--bg); }
 .intro .hi-logo .hi-prop svg { width: 100%; }
 /* faint purple haze rising behind the finished logo (--rf-purple-500 → 900): a plain layer, so fading it
    costs nothing per frame; the script sets its opacity */
+/* the tagline: a copy of the hero's h1, one word per span, shown under the logo during the opening and
+   flown word by word into the h1's own place on the first scroll (assets/js/home-intro.js) */
+.hi-tag { display: none; }
+.intro .hi-tag { display: block; position: fixed; left: 0; top: 0; z-index: 1149; pointer-events: none; white-space: nowrap; color: #fff; }
+.hi-tag span { display: inline-block; transform-origin: 0 0; will-change: transform, opacity; opacity: 0; }
 .hi-haze { position: absolute; left: -14.47%; top: -59.83%; width: 128.93%; height: 219.65%; pointer-events: none; opacity: 0; will-change: opacity;
   background: radial-gradient(closest-side, rgb(126 100 215 / .55), rgb(98 74 178 / .32) 35%, rgb(52 29 109 / .12) 70%, rgb(31 6 79 / 0)); }
 .intro .hi-logo .glow { mix-blend-mode: screen; }

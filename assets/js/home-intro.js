@@ -8,17 +8,20 @@
 //    first from beat 10 (the logo complete) once Mapbox is ready, over five bars (camera path from John's Earth
 //    Studio comp, see globe-path.js; its loop is a whole number of turns, so the globe, its
 //    glows and the propeller never drift apart).
+//    One bar after the globe enters, the tagline (a copy of the hero's h1) comes in under the
+//    logo, one word per beat; the Scroll hint follows once it is complete.
 // 3. The hero text is ordinary, visible page content waiting just below the first screen
 //    (so search engines see it). The first scroll, swipe or key press plays one smooth
 //    1.6 s move: the page scrolls itself down to the hero, which rises over the globe with
-//    a little parallax, while the logo flies into the centre of the header and the header
-//    fades in. Scrolling back up from the hero plays it in reverse.
+//    a little parallax, while the logo flies into the centre of the header, the tagline's
+//    words fly one after another into the h1 (then hand over to the real heading) and the
+//    header fades in. Scrolling back up from the hero plays it in reverse.
 // 4. The hero then stays put (sticky) and the rest of the page slides up over it, the
 //    hero dimming as it's covered; the globe stops drawing once it's hidden.
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
-import * as logo from './logo-intro.js?v=4b4867fc';
+import * as logo from './logo-intro.js?v=21ca5822';
 import { PATH } from './globe-path.js?v=5a8b362c';
 import { fxMap, fxTick } from './globe-fx.js?v=11304537';
 
@@ -55,6 +58,8 @@ const logoLayer = document.querySelector('.hi-logo');
 const logoSvg = document.getElementById('introLogo');
 const hint = document.querySelector('.hi-hint');
 const spacer = document.querySelector('.home-intro');
+const tagEl = document.querySelector('.hi-tag');
+const h1 = document.getElementById('home-h1');
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -85,6 +90,67 @@ function measure() {
   hero.style.setProperty('--hero-top', stick + 'px');
   globeEl.style.width = vw + 'px'; globeEl.style.height = vh + 'px';
   if (map) { sizeMap(); map.resize(); applyFov(); }
+  measureTag();
+}
+
+// ---------------------------------------------------------------- the tagline
+
+// Words of the h1, each in its own span, laid out at the h1's own font. Under the logo they sit on one
+// line about as wide as the logo; on the move each flies to where that word is in the h1 at the end.
+const TAG = [];
+if (intro && !still && tagEl && h1 && h1.firstChild && h1.firstChild.nodeType === 3) {
+  h1.textContent.trim().split(/\s+/).forEach((w, i) => {
+    if (i) tagEl.append(' ');
+    const el = document.createElement('span'); el.textContent = w; tagEl.append(el);
+    TAG.push({ el, word: w });
+  });
+}
+function measureTag() {
+  if (!TAG.length || !L.vw) return;
+  const cs = getComputedStyle(h1);
+  for (const k of ['fontFamily', 'fontWeight', 'fontSize', 'fontStyle', 'lineHeight', 'letterSpacing']) tagEl.style[k] = cs[k];
+  // natural positions (layout, ignoring transforms)
+  for (const w of TAG) { w.nx = w.el.offsetLeft; w.ny = w.el.offsetTop; w.nw = w.el.offsetWidth || 1; w.nh = w.el.offsetHeight; }
+  const first = TAG[0], last = TAG[TAG.length - 1], W = last.nx + last.nw - first.nx;
+  // under the logo: one line about as wide as the logo, a little below it
+  const s0 = Math.min(1, 0.92 * L.w0 / W), logoH = L.w0 * 173 / 636;
+  const x0 = L.vw / 2 - s0 * W / 2 - s0 * first.nx, y0 = L.vh / 2 + logoH / 2 + 0.2 * logoH;
+  // in the h1, where it will be at the end of the move: not stuck yet, no parallax left
+  if (scrollY > L.end + 1) return;            // keep the last targets once the hero has moved on
+  const text = h1.firstChild, str = text.data;
+  const par = (1 - p) * PARALLAX;
+  let at = 0;
+  for (const w of TAG) {
+    const i = str.indexOf(w.word, at); at = i + w.word.length;
+    const r = document.createRange(); r.setStart(text, i); r.setEnd(text, at);
+    const rect = r.getBoundingClientRect();
+    w.ix = x0 + s0 * w.nx; w.iy = y0 + s0 * w.ny; w.is = s0;
+    w.tx = rect.left; w.ty = rect.top - par + scrollY - L.end; w.ts = rect.width / w.nw;
+  }
+}
+// home-sections.js may scale the hero text to fit the screen (--hero-fit): measure again whenever it does
+let lastFit = '';
+if (TAG.length) new MutationObserver(() => {
+  const f = hero.style.getPropertyValue('--hero-fit');
+  if (f !== lastFit && L.vw) { lastFit = f; measureTag(); }
+}).observe(hero, { attributes: true, attributeFilter: ['style'] });
+let tagBase = null;                       // logo time the tagline counts from (the globe's bar line)
+const tagCfg = () => logo.cfg.tag, BEAT = logo.beat();   // read live: the adjuster can change it
+const tagEnd = () => tagBase === null ? Infinity : tagBase + logo.sec(tagCfg().delay + tagCfg().step * (TAG.length - 1) + tagCfg().dur);
+function placeTag() {
+  if (!TAG.length || TAG[0].ix === undefined) return;
+  const t = logo.time(), land = smooth(0.86, 1, p), force = smooth(0, 0.2, p);   // scrolling early brings it in at once
+  const n = TAG.length, lag = 0.03;
+  TAG.forEach((w, i) => {
+    const r0 = tagBase === null ? 0 : clamp((t - tagBase - logo.sec(tagCfg().delay + tagCfg().step * i)) / Math.max(1e-3, logo.sec(tagCfg().dur)), 0, 1);
+    const rv = 1 - Math.pow(1 - r0, 3), a = Math.max(rv, force);
+    const e = clamp((p - i * lag) / (1 - (n - 1) * lag), 0, 1);              // the words leave one after another
+    const x = lerp(w.ix, w.tx, e), y = lerp(w.iy, w.ty, e) + (1 - rv) * (1 - force) * 0.45 * w.nh * w.is, s = lerp(w.is, w.ts, e);
+    w.el.style.transform = `translate3d(${(x - w.nx).toFixed(2)}px, ${(y - w.ny).toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+    w.el.style.opacity = (a * (1 - land)).toFixed(3);
+  });
+  tagEl.style.visibility = land >= 1 ? 'hidden' : '';
+  h1.style.opacity = land.toFixed(3);       // the real heading takes over as the words land on it
 }
 
 // ---------------------------------------------------------------- the scroll
@@ -111,6 +177,7 @@ function place() {
   logoLayer.style.opacity = (1 - land).toFixed(3);
   logoLayer.style.visibility = land >= 1 ? 'hidden' : '';
   if (hint) { hint.style.opacity = (introDone ? 1 - smooth(0, 0.12, p) : 0).toFixed(3); hint.style.pointerEvents = p > 0.05 || !introDone ? 'none' : ''; }
+  placeTag();
 
   // the hero stays put and the rest of the page slides over it: dim it as it's covered,
   // and stop drawing the globe once it's hidden
@@ -130,6 +197,7 @@ function animateTo(y) {
   if (anim) return;
   const from = scrollY, dist = Math.abs(y - from);
   if (dist < 2) return;
+  if (y > from) measureTag();                   // where the h1's words are right now
   anim = { from, to: y, t0: performance.now(), dur: 1000 * MOVE_SECONDS * Math.max(0.35, dist / Math.max(1, L.end - L.start)) };
   startGlobe();
 }
@@ -311,7 +379,8 @@ let introDone = still || !intro, raf = 0;
 // The logo's own clock (it starts on the first frame drawn, and the dev-site adjuster can pause it).
 // The globe's cues are on the propeller's beat: it starts loading after the light pass, and enters
 // on a bar line, so its clock (camera loop, glows) starts exactly when the propeller is in its logo position.
-const HINT_AT = Math.ceil((logo.animEnd() - 0.01) / TEMPO.bar) * TEMPO.bar;
+// the Scroll hint: on the beat the tagline is complete (or the bar line after the logo's last effect, without one)
+const hintAt = () => TAG.length ? Math.ceil(tagEnd() / BEAT - 1e-6) * BEAT : Math.ceil((logo.animEnd() - 0.01) / TEMPO.bar) * TEMPO.bar;
 const root = document.documentElement.style;
 root.setProperty('--turn', TEMPO.bar + 's');             // CSS rhythms (Scroll arrow, lens flare drift)
 root.setProperty('--globe-fade', TEMPO.fade + 's');
@@ -325,7 +394,9 @@ function frame(now) {
   if (!still) {
     const t = logo.tick(now);
     if (t >= TEMPO.load) startGlobe();
-    if (!introDone && t >= HINT_AT) {                     // the Scroll hint arrives on the bar line after the logo's last effect
+    // the tagline counts from the globe's bar line (or two bars after it was due, if there is no globe)
+    if (tagBase === null && t >= TEMPO.at + 2 * TEMPO.bar) tagBase = TEMPO.at + 2 * TEMPO.bar;
+    if (!introDone && t >= hintAt()) {                    // the Scroll hint arrives once the tagline is complete
       introDone = true; place();
       if (hint) hint.style.setProperty('--hint-delay', (-(logo.poseClock() % TEMPO.bar)).toFixed(3) + 's');
     }
@@ -335,8 +406,9 @@ function frame(now) {
     if (ready && !globeOn) {
       if (p > 0.01 || !intro) showGlobe(now);
       else if (t >= TEMPO.at && lastPose !== null && Math.floor(pose / TEMPO.bar) > Math.floor(lastPose / TEMPO.bar))
-        showGlobe(now, pose - Math.floor(pose / TEMPO.bar) * TEMPO.bar);
+        { const late = pose - Math.floor(pose / TEMPO.bar) * TEMPO.bar; showGlobe(now, late); if (tagBase === null) tagBase = t - late; }
     }
+    if (TAG.length && p < 1 && tagBase !== null && t < tagEnd() + 0.1) placeTag();
     lastPose = pose;
     if (ready && globeOn && globeVisible && !globePaused) { const g = (now - globeT0) / 1000; camera(g); fxTick(now, g, TEMPO.bar); }
   } else if (ready && !globeOn) showGlobe(now);

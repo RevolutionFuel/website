@@ -154,6 +154,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
       </div>
       </div>
   </div>
+  <div class="hi-tag" aria-hidden="true"></div>
   <span class="hi-hint" aria-hidden="true">Scroll</span>
   <div class="home-intro" aria-hidden="true"></div>
   <main class="home">

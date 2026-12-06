@@ -65,7 +65,7 @@ Total (beat grid): logo complete 4.8 s, light pass ends 6.0 s, globe from 7.2 s.
  "spark": {"on": true, "strength": 0.2, "tail": 30, "flare": 0.5}, "gold": {"on": true, "start": 8, "dur": 2},
  "haze": {"strength": 0.5, "start": 7, "dur": 5},
  "glint": {"on": true, "start": 10, "dur": 2.5, "width": 36, "strength": 0.8, "dim": 0.06, "angle": 22},
- "globe": {"load": 7.5, "at": 10, "fade": 25}, "minLinePx": 1}
+ "tag": {"delay": 5, "step": 1, "dur": 1.5}, "globe": {"load": 7.5, "at": 10, "fade": 25}, "minLinePx": 1}
 ```
 
 **How the engine works now:**
@@ -141,3 +141,5 @@ Spin: `afterIntro: 'settle'` eases the propeller to rest **exactly on its normal
 - Before launch: remove `assets/js/logo-tuner.js` from the front page's scripts (and the globe's trial panel, `TUNE_PANEL` in `globe-fx.js`).
 
 **Globe entrance moved earlier (6 Dec evening, John):** Mapbox now starts loading at beat 7.5 (just after Fuel lands); the globe enters on the first bar line from beat 10 (4.8 s, as the logo completes) once Mapbox is ready, and fades in over five bars (12 s). If Mapbox isn't ready by 4.8 s it waits for the next bar line (7.2 s). The Scroll hint stays on the bar line after the last logo effect (7.2 s). Mapbox's start-up now overlaps the gold warm-up and light pass; if that stutters on any device, move "Globe starts loading" back to beat 12.5.
+
+**Tagline (6 Dec evening, John):** the hero's h1 ("Worldwide superyacht fuel and bunkering", five words, so one bar) now comes in under the logo during the opening: a bar after the globe enters, one word per beat, each rising in over a beat and a half (`tag` in the settings; adjuster section Bar 4). It sits on one line about as wide as the logo. The Scroll hint now arrives on the beat the tagline is complete. On the first scroll each word flies, one just after another, to its own place in the h1 (which may wrap differently on each screen), then hands over to the real heading, measured to within half a pixel. The h1 stays ordinary page content for search engines; the flying copy is `.hi-tag` (aria-hidden), built from the h1's text by `home-intro.js`. Fix along the way: `home-sections.js` now refits the hero text when the market strip fills in, instead of only once the hero is reached, so the hero text no longer shrinks just after the move lands.
