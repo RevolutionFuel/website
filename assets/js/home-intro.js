@@ -1,10 +1,11 @@
 // Front-page opening.
 //
 // 1. The animated logo plays on black (logo-intro.js). Mapbox is downloaded at once but only
-//    started once the logo has finished drawing (its start-up work made the drawing stutter);
-//    the propeller keeps spinning smoothly meanwhile, as a CSS animation.
-// 2. As the logo finishes, the live Mapbox globe with every delivery location fades in
-//    behind it (camera path from John's Earth Studio comp, see globe-path.js).
+//    started once the logo animation has completely finished, light pass included (its start-up
+//    work made the drawing stutter); the propeller keeps spinning smoothly meanwhile, on the
+//    graphics card.
+// 2. As soon as Mapbox is ready, the live globe with every delivery location fades in
+//    behind the logo (camera path from John's Earth Studio comp, see globe-path.js).
 // 3. The hero text is ordinary, visible page content waiting just below the first screen
 //    (so search engines see it). The first scroll, swipe or key press plays one smooth
 //    1.6 s move: the page scrolls itself down to the hero, which rises over the globe with
@@ -15,7 +16,7 @@
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
-import { render as drawLogo, introEnd, cfg } from './logo-intro.js?v=867f31da';
+import * as logo from './logo-intro.js?v=842745d5';
 import { PATH } from './globe-path.js?v=5a8b362c';
 import { fxMap, fxTick } from './globe-fx.js?v=05fc16bc';
 
@@ -298,19 +299,19 @@ let ready = false;
 
 // ---------------------------------------------------------------- the loop
 
-let t0 = performance.now(), introDone = still || !intro, raf = 0;
-const END = introEnd();
-const MAP_LEAD = 0.8;                 // seconds before the logo finishes that Mapbox starts
+let introDone = still || !intro, raf = 0;
+// the logo's own clock (it starts on the first frame drawn, and the dev-site adjuster can pause it)
+const END = logo.animEnd();           // every part of the logo animation has finished, light pass included
 function showGlobe(now) { globeOn = true; globeT0 = now; backdrop.classList.add('globe-on'); }
 function frame(now) {
-  const t = (now - t0) / 1000;
   if (!still) {
-    // Mapbox starts just before the logo finishes, once the letters are all in and only the outline
-    // is slowly fading (earlier, its start-up work made the logo's drawing stutter)
-    if (t >= END - MAP_LEAD) startGlobe();
+    const t = logo.tick(now);
+    // Mapbox starts once the logo animation has finished: earlier, its start-up work made the
+    // drawing (now the light pass) stutter. The propeller spins on the graphics card throughout.
+    if (t >= END) startGlobe();
     if (!introDone && t >= END) { introDone = true; place(); }
-    if (logoLayer.style.visibility !== 'hidden') drawLogo(t);     // keeps spinning, as agreed for the hero
-    // the globe fades in as the logo finishes (or as soon as the visitor scrolls)
+    if (logoLayer.style.visibility !== 'hidden') logo.draw();
+    // the globe fades in once the logo has finished and Mapbox is ready (or as soon as the visitor scrolls)
     if (ready && !globeOn && (t >= END || p > 0.01 || !intro)) showGlobe(now);
     if (ready && globeOn && globeVisible && !globePaused) { camera((now - globeT0) / 1000); fxTick(now); }
   } else if (ready && !globeOn) showGlobe(now);
@@ -325,8 +326,7 @@ function frame(now) {
 
 // ---------------------------------------------------------------- go
 
-if (still) drawLogo(END + 0.5);               // finished logo; the globe shows one still frame
-else if (!intro) drawLogo(END + 0.5);
+if (still || !intro) logo.finish();           // finished logo, upright and sharp; the globe shows one still frame
 requestAnimationFrame(() => { measure(); place(); });   // before the first paint, once the page is laid out
 addEventListener('resize', () => { measure(); place(); });
 new ResizeObserver(() => { measure(); place(); }).observe(hero);   // e.g. once the Brent charts have drawn

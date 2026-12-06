@@ -54,6 +54,10 @@ python3 scripts/build_guide.py
 
 Then commit both the Markdown and the regenerated `guide/` pages.
 
+## Front-page intro adjuster (development only)
+
+On the dev site the front page has an **Adjust intro** button (bottom left, beside the globe's trial buttons) that opens live controls for the animated logo: `assets/js/logo-tuner.js`, adjusting `assets/js/logo-intro.js`. Adjustments are kept in that browser only; **Copy settings** gives the values to make into the built-in `DEFAULTS`. It switches itself on only on `*.github.io` and local test servers. Before launch, remove it from the front page's `script` list in `scripts/build_pages.py`. Notes: `brand/05_Project_notes/Website_Logo_Intro_Animation.md`.
+
 ## Running locally
 
 Any static server works, for example:

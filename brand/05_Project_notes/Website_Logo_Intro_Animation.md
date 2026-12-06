@@ -2,21 +2,73 @@
 
 Written in the "Revolution trade system" project; handed over to the website project on 28 November 2026 together with the files it describes (see the package README). Status at handover: **logo intro settled with John's tuned settings; hero mock-up with the globe video reviewed by John and his colleagues; scroll-into-header phase not started.**
 
+**Update 6 Dec 2026:** the front page now runs the **Fill Lab** version of the intro (see "Fill Lab — new direction" below), with an **Adjust intro** button on the dev site for live tuning. The front page had already moved from the globe video to a live Mapbox globe, with the scroll-into-header move built (`assets/js/home-intro.js`, `globe-path.js`, `globe-fx.js`); the hero-video sections further down are kept for history.
+
 ## The brief (John's words, condensed)
 
 Horizontal lockup — propeller left, "Revolution" over "Fuel" on the right — same style as the Trade System header. The front page starts **black**; a large white logo appears in the centre.
 
-- **Lettering**: "Revolution" and "Fuel" fade in white, left to right, in a *flash-animated* style (snappy, per-letter), explicitly *not* a plain linear-gradient wipe.
+- **Lettering**: "Revolution" and "Fuel" fade in white, left to right, in a *flash-animated* style (snappy, per-letter), explicitly *not* a plain linear-gradient wipe. (Superseded on 6 Dec: see the Fill Lab.)
 - **Propeller**: a white *outline* of the blades draws on, starting at the centre and following each blade's anticlockwise edge until fully outlined; then the shape becomes solid white by a soft gradient growing out from the centre; once solid, the outline animates *away* in the same manner it arrived.
 - The propeller spins **anticlockwise the whole time**.
-- **Hero video (19 Sep)**: the front page uses a video as the hero, logo superimposed; the video should start about 5 s in so the logo comes first; on a computer the logo should be about a third of the screen wide, centred (not full screen). The video **is designed to loop perfectly** — no dip or fade at the loop point.
-- **Next phase (not started)**: on scroll, the logo pans up and scales down into the header at its normal size.
+- **Hero video (19 Sep)**: the front page uses a video as the hero, logo superimposed; the video should start about 5 s in so the logo comes first; on a computer the logo should be about a third of the screen wide, centred (not full screen). The video **is designed to loop perfectly** — no dip or fade at the loop point. (Since replaced by the live Mapbox globe.)
+- **Scroll phase**: on scroll, the logo pans up and scales down into the header at its normal size. (Built: `home-intro.js`.)
 
 ## Where it lives
 
-- Artifact **"Revolution Fuel Intro"** (favicon 🌀) — the logo animation alone, full screen, with a **Tune** panel (bottom-right) for adjusting timings live, scrubbing, and a **Show settings** button that prints the settings as JSON. https://claude.ai/artifact/EhpTQiWVK4yVnNdFboR5o6
-- Artifact **"Revolution Fuel Hero"** (favicon 🌍) — the front-page mock-up: black opening, logo intro, globe video fades in at 5 s underneath and loops natively, logo stays centred at ~a third width. The video is published alongside the page as `hero.mp4`. Replay button bottom-right (or press R). No tuning panel. https://claude.ai/artifact/JQ1hnCQKjoxpHbGNfqWqS9
-- Files: `revolution-fuel-intro_with-tuner.html`, `revolution-fuel-hero.html` + `hero.mp4`, and `Revolution_Fuel_hero_preview_single-file.html` (video embedded as base64, ≈10 MB, for emailing only) — all in `04_Animated_logo/` of the handover package.
+- **The live front page (dev site)**: `assets/js/logo-intro.js` (the engine), run by `assets/js/home-intro.js`; markup in `scripts/home_page.py`; styles in `assets/css/site.css` (`.hi-logo`, `.hi-prop`, `.hi-haze`). The dev-only adjuster is `assets/js/logo-tuner.js`.
+- Artifact **"Revolution Fuel Intro — Fill Lab"** — the new direction (6 Dec 2026), full screen on black with the Tune panel. https://claude.ai/artifact/BmcjCKrCcc4XAHLvNPGZcG — also in the repo as `brand/04_Animated_logo/revolution-fuel-intro_fill-lab.html`.
+- Artifact **"Revolution Fuel Intro"** (favicon 🌀) — the original logo animation alone, full screen, with a **Tune** panel. https://claude.ai/artifact/EhpTQiWVK4yVnNdFboR5o6
+- Artifact **"Revolution Fuel Hero"** (favicon 🌍) — the earlier front-page mock-up with the globe video. https://claude.ai/artifact/JQ1hnCQKjoxpHbGNfqWqS9
+- Files: `revolution-fuel-intro_with-tuner.html`, `revolution-fuel-hero.html` + `hero.mp4`, `Revolution_Fuel_hero_preview_single-file.html` (video embedded as base64, ≈10 MB, for emailing only) and `revolution-fuel-intro_fill-lab.html`, all in `brand/04_Animated_logo/`.
+
+## Fill Lab — new direction (6 Dec 2026, live on the dev site)
+
+John's changes plus a set of finishing effects. Every effect can be switched off in the adjuster, and a master **Finishing effects** switch compares the whole thing against the plain version.
+
+**John's changes (6 Dec):**
+- The propeller fill **fades in evenly** (no longer a sweep from the hub), over exactly the window in which the outline draws out. The draw-out starts almost as soon as the draw-in finishes (1.9 s, a deliberate 0.1 s overlap).
+- **"Revolution"** fades in as one soft-edged gradient opening from the **middle of the word outwards** (not letter by letter), paced with the outline, starting 0.5 s after the outline.
+- **"Fuel" stamps in** as one word, 0.5 s after Revolution completes: it drops from 1.6× size, faint while large, and lands.
+
+**Finishing effects (John asked for all of them):**
+- Slow camera push-in on the whole logo, 95.5 % → 100 % over 6 s.
+- Propeller **spins up from rest** over 1.8 s; spin **2.4 s per turn** (John's 17 Sep value; the previous live engine had 1.6 s, probably copied from the 1.6 s text sweep).
+- **Motion blur**: 16 softened copies (8 on phones and low-power devices) spread across the arc the propeller turns in 0.035 s, only on the solid fill (copies of the thin outline looked like stepped echo lines); a zoom blur on "Fuel" as it drops.
+- **Bright leading point** and tapered glowing tail on the outline as it draws in; a soft flare at the hub where the five tips meet.
+- **Fuel landing**: 3 % overshoot and spring back, 0.4 % jolt through the whole logo, short flash.
+- **One light pass** across the finished logo (slanted band, 1.2 s, soft halo; the rest of the logo dips 6 % while it passes — 12 % made the gold look muddy).
+- Propeller **warms to Revolution Gold** (#F7BF4A) as the logo completes (it then lands on the header's gold-propeller lockup); faint **purple haze** behind (purple-500 → 900).
+
+Total: logo complete ≈ 4.75 s, light pass ends ≈ 6.15 s.
+
+**Built-in settings (`DEFAULTS` in `assets/js/logo-intro.js`):**
+
+```json
+{"spinPeriod": 2.4, "spinUp": 1.8, "outlineIn": {"start": 0, "dur": 2}, "outlineOut": {"start": 1.9, "dur": 2},
+ "fill": {"start": 2.1, "dur": 3}, "fillStyle": "fade", "fillTiming": "outlineOut", "fadeEase": "easeInOut",
+ "strokeWidth": 1, "gap": 1, "drawEdge": "anticlockwise", "afterIntro": "spin", "settleDur": 2.2,
+ "textMode": "centreStamp", "revDelay": 0.5, "revFeather": 0.5,
+ "stamp": {"after": "revolution", "delay": 0.5, "dur": 0.32, "scale": 1.6, "flash": 0.6, "overshoot": 0.03, "bounce": 0.2, "jolt": 0.4},
+ "text": {"start": 3.65, "spread": 1.6, "flash": 0.3, "pop": 0.25, "bloom": 0.2}, "textOrder": "sequential",
+ "polish": true, "push": {"on": true, "from": 0.955, "dur": 6}, "blur": {"on": true, "shutter": 0.035, "ghosts": 16},
+ "spark": {"on": true, "strength": 1, "tail": 30, "flare": 0.5},
+ "glint": {"on": true, "delay": 0.2, "dur": 1.2, "width": 36, "strength": 0.8, "dim": 0.06, "angle": 22},
+ "colour": {"gold": true, "goldStart": -0.35, "goldDur": 1.2, "haze": 0.5}, "minLinePx": 1}
+```
+
+**How the engine works now:**
+- **Two layers** in the same 636 × 173 lockup space: the propeller (`.hi-prop`, its own GPU layer, turned with a CSS `rotate()` about the hub, transform-origin following the camera) and the lettering (`#introLogo`). The haze is a CSS radial-gradient layer (`.hi-haze`). Turning the propeller never redraws it.
+- **Spin on the graphics card**: the script spins the propeller up from rest; as soon as it is at full speed (1.8 s) the rotation is handed to a Web Animation started at the timestamp of the last frame drawn (seamless). From then on the spin needs no script, so it stays smooth while Mapbox starts. Pausing or scrubbing in the adjuster takes it back without the propeller moving. Once the whole animation has finished, the logo is no longer redrawn at all.
+- **Mapbox** now starts once the whole logo animation has finished (≈ 6.15 s, light pass included) rather than 0.8 s before the old end: its start-up work would make the light pass stutter. The globe fades in as soon as it is ready (or at once if the visitor scrolls). The "Scroll" hint appears at the same moment.
+- The light pass copies only the finished art of each layer (`propFill`, `word`); the propeller layer's band is counter-rotated so it stays fixed on screen.
+- Attributes are written only when their value changes; the logo's clock advances by real frame time but at most 50 ms per frame (a stall pauses rather than jumps) and starts on the first frame actually drawn (a background tab still gets the whole intro); the outline is never drawn thinner than 1 px on screen (phones); mask and filter regions are kept tight to the art (this alone took the light pass from 18 to 41 fps in a software-rendering test of the lab).
+- Reduced motion: no opening (as before); the engine's `finish()` draws the finished logo upright with no blur.
+- Checked in headless Chromium without a GPU (a worst case): the front page holds 60 fps through the intro at the site's logo size, the same as the previous engine; the lab, at full-screen size, 50–60 fps (40 during the light pass), steady state 60 fps.
+
+**Adjusting it on the dev site:** the **Adjust intro** button sits with the globe's trial buttons (bottom left of the front page). It opens the same controls as the lab: replay (in place at the top of the page; once scrolled away it reloads at the top), pause, ½× and ¼× speed, scrub, every setting, **Copy settings**, **Reset to defaults**, and a performance readout. Adjustments apply straight away and are kept in that browser only (`localStorage`, key `rf-logo-intro-adjustments`); a gold dot on the button shows when they are in use, and they are dropped automatically when the built-in settings change. Visitors always see the built-in settings. The adjuster only switches itself on on `*.github.io` and local test servers; **remove `assets/js/logo-tuner.js` from the front page's scripts in `scripts/build_pages.py` before launch.**
+
+**Open questions:** keep the gold propeller and the haze (the haze now sits over the globe as it fades in); spin speed 2.4 s vs 1.6 s; how the light pass and haze look over the Mapbox globe on real devices (Safari in particular).
 
 ## Brand assets received
 
@@ -24,9 +76,9 @@ EPS files (Apple Quartz-generated): horizontal lockup purple/white, `rev-fuel_ho
 
 **Hero video** `RevoHeroWeb4.mp4` (19 Sep 2026, exported from DaVinci Resolve): 30 s, 24 fps, H.264 + AAC, **720×1280 portrait**, 17.1 MB. A night-side globe with city lights and location pins, day side blue upper-right, rotating from Europe/Med → Middle East → Americas → back to Europe; cut to loop seamlessly. The picture is letterboxed inside the portrait frame (space above, black below). Re-encoded muted with libx264 CRF 19 → 7.3 MB (`hero.mp4`) for the artifact (15 MB per-file limit) and for embedding. Note: the headless Chromium used for checks cannot decode H.264, so page logic (delayed start, data-URI playback, native loop) was verified with a VP9 stand-in.
 
-## John's chosen intro settings — the defaults
+## John's chosen intro settings (17–19 Sep) — superseded
 
-Tuned 17 Sep; on 19 Sep he changed the sweep to 1.6 s and the pop to 0.25.
+Tuned 17 Sep; on 19 Sep he changed the sweep to 1.6 s and the pop to 0.25. Replaced on 6 Dec by the Fill Lab settings above.
 
 ```json
 {
@@ -44,43 +96,35 @@ Tuned 17 Sep; on 19 Sep he changed the sweep to 1.6 s and the pop to 0.25.
 }
 ```
 
-Character: slow and deliberate (≈6 s to the finished logo). Propeller **keeps spinning** after the intro — this will matter for the header hand-off.
+Character: slow and deliberate. Propeller **keeps spinning** after the intro.
 
-## How the hero page is built
+## How the hero page was built (globe video mock-up, historical)
 
-Same logo engine as the intro (below), plus a `<video muted loop playsinline preload="auto">` layer with `object-fit: cover; object-position: 50% 38%` (portrait source cropped to the middle band on a landscape screen — 38 % keeps the globe's curved limb in frame; phones use 50 %), a radial scrim (darker behind the logo, ≈0.42 → 0.10 at the edges) plus a drop shadow on the logo for legibility over the blue day side, and `videoDelay: 5.0`. The rAF loop starts the video at `videoDelay` and fades it in over 1.6 s; looping is the browser's native `loop` (an earlier dip-to-dark restart was removed at John's request). If autoplay is refused, it retries on the first tap/click. Logo width `min(34vw, 720px)`; 78vw on phones. `prefers-reduced-motion`: finished logo over the video's first frame, no autoplay.
+Same logo engine as the intro, plus a `<video muted loop playsinline preload="auto">` layer with `object-fit: cover; object-position: 50% 38%` (portrait source cropped to the middle band on a landscape screen — 38 % keeps the globe's curved limb in frame; phones use 50 %), a radial scrim (darker behind the logo, ≈0.42 → 0.10 at the edges) plus a drop shadow on the logo for legibility over the blue day side, and `videoDelay: 5.0`. The rAF loop started the video at `videoDelay` and faded it in over 1.6 s; looping was the browser's native `loop`. Logo width `min(34vw, 720px)`; 78vw on phones (the live front page keeps these sizes).
 
-Known limitations of the current video asset: 720 px wide upscaled ~2.7× on a 1920 px screen looks soft, and the portrait crop discards most of the frame on desktop. A landscape 1920×1080 export would fix both.
-
-## How the logo engine is built
+## How the original logo engine was built
 
 Single self-contained HTML, no libraries. Inline SVG of the lockup with each of the 14 letters as its own path (defined once in `<defs>`, used twice: a blurred "bloom" copy behind a sharp copy). The propeller outline was split at the five hub notches into five per-blade paths (both directions of travel are embedded; `drawEdge` picks which). Hub centre (85.45, 85.14) is the rotation origin; blade-tip radius ≈ 88.
 
-Everything is driven by one JS `render(t)` function (pure function of time and config) inside a requestAnimationFrame loop, so scrubbing, replaying and screenshots are exact. `window.intro` (intro page) / `window.hero` (hero page) expose `play/pause/seek/replay/render/cfg`.
+Everything is driven by one JS `render(t)` function (pure function of time and config), so scrubbing, replaying and screenshots are exact.
 
-Phases: outline draws in via stroke-dasharray from the hub; letters each do a quick fade + scale pop + bloom flash; the fill is a radial gradient growing from the hub (solid core 55 %, feathered edge); the outline drains via the dash continuing in the same direction.
+Spin: `afterIntro: 'settle'` eases the propeller to rest **exactly on its normal orientation** (cubic ease-out with no speed jump; the spin rate is nudged by a few % so a whole number of turns lands — the Fill Lab engine keeps this, spin-up included). `'spin'` (John's choice) keeps it turning forever. Blades are only ≈92 % identical under 72° rotation, so landing on a 72° multiple is *not* a substitute for a full turn.
 
-Spin: `afterIntro: 'settle'` eases the propeller to rest **exactly on its normal orientation** (cubic ease-out with no speed jump; the spin rate is nudged by a few % so a whole number of turns lands). `'spin'` (John's current choice) keeps it turning forever. Blades are only ≈92 % identical under 72° rotation, so landing on a 72° multiple is *not* a substitute for a full turn.
-
-**Outline visible over the solid fill**: a white outline on a white fill would vanish, so the outline is layered under the fill as an outline plus a wider "rim" stroke, with an SVG mask cutting a transparent gap (`gap`) between fill and rim. The gap is a mask, not a black stroke, so it works over the video. The rim/cut use a harder-edged radial gradient trailing just behind the fill's front.
+**Outline visible over the solid fill**: a white outline on a white fill would vanish, so the outline is layered under the fill as an outline plus a wider "rim" stroke, with an SVG mask cutting a transparent gap (`gap`) between fill and rim. The gap is a mask, not a black stroke, so it works over the globe.
 
 ## Interpretation choices (John has accepted these by tuning on top of them)
 
 1. "Anticlockwise edge" = the outline leaves the hub along the edge on each blade's anticlockwise side, goes round the tip and returns.
-2. Letters: John chose *Revolution, then Fuel* (sequential) over the left-to-right wavefront.
+2. Letters: John chose *Revolution, then Fuel* (sequential) over the left-to-right wavefront. (Replaced on 6 Dec by the centre-out Revolution fade and the Fuel stamp.)
 3. After the intro: John chose *keep spinning*.
-4. "Flash" = per-letter pop + bloom, no light-sweep.
-5. Hero (Claude's choices, still to confirm): radial scrim; 38 % vertical crop position; logo stays centred over the video. (Dip-to-dark loop was rejected — the clip loops perfectly on its own.)
+4. "Flash" = per-letter pop + bloom, no light-sweep. (The 6 Dec light pass is a single sweep over the finished logo, at John's request.)
 
 ## Performance and SEO (discussed with John, 19 Sep)
 
-- The 7 MB video streamed as a separate file is fine; never deploy the base64 single-file version. The 5 s delay gives the video time to buffer. Offer a smaller encode to phones and a WebM source with MP4 fallback on the real page; skip autoplay for data-saver users.
-- A black screen for 5 s puts Largest Contentful Paint at ~5–6 s ("poor"). Options: shorten the delay to ~2 s, or open on a very dark still of the globe instead of pure black. The front page also needs real HTML text (heading, sentences, links) for indexing. Re-check in PageSpeed Insights on the real host.
+- A long black opening delays Largest Contentful Paint; the front page needs real HTML text (heading, sentences, links) for indexing — the hero text is ordinary page content below the first screen. Re-check in PageSpeed Insights on the real host.
 
 ## To do next
 
-- Scroll phase: pan/scale the `#logo` SVG into the site header. With `afterIntro: 'spin'`, decide whether the header propeller keeps spinning, slows on scroll, or settles as it docks.
-- Ask for a landscape (16:9, ≥1920 px) export of the globe video if it will be used on desktop.
-- Longer-term plan (John's): globe zooms to a superyacht, pins drop, transitions toward an interactive supply-locations map; page continues on scroll.
+- John to fine-tune with **Adjust intro** on the dev site and send the settings (Copy settings) to make them the built-in defaults.
 - Decide behaviour on return visits (play every time vs. once per session).
-- Remove the tuning panel for production.
+- Before launch: remove `assets/js/logo-tuner.js` from the front page's scripts (and the globe's trial panel, `TUNE_PANEL` in `globe-fx.js`).

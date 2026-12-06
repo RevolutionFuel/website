@@ -922,14 +922,18 @@ body.home { background: var(--bg); }
 .intro .hi-logo { display: block; position: fixed; left: 0; top: 0; z-index: 1150; transform-origin: 0 0; pointer-events: none; will-change: transform, opacity; }
 /* no drop-shadow: it was recomputed every frame over the whole logo and made it stutter; the darkened globe keeps the white logo legible */
 .intro .hi-logo svg { display: block; height: auto; overflow: visible; }
-/* The propeller has its own small SVG, turned by a CSS animation on the graphics card: the spin
-   stays perfectly smooth however busy the page is (assets/js/logo-intro.js only draws its outline
-   and fill). Its viewBox is padded by 6 units so the outline strokes are never clipped. */
+/* The propeller has its own small SVG on its own graphics layer, turned with a CSS transform: assets/js/
+   logo-intro.js spins it up from rest, then hands the spin to a Web Animation, so it stays perfectly
+   smooth however busy the page is. Its viewBox is padded by 6 units so the outline strokes are never
+   clipped; the transform origin (the hub) is kept up to date by the script. */
 .intro-logo-box { position: relative; }
 .hi-prop { position: absolute; left: calc(-6 / 636 * 100%); top: calc(-6 / 173 * 100%); width: calc(179 / 636 * 100%);
-  transform-origin: calc(91.45 / 179 * 100%) calc(91.14 / 185 * 100%); animation: rf-spin 1.6s linear infinite; will-change: transform; }
+  transform-origin: calc(91.45 / 179 * 100%) calc(91.14 / 185 * 100%); will-change: transform; }
 .intro .hi-logo .hi-prop svg { width: 100%; }
-@keyframes rf-spin { to { transform: rotate(-360deg); } }
+/* faint purple haze rising behind the finished logo (--rf-purple-500 → 900): a plain layer, so fading it
+   costs nothing per frame; the script sets its opacity */
+.hi-haze { position: absolute; left: -14.47%; top: -59.83%; width: 128.93%; height: 219.65%; pointer-events: none; opacity: 0; will-change: opacity;
+  background: radial-gradient(closest-side, rgb(126 100 215 / .55), rgb(98 74 178 / .32) 35%, rgb(52 29 109 / .12) 70%, rgb(31 6 79 / 0)); }
 .intro .hi-logo .glow { mix-blend-mode: screen; }
 .intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 2rem; transform: translateX(-50%); cursor: pointer;
   color: rgb(255 255 255 / 0.75); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 2.1rem; }

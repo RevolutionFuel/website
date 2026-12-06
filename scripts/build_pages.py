@@ -31,7 +31,10 @@ PAGES = {
         head_extra=f"""
   <link rel="modulepreload" href="assets/js/logo-intro.js{v('assets/js/logo-intro.js')}">
   <link rel="modulepreload" href="assets/js/globe-path.js{v('assets/js/globe-path.js')}">""",
-        script=["assets/js/home-intro.js", "assets/js/home.js", "assets/js/home-sections.js", "assets/js/location-map.js"],
+        # logo-tuner.js is the dev site's "Adjust intro" button (it stays off on any other domain):
+        # remove it from this list before launch. It runs before home-intro.js so saved adjustments
+        # are in place for the first frame.
+        script=["assets/js/logo-tuner.js", "assets/js/home-intro.js", "assets/js/home.js", "assets/js/home-sections.js", "assets/js/location-map.js"],
     ),
     "about.html": dict(
         current="About us",
