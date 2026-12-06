@@ -50,7 +50,7 @@ export const DEFAULTS = {
   spinUp: 5,                                             // beats to reach full speed: all of bar 1
   push:  { on: true, from: 0.955, dur: 15 },             // the whole logo grows from 95.5 % to 100 % over three bars
   blur:  { on: true, shutter: 0.035, ghosts: 16 },       // motion blur, like a shutter open for 0.035 s (and a zoom blur on Fuel)
-  spark: { on: true, strength: 1, tail: 30, flare: 0.5 },// bright drawing tip, glowing tail (logo units), flare at the hub
+  spark: { on: true, strength: 0.2, tail: 30, flare: 0.5 },// bright drawing tip, glowing tail (logo units), flare at the hub
   gold:  { on: true, start: 8, dur: 2 },                 // the propeller warms to Revolution Gold, done on the bar line
   haze:  { strength: 0.5, start: 7, dur: 5 },            // purple haze rises from Fuel's landing
   glint: { on: true, start: 10, dur: 2.5, width: 36, strength: 0.8, dim: 0.06, angle: 22 },   // light pass from the bar line

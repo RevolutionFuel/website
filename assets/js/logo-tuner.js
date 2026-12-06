@@ -6,7 +6,7 @@
 // domain. Before launch, remove it from the front page's scripts in scripts/build_pages.py.
 //
 // Loaded before home-intro.js, so saved adjustments are in place before the first frame.
-import * as logo from './logo-intro.js?v=062b7de9';
+import * as logo from './logo-intro.js?v=f00387f0';
 
 const DEV = /\.github\.io$/.test(location.hostname) || ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
 const KEY = 'rf-logo-intro-adjustments';

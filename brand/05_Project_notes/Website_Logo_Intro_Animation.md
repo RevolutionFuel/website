@@ -45,7 +45,7 @@ John asked for the timing to be made coherent ("apply some number theory"). Ever
 - Slow camera push-in on the whole logo, 95.5 % → 100 % over 6 s.
 - Propeller **spins up from rest** over 1.8 s; spin **2.4 s per turn** (John's 17 Sep value; the previous live engine had 1.6 s, probably copied from the 1.6 s text sweep).
 - **Motion blur**: 16 softened copies (8 on phones and low-power devices) spread across the arc the propeller turns in 0.035 s, only on the solid fill (copies of the thin outline looked like stepped echo lines); a zoom blur on "Fuel" as it drops.
-- **Bright leading point** and tapered glowing tail on the outline as it draws in; a soft flare at the hub where the five tips meet.
+- **Bright leading point** (brightness 0.2, John 6 Dec) and tapered glowing tail on the outline as it draws in; a soft flare at the hub where the five tips meet.
 - **Fuel landing**: 3 % overshoot and spring back, 0.4 % jolt through the whole logo, short flash.
 - **One light pass** across the finished logo (slanted band, 1.2 s, soft halo; the rest of the logo dips 6 % while it passes — 12 % made the gold look muddy).
 - Propeller **warms to Revolution Gold** (#F7BF4A) as the logo completes (it then lands on the header's gold-propeller lockup); faint **purple haze** behind (purple-500 → 900).
@@ -62,7 +62,7 @@ Total (beat grid): logo complete 4.8 s, light pass ends 6.0 s, globe from 7.2 s.
  "stamp": {"land": 7, "drop": 0.67, "scale": 1.6, "flash": 0.6, "overshoot": 0.03, "bounce": 0.5, "jolt": 0.4},
  "text": {"start": 7.5, "spread": 3.5, "flash": 0.625, "pop": 0.25, "bloom": 0.2}, "textOrder": "sequential",
  "polish": true, "spinUp": 5, "push": {"on": true, "from": 0.955, "dur": 15}, "blur": {"on": true, "shutter": 0.035, "ghosts": 16},
- "spark": {"on": true, "strength": 1, "tail": 30, "flare": 0.5}, "gold": {"on": true, "start": 8, "dur": 2},
+ "spark": {"on": true, "strength": 0.2, "tail": 30, "flare": 0.5}, "gold": {"on": true, "start": 8, "dur": 2},
  "haze": {"strength": 0.5, "start": 7, "dur": 5},
  "glint": {"on": true, "start": 10, "dur": 2.5, "width": 36, "strength": 0.8, "dim": 0.06, "angle": 22},
  "globe": {"load": 12.5, "at": 15, "fade": 15}, "minLinePx": 1}
