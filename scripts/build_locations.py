@@ -85,7 +85,7 @@ def load(use_fixture):
         "countries": rest("countries", "*"),
         "islands": rest("islands", "*"),
         "local_regions": rest("local_regions", "*"),
-        "products": rest("products", "id,public_name,public_visible,canonical_id"),
+        "products": rest("products", "id,public_name,public_visible,canonical_id,category"),
         "ports": rest("ports", "*", "&is_current=eq.true"),
         "old_ports": rest("ports", "id,name,slug", "&is_current=eq.false"),
     }
@@ -479,6 +479,8 @@ def short_products(site, ids):
             prod = site.products.get(prod["canonical_id"], prod)
         if not prod.get("public_visible"):
             continue
+        if prod.get("category", "Fuel") != "Fuel":
+            continue                                      # titles and descriptions name fuels only (not e.g. Shell Oils)
         pub = prod.get("public_name") or ""
         m = re.search(r"\(([A-Z][A-Za-z0-9-]*)", pub)   # "Marine gas oil (MGO)" -> MGO
         n = m.group(1) if m else (prod.get("short_name") or pub)
