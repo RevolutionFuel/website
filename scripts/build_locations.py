@@ -41,8 +41,6 @@ OUT = ROOT / "yacht-fuel"
 for _a in sys.argv:                      # --out=DIR: build somewhere else (local testing; never commit fixture pages)
     if _a.startswith("--out="):
         OUT = Path(_a[6:]).resolve()
-# Temporary: show every database field at the bottom of each location page, for reviewing the data.
-SHOW_ALL_FIELDS = True
 SUPPLY = "product_ids,delivery_methods,tax_types,tax_guidance"
 SUPPLY_FIELDS = ("product_ids", "delivery_methods", "tax_types", "tax_guidance")
 BRIEFS = ROOT / "scripts" / "briefs"   # local only (git-ignored): tax guidance for writing intros
@@ -606,38 +604,6 @@ def guide_block(entity):
     return f'    <section class="loc-section guide-text">{md(entity["guide_text"])}{reviewed(entity)}</section>'
 
 
-def all_fields(site, sections):
-    """Temporary review panel: every stored field for this entry (and its parents' tax guidance)."""
-    if not SHOW_ALL_FIELDS:
-        return ""
-    names = {**{k: v["name"] for k, v in site.countries.items()}, **{k: v["name"] for k, v in site.islands.items()},
-             **{k: v["name"] for k, v in site.areas.items()}}
-
-    def show(key, val):
-        if val is None or val == "" or val == []:
-            return '<span class="empty">(blank)</span>'
-        if key == "product_ids":
-            return esc(", ".join(site.products.get(x, {}).get("public_name") or x for x in val))
-        if key.endswith("_id") and isinstance(val, str) and val in names:
-            return esc(f"{names[val]} ({val})")
-        if isinstance(val, list):
-            return esc(", ".join(map(str, val)))
-        if isinstance(val, str) and "\n" in val:
-            return "<br>".join(esc(x) for x in val.split("\n"))
-        return esc(str(val))
-
-    parts = []
-    for title, entity, extra in sections:
-        if not entity:
-            continue
-        rows = "".join(f"<tr><th>{esc(k)}</th><td>{show(k, v)}</td></tr>" for k, v in entity.items())
-        rows += "".join(f"<tr><th>{esc(k)}</th><td>{show(k, v)}</td></tr>" for k, v in (extra or {}).items())
-        parts.append(f"<h3>{esc(title)}</h3><table class=\"all-fields\">{rows}</table>")
-    return ('    <section class="loc-section data-review"><h2>All data fields (temporary, for review)</h2>'
-            '<p class="hint">Everything stored in the database for this entry. This section will be removed before launch.</p>'
-            + "".join(parts) + "</section>")
-
-
 def visitor_block(entity):
     if not (entity.get("visitor_text") or "").strip():
         return ""
@@ -827,8 +793,6 @@ def build(site):
             parts.append("    </section>")
             body.append("\n".join(parts))
         body += [hubs_block(site, ports), guide_block(c), visitor_block(c), end_actions(c)]
-        body.append(all_fields(site, [(f"Country: {c['name']}", c, None)]
-                               + ([(f"Island: {site.islands[merged]['name']}", site.islands[merged], None)] if merged else [])))
         page(path, seo_title(sname(c), csup), seo_desc(site, csup, sname(c), len(ports)),
              "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)], hero=hero,
              kind="Island" if merged else "Country")
@@ -863,7 +827,6 @@ def build(site):
             more = f' Other islands: {", ".join(link(site.island_path[x], site.islands[x]["name"]) for x in others)}.' if others else ""
             body.append(f'    <p>More in {link(site.country_path[c["id"]], "yacht fuel in " + c["name"])}.{more}</p>')
         body += [hubs_block(site, ports), guide_block(i), visitor_block(i), end_actions(i)]
-        body.append(all_fields(site, [(f"Island: {i['name']}", i, {"tax_guidance (as applied, after inheritance)": isup.get("tax_guidance")})]))
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
@@ -894,8 +857,7 @@ def build(site):
                 hubs_block(site, ports),
                 guide_block(a),
                 visitor_block(a),
-                end_actions(a),
-                all_fields(site, [(f"Cruising area: {a['name']}", a, None)])]
+                end_actions(a)]
         page(path, seo_title(sname(a), asup), seo_desc(site, asup, sname(a), len(ports), phrase),
              "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)], hero=hero, kind="Cruising area")
         search_index.append({"n": a["name"], "p": path, "t": "Cruising area"})
@@ -945,8 +907,7 @@ def build(site):
                  if (p.get("intro_text") or "").strip() else ""),
                 guide_block(p),
                 visitor_block(p),
-                end_actions(p),
-                all_fields(site, [(f"Port: {p['name']}", p, {"tax_guidance (as applied, after inheritance)": site.supply_for_port(p).get("tax_guidance")})])]
+                end_actions(p)]
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
         if kind == "island":
             crumbs.append((pname, ppath))
