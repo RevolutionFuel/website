@@ -238,8 +238,28 @@ class Site:
         self.area_path = {}
         names = {norm(c["name"]) for c in self.countries.values()} | {norm(i["name"]) for i in self.islands.values()} \
             | {norm(p["name"]) for p in self.ports}
+        # US states (cruising areas whose locations are all in the United States) always get a page,
+        # under the country: yacht-fuel/united-states/florida/. People search "yacht fuel Florida".
+        self.state_areas = set()
+        used = set(self.country_path.values()) | set(self.island_path.values()) | set(self.port_path.values())
+        for aid, ports in self.by_area.items():
+            cids = {p["country_id"] for p in ports}
+            if len(cids) != 1:
+                continue
+            cid = next(iter(cids))
+            if (self.countries[cid].get("iso2") or "") != "US" or cid not in self.country_path:
+                continue
+            slug = self.areas[aid]["slug"]
+            path = self.country_path[cid] + slug + "/"
+            if path in used:                                  # e.g. New York the port and New York the state
+                path = self.country_path[cid] + slug + "-state/"
+            used.add(path)
+            self.area_path[aid] = path
+            self.state_areas.add(aid)
         for aid, ports in self.by_area.items():
             a = self.areas[aid]
+            if aid in self.state_areas:
+                continue
             if len(ports) < AREA_MIN_PORTS:
                 continue
             if norm(a["name"]) in names:
@@ -680,7 +700,8 @@ def map_data(site):
             groups.add(site.area_path[p["local_region_id"]])
         isl = site.islands[iid]["name"] if iid and iid not in site.merged_island else None
         c = site.countries[p["country_id"]]["name"]
-        place = ", ".join(x for x in (isl, c) if x and norm(x) != norm(p["name"])) or c
+        state = site.areas[p["local_region_id"]]["name"] if p.get("local_region_id") in site.state_areas else None
+        place = ", ".join(x for x in (isl, state or c) if x and norm(x) != norm(p["name"])) or c
         t = p["location_type"] if p["location_type"] in TYPE_ORDER else "Port"
         rows.append([p["name"], round(float(p["latitude"]), 5), round(float(p["longitude"]), 5),
                      TYPE_ORDER.index(t), 1 if p.get("transit_hub") else 0, site.port_path[p["id"]], place,
@@ -850,7 +871,10 @@ def build(site):
             + '<ul class="loc-list">' + "".join(port_row(site, p, True) for p in groups[c]) + "</ul>"
             for c in countries)
         asup = site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)
-        hero = group_hero(site, path, "Cruising area" + (f" in {site.countries[countries[0]]['name']}" if len(countries) == 1 else ""),
+        is_state = aid in site.state_areas
+        label = "State" if is_state else "Cruising area"
+        hero = group_hero(site, path, label + (f" in {the_name(site.countries[countries[0]]['name'])}" if is_state else
+                          f" in {site.countries[countries[0]]['name']}" if len(countries) == 1 else ""),
                           f"Yacht fuel {phrase}", area_phrase(a["name"]), ports, asup, dv)
         body = [intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), "location")} '
                 f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>',
@@ -861,8 +885,11 @@ def build(site):
                 visitor_block(a),
                 end_actions(a)]
         page(path, seo_title(sname(a), asup), seo_desc(site, asup, sname(a), len(ports), phrase),
-             "\n".join(body), [("Yacht fuel worldwide", ""), (a["name"], None)], hero=hero, kind="Cruising area")
-        search_index.append({"n": a["name"], "p": path, "t": "Cruising area"})
+             "\n".join(body),
+             [("Yacht fuel worldwide", ""), (site.countries[countries[0]]["name"], site.country_path[countries[0]]), (sname(a), None)]
+             if is_state else [("Yacht fuel worldwide", ""), (a["name"], None)], hero=hero, kind=label)
+        search_index.append({"n": a["name"], "p": path, "t": label,
+                             **({"c": site.countries[countries[0]]["name"]} if is_state else {})})
 
     # ---- ports
     for p in site.ports:
@@ -883,7 +910,8 @@ def build(site):
             facts.append(("Position", f'{abs(p["latitude"]):.4f}&deg;{"N" if p["latitude"] >= 0 else "S"}, '
                                       f'{abs(p["longitude"]):.4f}&deg;{"E" if p["longitude"] >= 0 else "W"}'))
         if aid in site.area_path:
-            facts.append(("Cruising area", link(site.area_path[aid], site.areas[aid]["name"])))
+            facts.append(("State" if aid in site.state_areas else "Cruising area",
+                          link(site.area_path[aid], site.areas[aid]["name"])))
         facts += supply_facts(site, site.supply_for_port(p))
         note = " ".join(x for x in (
             '<span class="hub-badge">Transit hub</span> A key refuelling stop on long passages.' if p.get("transit_hub") else "",
@@ -893,7 +921,8 @@ def build(site):
                             for d, q in near)
         type_word = p["location_type"].lower()
         isl_name = site.islands[iid]["name"] if iid and iid not in site.merged_island else None
-        place = ", ".join(x for x in (isl_name, c["name"]) if x and norm(x) != norm(p["name"])) or c["name"]
+        state = site.areas[p["local_region_id"]]["name"] if p.get("local_region_id") in site.state_areas else None
+        place = ", ".join(x for x in (isl_name, state or c["name"]) if x and norm(x) != norm(p["name"])) or c["name"]   # "Miami, Florida"
         title_name = sname(p) if norm(p["name"]) != norm(pname) else f'{sname(p)} {p["location_type"].lower()}'
 
         on = f"on {isl_name}, {c['name']}" if isl_name else (f"in {p['city']}, {c['name']}" if p.get("city") and norm(p["city"]) != norm(p["name"]) else f"in {c['name']}")
@@ -911,6 +940,9 @@ def build(site):
                 visitor_block(p),
                 end_actions(p)]
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
+        if p.get("local_region_id") in site.state_areas:
+            st = site.areas[p["local_region_id"]]
+            crumbs.append((sname(st), site.area_path[st["id"]]))
         if kind == "island":
             crumbs.append((pname, ppath))
         crumbs.append((p["name"], None))
@@ -942,7 +974,11 @@ def build(site):
                         for c in sorted(by_region[r], key=lambda c: c["name"]))
         blocks.append(f'      <section class="region"><h2>{esc(r)}</h2><ul class="loc-list columns">{items}</ul></section>')
     areas = "".join(f'<li>{link(path, site.areas[aid]["name"])} <span class="loc-count">{len(site.by_area[aid])}</span></li>'
-                    for aid, path in sorted(site.area_path.items(), key=lambda t: site.areas[t[0]]["name"]))
+                    for aid, path in sorted(site.area_path.items(), key=lambda t: site.areas[t[0]]["name"])
+                    if aid not in site.state_areas)
+    states = "".join(f'<li>{link(path, site.areas[aid]["name"])} <span class="loc-count">{len(site.by_area[aid])}</span></li>'
+                     for aid, path in sorted(site.area_path.items(), key=lambda t: site.areas[t[0]]["name"])
+                     if aid in site.state_areas)
     n_ports, n_countries = len(site.ports), len(site.country_path)
     key_items = [map_key_item("pin-hub-port.svg", "Transit hubs", "k-hub-pin"),
                  map_key_item("pin-port.svg", "Fuelling locations", "k-pin")]
@@ -978,6 +1014,7 @@ def build(site):
 {chr(10).join(blocks)}
     </div>
     <section class="loc-section"><h2>Cruising areas</h2><ul class="loc-list columns">{areas}</ul></section>
+    {f'<section class="loc-section"><h2>US states</h2><ul class="loc-list columns">{states}</ul></section>' if states else ""}
     </div>"""
     page("", "Yacht Fuel Worldwide: Ports, Marinas and Islands | Revolution Fuel",
          f"Superyacht fuel delivery at {n_ports:,} ports, marinas, fuel docks and shipyards in {n_countries} countries. "
