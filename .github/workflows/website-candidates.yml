@@ -1,0 +1,52 @@
+# Finds official websites, phone numbers and emails for locations (OpenStreetMap, Wikidata, then the
+# sites themselves) and writes candidates to tools/website-candidates/ for a person to check.
+# Nothing is written to the database. Run by hand from the Actions tab. "which": missing, or slugs:a,b
+name: Find location websites
+
+on:
+  workflow_dispatch:
+    inputs:
+      which:
+        description: "missing, or slugs:a,b,c"
+        required: true
+        default: missing
+      offset:
+        description: "Skip this many locations"
+        required: false
+        default: "0"
+      limit:
+        description: "Most locations to search"
+        required: false
+        default: "150"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-candidates
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search OpenStreetMap, Wikidata and the official sites
+        run: python3 scripts/website_candidates.py --which="${{ inputs.which }}" --offset="${{ inputs.offset }}" --limit="${{ inputs.limit }}"
+      - name: Commit the contact sheet
+        run: |
+          git config user.name "Revolution Fuel location builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A tools/website-candidates
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Website candidates: ${{ inputs.which }}"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
