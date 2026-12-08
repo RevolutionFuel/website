@@ -31,7 +31,8 @@ from site_chrome import ROOT  # noqa: E402
 
 OUT = ROOT / "tools" / "website-candidates"
 UA = "Mozilla/5.0 (compatible; RevolutionFuelWebsite/1.0; +https://revolutionfuel.github.io/website/)"
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OVERPASS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter"]
 WIKIDATA = "https://query.wikidata.org/sparql"
 MARINE = re.compile(r"marina|harbou?r|port|puerto|porto|porti|haven|hafen|havn|hamn|quay|quai|pier|wharf|jetty|dock|"
                     r"yacht|shipyard|boatyard|werft|cantier|astillero|estaleiro|chantier|capitaner|capitainerie|"
