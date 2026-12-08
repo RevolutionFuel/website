@@ -35,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # a queued run builds from the latest main, not the commit that triggered it
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -51,6 +53,7 @@ jobs:
             echo "No changes."
           else
             git commit -m "Location pages: rebuild from database"
-            git pull --rebase origin main
+            # another run may have pushed pages meanwhile; this run's pages are the newer build, so they win
+            git pull --rebase -X theirs origin main
             git push
           fi
