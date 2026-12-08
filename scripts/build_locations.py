@@ -33,6 +33,7 @@ import math
 import re
 import shutil
 import sys
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -92,6 +93,7 @@ def load(use_fixture):
         "products": rest("products", "id,public_name,public_visible,canonical_id,category"),
         "ports": rest("ports", "*", "&is_current=eq.true"),
         "old_ports": rest("ports", "id,name,slug", "&is_current=eq.false"),
+        "port_contacts": rest("port_contacts", "port_id,phone,email"),
     }
 
 
@@ -181,6 +183,7 @@ class Site:
         self.areas = {r["id"]: r for r in data["local_regions"]}
         self.cities = {c["id"]: c for c in data.get("cities", []) if c.get("country_id") in self.countries}
         self.products = {p["id"]: p for p in data["products"]}
+        self.contacts = {c["port_id"]: c for c in data.get("port_contacts") or []}
         self.cascade_ids = {pid for pid, p in self.products.items() if p.get("public_name") in CASCADE_PRODUCTS}
         self.old_ports = {p["id"]: p for p in data.get("old_ports", [])}
         self.ports = [p for p in data["ports"] if p["country_id"] in self.countries]
@@ -694,6 +697,62 @@ def reviewed(entity):
     return f'<p class="reviewed">Information reviewed {when}.</p>'
 
 
+PHOTO_DIR = ROOT / "assets" / "img" / "locations"
+COMMONS_UA = "RevolutionFuelWebsite/1.0 (https://revolutionfuel.github.io/website/)"
+
+
+def local_photo(p):
+    """The location's photo as a file in assets/img/locations/, downloaded once (1600 px wide) from
+    Wikimedia Commons. Returns the path relative to the site root, or None."""
+    url = (p.get("photo_file_url") or "").strip()
+    if not url or not p.get("photo_public", True):
+        return None
+    name = urllib.parse.unquote(url.split("?")[0].rsplit("/", 1)[-1])
+    dest = PHOTO_DIR / f"{p['slug']}-{hashlib.sha1(url.encode()).hexdigest()[:8]}.jpg"
+    if not dest.exists():
+        src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(name) + "?width=1600"
+        try:
+            req = urllib.request.Request(src, headers={"User-Agent": COMMONS_UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            if len(data) < 10000:
+                return None
+            PHOTO_DIR.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        except Exception as e:                       # noqa: BLE001  (offline build: no photo this time)
+            print(f"Photo not downloaded for {p['name']}: {e}")
+            return None
+    return dest.relative_to(ROOT).as_posix()
+
+
+def photo_block(p, alt):
+    rel = local_photo(p)
+    if not rel:
+        return ""
+    credit = esc(p.get("photo_credit") or "Unknown author")
+    lic = esc(p.get("photo_licence") or "")
+    lic_html = f'<a href="{esc(p["photo_licence_url"], quote=True)}" rel="license noopener">{lic}</a>' if p.get("photo_licence_url") else lic
+    page = p.get("photo_page_url")
+    via = f'<a href="{esc(page, quote=True)}" rel="noopener">Wikimedia Commons</a>' if page else "Wikimedia Commons"
+    return (f'    <figure class="loc-photo"><img src="{{P}}{rel}" alt="{esc(alt, quote=True)}" loading="lazy" width="1600">'
+            f'<figcaption>Photo: {credit}, {lic_html}, via {via}</figcaption></figure>')
+
+
+def links_block(site, p):
+    """Official website and, where marked public, the contact details. Fuel docks are never linked."""
+    bits = []
+    web = (p.get("website_url") or "").strip()
+    if web and p.get("website_public", True) and p.get("location_type") != "Fuel Dock":
+        host = re.sub(r"^www\.", "", urllib.parse.urlparse(web).netloc) or web
+        bits.append(f'Official website: <a href="{esc(web, quote=True)}" rel="noopener" target="_blank">{esc(host)}</a>')
+    con = site.contacts.get(p["id"]) if p.get("location_type") != "Fuel Dock" else None
+    if con and con.get("phone"):
+        bits.append(f'Tel: <a href="tel:{esc(re.sub(r"[^0-9+]", "", con["phone"]), quote=True)}">{esc(con["phone"])}</a>')
+    if con and con.get("email"):
+        bits.append(f'Email: <a href="mailto:{esc(con["email"], quote=True)}">{esc(con["email"])}</a>')
+    return f'    <p class="loc-links">{" &middot; ".join(bits)}</p>' if bits else ""
+
+
 def intro_block(entity, fallback_html):
     """Opening section: the entry's own text if written, otherwise the generated summary."""
     if (entity.get("intro_text") or "").strip():
@@ -975,6 +1034,8 @@ def build(site):
         up = [link(site.island_path[iid], "yacht fuel on " + isl["name"])] if isl else []
         up.append(link(site.country_path[c["id"]], "yacht fuel in " + the_name(sname(c))))
         body = [intro_block(city, f'    <p class="lead">{lead}</p>'),
+                links_block(site, town) if town else "",
+                photo_block(town, f"{city['name']}, {c['name']}") if town else "",
                 actions(city["name"]),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(city["name"])}</h2><ul class="loc-list">'
                 + "".join(port_row(site, p, in_city=True) for p in listed) + "</ul></section>",
@@ -1083,6 +1144,8 @@ def build(site):
                 f'{"a " + type_word if type_word != "anchorage" else "an anchorage"} in {esc(place)}. '
                 f'For the full picture, including other fuelling locations nearby, see '
                 f'{link(ppath, "yacht fuel in " + pname)}.</p>'),
+                links_block(site, p),
+                photo_block(p, f"{p['name']}, {place}"),
                 actions(p["name"]),
                 f'    <section class="loc-section"><h2>Nearby yacht fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else "",
                 (f'    <p>More fuelling locations: {" and ".join(link(h, "yacht fuel in " + n) for h, n in ups)}.</p>'

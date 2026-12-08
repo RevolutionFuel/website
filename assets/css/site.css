@@ -413,6 +413,12 @@ header.site .brand { cursor: pointer; }
 .reviewed { font-size: 0.85rem; color: var(--muted); margin-top: 1.2rem; }
 .visitor-text { max-width: 50rem; }
 .visitor-text ul { padding-left: 1.2rem; }
+.loc-links { font-size: 0.92rem; color: var(--muted); margin: 0 0 1rem; max-width: 50rem; }
+.loc-links a { color: var(--link); }
+figure.loc-photo { margin: 0 0 1.4rem; max-width: 50rem; }
+figure.loc-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--rf-neutral-100); }
+figure.loc-photo figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; }
+figure.loc-photo figcaption a { color: inherit; }
 .loc-actions-end { margin-top: 2rem; }
 .loc-kind { margin: 0 0 0.2rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rf-purple-600); }
 .loc-kind + h1 { margin-top: 0; }

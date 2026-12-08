@@ -49,6 +49,7 @@ jobs:
           git config user.name "Revolution Fuel location builder"
           git config user.email "actions@users.noreply.github.com"
           git add -A yacht-fuel scripts/location-data-report.md glossary.html products.html
+          if [ -d assets/img/locations ]; then git add -A assets/img/locations; fi
           if git diff --cached --quiet; then
             echo "No changes."
           else

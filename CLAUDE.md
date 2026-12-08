@@ -4,6 +4,7 @@
 - The website uses ONLY the Supabase project **Revolution Fuel Website** (`rcmnlpnahbqfczudrftl`).
 - NEVER connect to, query, or store credentials for the trade system database (`dxaajzdolalessivlseg`). There is deliberately no sync between them.
 - The database holds public reference data only: ports, countries, islands, local regions, products, glossary. Never add orders, clients, suppliers, contacts, vessels or pricing.
+- The one exception (decided 8 Dec 2026): the official phone and email of a port, marina or shipyard, taken from its own website, go in `port_contacts`. Rows are hidden by default (`public = false`); the "Public read" policy only returns rows with `public = true`, so hidden details can't be read with the publishable key at all. The official website goes in `ports.website_url` (`website_public` switches it off). Fuel docks are never linked from the site.
 - Only the publishable key belongs in this repo. The service-role key and database password must never be committed.
 - RLS is on for every table, with a single "Public read" SELECT policy. Any new public table needs RLS and a read policy. Any user input (e.g. enquiry form) goes in a new insert-only table; never loosen existing policies. Enquiries and credit applications go in `website_submissions`, written only by the `submit-enquiry` Edge Function; the public key has no access to it at all. Never give it a public read policy.
 - `id` columns have no default: supply `gen_random_uuid()` on insert. There is no `updated_at` trigger; set it manually on edits.
@@ -16,6 +17,7 @@
 - Use `country_id` / `island_id` / `local_region_id`, not the legacy text columns on `ports`.
 - Towns and cities with two or more locations are rows in `cities`; ports link to them with `city_id`. A city gets its own page, and its locations sit under it in the address (`italy/genoa/genova-marina/`). `cities.town_port_id` is the ports row that stands for the town itself (e.g. the old "Genoa" entry): it gets no page of its own, its page is the city page. The legacy `ports.city` text is kept in step but is not used for structure.
 - `aliases` (on countries, islands, cities and ports) hold local names and other spellings (Genova, Napoli). They show as "Also known as" on the page and feed the site search.
+- Location photos are free-licence images from Wikimedia Commons only (public domain, CC0, CC BY, CC BY-SA; never NC or ND), with the author and licence shown under the photo. Never copy photos from other websites. Candidates: the "Find location photos" workflow writes a contact sheet to `tools/photo-candidates/`; the chosen photo's fields go in `ports.photo_*`, and the build downloads it to `assets/img/locations/`.
 - `tax_guidance` (on countries, islands, cruising areas and ports) is source material for writing the location page introductions; it is not trade-desk text.
 
 ## Content
