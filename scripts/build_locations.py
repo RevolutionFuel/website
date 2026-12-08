@@ -469,14 +469,14 @@ def link(path, text):
     return f'<a href="{{P}}yacht-fuel/{path}">{esc(text)}</a>'
 
 
-def port_row(site, p, show_place=False):
+def port_row(site, p, show_place=False, in_city=False):
     pin = PIN.get(p["location_type"], PIN["Port"])
     hub = ' <span class="hub-badge">Transit hub</span>' if p.get("transit_hub") else ""
     place = ""
     if show_place:
         bits = [p.get("city")] if p.get("city") and norm(p["city"]) != norm(p["name"]) else []
         place = f'<span class="loc-where">{esc(", ".join(bits))}</span>' if bits else ""
-    elif p.get("city") and norm(p["city"]) != norm(p["name"]):
+    elif p.get("city") and norm(p["city"]) != norm(p["name"]) and not in_city:
         place = f'<span class="loc-where">{esc(p["city"])}</span>'
     if p["id"] in site.town_rows:
         city = site.cities[site.town_rows[p["id"]]]
@@ -943,7 +943,7 @@ def build(site):
         body = [intro_block(city, f'    <p class="lead">{lead}</p>'),
                 actions(city["name"]),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(city["name"])}</h2><ul class="loc-list">'
-                + "".join(port_row(site, p) for p in listed) + "</ul></section>",
+                + "".join(port_row(site, p, in_city=True) for p in listed) + "</ul></section>",
                 f'    <p>More nearby: {" and ".join(up)}.</p>',
                 hubs_block(site, allp), guide_block(city), visitor_block(city), end_actions(city)]
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
@@ -1030,7 +1030,8 @@ def build(site):
         state = site.areas[p["local_region_id"]]["name"] if p.get("local_region_id") in site.state_areas else None
         place = ", ".join(x for x in ((city["name"] if city else None) or isl_name, state or c["name"])
                           if x and norm(x) != norm(p["name"])) or c["name"]   # "Miami, Florida", "Genova Marina, Genoa, Italy"
-        title_name = sname(p) if norm(p["name"]) != norm(pname) else f'{sname(p)} {p["location_type"].lower()}'
+        # "Key West port" when a port has exactly the name of its island or city; not "Nice Port port"
+        title_name = sname(p) if p["name"].strip().lower() != pname.strip().lower() else f'{sname(p)} {p["location_type"].lower()}'
 
         on = f"in {city['name']}, {c['name']}" if city else f"on {isl_name}, {c['name']}" if isl_name else (f"in {p['city']}, {c['name']}" if p.get("city") and norm(p["city"]) != norm(p["name"]) else f"in {c['name']}")
         hero = port_hero(site, p, f"{p['location_type'][0].upper() + p['location_type'][1:].lower()} {on}",
