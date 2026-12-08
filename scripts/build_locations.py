@@ -18,9 +18,12 @@ Layout (all under yacht-fuel/):
     islands/<island>/                         island shared between countries (e.g. Saint Martin)
     areas/<area>/                             cruising area (e.g. French Riviera)
 
-Search intent: each level targets its own search ("yacht fuel Antigua" -> the Antigua island
-page). Ports link up to their island/country with that wording, and a port that has the same
-name as its island or country and is its only port points Google to the parent (canonical).
+Search intent: each level targets its own search ("yacht fuel Antigua" -> the Antigua page; Antigua
+and Barbuda has its locations only on Antigua, so its country page is the Antigua page). Ports link
+up to their city and to their island or country with that wording; a port whose name contains its
+parent's name ("Antigua Superyacht Marina") leads its title with its own name rather than
+"Yacht Fuel Antigua ..."; and a port that has the same name as its island or country and is its
+only port points Google to the parent (canonical).
 """
 import datetime
 import hashlib
@@ -212,14 +215,29 @@ class Site:
         self.country_path = {cid: f"{c['slug']}/" for cid, c in self.countries.items() if self.by_country[cid]}
 
         # A country that is one island with the same name gets one page (no separate island page).
+        # So does a country whose locations are all on one island that the country is also known by
+        # (Antigua in Antigua and Barbuda): the country page becomes that island's page, so a search for
+        # "yacht fuel Antigua" has one strong page instead of two that compete.
         self.merged_island = {}
+        self.alias_merged = {}                      # country id -> island id
         for cid in self.country_path:
             c = self.countries[cid]
             isl = {p["island_id"] for p in self.by_country[cid]}
             if len(isl) == 1 and None not in isl:
                 iid = next(iter(isl))
-                if self.islands[iid].get("country_id") == cid and norm(self.islands[iid]["name"]) == norm(c["name"]):
+                i = self.islands[iid]
+                if i.get("country_id") != cid:
+                    continue
+                if norm(i["name"]) == norm(c["name"]):
                     self.merged_island[iid] = cid
+                elif {norm(a) for a in [i["name"]] + (i.get("aliases") or [])} & {norm(a) for a in c.get("aliases") or []}:
+                    self.merged_island[iid] = cid
+                    self.alias_merged[cid] = iid
+                    if not (c.get("seo_name") or "").strip():
+                        c["seo_name"] = i["name"]      # titles, headings and links say "Antigua"
+                    for f in ("intro_text", "guide_text", "visitor_text", "text_reviewed_at"):
+                        if (i.get(f) or "") and not (f == "intro_text" and (c.get(f) or "").strip()):
+                            c[f] = i[f]               # the island's own yachting text; a country intro wins
 
         self.island_path = {}
         for iid, ports in self.by_island.items():
@@ -856,10 +874,11 @@ def build(site):
                           and p["island_id"] != merged}, key=lambda i: site.islands[i]["name"])
         mainland = [p for p in ports if not p["island_id"] or p["island_id"] == merged
                     or site.islands[p["island_id"]].get("country_id") is None]
-        intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} in {esc(c['name'])}: "
+        intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} in {esc(the_name(sname(c)))}: "
                  f"{type_summary(ports)}.")
         csup = site.supply_for_group(c, c, ports)
-        hero = group_hero(site, path, "Island" if merged else "Country", f"Yacht fuel in {the_name(sname(c))}",
+        hero = group_hero(site, path, f"Island in {c['name']}" if cid in site.alias_merged else "Island" if merged else "Country",
+                          f"Yacht fuel in {the_name(sname(c))}",
                           f"in {c['name']}", ports, csup, dv, aka(c))
         body = [intro_block(c, f'    <p class="lead">{intro}</p>'),
                 actions(c["name"]),
@@ -890,7 +909,8 @@ def build(site):
             parts.append("    </section>")
             body.append("\n".join(parts))
         body += [hubs_block(site, ports), guide_block(c), visitor_block(c), end_actions(c)]
-        page(path, seo_title(sname(c), csup), seo_desc(site, csup, sname(c), len(ports)),
+        tname = f"{sname(c)} ({c['name']})" if cid in site.alias_merged else sname(c)
+        page(path, seo_title(tname, csup), seo_desc(site, csup, sname(c), len(ports)),
              "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)], hero=hero,
              kind="Island" if merged else "Country")
         search_index.append({"n": c["name"], "p": path, "t": "Country", **({"a": " ".join(c.get("aliases") or [])} if c.get("aliases") else {})})
@@ -953,7 +973,7 @@ def build(site):
         lead = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(listed), 'location')} in "
                 f"{esc(city['name'])}: {type_summary(listed)}.")
         up = [link(site.island_path[iid], "yacht fuel on " + isl["name"])] if isl else []
-        up.append(link(site.country_path[c["id"]], "yacht fuel in " + the_name(c["name"])))
+        up.append(link(site.country_path[c["id"]], "yacht fuel in " + the_name(sname(c))))
         body = [intro_block(city, f'    <p class="lead">{lead}</p>'),
                 actions(city["name"]),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(city["name"])}</h2><ul class="loc-list">'
@@ -1042,11 +1062,18 @@ def build(site):
         type_word = p["location_type"].lower()
         isl_name = site.islands[iid]["name"] if iid and iid not in site.merged_island else None
         state = site.areas[p["local_region_id"]]["name"] if p.get("local_region_id") in site.state_areas else None
-        place = ", ".join(x for x in ((city["name"] if city else None) or isl_name, state or c["name"])
+        place = ", ".join(x for x in ((city["name"] if city else None) or isl_name, state or sname(c))
                           if x and norm(x) != norm(p["name"])) or c["name"]   # "Miami, Florida", "Genova Marina, Genoa, Italy"
         # "Key West port" when a port has exactly the name of its island or city; not "Nice Port port"
         title_name = sname(p) if p["name"].strip().lower() != pname.strip().lower() else f'{sname(p)} {p["location_type"].lower()}'
 
+        # Links up: the page above, and the island or country page as well when the page above is a city.
+        ups = [(ppath, pname)]
+        if kind == "city":
+            top = (site.island_path[iid], site.islands[iid]["name"]) if iid and iid in site.island_path \
+                and iid not in site.merged_island and site.islands[iid].get("country_id") == p["country_id"] \
+                else (site.country_path[c["id"]], the_name(sname(c)))
+            ups.append(top)
         on = f"in {city['name']}, {c['name']}" if city else f"on {isl_name}, {c['name']}" if isl_name else (f"in {p['city']}, {c['name']}" if p.get("city") and norm(p["city"]) != norm(p["name"]) else f"in {c['name']}")
         hero = port_hero(site, p, f"{p['location_type'][0].upper() + p['location_type'][1:].lower()} {on}",
                          title_name, facts, note, dv)
@@ -1056,7 +1083,7 @@ def build(site):
                 f'{link(ppath, "yacht fuel in " + pname)}.</p>'),
                 actions(p["name"]),
                 f'    <section class="loc-section"><h2>Nearby yacht fuelling locations</h2><ul class="loc-list compact">{near_html}</ul></section>' if near_html else "",
-                (f'    <p>More fuelling locations: {link(ppath, "yacht fuel in " + pname)}.</p>'
+                (f'    <p>More fuelling locations: {" and ".join(link(h, "yacht fuel in " + n) for h, n in ups)}.</p>'
                  if (p.get("intro_text") or "").strip() else ""),
                 guide_block(p),
                 visitor_block(p),
@@ -1077,7 +1104,15 @@ def build(site):
         if p.get("latitude") is not None:
             place_ld["geo"] = {"@type": "GeoCoordinates", "latitude": float(p["latitude"]), "longitude": float(p["longitude"])}
         psup = site.supply_for_port(p)
-        page(path, f"Yacht Fuel {title_name}, {place} | Superyacht Bunkers | Revolution Fuel",
+        # A port named after the place it is in ("Antigua Superyacht Marina") leads with its own name, so
+        # its title does not read "Yacht Fuel Antigua ..." and compete with the Antigua page.
+        parents = [x for x in [c["name"], sname(c), isl_name, city["name"] if city else None,
+                               *(c.get("aliases") or []), *((city or {}).get("aliases") or [])] if x]
+        name_first = any(re.search(r"\b" + re.escape(x.lower()) + r"\b", p["name"].lower()) for x in parents) \
+            and norm(p["name"]) not in {norm(x) for x in parents}
+        ptitle = (f"{title_name}: Yacht Fuel and Superyacht Bunkers | {place} | Revolution Fuel" if name_first
+                  else f"Yacht Fuel {title_name}, {place} | Superyacht Bunkers | Revolution Fuel")
+        page(path, ptitle,
              seo_desc(site, psup, f"{title_name}, {place}"),
              "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld, hero=hero,
              kind=p["location_type"])
