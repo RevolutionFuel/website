@@ -90,7 +90,6 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/curacao/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/argentina/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/malta/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/gibraltar/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/croatia/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/turkey/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/egypt/</loc></url>
@@ -114,6 +113,7 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/papua-new-guinea/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/cayman-islands/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/antigua-and-barbuda/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/gibraltar/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/turks-and-caicos-islands/providenciales/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/italy/lipari/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/trinidad-and-tobago/trinidad/</loc></url>
@@ -332,7 +332,6 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/spain/algeciras/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/italy/genoa/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/mexico/la-paz/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/antigua-and-barbuda/antigua/falmouth-harbour/antigua-superyacht-marina/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/france/beaulieu-sur-mer/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/spain/gran-canaria/muelle-deportivo/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/french-guiana/saint-laurent-du-maroni/</loc></url>
@@ -748,4 +747,5 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/madeira/funchal/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/guernsey/st-peter-port/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/jersey/st-helier/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/antigua-and-barbuda/antigua/falmouth-harbour/antigua-superyacht-marina/</loc></url>
 </urlset>
