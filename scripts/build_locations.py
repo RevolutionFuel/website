@@ -152,7 +152,12 @@ WORLD_REGIONS = [
 REGION_OF = {code: name for name, codes in WORLD_REGIONS for code in codes.split()}
 
 # Cruising areas that would duplicate another page, or are too vague to be useful.
+# A smaller area (e.g. an archipelago such as the Azores) still gets a page once its guide text is written.
 AREA_MIN_PORTS = 3
+
+# Products that, once listed on a country, island, cruising area or state, apply at every location
+# within it, even a location with its own product list.
+CASCADE_PRODUCTS = ("Shell Oils",)
 
 
 def area_phrase(name):
@@ -173,6 +178,7 @@ class Site:
         self.areas = {r["id"]: r for r in data["local_regions"]}
         self.cities = {c["id"]: c for c in data.get("cities", []) if c.get("country_id") in self.countries}
         self.products = {p["id"]: p for p in data["products"]}
+        self.cascade_ids = {pid for pid, p in self.products.items() if p.get("public_name") in CASCADE_PRODUCTS}
         self.old_ports = {p["id"]: p for p in data.get("old_ports", [])}
         self.ports = [p for p in data["ports"] if p["country_id"] in self.countries]
         for p in self.ports:
@@ -293,7 +299,7 @@ class Site:
             a = self.areas[aid]
             if aid in self.state_areas:
                 continue
-            if len(ports) < AREA_MIN_PORTS:
+            if len(ports) < AREA_MIN_PORTS and not (a.get("guide_text") or "").strip():
                 continue
             if norm(a["name"]) in names:
                 continue                                      # e.g. "Corsica" is already an island page
@@ -351,7 +357,15 @@ class Site:
         return None
 
     def supply_for_port(self, p):
-        return {f: self.resolve(self.chain_for_port(p), f) for f in SUPPLY_FIELDS}
+        chain = self.chain_for_port(p)
+        out = {f: self.resolve(chain, f) for f in SUPPLY_FIELDS}
+        prods = list(out["product_ids"] or [])
+        for e in chain[1:]:                           # island, cruising area, country, fallback country
+            for pid in (e or {}).get("product_ids") or []:
+                if pid in self.cascade_ids and pid not in prods:
+                    prods.append(pid)
+        out["product_ids"] = prods or None
+        return out
 
     def supply_for_group(self, entity, parent_country, ports):
         """Island, cruising area or country page: its own entry, else its country's,
