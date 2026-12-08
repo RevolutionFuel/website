@@ -1,0 +1,143 @@
+[
+ {
+  "id": "8fd44f54-6f98-4bf0-96c8-23a14e695ed8",
+  "slug": "st-george-s-bermuda",
+  "name": "St George's, Bermuda",
+  "type": "Port",
+  "country": "Bermuda",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "2b7eeb65-095e-407e-b9cd-ec5c9fabeaac",
+  "slug": "antibes",
+  "name": "Antibes",
+  "type": "Port",
+  "country": "France",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port Vauban",
+    "kind": "Q3398409",
+    "url": "https://www.marina-port-vauban.com",
+    "dist": 6,
+    "phone": null,
+    "email": null,
+    "score": 6
+   }
+  ],
+  "site": {
+   "final_url": "https://leportvauban.com/",
+   "phones": [],
+   "emails": [],
+   "contact_page": "https://leportvauban.com/wp-content/plugins/contact-form-7/includes/css/styles.css",
+   "error": null
+  }
+ },
+ {
+  "id": "b0e73596-dcd7-44ca-bb84-34dc1c869ba0",
+  "slug": "port-vauban",
+  "name": "Port Vauban",
+  "type": "Marina",
+  "country": "France",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port Vauban",
+    "kind": "Q3398409",
+    "url": "https://www.marina-port-vauban.com",
+    "dist": 6,
+    "phone": null,
+    "email": null,
+    "score": 12
+   }
+  ],
+  "site": {
+   "final_url": "https://leportvauban.com/",
+   "phones": [],
+   "emails": [],
+   "contact_page": "https://leportvauban.com/wp-content/plugins/contact-form-7/includes/css/styles.css",
+   "error": null
+  }
+ },
+ {
+  "id": "7ec70b54-4015-4093-a3a0-f8469c0df62a",
+  "slug": "porto-cervo",
+  "name": "Porto Cervo",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "76449391-f6ab-4fa9-8efd-bd67ba1f5d19",
+  "slug": "rodney-bay-marina",
+  "name": "Rodney Bay Marina",
+  "type": "Marina",
+  "country": "Saint Lucia",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "0dadbda7-2750-4ac4-90e4-fdd11b2f2b42",
+  "slug": "simpson-bay",
+  "name": "Simpson Bay",
+  "type": "Port",
+  "country": "Sint Maarten",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "5617337f-ee95-48f3-9111-39d3b6654d87",
+  "slug": "cape-town",
+  "name": "Cape Town",
+  "type": "Port",
+  "country": "South Africa",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port of Cape Town",
+    "kind": "Q12066211",
+    "url": "http://www.transnetnationalportsauthority.net/NPA_ports_cape_town_overview.html",
+    "dist": 829,
+    "phone": null,
+    "email": null,
+    "score": 16
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "<urlopen error timed out>"
+  }
+ },
+ {
+  "id": "699eddd1-3f4a-40bc-84aa-096b4829e2db",
+  "slug": "club-de-mar",
+  "name": "Club de Mar",
+  "type": "Marina",
+  "country": "Spain",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "5139a9c8-e221-4c0d-a336-05cc9431fd74",
+  "slug": "yas-marina",
+  "name": "Yas Marina",
+  "type": "Marina",
+  "country": "United Arab Emirates",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "d37bb0f0-8177-4103-b8b8-e5fd538ccfc1",
+  "slug": "lauderdale-marine-center",
+  "name": "Lauderdale Marine Center",
+  "type": "Marina",
+  "country": "United States",
+  "candidates": [],
+  "site": null
+ }
+]

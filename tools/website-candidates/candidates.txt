@@ -1,0 +1,10 @@
+st-george-s-bermuda :: Port :: St George's, Bermuda, Bermuda :: - :: tel - :: mail -
+antibes :: Port :: Antibes, France :: https://www.marina-port-vauban.com [wikidata 6m "Port Vauban" s6] :: tel - :: mail -
+port-vauban :: Marina :: Port Vauban, France :: https://www.marina-port-vauban.com [wikidata 6m "Port Vauban" s12] :: tel - :: mail -
+porto-cervo :: Port :: Porto Cervo, Italy :: - :: tel - :: mail -
+rodney-bay-marina :: Marina :: Rodney Bay Marina, Saint Lucia :: - :: tel - :: mail -
+simpson-bay :: Port :: Simpson Bay, Sint Maarten :: - :: tel - :: mail -
+cape-town :: Port :: Cape Town, South Africa :: http://www.transnetnationalportsauthority.net/NPA_ports_cape_town_overview.html [wikidata 829m "Port of Cape Town" s16] :: tel - :: mail - :: ERR <urlopen error timed out>
+club-de-mar :: Marina :: Club de Mar, Spain :: - :: tel - :: mail -
+yas-marina :: Marina :: Yas Marina, United Arab Emirates :: - :: tel - :: mail -
+lauderdale-marine-center :: Marina :: Lauderdale Marine Center, United States :: - :: tel - :: mail -
