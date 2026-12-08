@@ -41,7 +41,7 @@ SKIP_HOSTS = re.compile(r"facebook|instagram|twitter|x\.com|linkedin|youtube|tri
                         r"wikipedia|wikimedia|marinetraffic|navily|noonsite|yelp|foursquare", re.I)
 
 
-def get(url, data=None, timeout=25, accept=None):
+def get(url, data=None, timeout=15, accept=None):
     headers = {"User-Agent": UA}
     if accept:
         headers["Accept"] = accept
@@ -65,7 +65,7 @@ def osm(p, radius):
 out tags center;"""
     for url in OVERPASS:
         try:
-            _, body = get(url + "?" + urllib.parse.urlencode({"data": q}), timeout=40)
+            _, body = get(url + "?" + urllib.parse.urlencode({"data": q}), timeout=30)
             els = json.loads(body).get("elements", [])
             break
         except Exception as e:                             # noqa: BLE001
@@ -183,8 +183,13 @@ def main():
         want = which[6:].split(",")
         ports = [p for p in ports if p["slug"] in want]
     ports = ports[offset:offset + limit]
+    shard = next((a[8:] for a in sys.argv if a.startswith("--shard=")), "")
+    if shard:                                       # --shard=k/n: every n-th location, written to its own files
+        k, n_sh = (int(x) for x in shard.split("/"))
+        ports = ports[k::n_sh]
+    suffix = f"-{shard.split('/')[0]}" if shard else ""
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / "candidates.json"
+    path = OUT / f"candidates{suffix}.json"
     old = {r["slug"]: r for r in json.loads(path.read_text())} if path.exists() else {}
     for n, p in enumerate(ports, 1):
         radius = 1500 if p["location_type"] == "Port" else 700
@@ -202,7 +207,7 @@ def main():
         old[p["slug"]] = {"id": p["id"], "slug": p["slug"], "name": p["name"], "type": p["location_type"],
                           "country": countries.get(p["country_id"], ""), "candidates": uniq, "site": site}
         print(f"{n}/{len(ports)} {p['name']}: {len(uniq)} candidates", flush=True)
-        time.sleep(1.5)
+        time.sleep(1)
     rows = sorted(old.values(), key=lambda r: (r["country"], r["name"]))
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = []
@@ -214,7 +219,7 @@ def main():
         lines.append(f'{r["slug"]} :: {r["type"]} :: {r["name"]}, {r["country"]} :: {best} :: '
                      f'tel {", ".join(s.get("phones") or []) or "-"} :: mail {", ".join(s.get("emails") or []) or "-"}'
                      f'{" :: ERR " + s["error"] if s.get("error") else ""}{" :: alt " + alts if alts else ""}')
-    (OUT / "candidates.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT / f"candidates{suffix}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

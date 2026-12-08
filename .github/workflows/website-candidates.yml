@@ -22,13 +22,13 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: website-candidates
-  cancel-in-progress: false
-
 jobs:
   find:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +37,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Search OpenStreetMap, Wikidata and the official sites
-        run: python3 scripts/website_candidates.py --which="${{ inputs.which }}" --offset="${{ inputs.offset }}" --limit="${{ inputs.limit }}"
+        run: python3 scripts/website_candidates.py --which="${{ inputs.which }}" --offset="${{ inputs.offset }}" --limit="${{ inputs.limit }}" --shard="${{ matrix.shard }}/6"
       - name: Commit the contact sheet
         run: |
           git config user.name "Revolution Fuel location builder"
@@ -46,7 +46,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes."
           else
-            git commit -m "Website candidates: ${{ inputs.which }}"
-            git pull --rebase -X theirs origin main
-            git push
+            git commit -m "Website candidates: ${{ inputs.which }} (part ${{ matrix.shard }})"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep $((i * 7)); done
           fi
