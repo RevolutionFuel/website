@@ -1,0 +1,76 @@
+a-p-falmouth :: https://www.ap-group.co.uk/ :: final https://www.balaena.com/ :: title Balaena | Shipbuilding, Ship Repair & Maritime Engineering :: tel - :: mail user@domain.com, contact@balaena.com, sales@balaena.com, media@balaena.com
+astilleros-shipyard :: https://www.astillerosdemallorca.com/ :: final https://www.astillerosdemallorca.com/es/home :: title Astilleros de Mallorca | Refit y Mantenimiento de Yates y Superyates :: tel +34971710645 :: mail info@astillerosdemallorca.com
+bradford-marine :: https://www.bradford-marine.com/ :: final https://bradford-marine.com/ :: title Yacht Repair, Refit & Marina Services | Bradford Marine :: tel +19547913800, +19546676720, +12423527711, +19545838759 :: mail service@bradford-marine.com, bahamas@bradford-marine.com
+dania-cut-superyacht-repair :: https://www.daniacut.com/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 500: Internal Server Error
+de-vries-shipyard :: https://www.feadship.nl/ :: final https://feadship.nl/ :: title Feadship :: tel +31 23 524 7000, +1 954 761 1830, +31 6 1345 3201, +31 297 388 900 :: mail info@feadship.nl, refit@feadship.nl, arjen@feadship.nl, resale@feadship.nl
+derecktor-shipyard-dania :: https://www.derecktor.com/ :: final https://derecktor.com/ :: title Derecktor Shipyards – New York, Florida & Maine – Since 1947 :: tel 914-698-5020, 9549205756, 772595-9326, 8002555206 :: mail -
+derecktor-shipyard-fort-pierce :: https://www.derecktor.com/ :: final https://derecktor.com/ :: title Derecktor Shipyards – New York, Florida & Maine – Since 1947 :: tel 914-698-5020, 9549205756, 772595-9326, 8002555206 :: mail -
+icon-shipyard :: https://www.iconyachts.eu/ :: final https://iconyachts.eu/ :: title - :: tel - :: mail -
+ims-700 :: https://www.ims700.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
+lusben-shipyard :: https://www.lusben.com/ :: final https://lusben.com/en/ :: title Yacht and super yacht refit expertise in Italy | Lusben :: tel +39 0586 415600, +39 0584 3801, +39 019 9353292 :: mail info@lusben.com, info@lusbenvarazze.com
+mb92-barcelona :: https://www.mb92.com/ :: final https://mb92.com/ :: title Home - MB92 :: tel - :: mail -
+mb92-la-ciotat :: https://www.mb92.com/ :: final https://mb92.com/ :: title Home - MB92 :: tel - :: mail -
+monaco-marine-la-ciotat :: https://www.monacomarine.com/ :: final https://www.monacomarine.com/en :: title Monaco Marine | 8 Yacht Shipyards in the South of France :: tel - :: mail -
+monaco-marine-la-seyne-sur-mer :: https://www.monacomarine.com/ :: final https://www.monacomarine.com/en :: title Monaco Marine | 8 Yacht Shipyards in the South of France :: tel - :: mail -
+monaco-marine-marseille :: https://www.monacomarine.com/ :: final https://www.monacomarine.com/en :: title Monaco Marine | 8 Yacht Shipyards in the South of France :: tel - :: mail -
+nca-shipyard :: https://www.ncarefit.com/ :: final https://ncarefit.com/ :: title NCA :: tel - :: mail -
+palumbo-shipyard :: https://www.palumbosuperyachts.com/ :: final https://www.palumbosuperyachts.com/ :: title Palumbo Superyachts | Leading Italian Yacht Builders & Innovators :: tel +39071502191, +390198895055 :: mail info@palumbosuperyachts.com
+palumbo-shipyard-itm :: https://www.palumbosuperyachts.com/ :: final https://www.palumbosuperyachts.com/ :: title Palumbo Superyachts | Leading Italian Yacht Builders & Innovators :: tel +39071502191, +390198895055 :: mail info@palumbosuperyachts.com
+pendennis-shipyard :: https://www.pendennis.com/ :: final https://www.pendennis.com/ :: title Luxury Superyacht Build & Refit – Pendennis :: tel +44-1326-211344 :: mail info@pendennis.com, beverley.hart@pendennis.com
+royal-van-lent-shipyard :: https://www.feadship.nl/ :: final https://feadship.nl/ :: title Feadship :: tel +31 23 524 7000, +1 954 761 1830, +31 6 1345 3201, +31 297 388 900 :: mail info@feadship.nl, refit@feadship.nl, arjen@feadship.nl, resale@feadship.nl
+rybovich-shipyard :: https://www.rybovich.com/ :: final https://safeharbor.com/ :: title Safe Harbor - Global leader in waterfront lifestyle :: tel - :: mail -
+seatrium-subic-shipyard :: https://www.seatrium.com/ :: final https://www.seatrium.com/ :: title Seatrium :: tel +65 6265 1766, +6562651766, +6562610738, +6567522222 :: mail info@seatrium.com, apply@seatrium.com, corp.comms@seatrium.com, Investor.relations@seatrium.com
+trafalgar-wharf :: https://www.trafalgarwharf.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -3] Temporary failure in name resolution>
+aeroporto-marina :: https://www.marinagenova.it/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
+antigua-superyacht-marina :: https://www.antiguayachtmy.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
+camille-rayon :: https://www.portcamillerayon.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
+cap-d-ail :: https://www.port-cap-dail.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
+casa-de-campo-marina :: https://www.marinacasadecampo.com/ :: final https://www.casadecampo.com.do/marina/ :: title Full-Service Marina & Yacht Club | Casa de Campo :: tel 8668605472, +1 (809) 523-2111, +1 (809) 523-2112, +18095232111 :: mail harbourmaster@marinacasadecampo.com.do, adm@marinacasadecampo.com.do, res1@ccampo.com.do
+cascais :: https://www.marinacascais.com/ :: final https://www.marinacascais.com/ :: title MARINA DE CASCAIS :: tel 351214824800 :: mail info@marinacascais.pt, reception@marinacascais.pt, reservas@marinacascais.pt, apoio@marinacascais.pt
+clarkes-court-boatyard-and-marina :: https://www.clarkescourtgrenada.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
+club-de-mar :: https://www.clubdemar-mallorca.com/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
+cowes-yacht-haven :: https://www.cowesyachthaven.com/ :: final https://www.cowesyachthaven.com/ :: title Cowes Yacht Haven :: tel - :: mail info@cowesyachthaven.com, berthing@cowesyachthaven.com, boatyard@cowesyachthaven.com, events@cowesyachthaven.com
+dover-marina :: https://www.doverport.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
+dunstaffnage-marina :: https://www.dunstaffnagemarina.com/ :: final https://dunstaffnagemarina.co.uk/ :: title Dunstaffnage Marina :: tel - :: mail admin@dunstaffnagemarina.co.uk, harbourmaster@dunstaffnagemarina.co.uk, reception@dunstaffnagemarina.co.uk
+flisvos-marina :: https://www.flisvosmarina.com/ :: final https://www.flisvosmarina.com/ :: title Flisvos Marina - Marina in Athens :: tel - :: mail flisvos@lamdamarinas.com
+gold-coast-city-marina :: https://www.goldcoastcitymarina.com.au/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+grand-harbour-marina :: https://www.ghm.com.mt/ :: final https://ghm.com.mt/ :: title Grand Harbour Marina Malta, marina berths in Malta, CNMarinas | Grand Harbour Marina :: tel - :: mail investors@ghm.com.mt
+gunwharf-quays-marina :: https://www.gunwharf-quays.com/ :: final https://www.gunwharf-quays.com/en :: title Gunwharf Quays Outlet Shopping | Gunwharf Quays :: tel 023 9283 6700 :: mail gwq-info@landsec.com
+hamble-point-marina :: https://www.mdlmarinas.co.uk/marinas/hamble-point-marina/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Page not found
+harbour-village-marina :: https://www.harbourvillagemarina.com/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
+island-gardens-marina :: https://www.islandgardens.com/ :: final https://islandgardens.com/the-deck :: title The Deck | Island Gardens :: tel - :: mail thedeck@islandgardens.com, TheDeck@IslandGardens.com, TheDeck@islandgardens.com, Events@islandgardens.com
+isle-de-sol-yacht-club-marina :: https://www.igymarinas.com/marinas/isle-de-sol/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+kas-marina :: https://www.kasmarina.com.tr/ :: final https://www.kasmarina.com.tr/ :: title Setur Marinas :: tel +90 242 836 37 00 :: mail info@kasmarina.com.tr
+lauderdale-marine-center :: https://www.lauderdalemarinecenter.com/ :: final https://safeharbor.com/locations/safe-harbor-lauderdale-marine-center/ :: title Safe Harbor Lauderdale Marine Center - Safe Harbor :: tel 9547130333 :: mail name@email.com
+lefkas-marina :: https://www.d-marin.com/en/marinas/lefkas/ :: final https://www.d-marin.com/en/marinas/lefkas/ :: title Marina Lefkas Greece: Your Western Greek Island Haven | D-Marin :: tel +302645026645, +355 69 801 4999, +38522447145, +385 22 460 800 :: mail info@agg-yachting.com, lefkada@bwayachting.com, lefkas@d-marin.com, info@waypointsails.com
+marina-agadir :: https://www.marina-agadir.com/ :: final https://marina-agadir.com/ :: title Marina Agadir : Location Appartement a la Marina Agadir, Appartement a Vendre Marina Agadi :: tel - :: mail info@marina-agadir.com
+marina-casablanca :: https://www.casablancamarina.ma/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -3] Temporary failure in name resolution>
+marina-di-olbia :: https://www.marinadiolbia.it/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+marina-di-valencia :: https://www.valenciamarina.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+marina-papagayo :: https://www.marinapapagayo.com/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
+marina-porto-lotti :: https://www.portolotti.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f
+marina-taina :: https://www.marinataina.com/ :: final https://www.marinataina.com/ :: title marinataina.com - marinataina Resources and Information. :: tel - :: mail -
+marlin-marina :: https://www.marlinmarina.com.au/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+ocean-village-marina :: https://www.mdlmarinas.co.uk/marinas/ocean-village-marina/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Page not found
+palapa-marina :: https://www.palapamarina.com/ :: final https://palapamarina.com/ :: title St Maarten Marina | Caribbean Marinas | Palapa Marina :: tel +1721 545 2735, +17215452735 :: mail office@palapamarina.com
+pendennis-vilanova :: https://www.pendennisvilanova.com/ :: final https://www.pendennisvilanova.com/ :: title Barcelona Marina, Yacht Refit & Mooring - Pendennis Vilanova :: tel +34-938-10-56-11 :: mail vilanova@pendennis.com
+port-de-gustavia :: https://www.portdegustavia.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)>
+port-moselle-marina :: https://www.sodemo.nc/ :: final https://sodemo.nc/ :: title SODEMO – Bienvenue sur Nouméa ! :: tel - :: mail -
+port-of-poole-marina :: https://www.poolemarina.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
+port-pendennis :: https://www.portpendennis.com/ :: final https://www.portpendennis.com/ :: title Port Pendennis Marina :: tel - :: mail -
+port-quay-boat-haven :: https://www.poolequayboathaven.co.uk/ :: final https://www.poolequayboathaven.co.uk/ :: title Poole Quay Boat Haven & Port of Poole Marina | Dorset :: tel - :: mail info@poolequayboathaven.co.uk
+port-tarraco :: https://www.porttarraco.com/ :: final https://www.porttarraco.com/ :: title Welcome | Tarragona’s Superyacht Marina :: tel +34977244173 :: mail info@porttarraco.com
+puerto-calero :: https://puertocalero.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)>
+puerto-portals :: https://www.puertoportals.com/ :: final https://puertoportals.com/ :: title Puerto Portals :: tel +34971171100, +34666591159 :: mail info@puertoportals.com, escueladevela@puertoportals.com
+real-club-nautico-reial-club-nautic :: https://www.realclubnauticopalma.com/ :: final https://realclubnauticopalma.com/ :: title Live Dealer Games: The Future of Online Casinos? | Guide | Realclub Nauticopalma :: tel - :: mail -
+rivergate-marina :: https://www.rivergate.com.au/ :: final https://rivergate.com.au/ :: title Rivergate Marina and Shipyard :: tel 610739071600, 610421585027 :: mail info@rivergate.com.au, sf@rivergate.com.au, ac@rivergate.com.au, trh@adcoconstruct.com.au
+rodney-bay-marina :: https://www.igymarinas.com/marinas/rodney-bay/ :: final https://www.igymarinas.com/marinas/rodney-bay-marina/ :: title Rodney Bay Marina - IGY Marinas :: tel +1 758-458-7200, +1 758-456-3832, +1 758-456-3860, +1 758-450-9111 :: mail Info@IGYMarinas.com, Ibiza@IGYMarinas.com, jrosello@igyibizamarina.com, Sindalah@igymarinas.com
+sandy-lane-yacht-club :: https://www.sandylaneyachtclub.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -3] Temporary failure in name resolution>
+silo-marina :: https://www.silomarina.co.nz/ :: final https://www.silomarina.co.nz/ :: title Silo Home – Auckland Council :: tel 093557479 :: mail info@silomarina.co.nz
+simpson-bay-marina :: https://www.igymarinas.com/marinas/simpson-bay/ :: final https://www.igymarinas.com/marinas/simpson-bay-marina/ :: title Simpson Bay Marina - IGY Marinas :: tel +1 721-544-2309, 911 or 9211, 919, +1 721-545-5500 :: mail Info@IGYMarinas.com, Ibiza@IGYMarinas.com, jrosello@igyibizamarina.com, Sindalah@igymarinas.com
+troon :: https://www.yachthavens.com/troon/ :: final https://www.yachthavens.com/troon-yacht-haven :: title Troon Yacht Haven - Sheltered marina on the Firth of Clyde :: tel 01292 315553, 01292315553 :: mail troon@yachthavens.com
+turtle-cove-marina :: https://www.turtlecovemarina.com/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+virgin-gorda-yacht-harbour :: https://www.virgingordayachtharbour.com/ :: final https://www.virgingordayachtharbour.com/ :: title Virgin Gorda Yacht Harbour – Come for a day, stay for a week! :: tel - :: mail -
+yacht-haven-grande-miami :: https://www.igymarinas.com/marinas/yacht-haven-grande-miami/ :: final https://www.igymarinas.com/wp-content/uploads/2021/05/yacht-haven-grande-miami.pdf :: title - :: tel - :: mail -
+yacht-haven-grande-usvi :: https://www.igymarinas.com/marinas/yacht-haven-grande-st-thomas/ :: final https://www.igymarinas.com/wp-content/uploads/2024/09/Yacht-Haven-Grande-St-Thomas-scaled.jpg :: title - :: tel - :: mail -
+yas-marina :: https://www.yasmarina.ae/ :: final https://www.yasmarina.ae/ :: title Dine, Dock, Discover | Yas Marina, Yas Island :: tel 8006274627, +97124062000, +971600511115 :: mail yas.marina@yasmarina.ae, contact@yasconcierge.com
