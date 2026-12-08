@@ -35,7 +35,7 @@ The aim is to rank first for every location we list, not just the busy ones: the
 The delivery methods and tax status in the database, and in the text, describe the **main engine fuel**: marine gas oil (MGO), auto gas oil (AGO), ultra-low sulphur diesel (ULSD) and the like. Other products follow their own rules, and the text should not suggest otherwise:
 
 - **Jet A1** (for a yacht's helicopter): delivery and tax can differ from the main fuel.
-- **Shell Oils** (lubricants): usually supplied in pails and IBCs. In France they can also be delivered in bulk by tank truck. Tax can differ from the main fuel.
+- **Shell Oils** (lubricants): usually supplied in pails, drums and IBCs. In France they can also be delivered in bulk by tank truck. Tax can differ from the main fuel.
 
 Mention these products where they are listed for the place, briefly, and say that delivery and tax for them may differ.
 
@@ -84,7 +84,9 @@ The opening must read naturally, as if written for that one place. The earlier p
 
 Practical points: where large yachts berth or anchor, access limits (bridges, sills, draught, tides), clearing in, cruising permits and taxes, seasons, regattas and shows, weather (hurricane season, meltemi). Two to four `##` sections. Research each page with fresh web searches; the delivery method must match the database. Leave tax to the opening text unless something is specific to the place (e.g. Antigua's free zones).
 
-**Berths for truck deliveries:** where fuel comes by road tanker to a yacht alongside a quay (commercial ports, cruise and cargo quays, town quays), say that a yacht without a berth arranged should ask us first, because we can often arrange a berth alongside for the bunkering. Word it differently each time. Don't tell readers to arrange the berth with the port authority themselves.
+**Delivery wording:** yachts are not always alongside; many lie stern-to. For road tanker deliveries say "by road tanker from the quayside" (or from the jetty, pier or breakwater), not "with the yacht alongside".
+
+**Berths for truck deliveries:** where fuel comes by road tanker from a quay (commercial ports, cruise and cargo quays, town quays), say that a yacht without a berth arranged should ask us first, because we can often arrange a berth for the bunkering. Word it differently each time. Don't tell readers to arrange the berth with the port authority themselves.
 
 ## For guests ashore (`visitor_text`)
 
