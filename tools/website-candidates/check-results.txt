@@ -1,76 +1,100 @@
-a-p-falmouth :: https://www.ap-group.co.uk/ :: final https://www.balaena.com/ :: title Balaena | Shipbuilding, Ship Repair & Maritime Engineering :: tel - :: mail user@domain.com, contact@balaena.com, sales@balaena.com, media@balaena.com
-astilleros-shipyard :: https://www.astillerosdemallorca.com/ :: final https://www.astillerosdemallorca.com/es/home :: title Astilleros de Mallorca | Refit y Mantenimiento de Yates y Superyates :: tel +34971710645 :: mail info@astillerosdemallorca.com
-bradford-marine :: https://www.bradford-marine.com/ :: final https://bradford-marine.com/ :: title Yacht Repair, Refit & Marina Services | Bradford Marine :: tel +19547913800, +19546676720, +12423527711, +19545838759 :: mail service@bradford-marine.com, bahamas@bradford-marine.com
-dania-cut-superyacht-repair :: https://www.daniacut.com/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 500: Internal Server Error
-de-vries-shipyard :: https://www.feadship.nl/ :: final https://feadship.nl/ :: title Feadship :: tel +31 23 524 7000, +1 954 761 1830, +31 6 1345 3201, +31 297 388 900 :: mail info@feadship.nl, refit@feadship.nl, arjen@feadship.nl, resale@feadship.nl
-derecktor-shipyard-dania :: https://www.derecktor.com/ :: final https://derecktor.com/ :: title Derecktor Shipyards – New York, Florida & Maine – Since 1947 :: tel 914-698-5020, 9549205756, 772595-9326, 8002555206 :: mail -
-derecktor-shipyard-fort-pierce :: https://www.derecktor.com/ :: final https://derecktor.com/ :: title Derecktor Shipyards – New York, Florida & Maine – Since 1947 :: tel 914-698-5020, 9549205756, 772595-9326, 8002555206 :: mail -
-icon-shipyard :: https://www.iconyachts.eu/ :: final https://iconyachts.eu/ :: title - :: tel - :: mail -
-ims-700 :: https://www.ims700.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
-lusben-shipyard :: https://www.lusben.com/ :: final https://lusben.com/en/ :: title Yacht and super yacht refit expertise in Italy | Lusben :: tel +39 0586 415600, +39 0584 3801, +39 019 9353292 :: mail info@lusben.com, info@lusbenvarazze.com
-mb92-barcelona :: https://www.mb92.com/ :: final https://mb92.com/ :: title Home - MB92 :: tel - :: mail -
-mb92-la-ciotat :: https://www.mb92.com/ :: final https://mb92.com/ :: title Home - MB92 :: tel - :: mail -
-monaco-marine-la-ciotat :: https://www.monacomarine.com/ :: final https://www.monacomarine.com/en :: title Monaco Marine | 8 Yacht Shipyards in the South of France :: tel - :: mail -
-monaco-marine-la-seyne-sur-mer :: https://www.monacomarine.com/ :: final https://www.monacomarine.com/en :: title Monaco Marine | 8 Yacht Shipyards in the South of France :: tel - :: mail -
-monaco-marine-marseille :: https://www.monacomarine.com/ :: final https://www.monacomarine.com/en :: title Monaco Marine | 8 Yacht Shipyards in the South of France :: tel - :: mail -
-nca-shipyard :: https://www.ncarefit.com/ :: final https://ncarefit.com/ :: title NCA :: tel - :: mail -
-palumbo-shipyard :: https://www.palumbosuperyachts.com/ :: final https://www.palumbosuperyachts.com/ :: title Palumbo Superyachts | Leading Italian Yacht Builders & Innovators :: tel +39071502191, +390198895055 :: mail info@palumbosuperyachts.com
-palumbo-shipyard-itm :: https://www.palumbosuperyachts.com/ :: final https://www.palumbosuperyachts.com/ :: title Palumbo Superyachts | Leading Italian Yacht Builders & Innovators :: tel +39071502191, +390198895055 :: mail info@palumbosuperyachts.com
-pendennis-shipyard :: https://www.pendennis.com/ :: final https://www.pendennis.com/ :: title Luxury Superyacht Build & Refit – Pendennis :: tel +44-1326-211344 :: mail info@pendennis.com, beverley.hart@pendennis.com
-royal-van-lent-shipyard :: https://www.feadship.nl/ :: final https://feadship.nl/ :: title Feadship :: tel +31 23 524 7000, +1 954 761 1830, +31 6 1345 3201, +31 297 388 900 :: mail info@feadship.nl, refit@feadship.nl, arjen@feadship.nl, resale@feadship.nl
-rybovich-shipyard :: https://www.rybovich.com/ :: final https://safeharbor.com/ :: title Safe Harbor - Global leader in waterfront lifestyle :: tel - :: mail -
-seatrium-subic-shipyard :: https://www.seatrium.com/ :: final https://www.seatrium.com/ :: title Seatrium :: tel +65 6265 1766, +6562651766, +6562610738, +6567522222 :: mail info@seatrium.com, apply@seatrium.com, corp.comms@seatrium.com, Investor.relations@seatrium.com
-trafalgar-wharf :: https://www.trafalgarwharf.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -3] Temporary failure in name resolution>
-aeroporto-marina :: https://www.marinagenova.it/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
-antigua-superyacht-marina :: https://www.antiguayachtmy.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
-camille-rayon :: https://www.portcamillerayon.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
-cap-d-ail :: https://www.port-cap-dail.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
-casa-de-campo-marina :: https://www.marinacasadecampo.com/ :: final https://www.casadecampo.com.do/marina/ :: title Full-Service Marina & Yacht Club | Casa de Campo :: tel 8668605472, +1 (809) 523-2111, +1 (809) 523-2112, +18095232111 :: mail harbourmaster@marinacasadecampo.com.do, adm@marinacasadecampo.com.do, res1@ccampo.com.do
-cascais :: https://www.marinacascais.com/ :: final https://www.marinacascais.com/ :: title MARINA DE CASCAIS :: tel 351214824800 :: mail info@marinacascais.pt, reception@marinacascais.pt, reservas@marinacascais.pt, apoio@marinacascais.pt
-clarkes-court-boatyard-and-marina :: https://www.clarkescourtgrenada.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
-club-de-mar :: https://www.clubdemar-mallorca.com/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
-cowes-yacht-haven :: https://www.cowesyachthaven.com/ :: final https://www.cowesyachthaven.com/ :: title Cowes Yacht Haven :: tel - :: mail info@cowesyachthaven.com, berthing@cowesyachthaven.com, boatyard@cowesyachthaven.com, events@cowesyachthaven.com
-dover-marina :: https://www.doverport.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
-dunstaffnage-marina :: https://www.dunstaffnagemarina.com/ :: final https://dunstaffnagemarina.co.uk/ :: title Dunstaffnage Marina :: tel - :: mail admin@dunstaffnagemarina.co.uk, harbourmaster@dunstaffnagemarina.co.uk, reception@dunstaffnagemarina.co.uk
-flisvos-marina :: https://www.flisvosmarina.com/ :: final https://www.flisvosmarina.com/ :: title Flisvos Marina - Marina in Athens :: tel - :: mail flisvos@lamdamarinas.com
-gold-coast-city-marina :: https://www.goldcoastcitymarina.com.au/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
-grand-harbour-marina :: https://www.ghm.com.mt/ :: final https://ghm.com.mt/ :: title Grand Harbour Marina Malta, marina berths in Malta, CNMarinas | Grand Harbour Marina :: tel - :: mail investors@ghm.com.mt
-gunwharf-quays-marina :: https://www.gunwharf-quays.com/ :: final https://www.gunwharf-quays.com/en :: title Gunwharf Quays Outlet Shopping | Gunwharf Quays :: tel 023 9283 6700 :: mail gwq-info@landsec.com
-hamble-point-marina :: https://www.mdlmarinas.co.uk/marinas/hamble-point-marina/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Page not found
-harbour-village-marina :: https://www.harbourvillagemarina.com/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
-island-gardens-marina :: https://www.islandgardens.com/ :: final https://islandgardens.com/the-deck :: title The Deck | Island Gardens :: tel - :: mail thedeck@islandgardens.com, TheDeck@IslandGardens.com, TheDeck@islandgardens.com, Events@islandgardens.com
-isle-de-sol-yacht-club-marina :: https://www.igymarinas.com/marinas/isle-de-sol/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Not Found
-kas-marina :: https://www.kasmarina.com.tr/ :: final https://www.kasmarina.com.tr/ :: title Setur Marinas :: tel +90 242 836 37 00 :: mail info@kasmarina.com.tr
-lauderdale-marine-center :: https://www.lauderdalemarinecenter.com/ :: final https://safeharbor.com/locations/safe-harbor-lauderdale-marine-center/ :: title Safe Harbor Lauderdale Marine Center - Safe Harbor :: tel 9547130333 :: mail name@email.com
-lefkas-marina :: https://www.d-marin.com/en/marinas/lefkas/ :: final https://www.d-marin.com/en/marinas/lefkas/ :: title Marina Lefkas Greece: Your Western Greek Island Haven | D-Marin :: tel +302645026645, +355 69 801 4999, +38522447145, +385 22 460 800 :: mail info@agg-yachting.com, lefkada@bwayachting.com, lefkas@d-marin.com, info@waypointsails.com
-marina-agadir :: https://www.marina-agadir.com/ :: final https://marina-agadir.com/ :: title Marina Agadir : Location Appartement a la Marina Agadir, Appartement a Vendre Marina Agadi :: tel - :: mail info@marina-agadir.com
-marina-casablanca :: https://www.casablancamarina.ma/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -3] Temporary failure in name resolution>
-marina-di-olbia :: https://www.marinadiolbia.it/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Not Found
-marina-di-valencia :: https://www.valenciamarina.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
-marina-papagayo :: https://www.marinapapagayo.com/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
-marina-porto-lotti :: https://www.portolotti.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f
-marina-taina :: https://www.marinataina.com/ :: final https://www.marinataina.com/ :: title marinataina.com - marinataina Resources and Information. :: tel - :: mail -
-marlin-marina :: https://www.marlinmarina.com.au/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
-ocean-village-marina :: https://www.mdlmarinas.co.uk/marinas/ocean-village-marina/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Page not found
-palapa-marina :: https://www.palapamarina.com/ :: final https://palapamarina.com/ :: title St Maarten Marina | Caribbean Marinas | Palapa Marina :: tel +1721 545 2735, +17215452735 :: mail office@palapamarina.com
-pendennis-vilanova :: https://www.pendennisvilanova.com/ :: final https://www.pendennisvilanova.com/ :: title Barcelona Marina, Yacht Refit & Mooring - Pendennis Vilanova :: tel +34-938-10-56-11 :: mail vilanova@pendennis.com
-port-de-gustavia :: https://www.portdegustavia.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1011)>
-port-moselle-marina :: https://www.sodemo.nc/ :: final https://sodemo.nc/ :: title SODEMO – Bienvenue sur Nouméa ! :: tel - :: mail -
-port-of-poole-marina :: https://www.poolemarina.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
-port-pendennis :: https://www.portpendennis.com/ :: final https://www.portpendennis.com/ :: title Port Pendennis Marina :: tel - :: mail -
-port-quay-boat-haven :: https://www.poolequayboathaven.co.uk/ :: final https://www.poolequayboathaven.co.uk/ :: title Poole Quay Boat Haven & Port of Poole Marina | Dorset :: tel - :: mail info@poolequayboathaven.co.uk
-port-tarraco :: https://www.porttarraco.com/ :: final https://www.porttarraco.com/ :: title Welcome | Tarragona’s Superyacht Marina :: tel +34977244173 :: mail info@porttarraco.com
-puerto-calero :: https://puertocalero.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1011)>
-puerto-portals :: https://www.puertoportals.com/ :: final https://puertoportals.com/ :: title Puerto Portals :: tel +34971171100, +34666591159 :: mail info@puertoportals.com, escueladevela@puertoportals.com
-real-club-nautico-reial-club-nautic :: https://www.realclubnauticopalma.com/ :: final https://realclubnauticopalma.com/ :: title Live Dealer Games: The Future of Online Casinos? | Guide | Realclub Nauticopalma :: tel - :: mail -
-rivergate-marina :: https://www.rivergate.com.au/ :: final https://rivergate.com.au/ :: title Rivergate Marina and Shipyard :: tel 610739071600, 610421585027 :: mail info@rivergate.com.au, sf@rivergate.com.au, ac@rivergate.com.au, trh@adcoconstruct.com.au
-rodney-bay-marina :: https://www.igymarinas.com/marinas/rodney-bay/ :: final https://www.igymarinas.com/marinas/rodney-bay-marina/ :: title Rodney Bay Marina - IGY Marinas :: tel +1 758-458-7200, +1 758-456-3832, +1 758-456-3860, +1 758-450-9111 :: mail Info@IGYMarinas.com, Ibiza@IGYMarinas.com, jrosello@igyibizamarina.com, Sindalah@igymarinas.com
-sandy-lane-yacht-club :: https://www.sandylaneyachtclub.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -3] Temporary failure in name resolution>
-silo-marina :: https://www.silomarina.co.nz/ :: final https://www.silomarina.co.nz/ :: title Silo Home – Auckland Council :: tel 093557479 :: mail info@silomarina.co.nz
-simpson-bay-marina :: https://www.igymarinas.com/marinas/simpson-bay/ :: final https://www.igymarinas.com/marinas/simpson-bay-marina/ :: title Simpson Bay Marina - IGY Marinas :: tel +1 721-544-2309, 911 or 9211, 919, +1 721-545-5500 :: mail Info@IGYMarinas.com, Ibiza@IGYMarinas.com, jrosello@igyibizamarina.com, Sindalah@igymarinas.com
-troon :: https://www.yachthavens.com/troon/ :: final https://www.yachthavens.com/troon-yacht-haven :: title Troon Yacht Haven - Sheltered marina on the Firth of Clyde :: tel 01292 315553, 01292315553 :: mail troon@yachthavens.com
-turtle-cove-marina :: https://www.turtlecovemarina.com/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Not Found
-virgin-gorda-yacht-harbour :: https://www.virgingordayachtharbour.com/ :: final https://www.virgingordayachtharbour.com/ :: title Virgin Gorda Yacht Harbour – Come for a day, stay for a week! :: tel - :: mail -
-yacht-haven-grande-miami :: https://www.igymarinas.com/marinas/yacht-haven-grande-miami/ :: final https://www.igymarinas.com/wp-content/uploads/2021/05/yacht-haven-grande-miami.pdf :: title - :: tel - :: mail -
-yacht-haven-grande-usvi :: https://www.igymarinas.com/marinas/yacht-haven-grande-st-thomas/ :: final https://www.igymarinas.com/wp-content/uploads/2024/09/Yacht-Haven-Grande-St-Thomas-scaled.jpg :: title - :: tel - :: mail -
-yas-marina :: https://www.yasmarina.ae/ :: final https://www.yasmarina.ae/ :: title Dine, Dock, Discover | Yas Marina, Yas Island :: tel 8006274627, +97124062000, +971600511115 :: mail yas.marina@yasmarina.ae, contact@yasconcierge.com
+algeciras :: https://www.apba.es/ :: final https://www.apba.es/ :: title Request Rejected :: tel - :: mail -
+almeria :: https://www.apalmeria.com/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 406: Not Acceptable
+amsterdam :: https://www.portofamsterdam.com/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+ancona :: https://www.porto.ancona.it/ :: final https://www.porto.ancona.it/it :: title Autorità di Sistema Portuale del Mare Adriatico Centrale :: tel 0039071207891, 00390712078940 :: mail -
+antwerp :: https://www.portofantwerpbruges.com/ :: final https://www.portofantwerpbruges.com/en :: title Our port in a single click | Port of Antwerp-Bruges :: tel - :: mail u003cno_reply@portofantwerpbruges.com
+barcelona :: https://www.portdebarcelona.cat/ :: final https://www.portdebarcelona.cat/ca :: title Port de Barcelona | Inici :: tel +34932986000, +112, +900100852 :: mail sau@portdebarcelona.cat, sac@portdebarcelona.cat, webmaster@portdebarcelona.cat
+bari :: https://www.adspmam.it/ :: final https://www.adspmam.it/ :: title Radware Page :: tel - :: mail -
+brindisi :: https://www.adspmam.it/ :: final https://www.adspmam.it/ :: title Radware Page :: tel - :: mail -
+basseterre :: https://www.scaspa.com/ :: final https://www.scaspa.com/ :: title SCASPA - Home :: tel - :: mail -
+basseterre-deep-water-harbour :: https://www.scaspa.com/ :: final https://www.scaspa.com/ :: title SCASPA - Home :: tel - :: mail -
+basse-terre :: https://www.port-guadeloupe.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+pointe-a-pitre :: https://www.port-guadeloupe.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+belfast :: https://www.belfast-harbour.co.uk/ :: final https://www.belfast-harbour.co.uk/ :: title Belfast Harbour | Home :: tel 002890554422, 00442890554422 :: mail -
+bilbao :: https://www.bilbaoport.eus/ :: final https://www.bilbaoport.eus/ :: title Radware Page :: tel (+34)944871200, (+34)944871208 :: mail comercial@bilbaoport.es
+boston :: https://www.massport.com/port-of-boston/ :: final https://www.massport.com/conley-terminal :: title Conley Terminal | Massport :: tel - :: mail -
+bremen :: https://bremenports.de/ :: final https://www.bremenports.de/ :: title bremenports - Häfen mit weltweiten Verbindungen :: tel 0471 309 01-0, 0471309010, 047130901108, 047130901259 :: mail -
+bremerhaven :: https://bremenports.de/ :: final https://www.bremenports.de/ :: title bremenports - Häfen mit weltweiten Verbindungen :: tel 0471 309 01-0, 0471309010, 047130901108, 047130901259 :: mail -
+bristol :: https://www.bristolport.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+busan :: https://www.busanpa.com/ :: final https://www.busanpa.com/index.bpa :: title 부산항만공사 홈페이지 :: tel 051-999-3000 :: mail nhahn@busanpa.com, safebpa@busanpa.com, ESG@busanpa.com, kobroke@naver.com
+cairns :: https://www.portsnorth.com.au/ :: final https://www.portsnorth.com.au/ :: title Ports North :: tel 61740523888 :: mail enquiries@portsnorth.com.au, marina@portsnorth.com.au, enquiries@cairnscruiselinerterminal.com.au, Planning@portsnorth.com.au
+cardiff :: https://www.abports.co.uk/locations/cardiff/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+southampton :: https://www.abports.co.uk/locations/southampton/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+cartagena :: https://www.sprc.com.co/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+cartagena-spain :: https://www.apc.es/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+castries :: https://www.slaspa.com/ :: final https://www.slaspa.com/ :: title slaspa.com - SLASPA | Home :: tel - :: mail -
+ceuta :: https://www.puertodeceuta.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno 111] Connection refused>
+charlotte-amalie :: https://www.viport.com/ :: final https://www.viport.com/ :: title Home | Virgin Islands Port Authority | United States Virgin Islands :: tel - :: mail info@viport.com
+st-thomas :: https://www.viport.com/ :: final https://www.viport.com/ :: title Home | Virgin Islands Port Authority | United States Virgin Islands :: tel - :: mail info@viport.com
+copenhagen :: https://www.cmport.com/ :: final https://www.cmport.com/ :: title Homepage - CMP :: tel +4535461111, +46406804100 :: mail cmport@cmport.com, invoiceDK@cmport.com, invoiceSE@cmport.com, portoffice@cmport.com
+cowes :: https://www.cowesharbourcommission.co.uk/ :: final https://www.cowes.co.uk/ :: title Harbour Authority & Marine Services Provider | Cowes :: tel 01983 293952 :: mail -
+dartmouth :: https://www.dartharbour.org/ :: final https://www.dartharbour.org/ :: title Welcome to Dart Harbour - Dart Harbour :: tel 01803832337, 01803 832337 :: mail info@dartharbour.org
+dublin :: https://www.dublinport.ie/ :: final https://www.dublinport.ie/ :: title Dublin Port :: tel +353 1 887 6000 :: mail -
+dubrovnik :: https://www.portdubrovnik.hr/ :: final https://www.portdubrovnik.hr/index.php/hr/ :: title Lučka Uprava Dubrovnik | Službena stranica :: tel +38520313333, +38520313390, +38520313395, +38520313397 :: mail padubrovnik@portdubrovnik.hr
+falmouth :: https://www.falmouthport.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+fort-de-france :: https://www.portdemartinique.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known>
+fremantle :: https://www.fremantleports.com.au/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+galveston :: https://www.portofgalveston.com/ :: final https://www.portofgalveston.com/ :: title Port of Galveston, TX - Official Website | Official Website :: tel 409-765-9321, (409) 766-6163, (409) 765-9321 :: mail parking@portofgalveston.com
+gdansk :: https://www.portgdansk.pl/ :: final https://www.portgdansk.pl/ :: title Strona Główna - Port Gdańsk :: tel +48587379100, +48587379916, +48514232684, +48727064605 :: mail info@portgdansk.pl, centrum.operacyjne@portgdansk.pl, Rzecznik.Prasowy@portgdansk.pl, iod@portgdansk.pl
+hamburg :: https://www.hafen-hamburg.de/ :: final https://www.hafen-hamburg.de/ :: title Der Hamburger Hafen | Hafen Hamburg :: tel - :: mail -
+heraklion :: https://www.portheraklion.gr/ :: final https://portheraklion.gr/index.php/el/ :: title Οργανισμός Λιμένος Ηρακλείου Α.Ε. :: tel - :: mail -
+hobart :: https://www.tasports.com.au/ :: final https://tasports.com.au/ :: title TasPorts :: tel 1300366742 :: mail reception@tasports.com.au
+houston :: https://porthouston.com/ :: final https://porthouston.com/ :: title Port Houston | Gulf Coast Efficiency Driving International Trade :: tel +17136702400, +65 9474 7097, 713-670-2480, 713-670-2605 :: mail -
+ibiza :: https://www.portsdebalears.com/ :: final https://www.portsdebalears.com/ :: title Inicio | Ports de Balears :: tel +971228150 :: mail portsdebalears@portsdebalears.com
+mahon :: https://www.portsdebalears.com/ :: final https://www.portsdebalears.com/ :: title Inicio | Ports de Balears :: tel +971228150 :: mail portsdebalears@portsdebalears.com
+jacksonville :: https://www.jaxport.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+kingston-jamaica :: https://www.portjam.com/ :: final https://www.portjam.com/ :: title Home - Port Authority of Jamaica :: tel - :: mail -
+kotor :: https://www.portofkotor.co.me/ :: final https://www.portofkotor.com/ :: title "LUKA KOTOR" A.D :: tel +382 32 325 573, +38269554025, +38232325573, +38232322344 :: mail portofkotor@t-com.me, kotormar@t-com.me, agencykotormar@gmail.com, office@portofkotor.co.me
+la-spezia :: https://www.adspmarligureorientale.it/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+le-havre :: https://www.haropaport.com/ :: final https://www.haropaport.com/fr :: title Accueil | HAROPA PORT HAROPA PORT :: tel 0279180500 :: mail -
+liverpool :: https://www.peelports.com/ports/liverpool :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+london :: https://www.pla.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+marseille :: https://www.marseille-port.fr/ :: final https://www.marseille-port.fr/ :: title Accueil :: tel - :: mail florence.peltier@marseille-port.fr, ecoute.clients@marseille-port.fr, Contact.info@marseille-port.fr, contact.info@marseille-port.fr
+melbourne :: https://www.portofmelbourne.com/ :: final https://www.portofmelbourne.com/ :: title Radware Block Page :: tel +611300857662 :: mail botmanager_support@radware.com
+montevideo :: https://www.anp.com.uy/ :: final https://www.anp.com.uy/ :: title Inicio | ANP :: tel - :: mail comunicacion@anp.com.uy, visitaspuerto@anp.com.uy
+mumbai :: https://mumbaiport.gov.in/ :: final https://mumbaiport.gov.in/ :: title Mumbai Port :: tel - :: mail -
+naples :: https://www.adsptirrenocentrale.it/ :: final https://adsptirrenocentrale.it/ :: title Autorità di Sistema Portuale del Mar Tirreno Centrale :: tel - :: mail -
+new-york :: https://www.panynj.gov/port/ :: final https://www.panynj.gov/port/en/index.html :: title Containerport Information | Port Authority of New York & New Jersey :: tel - :: mail -
+piraeus :: https://www.olp.gr/ :: final https://www.olp.gr/en/ :: title ORGANISATION :: tel - :: mail -
+poole :: https://www.phc.co.uk/ :: final https://www.phc.co.uk/ :: title Poole Harbour Commissioners | Port of Poole :: tel 01202440200, 01202440230 :: mail pooleharbourcommissioners@phc.co.uk, harbourcontrol@phc.co.uk, vts@phc.co.uk, environmentandsafety@phc.co.uk
+port-of-genoa :: https://www.portsofgenoa.com/ :: final https://www.portsofgenoa.com/it/ :: title Autorità di Sistema Portuale Mar Ligure Occidentale :: tel - :: mail info@portsofgenoa.com
+port-of-spain :: https://www.patnt.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.
+portland :: https://www.portland-port.co.uk/ :: final https://www.portland-port.co.uk/ :: title Welcome to Portland Port :: tel 00441305824044, 00441305825335, 441305824044 :: mail sales@portland-port.co.uk, cruise@portland-port.co.uk, eta@portland-port.co.uk, leisure@portland-port.co.uk
+portsmouth :: https://www.portsmouth-port.co.uk/ :: final - :: title - :: tel - :: mail - :: ERR Remote end closed connection without response
+reykjavik :: https://www.faxafloahafnir.is/ :: final https://www.faxafloahafnir.is/ :: title Faxaflóhafnir - Ports of Faxaflói :: tel - :: mail -
+riga :: https://rop.lv/ :: final https://rop.lv/lv :: title | Rīgas brīvostas pārvalde :: tel - :: mail -
+rotterdam :: https://www.portofrotterdam.com/ :: final https://www.portofrotterdam.com/nl :: title Port of Rotterdam | De haven van Rotterdam :: tel +31102521010, +31 (0)10 252 1000, +31 (0)10 252 1010, +31 (0)10 252 2520 :: mail -
+santander :: https://www.puertosantander.es/ :: final https://www.puertosantander.es/es :: title Inicio | Puerto de Santander :: tel 34942203600 :: mail -
+seattle :: https://www.portseattle.org/ :: final https://www.portseattle.org/ :: title Home | Port of Seattle :: tel (206)787-3000​, (206)787-5401​, (206)787-5388​, (800)544-1965​ :: mail -
+shoreham :: https://www.shoreham-port.co.uk/ :: final https://www.shoreham-port.co.uk/ :: title Home - Shoreham Port :: tel - :: mail -
+singapore-harbour :: https://www.mpa.gov.sg/ :: final https://www.mpa.gov.sg/home :: title Home | Maritime and Port Authority of Singapore :: tel - :: mail -
+split :: https://portsplit.hr/ :: final https://portsplit.hr/ :: title Lučka uprava Split — Službene stranice :: tel - :: mail opertiva@portsplit.hr, pomorskipromet@pomorstvo.hr, pomgp.split@mup.hr, lusplit@portsplit.hr
+st-helier :: https://www.ports.je/ :: final https://www.ports.je/ :: title Welcome Ports of Jersey :: tel - :: mail customerrelations@ports.je, pressoffice@ports.je, jerseycoastguard@ports.je, jerseymarinas@ports.je
+stockholm :: https://www.portsofstockholm.com/ :: final https://www.portsofstockholm.com/ :: title Welcome to Ports of Stockholm! :: tel &#x2B;46 8-670 26 00, &#x2B;46 (0)8-670 26 00, &#x2B;46 (0)8-670 28 10 :: mail info@portsofstockholm.com, btc@portsofstockholm.com, registrator@stockholmshamnar.se
+sydney :: https://www.portauthoritynsw.com.au/ :: final https://www.portauthoritynsw.com.au/ :: title Port Authority of NSW | Port Authority of NSW :: tel 02 9296 4962 :: mail enquiries@portauthoritynsw.com.au, yambaenquiries@portauthoritynsw.com.au, pk_enquiries@portauthoritynsw.com.au, edenpilots@portauthoritynsw.com.au
+tallinn :: https://www.ts.ee/ :: final https://www.ts.ee/ :: title Tallinna Sadam - hoiame Eesti kurssi mereriigina :: tel - :: mail -
+tampa :: https://www.porttb.com/ :: final https://www.porttb.com/ :: title Port Tampa Bay | Reroute Your Thinking :: tel +1-813-905-7678, +1-800-741-2297, +1-813-905-5109 :: mail support.demandstar@eunasolutions.com
+tarragona :: https://www.porttarragona.cat/ :: final https://www.porttarragona.cat/ca/ :: title Web oficial - Autoritat Portuària de Tarragona :: tel 977259462, 900229900, +34977259400, +34977294000 :: mail sac@porttarragona.cat
+trieste :: https://www.porto.trieste.it/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+valencia :: https://www.valenciaport.com/ :: final https://www.valenciaport.com/ :: title Valenciaport :: tel 963 939 500, 900 859 573, 963 939 555 :: mail -
+vancouver :: https://www.portvancouver.com/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+venice :: https://www.port.venice.it/ :: final https://www.port.venice.it/?doing_wp_cron=1796759796.0740470886230468750000 :: title Porto di Venezia e di Chioggia - AdSP MAS :: tel 0415334545, 041/5334545 :: mail emailwww.port.venice.itadspmas@port.venice.it
+walvis-bay :: https://www.namport.com.na/ :: final https://www.namport.com.na/ :: title Namibian Ports Authority - Best Performing Sea Port in Africa :: tel +26464208211 :: mail customercare@namport.com.na, recruitment@namport.com.na
+tokyo :: https://www.kouwan.metro.tokyo.lg.jp/ :: final https://www.kouwan.metro.tokyo.lg.jp/ :: title 東京都港湾局 :: tel - :: mail -
+darwin :: https://www.darwinport.com.au/ :: final https://darwinport.com.au/ :: title Homepage | Darwin Port :: tel - :: mail 1300 327 946, darwinport@darwinport.com.au, finance@darwinport.com.au, induction@darwinport.com.au
+st-george-s-grenada :: https://www.grenadaports.com/ :: final https://www.grenadaports.com/ :: title Grenada Ports Authority :: tel +14734407678|4734403013 :: mail secretary@grenadaports.com, portmanager@spiceisle.com
+road-town-tortola :: https://www.bviports.org/ :: final https://bviports.org/ :: title HOME :: tel 2844943435 :: mail bviports@bviports.org, marketing@bviports.org
+port-purcell-tortola :: https://www.bviports.org/ :: final https://bviports.org/ :: title HOME :: tel 2844943435 :: mail bviports@bviports.org, marketing@bviports.org
+willemstad :: https://www.curports.com/ :: final https://curports.com/ :: title Home - Curaçao Ports Authority Curaçao Ports Authority :: tel - :: mail info@curports.com
+oranjestad :: https://www.arubaports.com/ :: final https://www.arubaports.com/main/ :: title Aruba Ports Authority :: tel +2975234300 :: mail -
+durban :: https://www.transnetnationalportsauthority.net/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error timed out>
+douglas :: https://www.gov.im/ports :: final https://www.gov.im/ports :: title Request Rejected :: tel - :: mail -
+miami :: https://www.miamidade.gov/portmiami/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+fort-lauderdale :: https://www.porteverglades.org/ :: final https://porteverglades.org/ :: title Port Everglades | Gateway To Caribbean Cruise Adventures :: tel +1-954-969-0069, +1-954-523-3404, 1+9549690069, +1-954-915-5641 :: mail daycruise1@gmail.com
+nassau :: https://www.nassaucruiseport.com/ :: final https://www.nassaucruiseport.com/ :: title Nassau Cruise Port :: tel +1 (242) 603-1870 :: mail info@nassaucruiseport.com, marketing@nassaucruiseport.com
+greenock :: https://www.peelports.com/ports/clydeport :: final https://www.peelports.com/marine/our-ports/clydeport/ :: title Marine Information | Clydeport | Peel Ports :: tel - :: mail ClydeMarineManagers@peelports.com
+alesund :: https://alesund.havn.no/ :: final https://alesund.havn.no/ :: title Ålesund havn :: tel +4795883400, tel:70163400, 958 83 400, 41517233 :: mail vakta-hav@alesund.havn.no, post@alesund.havn.no, 933239098@autoinvoice.no, vedhav@alesund.havn.no
+kristiansund-north :: https://www.kristiansund.havn.no/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [Errno -5] No address associated with hostname>
+haugesund :: https://www.karmsundhavn.no/ :: final https://karmsundhavn.no/ :: title Hjem - Karmsund Havn :: tel +4790623796, 110(AlarmsentralbrannSør-Vest), +4752703750, 90623796 :: mail postmottak@karmsund-havn.no, regnskap@karmsund-havn.no, havnevakt@karmsund-havn.no, crg@karmsund-havn.no
+la-ciotat :: https://www.laciotat.com/ :: final - :: title - :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+toulon :: https://www.portsdetoulon.com/ :: final - :: title - :: tel - :: mail - :: ERR <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)>
