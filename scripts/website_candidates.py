@@ -65,11 +65,12 @@ def osm(p, radius):
 out tags center;"""
     for url in OVERPASS:
         try:
-            _, body = get(url, data=urllib.parse.urlencode({"data": q}).encode(), timeout=40)
+            _, body = get(url + "?" + urllib.parse.urlencode({"data": q}), timeout=40)
             els = json.loads(body).get("elements", [])
             break
-        except Exception:                                  # noqa: BLE001
-            time.sleep(5)
+        except Exception as e:                             # noqa: BLE001
+            print(f"  overpass {url[:30]}: {str(e)[:100]}", flush=True)
+            time.sleep(3)
     else:
         return []
     out = []
@@ -100,7 +101,8 @@ def wikidata(p, km):
         _, body = get(WIKIDATA + "?" + urllib.parse.urlencode({"query": q, "format": "json"}), timeout=40,
                       accept="application/sparql-results+json")
         rows = json.loads(body)["results"]["bindings"]
-    except Exception:                                      # noqa: BLE001
+    except Exception as e:                                 # noqa: BLE001
+        print(f"  wikidata: {str(e)[:100]}", flush=True)
         return []
     return [{"src": "wikidata", "name": r["itemLabel"]["value"], "kind": r["item"]["value"].rsplit("/", 1)[-1],
              "url": r["web"]["value"], "dist": int(float(r["dist"]["value"]) * 1000), "phone": None, "email": None}
