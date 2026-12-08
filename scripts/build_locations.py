@@ -1068,6 +1068,8 @@ def build(site):
         title_name = sname(p) if p["name"].strip().lower() != pname.strip().lower() else f'{sname(p)} {p["location_type"].lower()}'
 
         # Links up: the page above, and the island or country page as well when the page above is a city.
+        if kind == "country":
+            pname = the_name(sname(c))                # "yacht fuel in Antigua", "yacht fuel in the Bahamas"
         ups = [(ppath, pname)]
         if kind == "city":
             top = (site.island_path[iid], site.islands[iid]["name"]) if iid and iid in site.island_path \
