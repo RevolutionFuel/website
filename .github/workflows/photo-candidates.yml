@@ -1,0 +1,48 @@
+# Finds free-licence photos on Wikimedia Commons for the location pages and writes a contact sheet
+# to tools/photo-candidates/ (index.html to look at, candidates.json with the credit and licence).
+# Run by hand from the Actions tab. "which": transit, missing, or slugs:slug-one,slug-two
+name: Find location photos
+
+on:
+  workflow_dispatch:
+    inputs:
+      which:
+        description: "transit, missing, or slugs:a,b,c"
+        required: true
+        default: transit
+      limit:
+        description: "Most locations to search"
+        required: false
+        default: "1000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: photo-candidates
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search Commons
+        run: python3 scripts/photo_candidates.py --which="${{ inputs.which }}" --limit="${{ inputs.limit }}"
+      - name: Commit the contact sheet
+        run: |
+          git config user.name "Revolution Fuel location builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A tools/photo-candidates
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Photo candidates: ${{ inputs.which }}"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
