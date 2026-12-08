@@ -1,0 +1,2161 @@
+[
+ {
+  "id": "68d2f216-2a35-4804-b50b-68e3e738645c",
+  "slug": "sarande",
+  "name": "Sarandë",
+  "type": "Port",
+  "country": "Albania",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "fb7db140-3682-4960-98c4-ed00fe6e34d9",
+  "slug": "coral-sea-marina",
+  "name": "Coral Sea Marina",
+  "type": "Marina",
+  "country": "Australia",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Coral Sea Marina Resort",
+    "kind": "leisure=marina",
+    "url": "https://www.coralseamarina.com/berthing/",
+    "dist": 413,
+    "phone": null,
+    "email": null,
+    "score": 15
+   }
+  ],
+  "site": {
+   "final_url": "https://www.coralseamarina.com/berthing/",
+   "phones": [
+    "+610749462400",
+    "+61749462400"
+   ],
+   "emails": [
+    "marina@csmr.com.au"
+   ],
+   "contact_page": "https://www.coralseamarina.com/contact/",
+   "error": null
+  }
+ },
+ {
+  "id": "02b70138-b2a2-4e37-9164-2f54ece1d226",
+  "slug": "henderson",
+  "name": "Henderson",
+  "type": "Port",
+  "country": "Australia",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "a91b0a84-e213-44cb-aa0f-3571718fbfd1",
+  "slug": "ireland-island",
+  "name": "Ireland Island",
+  "type": "Port",
+  "country": "Bermuda",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "1d4819eb-5852-4267-adc6-642d7ee73366",
+  "slug": "marina-da-gloria",
+  "name": "Marina da Glória",
+  "type": "Marina",
+  "country": "Brazil",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Marina da Glória",
+    "kind": "Q6763959",
+    "url": "https://marinadagloria.com.br",
+    "dist": 64,
+    "phone": null,
+    "email": null,
+    "score": 12
+   }
+  ],
+  "site": {
+   "final_url": "https://brmarinas.com.br/axia-marina-da-gloria//",
+   "phones": [
+    "2225552200",
+    "2125552200",
+    "2434214090",
+    "21992910367"
+   ],
+   "emails": [
+    "clienteinfo@brmarinas.com.br"
+   ],
+   "contact_page": "https://brmarinas.com.br/contato/",
+   "error": null
+  }
+ },
+ {
+  "id": "111ae355-a3f4-4d2c-865c-fe0a034bd883",
+  "slug": "recife",
+  "name": "Recife",
+  "type": "Port",
+  "country": "Brazil",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Recife port",
+    "kind": "Q7302439",
+    "url": "http://www.portodorecife.pe.gov.br/",
+    "dist": 179,
+    "phone": null,
+    "email": null,
+    "score": 12
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "<urlopen error timed out>"
+  }
+ },
+ {
+  "id": "b9d6f3cd-2eed-402d-9a77-12e557ae1658",
+  "slug": "marina-papagayo",
+  "name": "Marina Papagayo",
+  "type": "Marina",
+  "country": "Costa Rica",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "6279212f-eb64-44c4-b512-2a258bab1121",
+  "slug": "trogir",
+  "name": "Trogir",
+  "type": "Port",
+  "country": "Croatia",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Brodotrogir",
+    "kind": "Q31843822",
+    "url": "https://www.brodotrogir.hr/en/",
+    "dist": 573,
+    "phone": null,
+    "email": null,
+    "score": 1
+   }
+  ],
+  "site": {
+   "final_url": "https://www.brodotrogir.hr/en/",
+   "phones": [],
+   "emails": [],
+   "contact_page": "https://www.brodotrogir.hr/en/index.php/media-center/press/contact-press",
+   "error": null
+  }
+ },
+ {
+  "id": "27a119af-bf30-4373-8954-244181bd8fdc",
+  "slug": "la-romana",
+  "name": "La Romana",
+  "type": "Port",
+  "country": "Dominican Republic",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "363d1568-dc26-4f64-afde-e50c1ad08758",
+  "slug": "puerto-plata",
+  "name": "Puerto Plata",
+  "type": "Port",
+  "country": "Dominican Republic",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "f800658f-b6d4-436f-979a-e8f15ea437c9",
+  "slug": "rio-haina",
+  "name": "Río Haina",
+  "type": "Port",
+  "country": "Dominican Republic",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "3081a45d-856d-4dde-be00-9f23b0ee479a",
+  "slug": "san-pedro-de-macoris",
+  "name": "San Pedro de Macorís",
+  "type": "Port",
+  "country": "Dominican Republic",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "4420d6c1-032c-4e61-b254-cf3039b50e31",
+  "slug": "sans-souci-santo-domingo",
+  "name": "Sans Souci, Santo Domingo",
+  "type": "Port",
+  "country": "Dominican Republic",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port of Santo Domingo",
+    "kind": "Q7231259",
+    "url": "http://www.sansouci.com.do/en/index.html",
+    "dist": 363,
+    "phone": null,
+    "email": null,
+    "score": 18
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 404: Not Found"
+  }
+ },
+ {
+  "id": "41e14e2c-d17f-4b1e-9604-2c118dbcc137",
+  "slug": "baltra",
+  "name": "Baltra",
+  "type": "Port",
+  "country": "Ecuador",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "c28d5530-3c84-4773-84c8-1ebf78d191d2",
+  "slug": "port-ghalib",
+  "name": "Port Ghalib",
+  "type": "Port",
+  "country": "Egypt",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "3735f4c6-1164-4e54-8204-f8705b43cbde",
+  "slug": "beaulieu-sur-mer",
+  "name": "Beaulieu-sur-Mer",
+  "type": "Port",
+  "country": "France",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "be6faf50-f741-4017-9fe4-8b32b120912b",
+  "slug": "cap-d-ail-fuel-dock",
+  "name": "Cap D'ail Fuel Dock",
+  "type": "Fuel Dock",
+  "country": "France",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Cercle Nautique de Cap d’Ail",
+    "kind": "amenity=boat_rental",
+    "url": "https://www.base-nautique-capdail.com/",
+    "dist": 431,
+    "phone": "+33 4 93 78 55 50",
+    "email": null,
+    "score": 11
+   },
+   {
+    "src": "osm",
+    "name": "Port de Fontvieille",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "http://www.ports-monaco.com/en/the-fontvieille-port.html",
+    "dist": 683,
+    "phone": null,
+    "email": null,
+    "score": 3
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "<urlopen error [Errno -5] No address associated with hostname>"
+  }
+ },
+ {
+  "id": "c82ac692-ab5d-433a-9119-c9912a9577e1",
+  "slug": "golfe-juan",
+  "name": "Golfe Juan",
+  "type": "Marina",
+  "country": "France",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "f5f6aed9-ef94-48f4-86c6-bb57840501fa",
+  "slug": "degrad-des-cannes-cayenne",
+  "name": "Dégrad des Cannes, Cayenne",
+  "type": "Port",
+  "country": "French Guiana",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "06d6ad11-3c04-4a04-99e3-901b9b1d6f6f",
+  "slug": "kiel",
+  "name": "Kiel",
+  "type": "Port",
+  "country": "Germany",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Sporthafen Seeburg",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.sporthafen-kiel.de/sporthaefen/sporthafen-seeburg",
+    "dist": 367,
+    "phone": "+49 431 26048426",
+    "email": "duesternbrook@sporthafen-kiel.de",
+    "score": 10
+   },
+   {
+    "src": "wikidata",
+    "name": "Port of Kiel",
+    "kind": "Q32064908",
+    "url": "http://www.portofkiel.com",
+    "dist": 2190,
+    "phone": null,
+    "email": null,
+    "score": 7
+   },
+   {
+    "src": "osm",
+    "name": "KIELIUS: Kiel Hauptbahnhof => S Hamburg Airport",
+    "kind": "",
+    "url": "https://www.bahn.de/autokraft/view/mdb/kursbuch/mdb_287108_4550_beide_planb_version19.pdf",
+    "dist": 39517,
+    "phone": null,
+    "email": null,
+    "score": -88
+   }
+  ],
+  "site": {
+   "final_url": "https://sporthafen-kiel.de/sporthaefen/sporthafen-seeburg",
+   "phones": [],
+   "emails": [
+    "info@sporthafen-kiel.de"
+   ],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "1f8e324f-ff43-40a7-8a03-1715200758fc",
+  "slug": "agios-nikolaos",
+  "name": "Agios Nikolaos",
+  "type": "Port",
+  "country": "Greece",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "95ad5828-9b29-41b8-b8ad-e7b3b535410b",
+  "slug": "athens-marina",
+  "name": "Athens Marina",
+  "type": "Marina",
+  "country": "Greece",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Athens Marina",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "http://www.athens-marina.com/",
+    "dist": 266,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "PlugQ - Athens Marina",
+    "kind": "amenity=charging_station",
+    "url": "https://ixion.gr/",
+    "dist": 404,
+    "phone": "+30 2160043700",
+    "email": "support@ixion.gr",
+    "score": 9
+   }
+  ],
+  "site": {
+   "final_url": "https://athens-marina.com/",
+   "phones": [],
+   "emails": [
+    "//info@athens-marina.com",
+    "info@athens-marina.com"
+   ],
+   "contact_page": "https://athens-marina.com/contact-athens-marina/",
+   "error": null
+  }
+ },
+ {
+  "id": "a56f9657-f565-480f-94c9-25550eb58189",
+  "slug": "flisvos-marina",
+  "name": "Flisvos Marina",
+  "type": "Marina",
+  "country": "Greece",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "907ff011-8ea0-4c93-8714-80caa86f43b4",
+  "slug": "piraeus",
+  "name": "Piraeus",
+  "type": "Port",
+  "country": "Greece",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "4cc42bdd-c554-456a-a6e1-6271206edfb8",
+  "slug": "zakinthos",
+  "name": "Zakinthos",
+  "type": "Port",
+  "country": "Greece",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "52762dd5-05bc-4e99-bb8a-e69a6d5fa412",
+  "slug": "clarkes-court-boatyard-and-marina",
+  "name": "Clarkes Court Boatyard and Marina",
+  "type": "Marina",
+  "country": "Grenada",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "bc53f2b1-b93f-4243-a142-b63aa214d96f",
+  "slug": "guadeloupe-superyacht-docks",
+  "name": "Guadeloupe Superyacht Docks",
+  "type": "Marina",
+  "country": "Guadeloupe",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "b7d8b996-a0d6-4e04-bedc-249fc1661889",
+  "slug": "hong-kong",
+  "name": "Hong Kong",
+  "type": "Port",
+  "country": "Hong Kong",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "ad370187-22da-4a56-9f1c-8d5f41b40a60",
+  "slug": "padang",
+  "name": "Padang",
+  "type": "Port",
+  "country": "Indonesia",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "defd6cd6-0820-4105-aaad-d66a0b7484d9",
+  "slug": "port-benoa-harbour",
+  "name": "Port Benoa Harbour",
+  "type": "Port",
+  "country": "Indonesia",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Benoa port",
+    "kind": "amenity=ferry_terminal",
+    "url": "https://pelindo.co.id/port/pelabuhan-benoa",
+    "dist": 383,
+    "phone": null,
+    "email": null,
+    "score": 10
+   }
+  ],
+  "site": {
+   "final_url": "https://pelindo.co.id/port/pelabuhan-benoa",
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "d211d3b4-ee9c-4b11-bc33-8b4eb76383c2",
+  "slug": "dublin",
+  "name": "Dublin",
+  "type": "Port",
+  "country": "Ireland",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Bond Drive Extension, Dublin Port",
+    "kind": "",
+    "url": "https://www.transportforireland.ie/plan-a-journey/live-departures/?stopId=8220DB007601",
+    "dist": 386,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Dublin Port Co Service Station",
+    "kind": "amenity=fuel landuse=retail",
+    "url": "https://www.circlek.ie/station/circle-k-dublin-port",
+    "dist": 73,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Dublin Port Greenway",
+    "kind": "",
+    "url": "https://www.dublinport.ie/greenway",
+    "dist": 465,
+    "phone": null,
+    "email": null,
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "Bus 740X: Dublin Airport → Wexford",
+    "kind": "",
+    "url": "https://bookings.wexfordbus.com/Timetable/TimetableHome?route=wexford_dublindirect_route740x",
+    "dist": 52687,
+    "phone": null,
+    "email": null,
+    "score": -121
+   }
+  ],
+  "site": {
+   "final_url": "https://www.transportforireland.ie/plan-a-journey/live-departures/?stopId=8220DB007601",
+   "phones": [],
+   "emails": [],
+   "contact_page": "https://www.transportforireland.ie/wp-content/plugins/drag-and-drop-multiple-file-upload-contact-form-7/assets/css/dnd-upload-cf7.css?ver=1.4.2",
+   "error": null
+  }
+ },
+ {
+  "id": "f4f2a27b-9c6e-4f52-9de2-5746e6c1bb26",
+  "slug": "ancona",
+  "name": "Ancona",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Adriatic Container Terminal",
+    "kind": "industrial=port landuse=industrial",
+    "url": "https://www.actml.it/",
+    "dist": 925,
+    "phone": null,
+    "email": null,
+    "score": 2
+   },
+   {
+    "src": "wikidata",
+    "name": "Q133934444",
+    "kind": "Q133934444",
+    "url": "https://www.isayachts.com/en/",
+    "dist": 1572,
+    "phone": null,
+    "email": null,
+    "score": -1
+   }
+  ],
+  "site": {
+   "final_url": "https://www.actml.it/",
+   "phones": [],
+   "emails": [
+    "info@actml.it",
+    "actml@legalmail.it"
+   ],
+   "contact_page": "https://www.actml.it/wp-content/themes/enfold/config-templatebuilder/avia-shortcodes/contact/contact.min.css?ver=5.7",
+   "error": null
+  }
+ },
+ {
+  "id": "e99fdfd7-19e7-4cbd-b097-408d15311ee9",
+  "slug": "arechi",
+  "name": "Arechi",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Marina d'Arechi",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://marinadarechi.com/",
+    "dist": 387,
+    "phone": null,
+    "email": "office@marinadarechi.com",
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "",
+    "kind": "waterway=fuel",
+    "url": "https://salernobunker.facomgas.it/",
+    "dist": 705,
+    "phone": null,
+    "email": null,
+    "score": -1
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "Remote end closed connection without response"
+  }
+ },
+ {
+  "id": "829de6c3-f1be-4d10-b9f2-41b2b1f4aaad",
+  "slug": "cala-galera",
+  "name": "Cala Galera",
+  "type": "Fuel Dock",
+  "country": "Italy",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Marina Cala Galera",
+    "kind": "leisure=marina",
+    "url": "https://www.marinacalagalera.com/",
+    "dist": 314,
+    "phone": null,
+    "email": null,
+    "score": 16
+   }
+  ],
+  "site": {
+   "final_url": "https://www.marinacalagalera.com/",
+   "phones": [
+    "+390564833010"
+   ],
+   "emails": [
+    "info@marinacalagalera.com"
+   ],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "393a8b45-ad4a-4b5c-9fa4-f693e2f0e0f9",
+  "slug": "crotone",
+  "name": "Crotone",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port of Crotone",
+    "kind": "Q3909231",
+    "url": "https://www.portodicrotone.com",
+    "dist": 716,
+    "phone": null,
+    "email": null,
+    "score": 11
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "The read operation timed out"
+  }
+ },
+ {
+  "id": "a6830905-9fab-4b76-9e83-553f139889ca",
+  "slug": "genoa",
+  "name": "Genoa",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Marina Porto Antico",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://marinaportoantico.it/",
+    "dist": 340,
+    "phone": null,
+    "email": null,
+    "score": 4
+   },
+   {
+    "src": "osm",
+    "name": "Marina Molo Vecchio",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.mmv.it/",
+    "dist": 481,
+    "phone": null,
+    "email": null,
+    "score": 3
+   },
+   {
+    "src": "osm",
+    "name": "SAAR",
+    "kind": "harbour=yes industrial=port landuse=industrial seamark:type=harbour",
+    "url": "https://www.saardp.com/",
+    "dist": 1096,
+    "phone": null,
+    "email": null,
+    "score": 2
+   },
+   {
+    "src": "osm",
+    "name": "Terminal SECH",
+    "kind": "industrial=port landuse=industrial seamark:type=harbour",
+    "url": "https://www.sech.it/",
+    "dist": 1254,
+    "phone": null,
+    "email": null,
+    "score": 1
+   }
+  ],
+  "site": {
+   "final_url": "https://marinaportoantico.it/",
+   "phones": [
+    "+390102470039",
+    "+39010261051",
+    "+39 010 2470039",
+    "+39 010 2518552"
+   ],
+   "emails": [
+    "porto@marinaportoantico.it",
+    "park@marinaportoantico.it",
+    "email@email.it",
+    "mpa@marinaportoantico.it"
+   ],
+   "contact_page": "https://marinaportoantico.it/contatti/",
+   "error": null
+  }
+ },
+ {
+  "id": "99a98954-092d-44c9-9968-f004b44f94ae",
+  "slug": "lusben-shipyard",
+  "name": "Lusben Shipyard",
+  "type": "Shipyard",
+  "country": "Italy",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "72ae306c-7846-42ae-aca6-ec7dda2edb01",
+  "slug": "naples",
+  "name": "Naples",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port of Naples",
+    "kind": "Q3398528",
+    "url": "http://www.porto.napoli.it",
+    "dist": 0,
+    "phone": null,
+    "email": null,
+    "score": 12
+   },
+   {
+    "src": "osm",
+    "name": "Naples Cruise Port",
+    "kind": "amenity=ferry_terminal",
+    "url": "https://adsptirrenocentrale.it/adsp/porto-di-napoli/",
+    "dist": 765,
+    "phone": null,
+    "email": null,
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "Terminal Flavio Gioia",
+    "kind": "industrial=port landuse=industrial seamark:type=harbour",
+    "url": "https://www.bucci.it/italiano/tfg2.htm",
+    "dist": 1542,
+    "phone": null,
+    "email": null,
+    "score": 1
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 404: Not Found"
+  }
+ },
+ {
+  "id": "820208a2-6098-489e-b6bd-50ddc680c886",
+  "slug": "port-of-genoa",
+  "name": "Port of Genoa",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "T. Mariotti",
+    "kind": "Q86667732",
+    "url": "https://www.mariottiyard.it",
+    "dist": 1283,
+    "phone": null,
+    "email": null,
+    "score": -1
+   }
+  ],
+  "site": {
+   "final_url": "https://www.mariottiyard.it",
+   "phones": [
+    "+39 010 24081",
+    "+3901024081"
+   ],
+   "emails": [
+    "info@mariottiyard.it"
+   ],
+   "contact_page": "https://www.mariottiyard.it/contacts",
+   "error": null
+  }
+ },
+ {
+  "id": "6179a248-7ddc-4205-8f86-53be3df33ff7",
+  "slug": "portoferraio",
+  "name": "Portoferraio",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "796e0572-8288-4a80-80c3-f7dfd929bc09",
+  "slug": "viareggio",
+  "name": "Viareggio",
+  "type": "Port",
+  "country": "Italy",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Cantieri Navali Codecasa",
+    "kind": "Q56012145",
+    "url": "https://www.codecasayachts.com/",
+    "dist": 299,
+    "phone": null,
+    "email": null,
+    "score": 2
+   },
+   {
+    "src": "wikidata",
+    "name": "Rossinavi",
+    "kind": "Q19787370",
+    "url": "https://rossinavi.it/en/",
+    "dist": 750,
+    "phone": null,
+    "email": null,
+    "score": 1
+   }
+  ],
+  "site": {
+   "final_url": "https://www.codecasayachts.com/",
+   "phones": [
+    "+390584384092"
+   ],
+   "emails": [
+    "info@codecasayachts.com",
+    "//{{{poi.email}}}",
+    "amm.codecasatrespa@pec.codecasayachts.com"
+   ],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "a123d57e-11b1-4830-b6e3-8f1a257a56e8",
+  "slug": "male",
+  "name": "Male",
+  "type": "Port",
+  "country": "Maldives",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "d86428bb-f8f6-4b4b-b0d8-eba6c481a142",
+  "slug": "monaco-fuel-dock",
+  "name": "Monaco Fuel Dock",
+  "type": "Fuel Dock",
+  "country": "Monaco",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port Hercules",
+    "kind": "Q7230673",
+    "url": "http://www.ports-monaco.com/en/the-hercule-port.html",
+    "dist": 257,
+    "phone": null,
+    "email": null,
+    "score": 12
+   },
+   {
+    "src": "osm",
+    "name": "Yacht Club de Monaco",
+    "kind": "man_made=monitoring_station",
+    "url": "https://pioupiou.com/fr/419",
+    "dist": 479,
+    "phone": null,
+    "email": null,
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "Yacht Club de Monaco",
+    "kind": "",
+    "url": "https://www.yacht-club-monaco.mc/",
+    "dist": 510,
+    "phone": "+377 93 10 63 00",
+    "email": "ycm@ycm.org",
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "État-Major du Corps des sapeurs-pompiers de Monaco",
+    "kind": "office=government",
+    "url": "https://www.pompiers.gouv.mc/",
+    "dist": 247,
+    "phone": "+377 93 15 66 99",
+    "email": null,
+    "score": 6
+   }
+  ],
+  "site": {
+   "final_url": "https://www.ports-monaco.com/en/the-ports-of-monaco/port-hercule/",
+   "phones": [
+    "+377 97 77 30 00"
+   ],
+   "emails": [
+    "marine@gouv.mc",
+    "dpma@gouv.mc",
+    "r-monaco@douane.finances.gouv.fr"
+   ],
+   "contact_page": "https://www.ports-monaco.com/en/the-sepm-societe-dexploitation-des-ports-de-monaco/contacts/",
+   "error": null
+  }
+ },
+ {
+  "id": "da942ce1-4ae9-4ac9-bdc4-08b1cf007beb",
+  "slug": "quay-kennedy-monaco",
+  "name": "Quay Kennedy, Monaco",
+  "type": "Marina",
+  "country": "Monaco",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port Hercules",
+    "kind": "Q7230673",
+    "url": "http://www.ports-monaco.com/en/the-hercule-port.html",
+    "dist": 302,
+    "phone": null,
+    "email": null,
+    "score": 12
+   },
+   {
+    "src": "osm",
+    "name": "Yacht Club de Monaco",
+    "kind": "man_made=monitoring_station",
+    "url": "https://pioupiou.com/fr/419",
+    "dist": 270,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Yacht Club de Monaco",
+    "kind": "",
+    "url": "https://www.yacht-club-monaco.mc/",
+    "dist": 326,
+    "phone": "+377 93 10 63 00",
+    "email": "ycm@ycm.org",
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "État-Major du Corps des sapeurs-pompiers de Monaco",
+    "kind": "office=government",
+    "url": "https://www.pompiers.gouv.mc/",
+    "dist": 532,
+    "phone": "+377 93 15 66 99",
+    "email": null,
+    "score": 5
+   }
+  ],
+  "site": {
+   "final_url": "https://www.ports-monaco.com/en/the-ports-of-monaco/port-hercule/",
+   "phones": [
+    "+377 97 77 30 00"
+   ],
+   "emails": [
+    "marine@gouv.mc",
+    "dpma@gouv.mc",
+    "r-monaco@douane.finances.gouv.fr"
+   ],
+   "contact_page": "https://www.ports-monaco.com/en/the-sepm-societe-dexploitation-des-ports-de-monaco/contacts/",
+   "error": null
+  }
+ },
+ {
+  "id": "b6734269-546b-4e52-bfcb-d692a950b580",
+  "slug": "t-jetty",
+  "name": "T Jetty",
+  "type": "Marina",
+  "country": "Monaco",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port Hercules",
+    "kind": "Q7230673",
+    "url": "http://www.ports-monaco.com/en/the-hercule-port.html",
+    "dist": 343,
+    "phone": null,
+    "email": null,
+    "score": 6
+   }
+  ],
+  "site": {
+   "final_url": "https://www.ports-monaco.com/en/the-ports-of-monaco/port-hercule/",
+   "phones": [
+    "+377 97 77 30 00"
+   ],
+   "emails": [
+    "marine@gouv.mc",
+    "dpma@gouv.mc",
+    "r-monaco@douane.finances.gouv.fr"
+   ],
+   "contact_page": "https://www.ports-monaco.com/en/the-sepm-societe-dexploitation-des-ports-de-monaco/contacts/",
+   "error": null
+  }
+ },
+ {
+  "id": "1758b580-316b-4b52-8c4a-1df699d16691",
+  "slug": "aalsmeer",
+  "name": "Aalsmeer",
+  "type": "Port",
+  "country": "Netherlands",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Watersport Vereniging Aalsmeer",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.wvaalsmeer.nl/",
+    "dist": 136,
+    "phone": "+31 6 55566624",
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Jachthaven Rekreatiepark Aalsmeer Poelzijde",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://rp-aalsmeer.nl/nl/jachthaven",
+    "dist": 906,
+    "phone": "+31 297 322113",
+    "email": "info@rp-aalsmeer.nl",
+    "score": 8
+   },
+   {
+    "src": "osm",
+    "name": "Jachthaven De Oude Werf",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.deoudewerf.nl",
+    "dist": 255,
+    "phone": "+31 6 53834571",
+    "email": null,
+    "score": 4
+   },
+   {
+    "src": "osm",
+    "name": "Jachthaven Tas",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.jachthaventas.nl/",
+    "dist": 201,
+    "phone": "+31 297 320 484",
+    "email": null,
+    "score": 4
+   }
+  ],
+  "site": {
+   "final_url": "https://www.wvaalsmeer.nl/",
+   "phones": [],
+   "emails": [
+    "secretaris@wvaalsmeer.nl",
+    "penningmeester@wvaalsmeer.nl",
+    "jeugdcommissaris@wvaalsmeer.nl",
+    "havencommissaris@wvaalsmeer.nl"
+   ],
+   "contact_page": "https://www.wvaalsmeer.nl/contact3",
+   "error": null
+  }
+ },
+ {
+  "id": "36a00027-9e4d-4d4b-a009-958fbf8d00ec",
+  "slug": "eggerding-terminal",
+  "name": "Eggerding Terminal",
+  "type": "Port",
+  "country": "Netherlands",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Houthaven",
+    "kind": "Q1886567",
+    "url": "https://www.amsterdam.nl/projecten/houthaven/",
+    "dist": 1738,
+    "phone": null,
+    "email": null,
+    "score": -2
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 403: Forbidden"
+  }
+ },
+ {
+  "id": "61d6dac1-e283-4b28-abe8-da91fd3b7064",
+  "slug": "royal-huisman",
+  "name": "Royal Huisman",
+  "type": "Shipyard",
+  "country": "Netherlands",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Royal Huisman",
+    "kind": "Q2803924",
+    "url": "https://www.royalhuisman.com/",
+    "dist": 191,
+    "phone": null,
+    "email": null,
+    "score": 14
+   }
+  ],
+  "site": {
+   "final_url": "https://www.royalhuisman.com/en/",
+   "phones": [
+    "+31527243131"
+   ],
+   "emails": [
+    "yachts@royalhuisman.com"
+   ],
+   "contact_page": "https://www.royalhuisman.com/en/contact/",
+   "error": null
+  }
+ },
+ {
+  "id": "32808064-4bc4-4864-868c-6284df41ebc1",
+  "slug": "vlissingen",
+  "name": "Vlissingen",
+  "type": "Port",
+  "country": "Netherlands",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Damen Yachting",
+    "kind": "Q131277351",
+    "url": "https://www.damenyachting.com/",
+    "dist": 596,
+    "phone": null,
+    "email": null,
+    "score": 5
+   },
+   {
+    "src": "osm",
+    "name": "VVW Schelde",
+    "kind": "harbour=yes leisure=marina seamark:type=harbour",
+    "url": "https://vvwschelde.nl/",
+    "dist": 90,
+    "phone": "+31 118 465 912",
+    "email": null,
+    "score": 4
+   },
+   {
+    "src": "osm",
+    "name": "Vesta Terminal Flushing B.V. Sloe",
+    "kind": "industrial=port landuse=industrial",
+    "url": "https://www.vestaterminals.com/terminal-locations/vesta-terminal-flushing-vtf.html",
+    "dist": 782,
+    "phone": "+31 118 492 820",
+    "email": "flushing@vestaterminals.com",
+    "score": 3
+   },
+   {
+    "src": "osm",
+    "name": "Michiel de Ruyterhaven",
+    "kind": "harbour=yes leisure=marina seamark:type=harbour",
+    "url": "https://www.michielderuijterhaven.nl/",
+    "dist": 1179,
+    "phone": "+31 118 414 498",
+    "email": null,
+    "score": 2
+   }
+  ],
+  "site": {
+   "final_url": "https://www.damenyachting.com/",
+   "phones": [
+    "+31 118 485 002"
+   ],
+   "emails": [
+    "team@damenyachting.com"
+   ],
+   "contact_page": "https://www.damenyachting.com/contact",
+   "error": null
+  }
+ },
+ {
+  "id": "88da1ac7-37b0-4c4c-9501-256683bcd135",
+  "slug": "silo-marina",
+  "name": "Silo Marina",
+  "type": "Marina",
+  "country": "New Zealand",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "1f9157b2-bd8f-4091-86cc-eeabdd843335",
+  "slug": "stavanger",
+  "name": "Stavanger",
+  "type": "Port",
+  "country": "Norway",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Stavanger Port",
+    "kind": "Q34966382",
+    "url": "https://www.stavangerhavn.no",
+    "dist": 568,
+    "phone": null,
+    "email": null,
+    "score": 11
+   }
+  ],
+  "site": {
+   "final_url": "https://www.stavangerhavn.no",
+   "phones": [
+    "+4751501200",
+    "+4790616216",
+    "+4793223132",
+    "+4791643080"
+   ],
+   "emails": [
+    "post@stavanger.havn.no",
+    "obb@stavanger.havn.no",
+    "dag@stavanger.havn.no",
+    "abn@stavanger.havn.no"
+   ],
+   "contact_page": "https://www.stavangerhavn.no/om/kontakt/",
+   "error": null
+  }
+ },
+ {
+  "id": "89be0da1-6f4f-4f65-be0e-2c79b0c0dd9a",
+  "slug": "salalah",
+  "name": "Salalah",
+  "type": "Port",
+  "country": "Oman",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port of Salalah",
+    "kind": "Q2190920",
+    "url": "http://www.salalahport.com/",
+    "dist": 1611,
+    "phone": null,
+    "email": null,
+    "score": 8
+   }
+  ],
+  "site": {
+   "final_url": "https://www.salalahport.com.om/",
+   "phones": [],
+   "emails": [],
+   "contact_page": "https://salalahport.com.om/contact-us",
+   "error": null
+  }
+ },
+ {
+  "id": "2a79115c-a916-4645-8ca3-ca964d6e9645",
+  "slug": "koror",
+  "name": "Koror",
+  "type": "Port",
+  "country": "Palau",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "4abbd77c-d062-4248-8545-956da956c59f",
+  "slug": "rodman-panama",
+  "name": "Rodman, Panama",
+  "type": "Port",
+  "country": "Panama",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "461c0a83-4d07-44e8-8e68-c70dd548b9a4",
+  "slug": "cascais",
+  "name": "Cascais",
+  "type": "Marina",
+  "country": "Portugal",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Porto de Cascais",
+    "kind": "Q117232632",
+    "url": "https://www.amn.pt/DGAM/Capitanias/Cascais/Paginas/Capitania-do-Porto-de-Cascais.aspx",
+    "dist": 18,
+    "phone": null,
+    "email": null,
+    "score": 12
+   }
+  ],
+  "site": {
+   "final_url": "https://www.amn.pt/DGAM/Capitanias/Cascais/Paginas/Capitania-do-Porto-de-Cascais.aspx",
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "82f6ef25-4962-459d-8f89-6e7435fb5178",
+  "slug": "porto",
+  "name": "Porto",
+  "type": "Port",
+  "country": "Portugal",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Leixões Port",
+    "kind": "Q1547306",
+    "url": "https://www.apdl.pt/en_US/web/apdl/header",
+    "dist": 263,
+    "phone": null,
+    "email": null,
+    "score": 6
+   }
+  ],
+  "site": {
+   "final_url": "https://www.apdl.pt/en_US/web/apdl/header",
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "443d5611-d166-4503-a3b2-1fadddeb368f",
+  "slug": "vieux-fort",
+  "name": "Vieux Fort",
+  "type": "Port",
+  "country": "Saint Lucia",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "eb60244a-e56c-49fa-a879-8267947160eb",
+  "slug": "jurong-island",
+  "name": "Jurong Island",
+  "type": "Port",
+  "country": "Singapore",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Svc 249A (Boon Lay Interchange → Jurong Shipyard)",
+    "kind": "",
+    "url": "https://journey.smrt.com.sg/journey/bus_search/bus/249A/",
+    "dist": 2143,
+    "phone": null,
+    "email": null,
+    "score": 5
+   },
+   {
+    "src": "osm",
+    "name": "Svc 98 (Jurong East Interchange ↺ Jurong Pier Way)",
+    "kind": "",
+    "url": "https://towertransit.sg/",
+    "dist": 2542,
+    "phone": null,
+    "email": null,
+    "score": 0
+   }
+  ],
+  "site": {
+   "final_url": "https://journey.smrt.com.sg/journey/bus_search/bus/249A/",
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "6f6c95e6-b2ba-4283-b521-b88d8324ca26",
+  "slug": "dock-maarten",
+  "name": "Dock Maarten",
+  "type": "Marina",
+  "country": "Sint Maarten",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port St. Maarten",
+    "kind": "Q84708559",
+    "url": "https://www.portstmaarten.com",
+    "dist": 620,
+    "phone": null,
+    "email": null,
+    "score": 11
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 403: Forbidden"
+  }
+ },
+ {
+  "id": "720ff164-c34a-4a43-bfd8-8cfcd2fb9048",
+  "slug": "windjammer-west-and-north",
+  "name": "Windjammer West and North",
+  "type": "Marina",
+  "country": "Sint Maarten",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port St. Maarten",
+    "kind": "Q84708559",
+    "url": "https://www.portstmaarten.com",
+    "dist": 287,
+    "phone": null,
+    "email": null,
+    "score": 6
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 403: Forbidden"
+  }
+ },
+ {
+  "id": "c2940fa2-8d5a-4c1a-9a73-afe19decd03a",
+  "slug": "almeria",
+  "name": "Almeria",
+  "type": "Port",
+  "country": "Spain",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Almeria's Sea Club",
+    "kind": "Q5775049",
+    "url": "http://www.clubdemaralmeria.es",
+    "dist": 762,
+    "phone": null,
+    "email": null,
+    "score": 7
+   }
+  ],
+  "site": {
+   "final_url": "https://clubdemaralmeria.es/",
+   "phones": [
+    "+34 950 23 07 80"
+   ],
+   "emails": [
+    "cmaac@clubdemaralmeria.es",
+    "secretaria@clubdemaralmeria.es"
+   ],
+   "contact_page": "https://clubdemaralmeria.es/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=5.3.2",
+   "error": null
+  }
+ },
+ {
+  "id": "8d42e759-7e7d-4fc0-8d9d-8279851864f6",
+  "slug": "barcelona",
+  "name": "Barcelona",
+  "type": "Port",
+  "country": "Spain",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "ec848781-f63e-487c-bb3c-99f21dc35d56",
+  "slug": "bilbao",
+  "name": "Bilbao",
+  "type": "Port",
+  "country": "Spain",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Bilbao Port",
+    "kind": "harbour=yes landuse=industrial",
+    "url": "http://www.bilbaoport.es",
+    "dist": 1229,
+    "phone": null,
+    "email": null,
+    "score": 7
+   },
+   {
+    "src": "wikidata",
+    "name": "Puerto deportivo El Abra - Getxo",
+    "kind": "Q9064559",
+    "url": "http://www.getxo.eus/es/",
+    "dist": 931,
+    "phone": null,
+    "email": null,
+    "score": 4
+   },
+   {
+    "src": "wikidata",
+    "name": "Puerto deportivo El Abra - Getxo",
+    "kind": "Q9064559",
+    "url": "http://www.pdgetxo.eus",
+    "dist": 931,
+    "phone": null,
+    "email": null,
+    "score": 4
+   },
+   {
+    "src": "wikidata",
+    "name": "Puerto deportivo de Santurce",
+    "kind": "Q12267055",
+    "url": "https://turismoa.euskadi.eus/es/instalaciones-deportivas/puerto-deportivo-de-santurtzi/aa30-12375/es/",
+    "dist": 1686,
+    "phone": null,
+    "email": null,
+    "score": 2
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "<urlopen error [Errno -2] Name or service not known>"
+  }
+ },
+ {
+  "id": "1a5f5039-3272-432f-8315-71a774a56315",
+  "slug": "ibiza",
+  "name": "Ibiza",
+  "type": "Port",
+  "country": "Spain",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Ibiza Magna",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.ibizamagna.com/",
+    "dist": 104,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Club Naútico Ibiza",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.clubnauticoibiza.com/",
+    "dist": 360,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Puerto de Ibiza - Marina Botafoc",
+    "kind": "",
+    "url": "https://cityboatibiza.com/centre-city-boat",
+    "dist": 545,
+    "phone": null,
+    "email": null,
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "Marina Ibiza",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.marinaibiza.com/",
+    "dist": 614,
+    "phone": null,
+    "email": null,
+    "score": 9
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "<urlopen error timed out>"
+  }
+ },
+ {
+  "id": "285403f6-c40e-4367-b1ba-6cd6292bf481",
+  "slug": "port-tarraco",
+  "name": "Port Tarraco",
+  "type": "Marina",
+  "country": "Spain",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Port de Tarragona",
+    "kind": "harbour=yes industrial=port landuse=harbour",
+    "url": "https://www.porttarragona.cat",
+    "dist": 2476,
+    "phone": null,
+    "email": null,
+    "score": -2
+   }
+  ],
+  "site": {
+   "final_url": "https://www.porttarragona.cat/ca/",
+   "phones": [
+    "977259462",
+    "900229900",
+    "+34977259400",
+    "+34977294000"
+   ],
+   "emails": [
+    "sac@porttarragona.cat"
+   ],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "19294d4a-1d36-4e59-942a-aa6622c288b0",
+  "slug": "valencia",
+  "name": "Valencia",
+  "type": "Port",
+  "country": "Spain",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Base del Club de Vela \"Marina Valencia Sailing Club\"",
+    "kind": "",
+    "url": "http://www.marinavalenciasailingclub.com",
+    "dist": 1033,
+    "phone": null,
+    "email": null,
+    "score": 8
+   },
+   {
+    "src": "osm",
+    "name": "CSP Iberian Valencia Terminal",
+    "kind": "industrial=port landuse=industrial man_made=container_terminal",
+    "url": "https://www.cspspain.com/es/valencia",
+    "dist": 1779,
+    "phone": null,
+    "email": null,
+    "score": 6
+   },
+   {
+    "src": "osm",
+    "name": "La Marina de València",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.lamarinadevalencia.com/",
+    "dist": 1300,
+    "phone": null,
+    "email": null,
+    "score": 1
+   },
+   {
+    "src": "osm",
+    "name": "Valencia - Port Saplaya",
+    "kind": "",
+    "url": "https://mundomarino.es/",
+    "dist": 4148,
+    "phone": null,
+    "email": "info@mundomarino.es",
+    "score": 0
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "<urlopen error [Errno -2] Name or service not known>"
+  }
+ },
+ {
+  "id": "6480402b-1f0b-4700-807e-2004641ba490",
+  "slug": "kuldipsingh-paramaribo",
+  "name": "Kuldipsingh, Paramaribo",
+  "type": "Port",
+  "country": "Suriname",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "VABI Port",
+    "kind": "man_made=pier",
+    "url": "https://www.vabi.sr",
+    "dist": 378,
+    "phone": null,
+    "email": null,
+    "score": 4
+   }
+  ],
+  "site": {
+   "final_url": "https://www.vabi.sr",
+   "phones": [],
+   "emails": [
+    "info@vabi.sr"
+   ],
+   "contact_page": "https://www.vabi.sr/contact-us/",
+   "error": null
+  }
+ },
+ {
+  "id": "2fce4189-3281-41e8-a24b-a011d649d76c",
+  "slug": "suhoza-jetty-paramaribo",
+  "name": "Suhoza Jetty, Paramaribo",
+  "type": "Port",
+  "country": "Suriname",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "28e17c30-64ff-4b9d-9f74-1aa1af6167ab",
+  "slug": "nuku-alofa",
+  "name": "Nuku'alofa",
+  "type": "Port",
+  "country": "Tonga",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "3dfb8243-1c62-4b9e-b7e5-92f4368065af",
+  "slug": "chaguaramas",
+  "name": "Chaguaramas",
+  "type": "Port",
+  "country": "Trinidad and Tobago",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "10582b60-9ff1-4a3b-9824-5d470c0fafa7",
+  "slug": "hammamet",
+  "name": "Hammamet",
+  "type": "Port",
+  "country": "Tunisia",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "a6bd8028-011a-4c0f-93f1-a6a863778c20",
+  "slug": "marmaris",
+  "name": "Marmaris",
+  "type": "Port",
+  "country": "Turkey",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Netsel Marina Marmaris",
+    "kind": "harbour=yes leisure=marina seamark:type=harbour",
+    "url": "https://www.seturmarinas.com/",
+    "dist": 282,
+    "phone": "+90 252 412 27 08",
+    "email": "info@netselmarina.com",
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Marmaris International Yacht Club",
+    "kind": "office=company",
+    "url": "https://www.miyc.org/",
+    "dist": 567,
+    "phone": "+90 252 413 3877",
+    "email": "miyc@miyc.org",
+    "score": 9
+   }
+  ],
+  "site": {
+   "final_url": "https://www.seturmarinas.com/",
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": null
+  }
+ },
+ {
+  "id": "de6b2096-4b4b-44fa-8c72-6ee76c6a54a7",
+  "slug": "fujairah",
+  "name": "Fujairah",
+  "type": "Port",
+  "country": "United Arab Emirates",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "1e7d1684-a209-4394-b428-714d1dedc0b2",
+  "slug": "old-freeport",
+  "name": "Old Freeport",
+  "type": "Port",
+  "country": "United Arab Emirates",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "8f302377-bdc1-4095-97cd-8ecc85da4e02",
+  "slug": "sharjah",
+  "name": "Sharjah",
+  "type": "Port",
+  "country": "United Arab Emirates",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "d3aaf1f3-aac0-4ab0-8449-fa902ebf7303",
+  "slug": "bristol",
+  "name": "Bristol",
+  "type": "Port",
+  "country": "United Kingdom",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "TeamSport Bristol",
+    "kind": "leisure=sports_centre",
+    "url": "https://www.team-sport.co.uk/go-kart-tracks/bristol",
+    "dist": 739,
+    "phone": null,
+    "email": null,
+    "score": 9
+   },
+   {
+    "src": "wikidata",
+    "name": "Avonmouth",
+    "kind": "Q1792885",
+    "url": "http://www.avonmouthcca.org.uk/",
+    "dist": 247,
+    "phone": null,
+    "email": null,
+    "score": 2
+   }
+  ],
+  "site": {
+   "final_url": "https://www.team-sport.co.uk/go-kart-tracks/bristol",
+   "phones": [
+    "01252 732300",
+    "01252732300"
+   ],
+   "emails": [],
+   "contact_page": "https://www.team-sport.co.uk/contact-us",
+   "error": null
+  }
+ },
+ {
+  "id": "8d9c0d0b-377a-4a9c-8915-922e84c34170",
+  "slug": "largs",
+  "name": "Largs",
+  "type": "Port",
+  "country": "United Kingdom",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "7a9e5ec5-9e24-466a-a9e3-8ef3e160b2a2",
+  "slug": "leith",
+  "name": "Leith",
+  "type": "Port",
+  "country": "United Kingdom",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port of Leith",
+    "kind": "Q137261307",
+    "url": "https://www.forthports.co.uk/our-ports/leith-edinburgh/",
+    "dist": 948,
+    "phone": null,
+    "email": null,
+    "score": 10
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 403: Forbidden"
+  }
+ },
+ {
+  "id": "075b0650-d05a-4195-82db-47d7c7948fa2",
+  "slug": "liverpool",
+  "name": "Liverpool",
+  "type": "Port",
+  "country": "United Kingdom",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "05d560af-017c-4953-9d94-cbd9230e17ce",
+  "slug": "pembroke-dock",
+  "name": "Pembroke Dock",
+  "type": "Port",
+  "country": "United Kingdom",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Pembroke Dock Heritage Centre",
+    "kind": "tourism=museum",
+    "url": "https://www.sunderlandtrust.com/",
+    "dist": 387,
+    "phone": null,
+    "email": null,
+    "score": 6
+   },
+   {
+    "src": "osm",
+    "name": "Pembroke Dock Harlequins RFC",
+    "kind": "",
+    "url": "https://pembrokedockharlequins.rfc.wales/",
+    "dist": 908,
+    "phone": "+44 1646 683 130",
+    "email": null,
+    "score": 4
+   },
+   {
+    "src": "osm",
+    "name": "Pembroke Dock CP School",
+    "kind": "amenity=school",
+    "url": "https://sites.google.com/hwbcymru.net/pdcsprimary/home",
+    "dist": 622,
+    "phone": "+44 1646 684872",
+    "email": null,
+    "score": -45
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 404: Not Found"
+  }
+ },
+ {
+  "id": "696a1cbf-126a-4a28-b8b7-788a1794b69f",
+  "slug": "port-pendennis",
+  "name": "Port Pendennis",
+  "type": "Marina",
+  "country": "United Kingdom",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "de3424fb-52f2-47b6-85eb-d37a28bc39ff",
+  "slug": "south-quay-poole",
+  "name": "South Quay, Poole",
+  "type": "Port",
+  "country": "United Kingdom",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Poole Quay Boat Haven",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.poolequayboathaven.co.uk/",
+    "dist": 517,
+    "phone": null,
+    "email": null,
+    "score": 15
+   },
+   {
+    "src": "osm",
+    "name": "Poole Quay (Ferries for Brownsea Island)",
+    "kind": "tourism=attraction",
+    "url": "https://www.brownseaislandferries.com/",
+    "dist": 527,
+    "phone": "+44 1929 462383",
+    "email": null,
+    "score": 11
+   },
+   {
+    "src": "osm",
+    "name": "Poole Quay - Brownsea Island",
+    "kind": "",
+    "url": "https://www.greensladepleasureboats.co.uk/brownsea-island-ferry",
+    "dist": 1394,
+    "phone": "+44 1202 669955",
+    "email": null,
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "Poole Harbour Commissioners",
+    "kind": "",
+    "url": "https://www.phc.co.uk/",
+    "dist": 543,
+    "phone": null,
+    "email": null,
+    "score": 9
+   }
+  ],
+  "site": {
+   "final_url": "https://www.poolequayboathaven.co.uk/",
+   "phones": [],
+   "emails": [
+    "info@poolequayboathaven.co.uk"
+   ],
+   "contact_page": "https://www.poolequayboathaven.co.uk/contact",
+   "error": null
+  }
+ },
+ {
+  "id": "63a0695b-9da9-4b63-b638-90c09b114cf9",
+  "slug": "st-katherines-docks",
+  "name": "St Katherines Docks",
+  "type": "Marina",
+  "country": "United Kingdom",
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "St Katharine Docks",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "http://www.skdocks.co.uk/",
+    "dist": 95,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "St. Katharine Docks Practice",
+    "kind": "amenity=doctors",
+    "url": "https://www.nhs.uk/Services/gp/Overview/DefaultView.aspx?id=36738",
+    "dist": 263,
+    "phone": "+44 20 7488 3653",
+    "email": null,
+    "score": 6
+   }
+  ],
+  "site": {
+   "final_url": "https://www.skdocks.co.uk/",
+   "phones": [],
+   "emails": [
+    "marina.reception@skdocks.co.uk",
+    "marina.reception@www.skdocks.co.uk"
+   ],
+   "contact_page": "https://www.skdocks.co.uk/marina/#contact",
+   "error": null
+  }
+ },
+ {
+  "id": "28acba46-a138-493f-913f-6325bd8c6e5c",
+  "slug": "boston",
+  "name": "Boston",
+  "type": "Port",
+  "country": "United States",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "d45c4143-e284-485c-9d60-2992a9a7dac6",
+  "slug": "jacksonville",
+  "name": "Jacksonville",
+  "type": "Port",
+  "country": "United States",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "6e5b71a9-f4b9-4bd8-8c0b-b0c5097dc9da",
+  "slug": "miami",
+  "name": "Miami",
+  "type": "Port",
+  "country": "United States",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "PortMiami",
+    "kind": "Q75646",
+    "url": "http://www.miamidade.gov/portmiami",
+    "dist": 48,
+    "phone": null,
+    "email": null,
+    "score": 6
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 403: Forbidden"
+  }
+ },
+ {
+  "id": "250234a0-43dd-401f-85b3-a8ec818536d8",
+  "slug": "newport-rhode-island",
+  "name": "Newport, Rhode Island",
+  "type": "Port",
+  "country": "United States",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "0cbac8af-48c6-4345-aa5c-016f50002326",
+  "slug": "thunderbolt-marine",
+  "name": "Thunderbolt Marine",
+  "type": "Shipyard",
+  "country": "United States",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "fe62bc80-f929-4d46-9db3-2f29d733028f",
+  "slug": "west-palm-beach",
+  "name": "West Palm Beach",
+  "type": "Port",
+  "country": "United States",
+  "candidates": [
+   {
+    "src": "wikidata",
+    "name": "Port of Palm Beach",
+    "kind": "Q7231224",
+    "url": "http://www.portofpalmbeach.com/about_us",
+    "dist": 8,
+    "phone": null,
+    "email": null,
+    "score": 18
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "HTTP Error 404: Not Found"
+  }
+ },
+ {
+  "id": "54dd9a69-f803-43ea-a629-ca0b4721736f",
+  "slug": "yacht-haven-grande-usvi",
+  "name": "Yacht Haven Grande USVI",
+  "type": "Marina",
+  "country": "United States Virgin Islands",
+  "candidates": [],
+  "site": null
+ },
+ {
+  "id": "6b7c3f96-b1e1-4e03-b4ee-56f9cdfab20b",
+  "slug": "montevideo",
+  "name": "Montevideo",
+  "type": "Port",
+  "country": "Uruguay",
+  "candidates": [],
+  "site": null
+ }
+]

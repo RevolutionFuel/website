@@ -1,0 +1,91 @@
+sarande :: Port :: Sarandë, Albania :: - :: tel - :: mail -
+coral-sea-marina :: Marina :: Coral Sea Marina, Australia :: https://www.coralseamarina.com/berthing/ [osm 413m "Coral Sea Marina Resort" s15] :: tel +610749462400, +61749462400 :: mail marina@csmr.com.au
+henderson :: Port :: Henderson, Australia :: - :: tel - :: mail -
+ireland-island :: Port :: Ireland Island, Bermuda :: - :: tel - :: mail -
+marina-da-gloria :: Marina :: Marina da Glória, Brazil :: https://marinadagloria.com.br [wikidata 64m "Marina da Glória" s12] :: tel 2225552200, 2125552200, 2434214090, 21992910367 :: mail clienteinfo@brmarinas.com.br
+recife :: Port :: Recife, Brazil :: http://www.portodorecife.pe.gov.br/ [wikidata 179m "Recife port" s12] :: tel - :: mail - :: ERR <urlopen error timed out>
+marina-papagayo :: Marina :: Marina Papagayo, Costa Rica :: - :: tel - :: mail -
+trogir :: Port :: Trogir, Croatia :: https://www.brodotrogir.hr/en/ [wikidata 573m "Brodotrogir" s1] :: tel - :: mail -
+la-romana :: Port :: La Romana, Dominican Republic :: - :: tel - :: mail -
+puerto-plata :: Port :: Puerto Plata, Dominican Republic :: - :: tel - :: mail -
+rio-haina :: Port :: Río Haina, Dominican Republic :: - :: tel - :: mail -
+san-pedro-de-macoris :: Port :: San Pedro de Macorís, Dominican Republic :: - :: tel - :: mail -
+sans-souci-santo-domingo :: Port :: Sans Souci, Santo Domingo, Dominican Republic :: http://www.sansouci.com.do/en/index.html [wikidata 363m "Port of Santo Domingo" s18] :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+baltra :: Port :: Baltra, Ecuador :: - :: tel - :: mail -
+port-ghalib :: Port :: Port Ghalib, Egypt :: - :: tel - :: mail -
+beaulieu-sur-mer :: Port :: Beaulieu-sur-Mer, France :: - :: tel - :: mail -
+cap-d-ail-fuel-dock :: Fuel Dock :: Cap D'ail Fuel Dock, France :: https://www.base-nautique-capdail.com/ [osm 431m "Cercle Nautique de Cap d’Ail" s11] :: tel - :: mail - :: ERR <urlopen error [Errno -5] No address associated with hostname> :: alt http://www.ports-monaco.com/en/the-fontvieille-port.html
+golfe-juan :: Marina :: Golfe Juan, France :: - :: tel - :: mail -
+degrad-des-cannes-cayenne :: Port :: Dégrad des Cannes, Cayenne, French Guiana :: - :: tel - :: mail -
+kiel :: Port :: Kiel, Germany :: https://www.sporthafen-kiel.de/sporthaefen/sporthafen-seeburg [osm 367m "Sporthafen Seeburg" s10] :: tel - :: mail info@sporthafen-kiel.de :: alt http://www.portofkiel.com | https://www.bahn.de/autokraft/view/mdb/kursbuch/mdb_287108_4550_beide_planb_version19.pdf
+agios-nikolaos :: Port :: Agios Nikolaos, Greece :: - :: tel - :: mail -
+athens-marina :: Marina :: Athens Marina, Greece :: http://www.athens-marina.com/ [osm 266m "Athens Marina" s10] :: tel - :: mail //info@athens-marina.com, info@athens-marina.com :: alt https://ixion.gr/
+flisvos-marina :: Marina :: Flisvos Marina, Greece :: - :: tel - :: mail -
+piraeus :: Port :: Piraeus, Greece :: - :: tel - :: mail -
+zakinthos :: Port :: Zakinthos, Greece :: - :: tel - :: mail -
+clarkes-court-boatyard-and-marina :: Marina :: Clarkes Court Boatyard and Marina, Grenada :: - :: tel - :: mail -
+guadeloupe-superyacht-docks :: Marina :: Guadeloupe Superyacht Docks, Guadeloupe :: - :: tel - :: mail -
+hong-kong :: Port :: Hong Kong, Hong Kong :: - :: tel - :: mail -
+padang :: Port :: Padang, Indonesia :: - :: tel - :: mail -
+port-benoa-harbour :: Port :: Port Benoa Harbour, Indonesia :: https://pelindo.co.id/port/pelabuhan-benoa [osm 383m "Benoa port" s10] :: tel - :: mail -
+dublin :: Port :: Dublin, Ireland :: https://www.transportforireland.ie/plan-a-journey/live-departures/?stopId=8220DB007601 [osm 386m "Bond Drive Extension, Dublin Port" s10] :: tel - :: mail - :: alt https://www.circlek.ie/station/circle-k-dublin-port | https://www.dublinport.ie/greenway
+ancona :: Port :: Ancona, Italy :: https://www.actml.it/ [osm 925m "Adriatic Container Terminal" s2] :: tel - :: mail info@actml.it, actml@legalmail.it :: alt https://www.isayachts.com/en/
+arechi :: Port :: Arechi, Italy :: https://marinadarechi.com/ [osm 387m "Marina d'Arechi" s10] :: tel - :: mail - :: ERR Remote end closed connection without response :: alt https://salernobunker.facomgas.it/
+cala-galera :: Fuel Dock :: Cala Galera, Italy :: https://www.marinacalagalera.com/ [osm 314m "Marina Cala Galera" s16] :: tel +390564833010 :: mail info@marinacalagalera.com
+crotone :: Port :: Crotone, Italy :: https://www.portodicrotone.com [wikidata 716m "Port of Crotone" s11] :: tel - :: mail - :: ERR The read operation timed out
+genoa :: Port :: Genoa, Italy :: https://marinaportoantico.it/ [osm 340m "Marina Porto Antico" s4] :: tel +390102470039, +39010261051, +39 010 2470039, +39 010 2518552 :: mail porto@marinaportoantico.it, park@marinaportoantico.it, email@email.it, mpa@marinaportoantico.it :: alt https://www.mmv.it/ | https://www.saardp.com/
+lusben-shipyard :: Shipyard :: Lusben Shipyard, Italy :: - :: tel - :: mail -
+naples :: Port :: Naples, Italy :: http://www.porto.napoli.it [wikidata 0m "Port of Naples" s12] :: tel - :: mail - :: ERR HTTP Error 404: Not Found :: alt https://adsptirrenocentrale.it/adsp/porto-di-napoli/ | https://www.bucci.it/italiano/tfg2.htm
+port-of-genoa :: Port :: Port of Genoa, Italy :: https://www.mariottiyard.it [wikidata 1283m "T. Mariotti" s-1] :: tel +39 010 24081, +3901024081 :: mail info@mariottiyard.it
+portoferraio :: Port :: Portoferraio, Italy :: - :: tel - :: mail -
+viareggio :: Port :: Viareggio, Italy :: https://www.codecasayachts.com/ [wikidata 299m "Cantieri Navali Codecasa" s2] :: tel +390584384092 :: mail info@codecasayachts.com, //{{{poi.email}}}, amm.codecasatrespa@pec.codecasayachts.com :: alt https://rossinavi.it/en/
+male :: Port :: Male, Maldives :: - :: tel - :: mail -
+monaco-fuel-dock :: Fuel Dock :: Monaco Fuel Dock, Monaco :: http://www.ports-monaco.com/en/the-hercule-port.html [wikidata 257m "Port Hercules" s12] :: tel +377 97 77 30 00 :: mail marine@gouv.mc, dpma@gouv.mc, r-monaco@douane.finances.gouv.fr :: alt https://pioupiou.com/fr/419 | https://www.yacht-club-monaco.mc/
+quay-kennedy-monaco :: Marina :: Quay Kennedy, Monaco, Monaco :: http://www.ports-monaco.com/en/the-hercule-port.html [wikidata 302m "Port Hercules" s12] :: tel +377 97 77 30 00 :: mail marine@gouv.mc, dpma@gouv.mc, r-monaco@douane.finances.gouv.fr :: alt https://pioupiou.com/fr/419 | https://www.yacht-club-monaco.mc/
+t-jetty :: Marina :: T Jetty, Monaco :: http://www.ports-monaco.com/en/the-hercule-port.html [wikidata 343m "Port Hercules" s6] :: tel +377 97 77 30 00 :: mail marine@gouv.mc, dpma@gouv.mc, r-monaco@douane.finances.gouv.fr
+aalsmeer :: Port :: Aalsmeer, Netherlands :: https://www.wvaalsmeer.nl/ [osm 136m "Watersport Vereniging Aalsmeer" s10] :: tel - :: mail secretaris@wvaalsmeer.nl, penningmeester@wvaalsmeer.nl, jeugdcommissaris@wvaalsmeer.nl, havencommissaris@wvaalsmeer.nl :: alt https://rp-aalsmeer.nl/nl/jachthaven | https://www.deoudewerf.nl
+eggerding-terminal :: Port :: Eggerding Terminal, Netherlands :: https://www.amsterdam.nl/projecten/houthaven/ [wikidata 1738m "Houthaven" s-2] :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+royal-huisman :: Shipyard :: Royal Huisman, Netherlands :: https://www.royalhuisman.com/ [wikidata 191m "Royal Huisman" s14] :: tel +31527243131 :: mail yachts@royalhuisman.com
+vlissingen :: Port :: Vlissingen, Netherlands :: https://www.damenyachting.com/ [wikidata 596m "Damen Yachting" s5] :: tel +31 118 485 002 :: mail team@damenyachting.com :: alt https://vvwschelde.nl/ | https://www.vestaterminals.com/terminal-locations/vesta-terminal-flushing-vtf.html
+silo-marina :: Marina :: Silo Marina, New Zealand :: - :: tel - :: mail -
+stavanger :: Port :: Stavanger, Norway :: https://www.stavangerhavn.no [wikidata 568m "Stavanger Port" s11] :: tel +4751501200, +4790616216, +4793223132, +4791643080 :: mail post@stavanger.havn.no, obb@stavanger.havn.no, dag@stavanger.havn.no, abn@stavanger.havn.no
+salalah :: Port :: Salalah, Oman :: http://www.salalahport.com/ [wikidata 1611m "Port of Salalah" s8] :: tel - :: mail -
+koror :: Port :: Koror, Palau :: - :: tel - :: mail -
+rodman-panama :: Port :: Rodman, Panama, Panama :: - :: tel - :: mail -
+cascais :: Marina :: Cascais, Portugal :: https://www.amn.pt/DGAM/Capitanias/Cascais/Paginas/Capitania-do-Porto-de-Cascais.aspx [wikidata 18m "Porto de Cascais" s12] :: tel - :: mail -
+porto :: Port :: Porto, Portugal :: https://www.apdl.pt/en_US/web/apdl/header [wikidata 263m "Leixões Port" s6] :: tel - :: mail -
+vieux-fort :: Port :: Vieux Fort, Saint Lucia :: - :: tel - :: mail -
+jurong-island :: Port :: Jurong Island, Singapore :: https://journey.smrt.com.sg/journey/bus_search/bus/249A/ [osm 2143m "Svc 249A (Boon Lay Interchange → Jurong " s5] :: tel - :: mail - :: alt https://towertransit.sg/
+dock-maarten :: Marina :: Dock Maarten, Sint Maarten :: https://www.portstmaarten.com [wikidata 620m "Port St. Maarten" s11] :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+windjammer-west-and-north :: Marina :: Windjammer West and North, Sint Maarten :: https://www.portstmaarten.com [wikidata 287m "Port St. Maarten" s6] :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+almeria :: Port :: Almeria, Spain :: http://www.clubdemaralmeria.es [wikidata 762m "Almeria's Sea Club" s7] :: tel +34 950 23 07 80 :: mail cmaac@clubdemaralmeria.es, secretaria@clubdemaralmeria.es
+barcelona :: Port :: Barcelona, Spain :: - :: tel - :: mail -
+bilbao :: Port :: Bilbao, Spain :: http://www.bilbaoport.es [osm 1229m "Bilbao Port" s7] :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known> :: alt http://www.getxo.eus/es/ | http://www.pdgetxo.eus
+ibiza :: Port :: Ibiza, Spain :: https://www.ibizamagna.com/ [osm 104m "Ibiza Magna" s10] :: tel - :: mail - :: ERR <urlopen error timed out> :: alt https://www.clubnauticoibiza.com/ | https://cityboatibiza.com/centre-city-boat
+port-tarraco :: Marina :: Port Tarraco, Spain :: https://www.porttarragona.cat [osm 2476m "Port de Tarragona" s-2] :: tel 977259462, 900229900, +34977259400, +34977294000 :: mail sac@porttarragona.cat
+valencia :: Port :: Valencia, Spain :: http://www.marinavalenciasailingclub.com [osm 1033m "Base del Club de Vela "Marina Valencia S" s8] :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known> :: alt https://www.cspspain.com/es/valencia | https://www.lamarinadevalencia.com/
+kuldipsingh-paramaribo :: Port :: Kuldipsingh, Paramaribo, Suriname :: https://www.vabi.sr [osm 378m "VABI Port" s4] :: tel - :: mail info@vabi.sr
+suhoza-jetty-paramaribo :: Port :: Suhoza Jetty, Paramaribo, Suriname :: - :: tel - :: mail -
+nuku-alofa :: Port :: Nuku'alofa, Tonga :: - :: tel - :: mail -
+chaguaramas :: Port :: Chaguaramas, Trinidad and Tobago :: - :: tel - :: mail -
+hammamet :: Port :: Hammamet, Tunisia :: - :: tel - :: mail -
+marmaris :: Port :: Marmaris, Turkey :: https://www.seturmarinas.com/ [osm 282m "Netsel Marina Marmaris" s10] :: tel - :: mail - :: alt https://www.miyc.org/
+fujairah :: Port :: Fujairah, United Arab Emirates :: - :: tel - :: mail -
+old-freeport :: Port :: Old Freeport, United Arab Emirates :: - :: tel - :: mail -
+sharjah :: Port :: Sharjah, United Arab Emirates :: - :: tel - :: mail -
+bristol :: Port :: Bristol, United Kingdom :: https://www.team-sport.co.uk/go-kart-tracks/bristol [osm 739m "TeamSport Bristol" s9] :: tel 01252 732300, 01252732300 :: mail - :: alt http://www.avonmouthcca.org.uk/
+largs :: Port :: Largs, United Kingdom :: - :: tel - :: mail -
+leith :: Port :: Leith, United Kingdom :: https://www.forthports.co.uk/our-ports/leith-edinburgh/ [wikidata 948m "Port of Leith" s10] :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+liverpool :: Port :: Liverpool, United Kingdom :: - :: tel - :: mail -
+pembroke-dock :: Port :: Pembroke Dock, United Kingdom :: https://www.sunderlandtrust.com/ [osm 387m "Pembroke Dock Heritage Centre" s6] :: tel - :: mail - :: ERR HTTP Error 404: Not Found :: alt https://pembrokedockharlequins.rfc.wales/ | https://sites.google.com/hwbcymru.net/pdcsprimary/home
+port-pendennis :: Marina :: Port Pendennis, United Kingdom :: - :: tel - :: mail -
+south-quay-poole :: Port :: South Quay, Poole, United Kingdom :: https://www.poolequayboathaven.co.uk/ [osm 517m "Poole Quay Boat Haven" s15] :: tel - :: mail info@poolequayboathaven.co.uk :: alt https://www.brownseaislandferries.com/ | https://www.greensladepleasureboats.co.uk/brownsea-island-ferry
+st-katherines-docks :: Marina :: St Katherines Docks, United Kingdom :: http://www.skdocks.co.uk/ [osm 95m "St Katharine Docks" s10] :: tel - :: mail marina.reception@skdocks.co.uk, marina.reception@www.skdocks.co.uk :: alt https://www.nhs.uk/Services/gp/Overview/DefaultView.aspx?id=36738
+boston :: Port :: Boston, United States :: - :: tel - :: mail -
+jacksonville :: Port :: Jacksonville, United States :: - :: tel - :: mail -
+miami :: Port :: Miami, United States :: http://www.miamidade.gov/portmiami [wikidata 48m "PortMiami" s6] :: tel - :: mail - :: ERR HTTP Error 403: Forbidden
+newport-rhode-island :: Port :: Newport, Rhode Island, United States :: - :: tel - :: mail -
+thunderbolt-marine :: Shipyard :: Thunderbolt Marine, United States :: - :: tel - :: mail -
+west-palm-beach :: Port :: West Palm Beach, United States :: http://www.portofpalmbeach.com/about_us [wikidata 8m "Port of Palm Beach" s18] :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+yacht-haven-grande-usvi :: Marina :: Yacht Haven Grande USVI, United States Virgin Islands :: - :: tel - :: mail -
+montevideo :: Port :: Montevideo, Uruguay :: - :: tel - :: mail -
