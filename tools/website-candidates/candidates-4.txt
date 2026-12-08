@@ -1,0 +1,90 @@
+sandy-ground :: Port :: Sandy Ground, Anguilla :: - :: tel - :: mail -
+prince-george-dock :: Port :: Prince George Dock, Bahamas :: - :: tel - :: mail -
+belem :: Port :: Belém, Brazil :: http://www.belem.pa.gov.br/secon/site/diretoria-executiva/ [wikidata 1775m "Doca do Ver-o-Peso" s-2] :: tel - :: mail - :: ERR <urlopen error timed out>
+toronto :: Port :: Toronto, Canada :: https://www.portstoronto.com/le-port.aspx [wikidata 258m "Port of Toronto" s12] :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+george-town :: Port :: George Town, Cayman Islands :: https://www.caymanport.com/ [osm 341m "Port of George Town" s16] :: tel - :: mail -
+valparaiso :: Port :: Valparaíso, Chile :: - :: tel - :: mail -
+split :: Port :: Split, Croatia :: https://www.brodosplit.hr [osm 1826m "Brodogradilište Brodosplit" s0] :: tel +385 21 392 202 :: mail uprava@brodosplit.hr, bso@divgroup.eu, mes@divgroup.eu, operational.plovidba@brodosplit.hr
+don-diego-santo-domingo :: Port :: Don Diego, Santo Domingo, Dominican Republic :: http://www.sansouci.com.do/en/index.html [wikidata 491m "Port of Santo Domingo" s17] :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+samana-bay :: Port :: Samaná Bay, Dominican Republic :: - :: tel - :: mail -
+tallinn :: Port :: Tallinn, Estonia :: http://www.lennusadam.eu [wikidata 1870m "Seaplane Harbour" s2] :: tel - :: mail info@meremuuseum.ee :: alt https://noblessner.ee | https://www.tallink.com/
+lautoka :: Port :: Lautoka, Fiji :: - :: tel - :: mail -
+camille-rayon :: Marina :: Camille Rayon, France :: - :: tel - :: mail -
+la-ciotat :: Port :: La Ciotat, France :: - :: tel - :: mail -
+monaco-marine-la-seyne-sur-mer :: Shipyard :: Monaco Marine, La Seyne sur Mer, France :: - :: tel - :: mail -
+nice-port :: Port :: Nice Port, France :: - :: tel - :: mail -
+port-vendres :: Port :: Port Vendres, France :: https://www.tourisme-pyrenees-mediterranee.com/ [osm 250m "Office de Tourisme de Port-Vendres" s10] :: tel +33 (0)4 48 98 00 08 :: mail - :: alt https://localiser.laposte.fr/pyrenees-orientales/port-vendres/port-vendres-661480 | https://www.barrioimmobilier.com/
+quay-papacino-nice :: Marina :: Quay Papacino, Nice, France :: https://www.riviera-ports.com/ports/port-de-nice [osm 407m "Port de Nice" s9] :: tel - :: mail - :: ERR <urlopen error timed out>
+y-quay-antibes :: Marina :: Y Quay Antibes, France :: https://www.marina-port-vauban.com [wikidata 274m "Port Vauban" s6] :: tel - :: mail -
+blohm-and-voss-shipyard :: Shipyard :: Blohm and Voss Shipyard, Germany :: http://www.blohmvoss.com/ [osm 187m "Blohm + Voss" s16] :: tel - :: mail -
+bremen :: Port :: Bremen, Germany :: https://www.l-m-b.de/mobil/lmb-marina-bremen2/ [wikidata 2045m "Marina Bremen" s7] :: tel - :: mail - :: ERR <urlopen error [Errno -2] Name or service not known> :: alt https://www.marina-europahafen.de/
+port-of-naxos :: Port :: Port of Naxos, Greece :: - :: tel - :: mail -
+ilulissat :: Port :: Ilulissat, Greenland :: - :: tel - :: mail -
+nuuk :: Port :: Nuuk, Greenland :: https://sikuki.gl/the-ports/port-of-nuuk/ [wikidata 155m "Port of Nuuk" s12] :: tel +299314030, +299383845 :: mail sikuki@sikuki.gl :: alt https://www.ral.gl/
+port-louis-marina :: Marina :: Port Louis Marina, Grenada :: https://cnmarinas.com/marinas/port-louis-marina/ [osm 37m "Port Louis Marina" s10] :: tel - :: mail - :: alt https://www.grenadayachtclub.com
+rome-jetty-georgetown :: Port :: Rome Jetty, Georgetown, Guyana :: - :: tel - :: mail -
+reykjavik :: Port :: Reykjavik, Iceland :: - :: tel - :: mail -
+cochin-kochi :: Port :: Cochin (Kochi), India :: http://www.cochinport.com/ [wikidata 1438m "Cochin Port" s9] :: tel - :: mail - :: ERR <urlopen error timed out>
+arpeca-shipyard :: Shipyard :: Arpeca Shipyard, Italy :: https://rossinavi.it/en/ [wikidata 257m "Rossinavi" s2] :: tel - :: mail info@rossinavi.it, press@rossinavi.it, sales@rossinavi.it, selection@rossinavi.it :: alt https://www.codecasayachts.com/
+banchina-pescatori :: Marina :: Banchina Pescatori, Italy :: https://rossinavi.it/en/ [wikidata 96m "Rossinavi" s2] :: tel - :: mail info@rossinavi.it, press@rossinavi.it, sales@rossinavi.it, selection@rossinavi.it :: alt https://www.codecasayachts.com/
+bari :: Port :: Bari, Italy :: https://www.leganavale.it/portale/sezioni/index.asp?ID_sezione=154 [osm 501m "Lega Navale Bari" s9] :: tel - :: mail - :: ERR HTTP Error 404: Not Found
+carrara :: Port :: Carrara, Italy :: https://www.pacarrara.it/ [osm 582m "Pubblica Assistenza Carrara Sezione Mari" s9] :: tel - :: mail info@pacarrara.it :: alt https://trasparenza.comune.carrara.ms.gov.it/index.php?id_oggetto=13&id_cat=0&id_doc=3230
+la-spezia :: Port :: La Spezia, Italy :: - :: tel - :: mail -
+loano-fuel-station :: Fuel Dock :: Loano Fuel Station, Italy :: https://omirl.regione.liguria.it/ [osm 286m "Marina Loano" s10] :: tel - :: mail -
+marina-porto-lotti :: Marina :: Marina Porto Lotti, Italy :: - :: tel - :: mail -
+marina-di-carrara :: Fuel Dock :: Marina di Carrara, Italy :: - :: tel - :: mail -
+nca-shipyard :: Shipyard :: NCA Shipyard, Italy :: - :: tel - :: mail -
+palermo :: Port :: Palermo, Italy :: https://www.adsppalermo.it/it/palermo-info-generali [wikidata 606m "Port of Palermo" s11] :: tel - :: mail - :: ERR HTTP Error 404: Not Found :: alt https://www.portitalia.eu/ | https://www.sitimar.it/
+porto-cervo :: Port :: Porto Cervo, Italy :: - :: tel - :: mail -
+riva-di-traiano :: Port :: Riva di Traiano, Italy :: - :: tel - :: mail -
+vibo-marina-fuel-dock :: Fuel Dock :: Vibo Marina Fuel Dock, Italy :: https://www.rfi.it/it/stazioni/vibo-marina.html [osm 451m "Vibo Marina" s9] :: tel - :: mail titolaretrattamento@rfi.ittitolaretrattamento@rfi.it, protezionedati@rfi.it, titolaretrattamento@rfi.it, titolaretrattamento@rfi.ittitolaretrattamento
+kingston-jamaica :: Port :: Kingston, Jamaica, Jamaica :: - :: tel - :: mail -
+kota-kinabalu :: Port :: Kota Kinabalu, Malaysia :: - :: tel - :: mail -
+manoel-island :: Port :: Manoel Island, Malta :: - :: tel - :: mail -
+puerto-vallarta :: Port :: Puerto Vallarta, Mexico :: - :: tel - :: mail -
+walvis-bay :: Port :: Walvis Bay, Namibia :: - :: tel - :: mail -
+amels-damen-shipyard :: Shipyard :: Amels / Damen Shipyard, Netherlands :: https://www.damenyachting.com/ [osm 111m "Damen Yachting" s10] :: tel +31 118 485 002 :: mail team@damenyachting.com :: alt https://vvwschelde.nl/ | https://www.slurink.nl/
+harlingen :: Port :: Harlingen, Netherlands :: - :: tel - :: mail -
+auckland :: Port :: Auckland, New Zealand :: https://www.poal.co.nz/ [wikidata 818m "Port of Auckland" s10] :: tel - :: mail -
+alesund :: Port :: Alesund, Norway :: - :: tel - :: mail -
+shelter-bay-marina :: Marina :: Shelter Bay Marina, Panama :: https://shelterbaymarina.com [osm 121m "Shelter Bay Marina" s16] :: tel (+507)4333581 :: mail info@shelterbaymarina.com
+seatrium-subic-shipyard :: Shipyard :: Seatrium Subic Shipyard, Philippines :: - :: tel - :: mail -
+port-de-gustavia :: Marina :: Port de Gustavia, Saint Barthélemy :: - :: tel - :: mail -
+castries :: Port :: Castries, Saint Lucia :: - :: tel - :: mail -
+singapore-harbour :: Port :: Singapore Harbour, Singapore :: - :: tel - :: mail -
+western-quarantine-anchorage :: Anchorage :: Western Quarantine Anchorage, Singapore :: - :: tel - :: mail -
+isle-de-sol-yacht-club-marina :: Marina :: Isle de Sol Yacht Club Marina, Sint Maarten :: - :: tel - :: mail -
+busan :: Port :: Busan, South Korea :: http://www.daesunship.co.kr [wikidata 897m "Dae Sun Shipbuilding" s0] :: tel - :: mail -
+mahon :: Port :: Mahón, Spain :: - :: tel - :: mail -
+mataro :: Port :: Mataro, Spain :: - :: tel - :: mail -
+muelle-deportivo :: Port :: Muelle Deportivo, Spain :: https://www.palmasport.es/ [osm 176m "Muelle Deportivo de Las Palmas de Gran C" s16] :: tel - :: mail - :: ERR <urlopen error timed out>
+pendennis-vilanova :: Marina :: Pendennis Vilanova, Spain :: - :: tel - :: mail -
+stp-fuel-dock :: Fuel Dock :: STP Fuel Dock, Spain :: - :: tel - :: mail -
+santander :: Port :: Santander, Spain :: - :: tel - :: mail -
+vigo :: Port :: Vigo, Spain :: http://www.apvigo.com/ [wikidata 978m "Port of Vigo" s10] :: tel - :: mail - :: ERR HTTP Error 403: Forbidden :: alt http://www.astillerosarmon.com/es// | http://www.freireshipyard.com
+galle :: Port :: Galle, Sri Lanka :: - :: tel - :: mail -
+gothenburg :: Port :: Gothenburg, Sweden :: https://www.portofgothenburg.com [wikidata 1083m "Port of Gothenburg" s10] :: tel - :: mail info@portgot.se, portentry@portgot.se, portcontrol@portgot.se, anna.berggren@portgot.se :: alt https://www.goteborgshamn.se | https://masthuggskajen.se/halvon/
+antalya :: Port :: Antalya, Turkey :: https://www.seturmarinas.com/ [osm 1045m "Setur Antalya Yat Limanı" s8] :: tel - :: mail - :: alt http://www.portakdeniz.com/
+kas :: Port :: Kas, Turkey :: - :: tel - :: mail -
+abu-dhabi :: Port :: Abu Dhabi, United Arab Emirates :: http://www.adpc.ae/ [wikidata 1266m "Port Zayed" s3] :: tel - :: mail - :: ERR [Errno 104] Connection reset by peer
+mina-rashid :: Port :: Mina Rashid, United Arab Emirates :: - :: tel - :: mail -
+yas-marina :: Marina :: Yas Marina, United Arab Emirates :: - :: tel - :: mail -
+cowes :: Port :: Cowes, United Kingdom :: - :: tel - :: mail -
+dunstaffnage-marina :: Marina :: Dunstaffnage Marina, United Kingdom :: - :: tel - :: mail -
+falmouth :: Port :: Falmouth, United Kingdom :: http://wiki.openstreetmap.org/wiki/South_West_Coast_Path [osm 6046m "South West Coast Path (Section 30: Falmo" s-5] :: tel - :: mail -
+james-watt-dock-marina :: Marina :: James Watt Dock Marina, United Kingdom :: https://www.jameswattdockmarina.co.uk/ [osm 28m "James Watt Dock Marina Office" s16] :: tel 01475729838 :: mail info@jwdmarina.co.uk :: alt https://www.postoffice.co.uk/branch-finder/2278596/james-watt-dock
+plymouth-yacht-haven :: Marina :: Plymouth Yacht Haven, United Kingdom :: https://www.yachthavens.com/plymouth/our-haven/ [osm 190m "Plymouth Yacht Haven" s16] :: tel 01752404231, 01752 404231 :: mail plymouth@yachthavens.com, enquiries@plymouthyachthaven.com :: alt https://suttonharbourgroup.com/sutton-harbour-marina
+port-quay-boat-haven :: Marina :: Port Quay Boat Haven, United Kingdom :: - :: tel - :: mail -
+sutton-harbour-marina :: Marina :: Sutton Harbour Marina, United Kingdom :: https://suttonharbourgroup.com/sutton-harbour-marina [wikidata 237m "Sutton Harbour" s12] :: tel +441752204702 :: mail marina@sutton-harbour.co.uk, n.eggar@sutton-harbour.co.uk, j.ransley@sutton-harbour.co.uk, M.Veale@sutton-harbour.co.uk
+troon :: Marina :: Troon, United Kingdom :: - :: tel - :: mail -
+dania-cut-superyacht-repair :: Shipyard :: Dania Cut Superyacht Repair, United States :: https://seahavenmarina.com/ [osm 547m "Seahaven Marina" s3] :: tel (954) 636-6611, (954) 416-1860 :: mail -
+derecktor-shipyard-dania :: Shipyard :: Derecktor Shipyard, Dania, United States :: https://seahavenmarina.com/ [osm 452m "Seahaven Marina" s3] :: tel (954) 636-6611, (954) 416-1860 :: mail -
+fort-lauderdale :: Port :: Fort Lauderdale, United States :: - :: tel - :: mail -
+high-seas-fuel-dock :: Fuel Dock :: High Seas Fuel Dock, United States :: https://www.sheltercovemarina.com/ [osm 457m "Shelter Cove Marina" s3] :: tel - :: mail sheltercovemarinasandiego@gmail.com
+honolulu :: Port :: Honolulu, United States :: - :: tel - :: mail -
+one-island-marina :: Marina :: One Island Marina, United States :: - :: tel - :: mail -
+rybovich-shipyard :: Shipyard :: Rybovich Shipyard, United States :: - :: tel - :: mail -
+charlotte-amalie :: Port :: Charlotte Amalie, United States Virgin Islands :: - :: tel - :: mail -
+limetree-bay :: Port :: Limetree Bay, United States Virgin Islands :: - :: tel - :: mail -
+st-thomas :: Port :: St Thomas, United States Virgin Islands :: - :: tel - :: mail -
+ha-long :: Port :: Hạ Long, Vietnam :: - :: tel - :: mail -
