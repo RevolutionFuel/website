@@ -66,8 +66,62 @@
   "name": "Porto Cervo",
   "type": "Port",
   "country": "Italy",
-  "candidates": [],
-  "site": null
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Cantiere Porto Cervo",
+    "kind": "landuse=industrial",
+    "url": "https://www.marinadiportocervo.com/cantiere-porto-cervo/",
+    "dist": 152,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Parafarmacia Alchimia Porto Cervo",
+    "kind": "amenity=pharmacy",
+    "url": "https://alchimiasrl.wordpress.com/",
+    "dist": 706,
+    "phone": null,
+    "email": null,
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "Porto Cervo Homes",
+    "kind": "office=estate_agent",
+    "url": "https://www.portocervohomes.com/",
+    "dist": 735,
+    "phone": "+39078992072",
+    "email": null,
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "",
+    "kind": "seamark:type=small_craft_facility waterway=fuel",
+    "url": "https://stationfinder.eni.com/iveportal/stations/stationfinder.do?locale=it_IT&m=3&id=IT7997",
+    "dist": 804,
+    "phone": null,
+    "email": null,
+    "score": -2
+   }
+  ],
+  "site": {
+   "final_url": "https://www.marinadiportocervo.com/cantiere-porto-cervo/",
+   "phones": [
+    "+390789905111",
+    "+393351200241",
+    "+390789936666"
+   ],
+   "emails": [
+    "info@marinadiportocervo.com",
+    "info@cantiereportocervo.com"
+   ],
+   "contact_page": "https://www.marinadiportocervo.com/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.2.6",
+   "error": null
+  }
  },
  {
   "id": "76449391-f6ab-4fa9-8efd-bd67ba1f5d19",
@@ -75,8 +129,37 @@
   "name": "Rodney Bay Marina",
   "type": "Marina",
   "country": "Saint Lucia",
-  "candidates": [],
-  "site": null
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Rodney Heights Aquatic Center",
+    "kind": "leisure=sports_centre",
+    "url": "https://rhacstlucia.com/",
+    "dist": 715,
+    "phone": "+1 758 450 7946",
+    "email": "info@rhacstlucia.com",
+    "score": 9
+   },
+   {
+    "src": "osm",
+    "name": "G's Marina Mart",
+    "kind": "",
+    "url": "glacesupermarkets.com",
+    "dist": 51,
+    "phone": null,
+    "email": null,
+    "score": 4
+   }
+  ],
+  "site": {
+   "final_url": "https://rhacstlucia.com/",
+   "phones": [],
+   "emails": [
+    "info@rhacstlucia.com"
+   ],
+   "contact_page": "https://rhacstlucia.com/#contact",
+   "error": null
+  }
  },
  {
   "id": "0dadbda7-2750-4ac4-90e4-fdd11b2f2b42",
@@ -84,8 +167,33 @@
   "name": "Simpson Bay",
   "type": "Port",
   "country": "Sint Maarten",
-  "candidates": [],
-  "site": null
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Princess Juliana International Airport",
+    "kind": "",
+    "url": "https://www.sxmairport.com/",
+    "dist": 873,
+    "phone": null,
+    "email": null,
+    "score": 2
+   }
+  ],
+  "site": {
+   "final_url": "https://www.sxmairport.com/",
+   "phones": [
+    "17215467542",
+    "7215467542",
+    "7215467549",
+    "7215467777"
+   ],
+   "emails": [
+    "<//",
+    "pr@sxmairport.com"
+   ],
+   "contact_page": "https://www.sxmairport.com/contact",
+   "error": null
+  }
  },
  {
   "id": "5617337f-ee95-48f3-9111-39d3b6654d87",
@@ -119,8 +227,45 @@
   "name": "Club de Mar",
   "type": "Marina",
   "country": "Spain",
-  "candidates": [],
-  "site": null
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "Club de Mar",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://www.clubdemar-mallorca.com/",
+    "dist": 154,
+    "phone": "+34 971 40 36 11",
+    "email": "secretaria@clubdemar-mallorca.com",
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Sa Portassa",
+    "kind": "",
+    "url": "https://somnia.es",
+    "dist": 408,
+    "phone": null,
+    "email": null,
+    "score": 3
+   },
+   {
+    "src": "osm",
+    "name": "Porto Pi Shoppingcenter",
+    "kind": "",
+    "url": "https://www.portopicentro.es/",
+    "dist": 444,
+    "phone": null,
+    "email": null,
+    "score": 3
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "Remote end closed connection without response"
+  }
  },
  {
   "id": "5139a9c8-e221-4c0d-a336-05cc9431fd74",
@@ -128,8 +273,45 @@
   "name": "Yas Marina",
   "type": "Marina",
   "country": "United Arab Emirates",
-  "candidates": [],
-  "site": null
+  "candidates": [
+   {
+    "src": "osm",
+    "name": "ADCB Bikeshare - Yas Marina Station",
+    "kind": "amenity=bicycle_rental",
+    "url": "https://www.bikeshare.ae/",
+    "dist": 66,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Yas Marina",
+    "kind": "leisure=marina seamark:type=harbour",
+    "url": "https://youtu.be/DqwY1SBxpJU",
+    "dist": 181,
+    "phone": null,
+    "email": null,
+    "score": 10
+   },
+   {
+    "src": "osm",
+    "name": "Yas Marina Circuit",
+    "kind": "leisure=sports_centre",
+    "url": "https://www.yasmarinacircuit.com/",
+    "dist": 681,
+    "phone": null,
+    "email": null,
+    "score": 9
+   }
+  ],
+  "site": {
+   "final_url": null,
+   "phones": [],
+   "emails": [],
+   "contact_page": null,
+   "error": "<urlopen error timed out>"
+  }
  },
  {
   "id": "d37bb0f0-8177-4103-b8b8-e5fd538ccfc1",

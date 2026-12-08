@@ -1,10 +1,10 @@
 st-george-s-bermuda :: Port :: St George's, Bermuda, Bermuda :: - :: tel - :: mail -
 antibes :: Port :: Antibes, France :: https://www.marina-port-vauban.com [wikidata 6m "Port Vauban" s6] :: tel - :: mail -
 port-vauban :: Marina :: Port Vauban, France :: https://www.marina-port-vauban.com [wikidata 6m "Port Vauban" s12] :: tel - :: mail -
-porto-cervo :: Port :: Porto Cervo, Italy :: - :: tel - :: mail -
-rodney-bay-marina :: Marina :: Rodney Bay Marina, Saint Lucia :: - :: tel - :: mail -
-simpson-bay :: Port :: Simpson Bay, Sint Maarten :: - :: tel - :: mail -
+porto-cervo :: Port :: Porto Cervo, Italy :: https://www.marinadiportocervo.com/cantiere-porto-cervo/ [osm 152m "Cantiere Porto Cervo" s10] :: tel +390789905111, +393351200241, +390789936666 :: mail info@marinadiportocervo.com, info@cantiereportocervo.com :: alt https://alchimiasrl.wordpress.com/ | https://www.portocervohomes.com/
+rodney-bay-marina :: Marina :: Rodney Bay Marina, Saint Lucia :: https://rhacstlucia.com/ [osm 715m "Rodney Heights Aquatic Center" s9] :: tel - :: mail info@rhacstlucia.com :: alt glacesupermarkets.com
+simpson-bay :: Port :: Simpson Bay, Sint Maarten :: https://www.sxmairport.com/ [osm 873m "Princess Juliana International Airport" s2] :: tel 17215467542, 7215467542, 7215467549, 7215467777 :: mail <//, pr@sxmairport.com
 cape-town :: Port :: Cape Town, South Africa :: http://www.transnetnationalportsauthority.net/NPA_ports_cape_town_overview.html [wikidata 829m "Port of Cape Town" s16] :: tel - :: mail - :: ERR <urlopen error timed out>
-club-de-mar :: Marina :: Club de Mar, Spain :: - :: tel - :: mail -
-yas-marina :: Marina :: Yas Marina, United Arab Emirates :: - :: tel - :: mail -
+club-de-mar :: Marina :: Club de Mar, Spain :: https://www.clubdemar-mallorca.com/ [osm 154m "Club de Mar" s10] :: tel - :: mail - :: ERR Remote end closed connection without response :: alt https://somnia.es | https://www.portopicentro.es/
+yas-marina :: Marina :: Yas Marina, United Arab Emirates :: https://www.bikeshare.ae/ [osm 66m "ADCB Bikeshare - Yas Marina Station" s10] :: tel - :: mail - :: ERR <urlopen error timed out> :: alt https://youtu.be/DqwY1SBxpJU | https://www.yasmarinacircuit.com/
 lauderdale-marine-center :: Marina :: Lauderdale Marine Center, United States :: - :: tel - :: mail -
