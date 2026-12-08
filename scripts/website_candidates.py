@@ -78,9 +78,13 @@ out tags center;"""
         t = e.get("tags", {})
         web = t.get("website") or t.get("contact:website") or t.get("url")
         kind = " ".join(f"{k}={v}" for k, v in t.items() if k in (
-            "leisure", "harbour", "seamark:type", "landuse", "industrial", "man_made", "amenity", "waterway", "office"))
+            "leisure", "harbour", "seamark:type", "landuse", "industrial", "man_made", "amenity", "waterway", "office",
+            "aeroway", "tourism", "shop"))
         name = t.get("name:en") or t.get("name") or ""
-        if not web or not (MARINE.search(kind) or MARINE.search(name)):
+        marine_kind = re.search(r"leisure=marina|harbour=|seamark:type=harbour|landuse=port|industrial=(shipyard|port)|"
+                                r"man_made=(pier|quay)|waterway=fuel|office=(harbour|port)", kind)
+        if not web or re.search(r"aeroway|bicycle|parking|restaurant|cafe|bar\b|hotel|shop=", kind) \
+                or not (marine_kind or (MARINE.search(name) and norm_words(name) & norm_words(p["name"]))):
             continue
         c = e.get("center") or e
         d = dist_m(p["latitude"], p["longitude"], c.get("lat", p["latitude"]), c.get("lon", p["longitude"]))
