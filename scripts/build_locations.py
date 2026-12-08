@@ -85,6 +85,7 @@ def load(use_fixture):
         "countries": rest("countries", "*"),
         "islands": rest("islands", "*"),
         "local_regions": rest("local_regions", "*"),
+        "cities": rest("cities", "*"),
         "products": rest("products", "id,public_name,public_visible,canonical_id,category"),
         "ports": rest("ports", "*", "&is_current=eq.true"),
         "old_ports": rest("ports", "id,name,slug", "&is_current=eq.false"),
@@ -170,6 +171,7 @@ class Site:
         self.countries = {c["id"]: c for c in data["countries"]}
         self.islands = {i["id"]: i for i in data["islands"]}
         self.areas = {r["id"]: r for r in data["local_regions"]}
+        self.cities = {c["id"]: c for c in data.get("cities", []) if c.get("country_id") in self.countries}
         self.products = {p["id"]: p for p in data["products"]}
         self.old_ports = {p["id"]: p for p in data.get("old_ports", [])}
         self.ports = [p for p in data["ports"] if p["country_id"] in self.countries]
@@ -180,7 +182,12 @@ class Site:
         self.by_country = defaultdict(list)
         self.by_island = defaultdict(list)
         self.by_area = defaultdict(list)
+        self.by_city = defaultdict(list)
         for p in self.ports:
+            if p.get("city_id") in self.cities and self.cities[p["city_id"]]["country_id"] == p["country_id"]:
+                self.by_city[p["city_id"]].append(p)
+            else:
+                p["city_id"] = None
             self.by_country[p["country_id"]].append(p)
             if p.get("island_id") in self.islands:
                 self.by_island[p["island_id"]].append(p)
@@ -188,7 +195,7 @@ class Site:
                 p["island_id"] = None
             if p.get("local_region_id") in self.areas:
                 self.by_area[p["local_region_id"]].append(p)
-        for lst in (*self.by_country.values(), *self.by_island.values(), *self.by_area.values()):
+        for lst in (*self.by_country.values(), *self.by_island.values(), *self.by_area.values(), *self.by_city.values()):
             lst.sort(key=lambda p: p["name"].lower())
 
         self.issues = []          # notes for the data clean-up report
@@ -220,12 +227,38 @@ class Site:
                     continue
                 self.island_path[iid] = self.country_path[cid] + self.islands[iid]["slug"] + "/"
 
-        self.port_path = {}
+        # Towns and cities with two or more locations get a page (yacht-fuel/italy/genoa/), and their
+        # locations sit under it (yacht-fuel/italy/genoa/genova-marina/). The ports row that stands for the
+        # town itself (cities.town_port_id, e.g. the old "Genoa" entry) has no page of its own: it is the city page.
+        self.city_path = {}
         taken = set(self.country_path.values()) | set(self.island_path.values())
+        for cid, ports in self.by_city.items():
+            city = self.cities[cid]
+            if len(ports) < 2 or city["country_id"] not in self.country_path:
+                continue
+            iid = city.get("island_id")
+            nested = iid and iid in self.island_path and iid not in self.merged_island \
+                and self.islands[iid].get("country_id") == city["country_id"]
+            base = self.island_path[iid] if nested else self.country_path[city["country_id"]]
+            path = base + (city.get("slug") or slugify(city["name"])) + "/"
+            if path in taken:
+                self.issues.append(f"Address clash for city '{city['name']}' ({path}); added a suffix.")
+                path = path[:-1] + "-city/"
+            taken.add(path)
+            self.city_path[cid] = path
+        self.town_rows = {c["town_port_id"]: cid for cid, c in self.cities.items()
+                          if c.get("town_port_id") and cid in self.city_path}
+
+        self.port_path = {}
         for p in self.ports:
+            if p["id"] in self.town_rows:
+                self.port_path[p["id"]] = self.city_path[self.town_rows[p["id"]]]
+                continue
             iid = p["island_id"]
             nested = iid and iid not in self.merged_island and self.islands[iid].get("country_id") == p["country_id"]
             base = self.island_path[iid] if nested else self.country_path[p["country_id"]]
+            if p.get("city_id") in self.city_path:
+                base = self.city_path[p["city_id"]]
             path = base + p["slug"] + "/"
             n = 2
             while path in taken:                              # never collide with another page
@@ -268,12 +301,22 @@ class Site:
 
     # -- parent page a port links up to, and whether Google should treat that parent as the main page
     def port_parent(self, p):
+        if p.get("city_id") in self.city_path:
+            c = self.cities[p["city_id"]]
+            return ("city", c["id"], c["name"], self.city_path[c["id"]], self.city_ports(c["id"]))
         iid = p["island_id"]
         if iid and iid in self.island_path and iid not in self.merged_island \
                 and self.islands[iid].get("country_id") == p["country_id"]:
             return ("island", iid, self.islands[iid]["name"], self.island_path[iid], self.by_island[iid])
         c = self.countries[p["country_id"]]
         return ("country", c["id"], c["name"], self.country_path[c["id"]], self.by_country[c["id"]])
+
+    def city_ports(self, cid):
+        """A city's locations, without the row that stands for the town itself."""
+        return [p for p in self.by_city[cid] if p["id"] not in self.town_rows]
+
+    def city_of(self, p):
+        return self.cities[p["city_id"]] if p.get("city_id") in self.city_path else None
 
     def canonical_for_port(self, p):
         kind, _id, name, path, siblings = self.port_parent(p)
@@ -435,6 +478,12 @@ def port_row(site, p, show_place=False):
         place = f'<span class="loc-where">{esc(", ".join(bits))}</span>' if bits else ""
     elif p.get("city") and norm(p["city"]) != norm(p["name"]):
         place = f'<span class="loc-where">{esc(p["city"])}</span>'
+    if p["id"] in site.town_rows:
+        city = site.cities[site.town_rows[p["id"]]]
+        n = len(site.city_ports(city["id"]))
+        return (f'<li><img src="{{P}}brand/03_Brand_pack/map-pins/{pin}" alt="" width="18" height="24">'
+                f'{link(site.port_path[p["id"]], city["name"])}{hub}'
+                f'<span class="loc-type">City</span><span class="loc-where">{plural(n, "location")}</span></li>')
     return (f'<li><img src="{{P}}brand/03_Brand_pack/map-pins/{pin}" alt="" width="18" height="24">'
             f'{link(site.port_path[p["id"]], p["name"])}{hub}'
             f'<span class="loc-type">{esc(p["location_type"])}</span>{place}</li>')
@@ -698,10 +747,14 @@ def map_data(site):
             groups.add(site.island_path[iid])
         if p.get("local_region_id") in site.area_path:
             groups.add(site.area_path[p["local_region_id"]])
+        if p.get("city_id") in site.city_path:
+            groups.add(site.city_path[p["city_id"]])
         isl = site.islands[iid]["name"] if iid and iid not in site.merged_island else None
         c = site.countries[p["country_id"]]["name"]
         state = site.areas[p["local_region_id"]]["name"] if p.get("local_region_id") in site.state_areas else None
-        place = ", ".join(x for x in (isl, state or c) if x and norm(x) != norm(p["name"])) or c
+        city = site.city_of(p)
+        town = city["name"] if city and p["id"] not in site.town_rows else None
+        place = ", ".join(x for x in (town or isl, state or c) if x and norm(x) != norm(p["name"])) or c
         t = p["location_type"] if p["location_type"] in TYPE_ORDER else "Port"
         rows.append([p["name"], round(float(p["latitude"]), 5), round(float(p["longitude"]), 5),
                      TYPE_ORDER.index(t), 1 if p.get("transit_hub") else 0, site.port_path[p["id"]], place,
@@ -740,7 +793,14 @@ def supply_facts(site, sup):
     return [(k, chips(val)) for k, val in supply_rows(site, sup)]
 
 
-def group_hero(site, key, kind, title, phrase, ports, sup, data_version):
+def aka(entity):
+    """'Also known as Genova', from the entity's aliases."""
+    names = [a for a in (entity.get("aliases") or []) if a and norm(a) != norm(entity["name"])
+             and norm(a) != norm(entity.get("seo_name") or "")]
+    return f"Also known as {esc(join_words(names))}." if names else ""
+
+
+def group_hero(site, key, kind, title, phrase, ports, sup, data_version, note=""):
     """Country, island and cruising area pages. phrase: where the page is about, as it reads in a
     sentence ('in Greece', 'on the French Riviera')."""
     items = [map_key_item("pin-port.svg", f"Fuelling locations {esc(phrase)}", "k-pin")]
@@ -749,7 +809,7 @@ def group_hero(site, key, kind, title, phrase, ports, sup, data_version):
     items += [map_key_item("round-hub-other-port.svg", "Other transit hubs", "k-hub-round"),
               map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
     return hero_block("group", key, f"Map of yacht fuelling locations {phrase}", kind, title,
-                      supply_facts(site, sup), items, data_version)
+                      supply_facts(site, sup), items, data_version, note)
 
 
 def port_hero(site, p, kind, title, facts, note, data_version):
@@ -786,7 +846,7 @@ def build(site):
                  f"{type_summary(ports)}.")
         csup = site.supply_for_group(c, c, ports)
         hero = group_hero(site, path, "Island" if merged else "Country", f"Yacht fuel in {the_name(sname(c))}",
-                          f"in {c['name']}", ports, csup, dv)
+                          f"in {c['name']}", ports, csup, dv, aka(c))
         body = [intro_block(c, f'    <p class="lead">{intro}</p>'),
                 actions(c["name"]),
                 "" if (c.get("intro_text") or "").strip() else
@@ -819,7 +879,7 @@ def build(site):
         page(path, seo_title(sname(c), csup), seo_desc(site, csup, sname(c), len(ports)),
              "\n".join(body), [("Yacht fuel worldwide", ""), (c["name"], None)], hero=hero,
              kind="Island" if merged else "Country")
-        search_index.append({"n": c["name"], "p": path, "t": "Country"})
+        search_index.append({"n": c["name"], "p": path, "t": "Country", **({"a": " ".join(c.get("aliases") or [])} if c.get("aliases") else {})})
 
     # ---- islands (not merged into their country)
     for iid, path in site.island_path.items():
@@ -834,7 +894,7 @@ def build(site):
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
         hero = group_hero(site, path, f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}",
-                          f"Yacht fuel in {the_name(sname(i))}", f"on {i['name']}", ports, isup, dv)
+                          f"Yacht fuel in {the_name(sname(i))}", f"on {i['name']}", ports, isup, dv, aka(i))
         body = [intro_block(i, f'    <p class="lead">{intro}</p>'),
                 actions(i["name"]),
                 f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(i["name"])}</h2><ul class="loc-list">'
@@ -855,7 +915,48 @@ def build(site):
                    (i["name"], None)])
         page(path, seo_title(sname(i), isup), seo_desc(site, isup, sname(i), len(ports)),
              "\n".join(body), crumbs, hero=hero, kind="Island")
-        search_index.append({"n": i["name"], "p": path, "t": "Island", "c": cnames})
+        search_index.append({"n": i["name"], "p": path, "t": "Island", "c": cnames, **({"a": " ".join(i.get("aliases") or [])} if i.get("aliases") else {})})
+
+    # ---- cities and towns with two or more locations
+    for cid, path in site.city_path.items():
+        city = site.cities[cid]
+        c = site.countries[city["country_id"]]
+        listed = site.city_ports(cid)
+        allp = site.by_city[cid]
+        iid = city.get("island_id")
+        isl = site.islands[iid] if iid in site.island_path and iid not in site.merged_island else None
+        ent = dict(city)
+        for f in SUPPLY_FIELDS:                       # a city inherits from its island (if any), then the country
+            ent[f] = (isl or {}).get(f)
+        town = next((p for p in allp if p["id"] in site.town_rows), None)
+        if town:                                      # the town entry's own settings apply to the city page
+            for f in SUPPLY_FIELDS:
+                if site._filled(town, f) is not None:
+                    ent[f] = town[f]
+        csup = site.supply_for_group(ent, c, allp)
+        hero = group_hero(site, path, f"City in {the_name(c['name'])}" if not isl else f"City on {isl['name']}, {c['name']}",
+                          f"Yacht fuel in {sname(city)}", f"in {city['name']}", allp, csup, dv, aka(city))
+        lead = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(listed), 'location')} in "
+                f"{esc(city['name'])}: {type_summary(listed)}.")
+        up = [link(site.island_path[iid], "yacht fuel on " + isl["name"])] if isl else []
+        up.append(link(site.country_path[c["id"]], "yacht fuel in " + the_name(c["name"])))
+        body = [intro_block(city, f'    <p class="lead">{lead}</p>'),
+                actions(city["name"]),
+                f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(city["name"])}</h2><ul class="loc-list">'
+                + "".join(port_row(site, p) for p in listed) + "</ul></section>",
+                f'    <p>More nearby: {" and ".join(up)}.</p>',
+                hubs_block(site, allp), guide_block(city), visitor_block(city), end_actions(city)]
+        crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
+        if (town or {}).get("local_region_id") in site.state_areas:
+            st = site.areas[town["local_region_id"]]
+            crumbs.append((sname(st), site.area_path[st["id"]]))
+        if isl:
+            crumbs.append((isl["name"], site.island_path[iid]))
+        crumbs.append((sname(city), None))
+        page(path, seo_title(sname(city), csup), seo_desc(site, csup, sname(city), len(listed)),
+             "\n".join(b for b in body if b), crumbs, hero=hero, kind="City")
+        search_index.append({"n": city["name"], "p": path, "t": "City", "c": c["name"],
+                             **({"a": " ".join(city.get("aliases") or [])} if city.get("aliases") else {})})
 
     # ---- cruising areas
     for aid, path in site.area_path.items():
@@ -893,8 +994,11 @@ def build(site):
 
     # ---- ports
     for p in site.ports:
+        if p["id"] in site.town_rows:
+            continue                                  # its page is the city page
         path = site.port_path[p["id"]]
         c = site.countries[p["country_id"]]
+        city = site.city_of(p)
         kind, pid, pname, ppath, siblings = site.port_parent(p)
         iid = p["island_id"]
         where = [x for x in (p.get("city") if p.get("city") and norm(p["city"]) != norm(p["name"]) else None,
@@ -904,6 +1008,8 @@ def build(site):
         # Facts in the header card: type and location are in the line above the heading.
         facts = []
         former = site.old_ports.get(p.get("previous_name_id"))
+        if city:
+            facts.append(("City", link(site.city_path[city["id"]], city["name"])))
         if iid and iid in site.island_path and iid not in site.merged_island:
             facts.append(("Island", link(site.island_path[iid], site.islands[iid]["name"])))
         if p.get("latitude") is not None:
@@ -915,17 +1021,18 @@ def build(site):
         facts += supply_facts(site, site.supply_for_port(p))
         note = " ".join(x for x in (
             '<span class="hub-badge">Transit hub</span> A key refuelling stop on long passages.' if p.get("transit_hub") else "",
-            f'Formerly {esc(former["name"])}.' if former else "") if x)
+            f'Formerly {esc(former["name"])}.' if former else "", aka(p)) if x)
         near = site.nearest(p)
         near_html = "".join(f'<li>{link(site.port_path[q["id"]], q["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
                             for d, q in near)
         type_word = p["location_type"].lower()
         isl_name = site.islands[iid]["name"] if iid and iid not in site.merged_island else None
         state = site.areas[p["local_region_id"]]["name"] if p.get("local_region_id") in site.state_areas else None
-        place = ", ".join(x for x in (isl_name, state or c["name"]) if x and norm(x) != norm(p["name"])) or c["name"]   # "Miami, Florida"
+        place = ", ".join(x for x in ((city["name"] if city else None) or isl_name, state or c["name"])
+                          if x and norm(x) != norm(p["name"])) or c["name"]   # "Miami, Florida", "Genova Marina, Genoa, Italy"
         title_name = sname(p) if norm(p["name"]) != norm(pname) else f'{sname(p)} {p["location_type"].lower()}'
 
-        on = f"on {isl_name}, {c['name']}" if isl_name else (f"in {p['city']}, {c['name']}" if p.get("city") and norm(p["city"]) != norm(p["name"]) else f"in {c['name']}")
+        on = f"in {city['name']}, {c['name']}" if city else f"on {isl_name}, {c['name']}" if isl_name else (f"in {p['city']}, {c['name']}" if p.get("city") and norm(p["city"]) != norm(p["name"]) else f"in {c['name']}")
         hero = port_hero(site, p, f"{p['location_type'][0].upper() + p['location_type'][1:].lower()} {on}",
                          title_name, facts, note, dv)
         body = [intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
@@ -943,12 +1050,15 @@ def build(site):
         if p.get("local_region_id") in site.state_areas:
             st = site.areas[p["local_region_id"]]
             crumbs.append((sname(st), site.area_path[st["id"]]))
-        if kind == "island":
-            crumbs.append((pname, ppath))
+        if iid and iid in site.island_path and iid not in site.merged_island \
+                and site.islands[iid].get("country_id") == p["country_id"]:
+            crumbs.append((site.islands[iid]["name"], site.island_path[iid]))
+        if city:
+            crumbs.append((sname(city), site.city_path[city["id"]]))
         crumbs.append((p["name"], None))
         place_ld = {"@context": "https://schema.org", "@type": "Place", "name": p["name"],
                     "address": {"@type": "PostalAddress", "addressCountry": c.get("iso2") or c["name"],
-                                **({"addressLocality": p["city"]} if p.get("city") else {})}}
+                                **({"addressLocality": city["name"] if city else p["city"]} if city or p.get("city") else {})}}
         if p.get("latitude") is not None:
             place_ld["geo"] = {"@type": "GeoCoordinates", "latitude": float(p["latitude"]), "longitude": float(p["longitude"])}
         psup = site.supply_for_port(p)
@@ -956,7 +1066,8 @@ def build(site):
              seo_desc(site, psup, f"{title_name}, {place}"),
              "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld, hero=hero,
              kind=p["location_type"])
-        search_index.append({"n": p["name"], "p": path, "t": p["location_type"], "c": place})
+        search_index.append({"n": p["name"], "p": path, "t": p["location_type"], "c": place,
+                             **({"a": " ".join(p.get("aliases") or [])} if p.get("aliases") else {})})
         if former:
             search_index.append({"n": former["name"], "p": path, "t": p["location_type"], "c": f"now {p['name']}, {place}"})
 

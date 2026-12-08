@@ -16,7 +16,7 @@ const VIEW_PREF = 'rf-ports-view';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const RANK = { Country: 0, Island: 1, 'Cruising area': 2 };
+const RANK = { Country: 0, Island: 1, State: 2, 'Cruising area': 2, City: 2 };
 
 // ---------- Map / List switch
 
@@ -65,7 +65,7 @@ window.addEventListener('resize', sizeHero);
 
 let index = [];
 fetch(new URL('./search-index.json', document.querySelector('script[src*="ports-map.js"]').src.replace(/assets\/js\/.*$/, 'yacht-fuel/')))
-  .then(r => r.json()).then(d => { index = d.map(x => ({ ...x, k: fold(`${x.n} ${x.c || ''}`) })); render(); });
+  .then(r => r.json()).then(d => { index = d.map(x => ({ ...x, k: fold(`${x.n} ${x.a || ''} ${x.c || ''}`) })); render(); });
 
 function hits() {
   const q = fold(input.value.trim());

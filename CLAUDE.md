@@ -14,6 +14,8 @@
 - Hide ports where `public_visibility = 'hidden'` or whose country is hidden.
 - Ports with `is_current = false` are old names; link via `previous_name_id` or hide.
 - Use `country_id` / `island_id` / `local_region_id`, not the legacy text columns on `ports`.
+- Towns and cities with two or more locations are rows in `cities`; ports link to them with `city_id`. A city gets its own page, and its locations sit under it in the address (`italy/genoa/genova-marina/`). `cities.town_port_id` is the ports row that stands for the town itself (e.g. the old "Genoa" entry): it gets no page of its own, its page is the city page. The legacy `ports.city` text is kept in step but is not used for structure.
+- `aliases` (on countries, islands, cities and ports) hold local names and other spellings (Genova, Napoli). They show as "Also known as" on the page and feed the site search.
 - `tax_guidance` (on countries, islands, cruising areas and ports) is source material for writing the location page introductions; it is not trade-desk text.
 
 ## Content
