@@ -39,7 +39,8 @@ BAD = re.compile(r"\bmap\b|plan|chart|diagram|logo|coat of arms|flag of|interior
                  r"drawing|postcard|stamp|portrait|selfie|food|menu|sign\b|ticket|bus\b|train|aircraft|airport|"
                  r"church|cathedral|altar|grave|tomb|statue|plaque|street|road|traffic|night|\bimo\b|boeing|airbus|census|"
                  r"wikimania|signage|station|hotel|casino|\bhouse\b|plant|flower|bird|insect|crab|fish market", re.I)
-YACHT = re.compile(r"yacht|marina|superyacht|sailing boat|sailboat", re.I)
+YACHT = re.compile(r"yacht|marina|sailing boat|sailboat", re.I)
+SUPERYACHT = re.compile(r"superyacht|super yacht|megayacht|mega yacht|motor yacht|\bM/?Y\b", re.I)   # superyachts in shot are a bonus
 SHIPPING = re.compile(r"cruise|ferry|container|cargo|tanker|ro-?ro|freighter|mein schiff|aida|costa |msc |of the seas", re.I)
 PER_PLACE = 8
 
@@ -80,7 +81,7 @@ def candidates(p, country):
                 break
     words = re.sub(r"\(.*?\)", "", p["name"]).strip()
     place = words.split(",")[0].strip()
-    for q in (f'"{words}" {country} harbour', f'"{words}" marina', f'"{words}" port'):
+    for q in (f'"{words}" superyacht', f'"{words}" {country} harbour', f'"{words}" marina', f'"{words}" port'):
         d = api({"action": "query", "generator": "search", "gsrnamespace": "6", "gsrlimit": "20",
                  "gsrsearch": q + " filetype:bitmap", **INFO})
         for pg in pages(d):
@@ -101,7 +102,7 @@ def candidates(p, country):
         named = place.lower() in text.lower()
         if not named and not (how == "near" and GOOD.search(text)):
             continue                                # a search hit must name the place; a nearby photo must show water
-        score = (3 if YACHT.search(text) else 0) + (2 if GOOD.search(text) else 0) + (3 if named else 0) \
+        score = (5 if SUPERYACHT.search(text) else 0) + (3 if YACHT.search(text) else 0) + (2 if GOOD.search(text) else 0) + (3 if named else 0) \
             + (1 if how == "near" else 0) + min(ii["width"] // 1500, 3) - (2 if SHIPPING.search(text) else 0)
         out.append({
             "title": title, "how": how, "score": score, "width": ii["width"], "height": ii["height"],
