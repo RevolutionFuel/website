@@ -137,7 +137,6 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-states/kodiak/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/greece/mykonos/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/bahamas/new-providence/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/madeira/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/indonesia/java/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/philippines/luzon/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/greece/kos/</loc></url>
@@ -175,16 +174,13 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/caribbean-netherlands/bonaire/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/greece/crete/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/greece/kefalonia/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/sao-miguel/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/greece/zakynthos/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/spain/menorca/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/spain/tenerife/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/faial/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/cape-verde/sao-vicente/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/anglesey/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/isle-of-man/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/isle-of-wight/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/jersey/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/seychelles/mahe/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-states/oahu/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/norway/spitsbergen/</loc></url>
@@ -203,8 +199,12 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/solomon-islands/guadalcanal/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/papua-new-guinea/new-britain/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/kiribati/kiritimati/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/sao-miguel/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/islands/tierra-del-fuego/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/falkland-islands/east-falkland/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/faial/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/madeira/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/jersey/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-states/florida/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-states/louisiana/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-states/alaska/</loc></url>
@@ -235,7 +235,6 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/east-africa/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/leeward-islands/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/andaman-sea/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/mid-atlantic-islands/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/balearic-islands/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/leeward-antilles/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/canary-islands/</loc></url>
@@ -244,6 +243,8 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/eastern-italy/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/west-africa/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/arctic/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/azores/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/areas/channel-islands/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/albania/vlore/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/suriname/nieuw-nickerie/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/egypt/port-ghalib/</loc></url>
@@ -295,7 +296,6 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/netherlands/makkum/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/italy/fiumicino/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/bahamas/new-providence/nassau/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/madeira/funchal/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/india/mumbai/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/martinique/fort-de-france/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/norway/tromso/</loc></url>
@@ -451,7 +451,6 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/greece/kefalonia/argostoli/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/turkey/kepez/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/turkey/kusadasi/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/sao-miguel/ponta-delgada/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/morocco/tanger-med/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/morocco/marina-casablanca/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/france/antibes/port-vauban/</loc></url>
@@ -564,7 +563,6 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/cascais/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/porto/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/vilamoura/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/faial/horta/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/algeria/algiers/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/algeria/bejaia/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/cape-verde/sao-vicente/mindelo/</loc></url>
@@ -605,8 +603,6 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/great-britain/bristol/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/isle-of-wight/cowes/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/isle-of-wight/cowes-yacht-haven/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/jersey/st-helier/</loc></url>
-  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/guernsey/st-peter-port/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/ireland/galway/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/ireland/kinsale/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-states/annapolis/</loc></url>
@@ -734,6 +730,7 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/kiribati/kiritimati/christmas-island/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/brazil/rio-de-janeiro/marina-da-gloria/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/brazil/belem/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/sao-miguel/ponta-delgada/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/brazil/recife/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/argentina/buenos-aires/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/argentina/ushuaia/</loc></url>
@@ -747,4 +744,8 @@
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/guyana/rome-jetty-georgetown/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/suriname/paramaribo/kuldipsingh-paramaribo/</loc></url>
   <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/suriname/paramaribo/suhoza-jetty-paramaribo/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/faial/horta/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/portugal/madeira/funchal/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/guernsey/st-peter-port/</loc></url>
+  <url><loc>https://revolutionfuel.github.io/website/yacht-fuel/united-kingdom/jersey/st-helier/</loc></url>
 </urlset>
