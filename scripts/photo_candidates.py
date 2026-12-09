@@ -69,6 +69,14 @@ def pages(data):
     return (data.get("query") or {}).get("pages") or []
 
 
+REJECTED_FILE = ROOT / "tools" / "photo-candidates" / "rejected.txt"
+REJECTED = set()
+if REJECTED_FILE.exists():
+    for _line in REJECTED_FILE.read_text(encoding="utf-8").splitlines():
+        if _line and not _line.startswith("#") and "File:" in _line:
+            REJECTED.add(urllib.parse.unquote(_line.split("File:", 1)[1]).replace("_", " ").strip())
+
+
 def candidates(p, country):
     found = {}
     if p.get("latitude") is not None:
@@ -97,8 +105,8 @@ def candidates(p, country):
             continue
         desc = strip((meta.get("ImageDescription") or {}).get("value"))[:300]
         text = f"{title} {desc}"
-        if BAD.search(title):
-            continue
+        if BAD.search(title) or title.removeprefix("File:") in REJECTED:
+            continue                                # rejected in John's photo review
         named = place.lower() in text.lower()
         if not named and not (how == "near" and GOOD.search(text)):
             continue                                # a search hit must name the place; a nearby photo must show water
