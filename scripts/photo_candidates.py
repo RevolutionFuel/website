@@ -165,5 +165,38 @@ img{{width:240px;height:160px;object-fit:cover;display:block}}figcaption{{font-s
 {''.join(rows)}</body></html>""", encoding="utf-8")
 
 
+def sprites(dest):
+    """One contact-sheet JPEG per location: up to 8 candidates in a 4 x 2 grid of 400 x 267 tiles,
+    in candidates.json order, for the photo picker page (which cannot load images from Commons)."""
+    from io import BytesIO
+    from PIL import Image
+    tw, th = 400, 267
+    dest.mkdir(parents=True, exist_ok=True)
+    data = json.loads((OUT / "candidates.json").read_text(encoding="utf-8"))
+    for r in data:
+        cands = r["candidates"][:8]
+        if not cands:
+            continue
+        sheet = Image.new("RGB", (tw * 4, th * 2), (20, 8, 50))
+        for i, c in enumerate(cands):
+            try:
+                req = urllib.request.Request(c["thumb"], headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    im = Image.open(BytesIO(resp.read())).convert("RGB")
+            except Exception as e:                           # noqa: BLE001
+                print(f"  thumb failed {r['slug']} {i + 1}: {e}", flush=True)
+                continue
+            scale = max(tw / im.width, th / im.height)
+            im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+            left, top = (im.width - tw) // 2, (im.height - th) // 2
+            sheet.paste(im.crop((left, top, left + tw, top + th)), ((i % 4) * tw, (i // 4) * th))
+            time.sleep(0.2)
+        sheet.save(dest / f"{r['slug']}.jpg", "JPEG", quality=74, optimize=True, progressive=True)
+        print(f"sheet {r['slug']} ({len(cands)})", flush=True)
+
+
 if __name__ == "__main__":
     main()
+    sprites_to = next((a[10:] for a in sys.argv if a.startswith("--sprites=")), None)
+    if sprites_to:
+        sprites(Path(sprites_to))

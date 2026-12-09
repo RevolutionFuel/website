@@ -33,7 +33,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Search Commons
-        run: python3 scripts/photo_candidates.py --which="${{ inputs.which }}" --limit="${{ inputs.limit }}"
+        run: |
+          pip install pillow
+          python3 scripts/photo_candidates.py --which="${{ inputs.which }}" --limit="${{ inputs.limit }}" --sprites=/tmp/sprites
       - name: Commit the contact sheet
         run: |
           git config user.name "Revolution Fuel location builder"
@@ -46,3 +48,12 @@ jobs:
             git pull --rebase -X theirs origin main
             git push
           fi
+      - name: Publish the contact sheets to the photo-sprites branch (kept off main and the live site)
+        run: |
+          cd /tmp/sprites
+          git init -q -b photo-sprites
+          git config user.name "Revolution Fuel location builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Photo picker contact sheets: ${{ inputs.which }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" photo-sprites
