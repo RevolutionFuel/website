@@ -698,6 +698,7 @@ def reviewed(entity):
 
 
 PHOTO_DIR = ROOT / "assets" / "img" / "locations"
+OWN_PHOTO_DIR = ROOT / "assets" / "img" / "own"
 COMMONS_UA = "RevolutionFuelWebsite/1.0 (https://revolutionfuel.github.io/website/)"
 USED_PHOTOS = set()
 
@@ -708,6 +709,9 @@ def local_photo(p):
     url = (p.get("photo_file_url") or "").strip()
     if not url or not p.get("photo_public", True):
         return None
+    if url.startswith("own:"):                      # Revolution Fuel's own photo, kept in assets/img/own/
+        f = OWN_PHOTO_DIR / url[4:].strip()
+        return f.relative_to(ROOT).as_posix() if f.is_file() else None
     name = urllib.parse.unquote(url.split("?")[0].rsplit("/", 1)[-1])
     dest = PHOTO_DIR / f"{p['slug']}-{hashlib.sha1(url.encode()).hexdigest()[:8]}.jpg"
     if not dest.exists():
@@ -739,6 +743,9 @@ def photo_block(p, alt):
     rel = local_photo(p)
     if not rel:
         return ""
+    if (p.get("photo_file_url") or "").startswith("own:"):
+        return (f'    <figure class="loc-photo"><img src="{{P}}{rel}" alt="{esc(alt, quote=True)}" loading="lazy" width="1600">'
+                f'<figcaption>Photo: {esc(p.get("photo_credit") or "Revolution Fuel")}</figcaption></figure>')
     credit = esc(p.get("photo_credit") or "Unknown author")
     lic = esc(p.get("photo_licence") or "")
     lic_html = f'<a href="{esc(p["photo_licence_url"], quote=True)}" rel="license noopener">{lic}</a>' if p.get("photo_licence_url") else lic
