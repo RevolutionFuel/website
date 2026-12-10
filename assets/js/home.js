@@ -127,6 +127,23 @@ afterOpening(() => import('./supabase.js').then(({ supabase }) => supabase.from(
   if (error || !data?.length) return;
   const day = Math.floor(Date.now() / 86400000);
   const t = data.sort((a, b) => a.term.localeCompare(b.term))[day % data.length];
-  $('glossTerm').innerHTML = `<dt>${esc(t.term)}</dt><dd>${esc(t.definition)}</dd>`;
+  $('glossTerm').innerHTML = `<dt>${esc(t.term)}</dt><dd>${esc(t.definition)}</dd><dd class="gloss-more">Read the full definition</dd>`;
   document.querySelector('.gloss-card .kicker').textContent = 'Glossary: term of the day';
+  readMore();
 }).catch(() => {}));
+
+// A definition too long for the card is cut off; clicking it (or Enter / Space) opens it in place.
+function readMore() {
+  const box = $('glossTerm'), dd = box.querySelector('dd'), more = box.querySelector('.gloss-more');
+  if (!dd || !more || dd.scrollHeight <= dd.clientHeight + 1) return;
+  box.classList.add('can-open');
+  box.tabIndex = 0; box.setAttribute('role', 'button'); box.setAttribute('aria-expanded', 'false');
+  const toggle = () => {
+    const open = box.classList.toggle('open');
+    box.setAttribute('aria-expanded', String(open));
+    more.textContent = open ? 'Show less' : 'Read the full definition';
+  };
+  box.addEventListener('click', toggle);
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+}
+readMore();

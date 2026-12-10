@@ -32,11 +32,19 @@ PRODUCTS = [
     ("Lubricants and fluids", "Engine oils, greases, coolants and additives, delivered with the fuel.", "products.html"),
 ]
 
-CHAPTERS = [
-    ("06", "Taxes, duties and exemptions", "When a yacht can take duty-free fuel, and what changes from country to country.", "guide/06-yacht-fuel-taxes-duties-and-exemptions-worldwide.html"),
-    ("03", "Specifications and standards", "ISO 8217, EN&nbsp;590 and ASTM D975 explained, and why they matter to your engines.", "guide/03-yacht-fuel-specifications-and-standards.html"),
-    ("08", "Bunkering procedures", "Preparing for a delivery, checks during it, and the paperwork afterwards.", "guide/08-yacht-bunkering-procedures-and-best-practices.html"),
-    ("09", "Disputes and claims", "What to do when fuel quality or quantity is not what was ordered.", "guide/09-bunkering-disputes-fuel-quality-and-quantity-claims.html"),
+CHAPTERS = [   # all twelve chapters of the guide, in order, with a short title for the front page
+    ("01", "Understanding yacht fuel", "guide/01-understanding-yacht-fuel.html"),
+    ("02", "Types of yacht fuel", "guide/02-types-of-yacht-fuel-conventional-alternative-and-emerging-fuels.html"),
+    ("03", "Specifications and standards", "guide/03-yacht-fuel-specifications-and-standards.html"),
+    ("04", "Fuel quality and engines", "guide/04-fuel-quality-and-engine-compatibility.html"),
+    ("05", "Prices and pricing", "guide/05-yacht-fuel-prices-and-pricing-mechanisms.html"),
+    ("06", "Taxes, duties and exemptions", "guide/06-yacht-fuel-taxes-duties-and-exemptions-worldwide.html"),
+    ("07", "Worldwide bunkering", "guide/07-worldwide-yacht-bunkering.html"),
+    ("08", "Bunkering procedures", "guide/08-yacht-bunkering-procedures-and-best-practices.html"),
+    ("09", "Disputes and claims", "guide/09-bunkering-disputes-fuel-quality-and-quantity-claims.html"),
+    ("10", "Storage, treatment and management", "guide/10-yacht-fuel-storage-treatment-and-management.html"),
+    ("11", "Frequently asked questions", "guide/11-yacht-fuel-frequently-asked-questions.html"),
+    ("12", "Worldwide supply", "guide/12-worldwide-yacht-fuel-supply-revolution-fuel.html"),
 ]
 
 
@@ -54,8 +62,8 @@ def _products():
 
 def _chapters():
     return "\n".join(
-        f'        <li><a href="{href}"><span class="ch-no">{no}</span><span><b>{title}</b><span>{text}</span></span></a></li>'
-        for no, title, text, href in CHAPTERS)
+        f'        <li><a href="{href}"><span class="ch-no">{no}</span><b>{title}</b></a></li>'
+        for no, title, href in CHAPTERS)
 
 
 HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('intro');</script>
@@ -283,6 +291,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
           <dl id="glossTerm" class="gloss-term">
             <dt>Bunker delivery note (BDN)</dt>
             <dd>The supplier&rsquo;s record of a delivery: the product, quantity, density, sulphur content and where and when it was delivered, signed by both sides.</dd>
+            <dd class="gloss-more">Read the full definition</dd>
           </dl>
           <a class="text-link" href="glossary.html">Browse the glossary &rsaquo;</a>
         </aside>
