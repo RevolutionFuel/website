@@ -48,7 +48,8 @@ function mount(host, file, config, crop = 0, cropBottom = 0) {
 // compact: the small layout (no time scale or price scale) at any height.
 // hideLogo: draw the widget taller and clip off its foot, where TradingView puts its logo
 // (front page, for now; see the note in assets/js/home.js).
-export function overview(host, key, height, { dark = false, compact = false, hideLogo = false } = {}) {
+// font: the widget's text (the front page sets Arial, so it lays out the same on every system).
+export function overview(host, key, height, { dark = false, compact = false, hideLogo = false, font = FONT } = {}) {
   const [range, interval] = RANGES[key];
   const small = compact || height < 200;
   const line = dark ? GOLD : PURPLE;
@@ -60,7 +61,7 @@ export function overview(host, key, height, { dark = false, compact = false, hid
     width: '100%', height, locale: 'en', colorTheme: dark ? 'dark' : 'light', isTransparent: true,
     chartType: 'area', lineWidth: 2, lineColor: line,
     topColor: rgba(line, dark ? 0.3 : 0.22), bottomColor: rgba(line, 0),
-    gridLineColor: dark ? 'rgba(255, 255, 255, 0.06)' : rgba(PURPLE, 0.06), fontFamily: FONT, fontSize: '11',
+    gridLineColor: dark ? 'rgba(255, 255, 255, 0.06)' : rgba(PURPLE, 0.06), fontFamily: font, fontSize: '11',
     changeMode: 'price-and-percent', showVolume: false, showMA: false, valuesTracking: '1',
   }, small ? TITLE_ROW : TITLE_ROW_LARGE, hideLogo ? LOGO_ROW : 0);
 }

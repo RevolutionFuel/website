@@ -169,14 +169,14 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
           <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="#plan">Plan a voyage</a></div>
         </div>
       </div>
-      <div class="hh-market" aria-label="Oil market: Brent crude">
+      <div class="hh-market" aria-label="Brent crude market movements">
         <div class="wrap mk-strip">
-          <a class="mk-title" href="tools/market-prices.html"><span class="mk-name">Brent crude</span><span class="mk-sub">The oil price yacht fuel follows</span><span class="mk-more">Market prices &rsaquo;</span></a>
-          <div class="mk-tile"><span class="mk-label">24 hours</span><div data-mini="1D"></div></div>
+          <a class="mk-title" href="tools/market-prices.html"><span class="mk-name">Brent Crude Market Movements</span><span class="mk-more">Market prices &rsaquo;</span></a>
+          <div class="mk-tile mk-day"><span class="mk-label">24 hours</span><div data-mini="1D"></div></div>
           <div class="mk-tile mk-week"><span class="mk-label">Week</span><div data-mini="5D"></div></div>
-          <a class="mk-tile mk-gauge" href="tools/market-prices.html" aria-label="Brent crude: market direction today">
-            <span class="mk-label">Direction today</span><div id="miniGauge"></div>
-            <span class="mk-key"><span class="k-down">Red (left): falling</span> <span class="k-up">Blue (right): rising</span></span>
+          <a class="mk-tile mk-gauge" href="tools/market-prices.html" aria-label="Brent crude: market outlook">
+            <span class="mk-label">Market outlook</span><div id="miniGauge"></div>
+            <span class="mk-key"><span class="k-down">Red: falling</span> <span class="k-up">Blue: rising</span></span>
           </a>
         </div>
       </div>

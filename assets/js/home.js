@@ -1,6 +1,6 @@
 // Front page: the Brent strip over the hero, the location search and map preview,
 // the mini voyage planner and fuel converter, and the glossary term of the day.
-import { overview, gauge } from './tv.js?v=bef40055';
+import { overview, gauge } from './tv.js?v=1ed8acd6';
 import { VOLUME_UNITS, MASS_UNITS } from './units.js?v=c3e4d58d';
 
 const $ = id => document.getElementById(id);
@@ -19,12 +19,13 @@ const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<'
 
 // ---------- Brent strip (drawn only once the hero is on screen)
 
-const narrow = matchMedia('(max-width: 700px)').matches;
 // The TradingView logo badges (and the gauge's symbol tag) are clipped off for now (hideLogo); John will put the
 // attribution back by hand later. Drawn 40 px taller so the chart keeps its height.
+// The two charts' text is in Arial, which has the same widths on every system, so the "1 day" label TradingView
+// adds to the 24-hour change is always in the same place, where site.css masks it out (.mk-day).
 afterOpening(() => {
-  document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 160, { dark: true, compact: true, hideLogo: true }));
-  if (!narrow) gauge($('miniGauge'), 360, { dark: true, hideLogo: true, show: 126 });
+  document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 160, { dark: true, compact: true, hideLogo: true, font: 'Arial, Helvetica, sans-serif' }));
+  gauge($('miniGauge'), 360, { dark: true, hideLogo: true, show: 126 });
 });
 
 // ---------- Location search (same index as the Ports page)

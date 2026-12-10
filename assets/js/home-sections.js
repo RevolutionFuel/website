@@ -31,7 +31,9 @@ function fitHero() {
   const text = hero?.querySelector('.hh-text'), strip = hero?.querySelector('.hh-market');
   if (!text) return;
   hero.style.setProperty('--hero-fit', '1');
-  const avail = hero.clientHeight - (header?.offsetHeight || 0) - (strip?.offsetHeight || 0) - 40;
+  // the Brent panel takes room below the text only when it is a row along the foot (not beside the text)
+  const below = strip && getComputedStyle(strip).bottom === '0px';
+  const avail = hero.clientHeight - (header?.offsetHeight || 0) - (below ? strip.offsetHeight : 0) - 40;
   const need = text.getBoundingClientRect().height;
   hero.style.setProperty('--hero-fit', String(need > avail ? Math.max(0.6, Math.floor(avail / need * 1000) / 1000) : 1));
 }
