@@ -217,7 +217,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
         <div class="plan-card" data-card="plan">
           <p class="kicker">Voyage planner</p>
           <h2>Plan the passage</h2>
-          <p>Enter where the yacht is leaving from and where it is heading. The planner works out a sea route around land, then the fuel and cost for the passage using the yacht&rsquo;s own figures.</p>
+          <p>Enter where the yacht is leaving from and where it is heading, or visit the <a href="tools/fuel-calculator.html">full voyage planner</a> for more options. The planner works out a sea route around land, then the fuel and cost for the passage using the yacht&rsquo;s own figures.</p>
           <ul class="plan-points">
             <li><b>Route</b>Sea route and distance, around land and through the canals</li>
             <li><b>Fuel</b>Engines and generators, plus a reserve</li>
