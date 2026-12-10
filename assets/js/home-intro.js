@@ -147,7 +147,7 @@ function joinProgress(p, pe) {
 // home-sections.js may scale the hero text to fit the screen (--hero-fit): measure again whenever it does
 let lastFit = '';
 if (TAG.length) new MutationObserver(() => {
-  const f = hero.style.getPropertyValue('--hero-fit');
+  const f = hero.style.getPropertyValue('--hero-fit') + '|' + hero.style.getPropertyValue('--strip-h');
   if (f !== lastFit && L.vw) { lastFit = f; measureTag(); }
 }).observe(hero, { attributes: true, attributeFilter: ['style'] });
 let tagBase = null;                       // logo time the tagline counts from (the globe's bar line)

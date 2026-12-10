@@ -23,6 +23,19 @@ const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<'
 // attribution back by hand later. Drawn 40 px taller so the chart keeps its height.
 // The two charts' text is in Arial, which has the same widths on every system, so the "1 day" label TradingView
 // adds to the 24-hour change is always in the same place, where site.css masks it out (.mk-day).
+// TradingView lays these widgets out differently at different widths (the price unit wraps when narrow, the
+// change moves up beside the price when wide, the dial is cut off below about 240 px), so they are always drawn
+// at one width, where the crops and the "1 day" mask are set, and scaled down to fit a narrower column (CSS zoom).
+const DRAW_W = { chart: 200, dial: 240 };
+function fitWidgets() {
+  document.querySelectorAll('.hh-market [data-mini], #miniGauge').forEach(el => {
+    const w = el.id === 'miniGauge' ? DRAW_W.dial : DRAW_W.chart;
+    el.style.width = w + 'px';
+    el.style.zoom = Math.min(1, el.parentElement.clientWidth / w).toFixed(3);
+  });
+}
+fitWidgets();
+addEventListener('resize', fitWidgets);
 afterOpening(() => {
   document.querySelectorAll('[data-mini]').forEach(t => overview(t, t.dataset.mini, 160, { dark: true, compact: true, hideLogo: true, font: 'Arial, Helvetica, sans-serif' }));
   gauge($('miniGauge'), 360, { dark: true, hideLogo: true, show: 126 });
