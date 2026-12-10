@@ -420,6 +420,21 @@ header.site .brand { cursor: pointer; }
 .loc-links { font-size: 0.92rem; color: var(--muted); margin: 0 0 1rem; max-width: 50rem; }
 .loc-links a { color: var(--link); }
 figure.loc-photo { margin: 0 0 1.4rem; max-width: 50rem; }
+/* Location pages: the call to action straight under the map; then, with a photo or nearby list, the text on the
+   left and a narrower column on the right with the photo and the nearby locations (build_locations.py columns()).
+   One column on phones: the opening text, then the photo and nearby list, then the rest. */
+main.loc > .cta-panel:first-child { margin-top: 0; }
+.loc-cols { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "lead" "side" "body"; }
+.loc-side .loc-section { margin: 0 0 1rem; }
+.loc-side .loc-section h2 { font-size: 1.15rem; }
+.loc-side figure.loc-photo { margin: 0 0 1.4rem; }
+.loc-more { font-size: 0.92rem; }
+@media (min-width: 900px) {
+  .loc-cols { grid-template-columns: minmax(0, 1fr) 20rem; grid-template-rows: auto 1fr; grid-template-areas: "lead side" "body side"; column-gap: 2.75rem; }
+  .loc-side { padding-top: 0.4rem; }
+  .loc-lead > :first-child { margin-top: 0; }
+}
+.loc-lead { grid-area: lead; } .loc-side { grid-area: side; align-self: start; } .loc-body { grid-area: body; }
 figure.loc-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--rf-neutral-100); }
 figure.loc-photo figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; }
 figure.loc-photo figcaption a { color: inherit; }
