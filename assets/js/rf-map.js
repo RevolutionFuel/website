@@ -22,6 +22,11 @@ const CLUSTER = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/';
 const ROOT = new URL('../../', import.meta.url);
 const PINS = new URL('brand/03_Brand_pack/map-pins/', ROOT);
 
+// The MapTiler logo and the attribution line (MapTiler, OpenStreetMap, OpenSeaMap) are hidden on the dev site
+// for now, at John's request (10 Dec 2026). BOTH ARE REQUIRED ON THE LIVE SITE (MapTiler's free plan and the
+// OpenStreetMap / OpenSeaMap licences): set this back to true before launch.
+const SHOW_MAP_CREDITS = false;
+
 export const TYPE_KEY = { 'Port': 'port', 'Marina': 'marina', 'Anchorage': 'anchorage', 'Shipyard': 'shipyard', 'Fuel Dock': 'fuel-dock' };
 
 // The marker designs: file pattern, image size [w, h] in px, anchor point, and
@@ -157,7 +162,7 @@ function addBaseLayers(map) {
     a.innerHTML = '<img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler" height="20">';
     return a;
   };
-  if (map.hasLayer(ocean)) logo.addTo(map);
+  if (SHOW_MAP_CREDITS && map.hasLayer(ocean)) logo.addTo(map);
 
   // Never leave a blank map: if Ocean can't load, switch to Street without
   // overwriting the visitor's saved choice.
@@ -231,6 +236,7 @@ export function createMap(el, { freeZoom = false, locate = freeZoom, ...options 
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   if (locate) addLocateControl(map);       // added after the zoom buttons, so it sits above them
   map.attributionControl.setPrefix(false);
+  if (!SHOW_MAP_CREDITS) map.attributionControl.remove();   // see SHOW_MAP_CREDITS at the top
   addBaseLayers(map);
   if (touch && !freeZoom) {
     el.addEventListener('touchstart', e => { if (e.touches.length > 1) map.dragging.enable(); }, { passive: true });

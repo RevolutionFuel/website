@@ -21,8 +21,8 @@
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
 // by scripts/build_locations.py).
 
-import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=a0cd40e5';
-import { addWeather } from './weather.js?v=21cd570f';
+import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=b4154901';
+import { addWeather } from './weather.js?v=4e307bb0';
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance

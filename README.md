@@ -58,6 +58,15 @@ Then commit both the Markdown and the regenerated `guide/` pages.
 
 On the dev site the front page has an **Adjust intro** button (bottom left, beside the globe's trial buttons) that opens live controls for the animated logo: `assets/js/logo-tuner.js`, adjusting `assets/js/logo-intro.js`. Adjustments are kept in that browser only; **Copy settings** gives the values to make into the built-in `DEFAULTS`. It switches itself on only on `*.github.io` and local test servers. Before launch, remove it from the front page's `script` list in `scripts/build_pages.py`. Notes: `brand/05_Project_notes/Website_Logo_Intro_Animation.md`.
 
+### Before launch
+
+Things switched off or set for the dev site that must change when the site goes live:
+
+- **Map credits:** set `SHOW_MAP_CREDITS` back to `true` in `assets/js/rf-map.js` (the MapTiler logo and the MapTiler / OpenStreetMap / OpenSeaMap attribution line, hidden on the front page, location pages and the Ports map since 10 Dec 2026; required by MapTiler's free plan and the map data licences).
+- **TradingView logos:** the front page's Brent panel clips them off (`hideLogo` in `assets/js/home.js`); put the attribution back.
+- **Intro adjuster and globe trial buttons:** remove `assets/js/logo-tuner.js` from the front page's script list in `scripts/build_pages.py`, and set `TUNE_PANEL = false` in `assets/js/globe-fx.js` (the globe trial panel).
+- **Search engines:** remove the `noindex` meta tags and the blocking `robots.txt`, and change `SITE_URL` in `scripts/site_chrome.py` to the live address.
+
 ## Running locally
 
 Any static server works, for example:
