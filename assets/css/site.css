@@ -423,6 +423,9 @@ figure.loc-photo { margin: 0 0 1.4rem; max-width: 50rem; }
 figure.loc-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--rf-neutral-100); }
 figure.loc-photo figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; }
 figure.loc-photo figcaption a { color: inherit; }
+/* Photo credits are hidden on the dev site for now, at John's request (10 Dec 2026). THEY ARE REQUIRED ON THE
+   LIVE SITE (the CC BY and CC BY-SA licences of the Wikimedia Commons photos): delete this rule before launch. */
+figure.loc-photo figcaption { display: none; }
 .loc-actions-end { margin-top: 2rem; }
 .loc-kind { margin: 0 0 0.2rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rf-purple-600); }
 .loc-kind + h1 { margin-top: 0; }

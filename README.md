@@ -63,6 +63,7 @@ On the dev site the front page has an **Adjust intro** button (bottom left, besi
 Things switched off or set for the dev site that must change when the site goes live:
 
 - **Map credits:** set `SHOW_MAP_CREDITS` back to `true` in `assets/js/rf-map.js` (the MapTiler logo and the MapTiler / OpenStreetMap / OpenSeaMap attribution line, hidden on the front page, location pages and the Ports map since 10 Dec 2026; required by MapTiler's free plan and the map data licences).
+- **Photo credits:** delete the rule hiding `figure.loc-photo figcaption` in `assets/css/site.css` (hidden since 10 Dec 2026; the CC BY and CC BY-SA licences of the Wikimedia Commons photos require the author and licence to be shown).
 - **TradingView logos:** the front page's Brent panel clips them off (`hideLogo` in `assets/js/home.js`); put the attribution back.
 - **Intro adjuster and globe trial buttons:** remove `assets/js/logo-tuner.js` from the front page's script list in `scripts/build_pages.py`, and set `TUNE_PANEL = false` in `assets/js/globe-fx.js` (the globe trial panel).
 - **Search engines:** remove the `noindex` meta tags and the blocking `robots.txt`, and change `SITE_URL` in `scripts/site_chrome.py` to the live address.
