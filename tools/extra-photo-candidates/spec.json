@@ -1,0 +1,13 @@
+{
+ "southampton": {"cats": ["Port of Southampton", "Ocean Village, Southampton", "Southampton Water", "Town Quay, Southampton"], "q": ["Southampton docks yacht", "Ocean Village marina Southampton", "Southampton Water superyacht"]},
+ "port-said": {"cats": ["Port Said", "Suez Canal in Port Said"], "q": ["Port Said harbour", "Port Said Suez Canal ship", "Port Said lighthouse"]},
+ "suez": {"cats": ["Suez", "Port Tewfik"], "q": ["Port Tewfik", "Suez canal Suez city", "Suez port"]},
+ "male": {"cats": ["Malé", "Harbours in the Maldives"], "q": ["Male harbour Maldives", "Malé waterfront", "Malé yacht"]},
+ "philipsburg": {"cats": ["Philipsburg, Sint Maarten", "Great Bay (Sint Maarten)"], "q": ["Philipsburg harbour", "Great Bay Sint Maarten yacht"]},
+ "simpson-bay": {"cats": ["Simpson Bay Lagoon", "Simpson Bay"], "q": ["Simpson Bay lagoon superyacht", "Simpson Bay marina yacht"]},
+ "galle": {"cats": ["Galle Harbour", "Galle Fort"], "q": ["Galle harbour", "Galle Fort sea"]},
+ "fujairah": {"cats": ["Fujairah", "Port of Fujairah"], "q": ["Fujairah port", "Fujairah anchorage", "Fujairah corniche"]},
+ "douglas": {"cats": ["Douglas Harbour", "Douglas, Isle of Man"], "q": ["Douglas harbour Isle of Man", "Douglas promenade Isle of Man"]},
+ "denarau-marina": {"cats": ["Port Denarau", "Denarau Island"], "q": ["Port Denarau marina", "Denarau yacht"]},
+ "baltra": {"cats": ["Baltra Island", "Puerto Ayora"], "q": ["Baltra", "Itabaca Channel", "Puerto Ayora harbour"]}
+}
