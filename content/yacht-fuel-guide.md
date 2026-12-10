@@ -572,7 +572,7 @@ Revolution Fuel is an independent yacht fuel supplier based in London. We help c
 
 ## 12.1 Supply coverage and services
 
-Our supply network reaches more than 600 ports and marinas worldwide. If the itinerary is still open, we can help identify where the required grade is available and explain how delivery costs, taxes and clearance requirements affect the choice of port.
+Our supply network reaches more than 500 ports and marinas worldwide. If the itinerary is still open, we can help identify where the required grade is available and explain how delivery costs, taxes and clearance requirements affect the choice of port.
 
 If the yacht already has a berth, we can check which delivery methods it can accommodate. Where a separate fuel berth is needed, we can arrange it as part of the bunkering operation. We can also help with lubricants and, for yachts equipped to refuel helicopters, aviation fuel.
 

@@ -164,8 +164,8 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
       <div class="wrap hh-inner">
         <div class="hh-text">
           <h1 id="home-h1">Worldwide superyacht fuel and bunkering</h1>
-          <p>Revolution Fuel helps Captains, Chief Engineers, Yacht Managers and Owners plan where to take fuel and arrange superyacht fuel deliveries around the yacht&rsquo;s schedule, at <span class="stat">more than 500 ports and marinas worldwide</span>.</p>
-          <p>Diesel grades including MGO, AGO EN590 and ULSD, delivered by Road Tankers, Pipelines, Fuel Docks and Bunker Barge, with duty-free supply options where the yacht qualifies.</p>
+          <p>Revolution Fuel helps captains, chief engineers, yacht managers and owners plan where to bunker and arrange superyacht fuel deliveries around the yacht&rsquo;s schedule, at <span class="stat">more than 500 ports and marinas worldwide</span>.</p>
+          <p>Diesel grades including MGO, AGO EN&nbsp;590 and ULSD, delivered by road tanker, pipeline, fuel dock or bunker barge, with duty-free supply where the yacht qualifies.</p>
           <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="#plan">Plan a voyage</a></div>
         </div>
       </div>
@@ -297,7 +297,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
           </div>
           <ul class="why-stats">
             <li><b>115</b> countries supplied</li>
-            <li><b>600+</b> ports and marinas covered</li>
+            <li><b>500+</b> ports and marinas covered</li>
             <li><b>200+</b> trusted suppliers</li>
             <li><b>24/7</b> support, wherever you are</li>
           </ul>
