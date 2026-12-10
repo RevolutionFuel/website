@@ -132,10 +132,12 @@ def candidates(p, country, current_title):
         desc = strip((meta.get("ImageDescription") or {}).get("value"))[:300]
         text = f"{title} {desc}"
         src = seen.get(title) or {}
+        if not (GOOD.search(text) or YACHT.search(text) or src.get("port_article")):
+            continue                                 # castles, churches, streets: the page wants the waterfront
         score = (6 if SUPERYACHT.search(text) else 0) + (4 if YACHT.search(text) else 0) \
             + (3 if GOOD.search(text) else 0) + (2 if name.lower() in text.lower() else 0) \
             + (3 if src.get("port_article") else 0) + (2 if src.get("lead") else 0) \
-            + min(ii["width"] // 1500, 2) - (2 if SHIPPING.search(text) else 0) - (3 if not GOOD.search(text) and not YACHT.search(text) else 0)
+            + min(ii["width"] // 1500, 2) - (2 if SHIPPING.search(text) else 0)
         out.append({
             "title": title, "article": src.get("article"), "score": score, "width": ii["width"], "height": ii["height"],
             "thumb": ii.get("thumburl"), "page_url": ii.get("descriptionurl"),
