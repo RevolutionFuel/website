@@ -108,7 +108,7 @@ if (intro && !still && tagEl && h1 && h1.firstChild && h1.firstChild.nodeType ==
 function measureTag() {
   if (!TAG.length || !L.vw) return;
   const cs = getComputedStyle(h1);
-  for (const k of ['fontFamily', 'fontWeight', 'fontSize', 'fontStyle', 'lineHeight', 'letterSpacing']) tagEl.style[k] = cs[k];
+  for (const k of ['fontFamily', 'fontWeight', 'fontSize', 'fontStyle', 'lineHeight', 'letterSpacing', 'textTransform', 'color']) tagEl.style[k] = cs[k];
   // natural positions (layout, ignoring transforms)
   for (const w of TAG) { w.nx = w.el.offsetLeft; w.ny = w.el.offsetTop; w.nw = w.el.offsetWidth || 1; w.nh = w.el.offsetHeight; }
   const first = TAG[0], last = TAG[TAG.length - 1], W = last.nx + last.nw - first.nx;

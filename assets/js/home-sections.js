@@ -61,7 +61,7 @@ function fit(view) {
 const brand = header?.querySelector('.brand');
 const hTag = header?.querySelector('.tagline');
 const h1 = document.getElementById('home-h1');
-const FLY_LAG = 0.05;                          // each word leaves this fraction of the move after the one before
+const FLY_LAG = 0;                             // the heading is the tagline enlarged: it flies as one block (raise to stagger the words)
 let docked = false, flight = 0, fly = null;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -121,7 +121,7 @@ function setDock(on, animate) {
   const H = wordRects(h1), T = tagRects(true);
   if (!fly) { fly = document.createElement('div'); fly.className = 'hdr-fly'; fly.setAttribute('aria-hidden', 'true'); document.body.append(fly); }
   fly.replaceChildren();
-  const words = text.map((w, i) => ({ a: wordCopy(w, h1, '#fff'), b: wordCopy(w, hTag, getComputedStyle(hTag).color), H: H[i], T: T[i] }));
+  const words = text.map((w, i) => ({ a: wordCopy(w, h1, getComputedStyle(h1).color), b: wordCopy(w, hTag, getComputedStyle(hTag).color), H: H[i], T: T[i] }));
   header.classList.remove('hdr-tag');
   if (h1) h1.style.visibility = 'hidden';
   header.classList.toggle('hdr-docked', on);   // the logo moves (CSS transition, same timing as the slides)

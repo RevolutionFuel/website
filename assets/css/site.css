@@ -752,7 +752,10 @@ main.home .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 .hh-shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 0.55) 100%); pointer-events: none; }
 .hh-inner { position: relative; flex: 1; width: 100%; box-sizing: border-box; display: flex; align-items: center; padding-top: 3.5rem !important; padding-bottom: 12.5rem !important; }
 .hh-text { max-width: 31rem; }
-.hh-text h1 { color: #fff; font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.08; margin: 0 0 1rem; letter-spacing: -0.01em; }
+/* the heading is the header's tagline, scaled up: same gold, capitals, weight, spacing and line height, and
+   the same width in proportion (13rem at 0.78rem), so it breaks into the same two lines */
+.hh-text h1 { color: var(--rf-gold-300); font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; line-height: 1.3; max-width: calc(13em / 0.78); margin: 0 0 1rem; }
 .hh-text p { color: var(--rf-purple-100); font-size: 1.08rem; margin: 0 0 0.7rem; }
 .hh-text .stat { color: var(--rf-gold-300); font-weight: 700; }
 .hh-text .btn-row { margin-top: 1.4rem; }
@@ -950,7 +953,7 @@ body.home { background: var(--bg); }
 /* the tagline: a copy of the hero's h1, one word per span, shown under the logo during the opening and
    flown word by word into the h1's own place on the first scroll (assets/js/home-intro.js) */
 .hi-tag { display: none; }
-.intro .hi-tag { display: block; position: fixed; left: 0; top: 0; z-index: 1149; pointer-events: none; white-space: nowrap; color: #fff; }
+.intro .hi-tag { display: block; position: fixed; left: 0; top: 0; z-index: 1149; pointer-events: none; white-space: nowrap; color: var(--rf-gold-300); }
 .hi-tag span { display: inline-block; transform-origin: 0 0; will-change: transform, opacity; opacity: 0; }
 .hi-haze { position: absolute; left: -14.47%; top: -59.83%; width: 128.93%; height: 219.65%; pointer-events: none; opacity: 0; will-change: opacity;
   background: radial-gradient(closest-side, rgb(126 100 215 / .55), rgb(98 74 178 / .32) 35%, rgb(52 29 109 / .12) 70%, rgb(31 6 79 / 0)); }
@@ -1066,7 +1069,7 @@ html.deck body { overscroll-behavior: none; }
 .home .hh-text { zoom: var(--hero-fit, 1); }
 @media (max-width: 760px) {
   .home .hh-inner { padding-top: 1.2rem !important; }
-  .home .hh-text h1 { font-size: 1.85rem; margin-bottom: 0.7rem; }
+  .home .hh-text h1 { font-size: 1.2rem; margin-bottom: 0.7rem; }
   .home .hh-text p { font-size: 0.95rem; line-height: 1.45; }
   .home .hh-text .btn-row { margin-top: 1rem; gap: 0.5rem; }
   .home .hh-text .btn { padding: 0.6rem 1rem; font-size: 0.92rem; }
