@@ -908,9 +908,9 @@ body.home { background: var(--bg); }
 .home header.site .tagline { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 1rem;
   width: max-content; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .home header.site.hdr-tag .tagline { opacity: 1; }
-/* logo in the centre of the header; on a phone there's no room beside the buttons, so it stays on the left.
-   Below the hero (.hdr-docked) it moves to the left, where it is on every other page. */
-@media (min-width: 761px) {
+/* logo in the centre of the header; on phones and tablets there's no room beside the buttons, so it stays on
+   the left. Below the hero (.hdr-docked) it moves to the left, where it is on every other page. */
+@media (min-width: 1000px) {
   .home header.site { justify-content: flex-end; }
   .home header.site .brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
   .home header.site.hdr-docked .brand { left: 1.5rem; transform: translate(0, -50%); }
