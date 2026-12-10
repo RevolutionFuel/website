@@ -892,8 +892,8 @@ def hero_block(focus, key, label, kind, title, facts, key_items, data_version, n
     place is and the heading over its top left, and the key facts and map key over its bottom left."""
     cfg = esc(json.dumps({"focus": focus, "key": key}), quote=True)
     rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
+    # the map's (empty) box comes after the heading and facts in the code, so they come first; CSS puts it behind them
     return (f'  <section class="loc-hero" aria-label="{esc(label, quote=True)}">\n'
-            f'    <div class="loc-map" data-map="{cfg}" data-src="{{P}}yacht-fuel/{MAP_DATA}{data_version}"></div>\n'
             f'    <div class="loc-hero-inner">\n'
             f'      <div class="loc-hero-top">\n'
             f'        <nav class="crumbs" aria-label="Breadcrumb">{{CRUMBS}}</nav>\n'
@@ -906,6 +906,7 @@ def hero_block(focus, key, label, kind, title, facts, key_items, data_version, n
             + (f'        <ul class="map-key">{"".join(key_items)}</ul>\n' if key_items else "")
             + f'      </div>\n'
             f'    </div>\n'
+            f'    <div class="loc-map" data-map="{cfg}" data-src="{{P}}yacht-fuel/{MAP_DATA}{data_version}"></div>\n'
             f'    <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>\n'
             f'  </section>\n')
 
@@ -1240,7 +1241,6 @@ def build(site):
     key_items = [map_key_item("pin-hub-port.svg", "Transit hubs", "k-hub-pin"),
                  map_key_item("pin-port.svg", "Fuelling locations", "k-pin")]
     hero = f"""  <section class="loc-hero ports-hero" aria-label="Map of every yacht fuelling location">
-    <div class="loc-map" data-defer data-map="{esc(json.dumps({"focus": "all", "key": ""}), quote=True)}" data-src="{{P}}yacht-fuel/{MAP_DATA}{dv}"></div>
     <div class="loc-hero-inner">
       <div class="loc-hero-top">
         <p class="loc-kind">{n_ports:,} locations in {n_countries} countries</p>
@@ -1260,6 +1260,7 @@ def build(site):
         <ul class="map-key">{"".join(key_items)}</ul>
       </div>
     </div>
+    <div class="loc-map" data-defer data-map="{esc(json.dumps({"focus": "all", "key": ""}), quote=True)}" data-src="{{P}}yacht-fuel/{MAP_DATA}{dv}"></div>
     <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>
     <script type="module" src="{{P}}assets/js/ports-map.js{v("assets/js/ports-map.js")}"></script>
   </section>

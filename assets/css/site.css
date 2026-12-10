@@ -512,7 +512,9 @@ dl.hero-facts ul.chips li {
 main.loc.with-hero { padding-top: 1.5rem; }
 /* Narrow screens: the map on top, the heading and facts below it */
 @media (max-width: 760px) {
-  .loc-hero { height: auto; background: none; border-bottom: 0; }
+  /* the map's box comes after the heading in the code (search engines read the heading first): show it first */
+  .loc-hero { height: auto; background: none; border-bottom: 0; display: flex; flex-direction: column; }
+  .loc-hero > .loc-map { order: -1; }
   .loc-map { position: relative; height: 300px; border-bottom: 1px solid var(--line); }
   .loc-hero-inner { height: auto; padding: 1rem 1.25rem 0; }
   .loc-hero-top, .loc-hero-bottom { max-width: none; text-shadow: none; }
