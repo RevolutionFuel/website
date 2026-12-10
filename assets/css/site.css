@@ -845,6 +845,8 @@ main.home .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 .mc-out dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rf-purple-200); }
 .mc-out dd { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--rf-gold-300); font-variant-numeric: tabular-nums; }
 .hs-plan .text-link { color: var(--rf-gold-300); margin-top: 1rem; }
+.plan-card p a { color: var(--rf-gold-300); text-underline-offset: 2px; }
+.plan-card p a:hover { color: var(--rf-gold-200); }
 @media (max-width: 860px) { .plan-grid { grid-template-columns: 1fr; } .plan-card { padding: 1.4rem; } }
 @media (max-width: 480px) { .mini-plan, .mc-row { grid-template-columns: 1fr; } }
 
