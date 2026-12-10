@@ -34,6 +34,10 @@ header.site .tagline {
 }
 /* Menu: behind a hamburger button; opens as a panel under the header, right-aligned */
 header.site { position: relative; z-index: 1100; flex-wrap: nowrap; }
+/* other pages: the header stays at the top of the screen, sliding away while scrolling down and back on
+   scrolling up (assets/js/site-header.js) */
+.hdr-roams header.site { position: sticky; top: 0; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 16px rgb(31 6 79 / 0.18); }
+.hdr-roams header.site.hdr-away { transform: translateY(-100%); box-shadow: none; }
 .nav-toggle {
   display: inline-flex; align-items: center; gap: 0.6rem; flex: none; cursor: pointer;
   font: inherit; font-weight: 600; color: #fff; background: none;
@@ -111,7 +115,7 @@ td .type img { width: 20px; height: auto; }
 
 /* ---------- Yacht Fuel Guide ---------- */
 .guide-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 2.5rem; max-width: 1200px; }
-.guide-toc { position: sticky; top: 1rem; align-self: start; font-size: 0.9rem; }
+.guide-toc { position: sticky; top: calc(var(--hdr-shown, 0px) + 1rem); transition: top 0.3s ease; align-self: start; font-size: 0.9rem; }
 .guide-toc-title { display: block; font-weight: 700; color: var(--rf-purple-900); text-decoration: none; margin-bottom: 0.5rem; }
 .guide-toc ol { list-style: none; padding: 0; margin: 0; }
 .guide-toc li a { display: block; padding: 0.35rem 0.6rem; border-radius: 6px; color: var(--ink); text-decoration: none; }
@@ -159,7 +163,7 @@ td .type img { width: 20px; height: auto; }
 .calc-inputs label { min-width: 0; }
 .calc-inputs input:focus, .calc-inputs select:focus { outline: 2px solid var(--rf-blue-500); outline-offset: 1px; }
 .calc-inputs label.check { flex-direction: row; align-items: center; margin-top: 0.75rem; }
-.calc-results { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--rf-gold-300); border-radius: 10px; padding: 1rem 1.25rem; position: sticky; top: 1rem; }
+.calc-results { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--rf-gold-300); border-radius: 10px; padding: 1rem 1.25rem; position: sticky; top: calc(var(--hdr-shown, 0px) + 1rem); transition: top 0.3s ease; }
 .calc-results h2 { margin-top: 0; border: 0; }
 .results td { text-align: right; font-variant-numeric: tabular-nums; }
 .results tbody th { text-transform: none; letter-spacing: 0; font-size: 0.92rem; background: none; color: var(--ink); font-weight: 500; }
@@ -272,7 +276,7 @@ td .type img { width: 20px; height: auto; }
 
 @media print {
   header.site nav, .nav-toggle, footer.site, .crumbs, .btn, .btn-row, .btn-row + .hint, .btn-link, .leaflet-control-container { display: none !important; }
-  header.site { background: none; padding: 0 0 1rem; }
+  header.site { background: none; padding: 0 0 1rem; position: static !important; transform: none !important; box-shadow: none !important; }
   header.site .brand img { content: url("../../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_purple.svg"); }
   header.site .tagline { color: var(--rf-purple-900); border-color: var(--rf-purple-900); }
   .calc { grid-template-columns: 1fr 1fr; }
@@ -845,7 +849,7 @@ main.home .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 .ch-no { font-size: 1.5rem; font-weight: 800; color: var(--rf-gold-700, #9A6B0E); line-height: 1; }
 .chapters b { display: block; color: var(--rf-purple-900); margin-bottom: 0.2rem; }
 .chapters a > span:last-child > span { font-size: 0.92rem; }
-.gloss-card { background: var(--rf-purple-900); color: var(--rf-purple-100); border-radius: 16px; padding: 1.8rem; position: sticky; top: 1rem; }
+.gloss-card { background: var(--rf-purple-900); color: var(--rf-purple-100); border-radius: 16px; padding: 1.8rem; position: sticky; top: calc(var(--hdr-shown, 0px) + 1rem); transition: top 0.3s ease; }
 .gloss-card .kicker { color: var(--rf-gold-300); }
 .gloss-card h3 { color: #fff; margin: 0 0 1rem; font-size: 1.25rem; }
 .gloss-term { margin: 0 0 1.2rem; padding: 1rem 1.1rem; background: rgb(0 0 0 / 0.22); border-left: 3px solid var(--rf-gold-300); border-radius: 8px; }
@@ -879,12 +883,23 @@ main.home .home-cta { margin: 3rem 0 0; }
    always visible (only moved), so search engines see it as ordinary content. */
 body.home { background: var(--bg); }
 .home header.site { position: fixed; top: 0; left: 0; right: 0; }
-.home header.site .tagline { display: none; }
-/* logo in the centre of the header; on a phone there's no room beside the buttons, so it stays on the left */
+/* the tagline sits beside the logo as on other pages, but out of the flow, so the logo alone is centred;
+   it shows once the header has docked (assets/js/home-sections.js: the hero heading flies up into it) */
+.home header.site .brand { position: relative; }
+.home header.site .tagline { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 1rem;
+  width: max-content; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.home header.site.hdr-tag .tagline { opacity: 1; }
+/* logo in the centre of the header; on a phone there's no room beside the buttons, so it stays on the left.
+   Below the hero (.hdr-docked) it moves to the left, where it is on every other page. */
 @media (min-width: 761px) {
   .home header.site { justify-content: flex-end; }
   .home header.site .brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  .home header.site.hdr-docked .brand { left: 1.5rem; transform: translate(0, -50%); }
+  .deck header.site .brand { transition: left 0.9s cubic-bezier(0.65, 0, 0.35, 1), transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+  .deck header.site.hdr-measure .brand, .deck-instant header.site .brand { transition: none; }
 }
+.hdr-fly { position: fixed; left: 0; top: 0; z-index: 1150; pointer-events: none; }
+.hdr-fly span { position: absolute; left: 0; top: 0; white-space: nowrap; line-height: normal; transform-origin: 0 0; will-change: transform, opacity; }
 .home main.home { position: relative; z-index: 1; }
 .home .home-hero { background: transparent; min-height: max(660px, 100vh); min-height: max(660px, 100svh); padding-top: var(--hdr-h, 72px); box-sizing: border-box; }
 /* the globe fills the hero: shade it behind the text on the left and the Brent strip at the foot */

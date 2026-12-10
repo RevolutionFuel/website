@@ -51,6 +51,96 @@ function fit(view) {
   }
 }
 
+// ---------------------------------------------------------------- the header
+
+// On the hero the header's logo sits in the middle. On every slide after it the header looks as it does
+// on the other pages: logo on the left, the tagline beside it. The hero's heading is the same phrase as
+// the tagline, so on the way down it flies up into the header and becomes it (and back again on the
+// way up): each word moves from its place in the heading to its place in the tagline, changing from
+// the heading's look to the tagline's (white to gold, large to small capitals) as it goes.
+const brand = header?.querySelector('.brand');
+const hTag = header?.querySelector('.tagline');
+const h1 = document.getElementById('home-h1');
+const FLY_LAG = 0.05;                          // each word leaves this fraction of the move after the one before
+let docked = false, flight = 0, fly = null;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
+const easeIO = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;   // as the slides' cubic-bezier(0.65, 0, 0.35, 1)
+
+// the words of an element's text and where each is on screen
+function wordRects(el) {
+  const t = [...el.childNodes].find(n => n.nodeType === 3 && n.data.trim());
+  const out = [];
+  if (!t) return out;
+  for (const m of t.data.matchAll(/\S+/g)) {
+    const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);
+    out.push(r.getBoundingClientRect());
+  }
+  return out;
+}
+// the tagline's words as they will be with the header docked or not (measured without the transition)
+function tagRects(state) {
+  const was = header.classList.contains('hdr-docked');
+  header.classList.add('hdr-measure');
+  header.classList.toggle('hdr-docked', state);
+  const r = wordRects(hTag);
+  header.classList.toggle('hdr-docked', was);
+  void header.offsetWidth;
+  header.classList.remove('hdr-measure');
+  return r;
+}
+// one copy of a word in the look of `src` (the heading or the tagline), with its text box measured
+function wordCopy(text, src, color) {
+  const cs = getComputedStyle(src), el = document.createElement('span');
+  for (const k of ['fontFamily', 'fontWeight', 'fontSize', 'fontStyle', 'letterSpacing', 'textTransform']) el.style[k] = cs[k];
+  el.style.color = color; el.textContent = text;
+  fly.append(el);
+  const s = el.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(el);
+  const t = r.getBoundingClientRect();
+  return { el, ox: t.left - s.left, oy: t.top - s.top, w: t.width || 1, h: t.height };
+}
+function place(c, x, cy, w, o) {      // text box at left x, centred on cy, w wide
+  const k = w / c.w;
+  c.el.style.transform = `translate3d(${(x - k * c.ox).toFixed(2)}px, ${(cy - k * (c.oy + c.h / 2)).toFixed(2)}px, 0) scale(${k.toFixed(4)})`;
+  c.el.style.opacity = o.toFixed(3);
+}
+function landed(on) {                  // the end state: the tagline in the header, or the heading in the hero
+  header.classList.toggle('hdr-tag', on);
+  if (h1) h1.style.visibility = on ? 'hidden' : '';
+  fly?.replaceChildren();
+}
+function setDock(on, animate) {
+  if (!header || on === docked) return;
+  docked = on;
+  cancelAnimationFrame(flight);
+  const text = h1?.textContent.trim().split(/\s+/) ?? [];
+  const canFly = animate && !still && hTag && h1 && hTag.offsetWidth > 0 && h1.offsetWidth > 0 &&
+                 text.length === (hTag.textContent.trim().split(/\s+/).length);
+  if (!canFly) { header.classList.toggle('hdr-docked', on); landed(on); return; }
+  const H = wordRects(h1), T = tagRects(true);
+  if (!fly) { fly = document.createElement('div'); fly.className = 'hdr-fly'; fly.setAttribute('aria-hidden', 'true'); document.body.append(fly); }
+  fly.replaceChildren();
+  const words = text.map((w, i) => ({ a: wordCopy(w, h1, '#fff'), b: wordCopy(w, hTag, getComputedStyle(hTag).color), H: H[i], T: T[i] }));
+  header.classList.remove('hdr-tag');
+  if (h1) h1.style.visibility = 'hidden';
+  header.classList.toggle('hdr-docked', on);   // the logo moves (CSS transition, same timing as the slides)
+  const n = words.length, t0 = performance.now();
+  const frame = now => {
+    const u = clamp((now - t0) / MOVE_MS, 0, 1);
+    words.forEach((w, i) => {
+      const k = on ? i : n - 1 - i;            // back down: the same flight played backwards
+      const e = easeIO(clamp((u - k * FLY_LAG) / (1 - (n - 1) * FLY_LAG), 0, 1));
+      const f = on ? e : 1 - e;               // 0: in the heading, 1: in the tagline
+      const x = lerp(w.H.left, w.T.left, f), cy = lerp(w.H.top + w.H.height / 2, w.T.top + w.T.height / 2, f), wd = lerp(w.H.width, w.T.width, f);
+      const mix = smooth(0.2, 0.8, f);
+      place(w.a, x, cy, wd, 1 - mix); place(w.b, x, cy, wd, mix);
+    });
+    if (u < 1) flight = requestAnimationFrame(frame); else landed(on);
+  };
+  frame(t0);
+}
+
 // ---------------------------------------------------------------- the deck
 
 // Stops: how far the content below the hero is shifted up for each slide. 0 is the hero;
@@ -71,6 +161,7 @@ function show(i, animate = true) {
   root.classList.toggle('deck-instant', !animate);
   for (const el of movers) el.style.setProperty('--deck-y', -stops[at] + 'px');
   hero?.style.setProperty('--cover', at > 0 ? '1' : '0');
+  setDock(at > 0, animate);
   intro?.globe?.(true);                          // drawn while the hero is (or is becoming) visible
   clearTimeout(show.t);
   if (animate) {
@@ -198,6 +289,9 @@ function start() {
   if (still || !intro) {                          // no deck: the page scrolls, but sections still fit
     const fitOnly = () => fit(innerHeight - (header?.offsetHeight || 0));
     fitOnly(); addEventListener('resize', fitOnly); addEventListener('load', fitOnly);
+    // the header docks (logo left, tagline beside it) once the sections cover the hero
+    const dockOnScroll = () => setDock(!!after && after.getBoundingClientRect().top <= (header?.offsetHeight || 0) + 1, false);
+    addEventListener('scroll', dockOnScroll, { passive: true }); dockOnScroll();
     return;
   }
   fit(innerHeight - (header?.offsetHeight || 0));

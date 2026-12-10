@@ -11,6 +11,9 @@
 // Storage keys: rf.visits, rf.launch, rf.plan. All are first-party, never sent
 // anywhere except inside a form the visitor submits.
 
+import { headroom } from './site-header.js?v=798ef88b';
+headroom();                               // the header slides away on scrolling down, back on scrolling up
+
 const VISITS = 'rf.visits', LAUNCH = 'rf.launch', PLAN = 'rf.plan';
 const MAX_VISITS = 25;                    // kept in the browser
 const SEND_VISITS = 12;                   // included in an enquiry ("within reason")
