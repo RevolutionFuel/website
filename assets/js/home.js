@@ -94,9 +94,9 @@ const fmt = (n, d = 0) => n.toLocaleString('en-GB', { maximumFractionDigits: d, 
 function convert() {
   const qty = parseFloat($('mcQty').value);
   const unit = $('mcUnit').value;
-  const rho = parseFloat($('mcDens').value) - 1.1;            // kg/m³ in air
+  const dens = parseFloat($('mcDens').value), rho = dens - 1.1;   // kg/m³ in air
   const out = $('mcOut');
-  if (!(qty >= 0)) { out.innerHTML = ''; return; }
+  if (!(qty >= 0) || !(dens >= 600 && dens <= 1100)) { out.innerHTML = ''; return; }
   const litres = unit === 'mt' ? qty * MASS_UNITS.mt.kg / rho * 1000 : qty * VOLUME_UNITS[unit].litres;
   const tonnes = litres / 1000 * rho / 1000;
   const rows = [
@@ -109,6 +109,16 @@ function convert() {
   out.innerHTML = rows.map(([, label, val, d]) => `<div><dt>${label}</dt><dd>${fmt(val, d)}</dd></div>`).join('');
 }
 ['mcQty', 'mcUnit', 'mcDens'].forEach(id => $(id).addEventListener('input', convert));
+// Choosing a fuel fills in its typical density; typing a known density (from the delivery note or product
+// data sheet) shows "Known density" unless it happens to be one of the typical values.
+$('mcFuel').addEventListener('change', () => {
+  const v = $('mcFuel').value;
+  if (v) { $('mcDens').value = v; convert(); } else $('mcDens').select();
+});
+$('mcDens').addEventListener('input', () => {
+  const v = String(parseFloat($('mcDens').value));
+  $('mcFuel').value = [...$('mcFuel').options].some(o => o.value === v) ? v : '';
+});
 convert();
 
 // ---------- Glossary: a term of the day

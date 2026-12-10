@@ -242,9 +242,12 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
                 <option value="L">Litres</option><option value="usg">US gallons</option><option value="ig">Imperial gallons</option><option value="m3">Cubic metres</option><option value="mt">Metric tonnes</option>
               </select></label>
             </div>
-            <label class="mc-dens">Fuel <select id="mcDens">
-              <option value="845">AGO EN 590 diesel (845 kg/m&sup3;)</option><option value="860">Marine gas oil (860 kg/m&sup3;)</option><option value="840">ULSD (840 kg/m&sup3;)</option><option value="780">HVO renewable diesel (780 kg/m&sup3;)</option>
-            </select></label>
+            <div class="mc-row mc-fuel">
+              <label>Fuel <select id="mcFuel">
+                <option value="845">AGO EN 590 diesel</option><option value="860">Marine gas oil</option><option value="840">ULSD</option><option value="780">HVO renewable diesel</option><option value="">Known density</option>
+              </select></label>
+              <label>Density at 15&nbsp;&deg;C <span class="mc-dens"><input id="mcDens" type="number" inputmode="decimal" min="600" max="1100" step="any" value="845" aria-label="Density at 15 °C in kilograms per cubic metre"><span aria-hidden="true">kg/m&sup3;</span></span></label>
+            </div>
             <dl id="mcOut" class="mc-out" aria-live="polite"></dl>
           </form>
           <a class="text-link" href="tools/fuel-converter.html">Full fuel converter &rsaquo;</a>
