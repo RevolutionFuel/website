@@ -1,0 +1,397 @@
+[
+ {
+  "id": "2b7eeb65-095e-407e-b9cd-ec5c9fabeaac",
+  "name": "Antibes",
+  "slug": "antibes",
+  "type": "Port",
+  "country": "France",
+  "transit_hub": true,
+  "current": "https://commons.wikimedia.org/wiki/Special:FilePath/Al_Raya_in_Antibes_01.jpg",
+  "current_credit": "Spike",
+  "articles": [
+   "en:Antibes",
+   "en:Port Vauban",
+   "fr:Antibes",
+   "fr:Port Vauban"
+  ],
+  "candidates": [
+   {
+    "title": "File:Port vauban antibes vue nord aerienne.JPG",
+    "article": "en:Port Vauban",
+    "score": 12,
+    "width": 4000,
+    "height": 3000,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Port_vauban_antibes_vue_nord_aerienne.JPG/500px-Port_vauban_antibes_vue_nord_aerienne.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Port_vauban_antibes_vue_nord_aerienne.JPG",
+    "credit": "Abxbay",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "port vauban"
+   },
+   {
+    "title": "File:Port d antibes vue aerienne.JPG",
+    "article": "fr:Port Vauban",
+    "score": 12,
+    "width": 4000,
+    "height": 3000,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Port_d_antibes_vue_aerienne.JPG/500px-Port_d_antibes_vue_aerienne.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Port_d_antibes_vue_aerienne.JPG",
+    "credit": "Abxbay",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "port vauban"
+   },
+   {
+    "title": "File:Antibes Port Vauban 01.jpg",
+    "article": "en:Port Vauban",
+    "score": 10,
+    "width": 10480,
+    "height": 3022,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Antibes_Port_Vauban_01.jpg/500px-Antibes_Port_Vauban_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Antibes_Port_Vauban_01.jpg",
+    "credit": "Spike",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Port Vauban, the main port of Antibes as seen from Fort Carré."
+   },
+   {
+    "title": "File:Port d Antibes.jpg",
+    "article": "fr:Port Vauban",
+    "score": 10,
+    "width": 3072,
+    "height": 2304,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Port_d_Antibes.jpg/500px-Port_d_Antibes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Port_d_Antibes.jpg",
+    "credit": "Aimelaime",
+    "licence": "Public domain",
+    "licence_url": null,
+    "description": "Port d'Antibes."
+   },
+   {
+    "title": "File:Port vauban 004.jpg",
+    "article": "fr:Port Vauban",
+    "score": 10,
+    "width": 4000,
+    "height": 3000,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Port_vauban_004.jpg/500px-Port_vauban_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Port_vauban_004.jpg",
+    "credit": "Abxbay",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Port Vauban Antibes"
+   },
+   {
+    "title": "File:Port Vauban 003.jpg",
+    "article": "fr:Port Vauban",
+    "score": 9,
+    "width": 2048,
+    "height": 1536,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Port_Vauban_003.jpg/500px-Port_Vauban_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Port_Vauban_003.jpg",
+    "credit": "Arnaud 25",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Port of Antibes"
+   },
+   {
+    "title": "File:Port Vauban 005.jpg",
+    "article": "fr:Port Vauban",
+    "score": 9,
+    "width": 2048,
+    "height": 1536,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Port_Vauban_005.jpg/500px-Port_Vauban_005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Port_Vauban_005.jpg",
+    "credit": "Arnaud 25",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Port of Antibes"
+   }
+  ]
+ },
+ {
+  "id": "967d96a9-b0a9-4903-8d2f-9e91da8f2e25",
+  "name": "Bodrum",
+  "slug": "bodrum",
+  "type": "Port",
+  "country": "Turkey",
+  "transit_hub": true,
+  "current": "https://commons.wikimedia.org/wiki/Special:FilePath/Lana_yacht_in_Bodrum.jpg",
+  "current_credit": "Karol508",
+  "articles": [
+   "en:Bodrum",
+   "tr:Bodrum"
+  ],
+  "candidates": [
+   {
+    "title": "File:Turkey Bodrum Castle Mosque.jpg",
+    "article": "en:Bodrum",
+    "score": 10,
+    "width": 2272,
+    "height": 1704,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Turkey_Bodrum_Castle_Mosque.jpg/500px-Turkey_Bodrum_Castle_Mosque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Turkey_Bodrum_Castle_Mosque.jpg",
+    "credit": "Horvat",
+    "licence": "Public domain",
+    "licence_url": null,
+    "description": "View on mosque, breakwater, marina and part of the city from castle of St.Peter in Bodrum, Turkey."
+   },
+   {
+    "title": "File:Sunset over Bodrum I.jpg",
+    "article": "en:Bodrum",
+    "score": 3,
+    "width": 5616,
+    "height": 3744,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Sunset_over_Bodrum_I.jpg/500px-Sunset_over_Bodrum_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Sunset_over_Bodrum_I.jpg",
+    "credit": "The 3B's",
+    "licence": "CC BY 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by/2.0",
+    "description": "Beautiful view over bodrum"
+   },
+   {
+    "title": "File:Bodrum dolmus terminus.JPG",
+    "article": "en:Bodrum",
+    "score": 1,
+    "width": 3648,
+    "height": 2736,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Bodrum_dolmus_terminus.JPG/500px-Bodrum_dolmus_terminus.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bodrum_dolmus_terminus.JPG",
+    "credit": "Ad Meskens",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Dolmuş terminus at Ersan resort, Bodrum."
+   },
+   {
+    "title": "File:The theatre of ancient Halicarnassus, built in the 4th century BC during the reign of King Mausolos and enlarged in the 2nd century AD, the original capacity of the theatre was 10,000, Bodrum, Turkey (16456817694).jpg",
+    "article": "en:Bodrum",
+    "score": 1,
+    "width": 4817,
+    "height": 3190,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/The_theatre_of_ancient_Halicarnassus%2C_built_in_the_4th_century_BC_during_the_reign_of_King_Mausolos_and_enlarged_in_the_2nd_century_AD%2C_the_original_capacity_of_the_theatre_was_10%2C000%2C_Bodrum%2C_Turkey_%2816456817694%29.jpg/500px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:The_theatre_of_ancient_Halicarnassus,_built_in_the_4th_century_BC_during_the_reign_of_King_Mausolos_and_enlarged_in_the_2nd_century_AD,_the_original_capacity_of_the_theatre_was_10,000,_Bodrum,_Turkey_(16456817694).jpg",
+    "credit": "Carole Raddato from FRANKFURT, Germany",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "The theatre of ancient Halicarnassus, built in the 4th century BC during the reign of King Mausolos and enlarged in the 2nd century AD, the original capacity of the theatre was 10,000, Bodrum, Turkey"
+   },
+   {
+    "title": "File:Bodrum Akçabük Evleri - panoramio.jpg",
+    "article": "en:Bodrum",
+    "score": 1,
+    "width": 4000,
+    "height": 3000,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Bodrum_Ak%C3%A7ab%C3%BCk_Evleri_-_panoramio.jpg/500px-Bodrum_Ak%C3%A7ab%C3%BCk_Evleri_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bodrum_Ak%C3%A7ab%C3%BCk_Evleri_-_panoramio.jpg",
+    "credit": "Oğuz Han Erol",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "description": "Bodrum Akçabük Evleri"
+   },
+   {
+    "title": "File:Bodrum historic windmill.jpg",
+    "article": "en:Bodrum",
+    "score": 1,
+    "width": 3872,
+    "height": 2592,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Bodrum_historic_windmill.jpg/500px-Bodrum_historic_windmill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bodrum_historic_windmill.jpg",
+    "credit": "HALUK COMERTEL",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "description": "Bodrum"
+   },
+   {
+    "title": "File:Bodrum, Muğla Province, Turkey - panoramio (12).jpg",
+    "article": "en:Bodrum",
+    "score": 1,
+    "width": 4608,
+    "height": 3456,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bodrum%2C_Mu%C4%9Fla_Province%2C_Turkey_-_panoramio_%2812%29.jpg/500px-Bodrum%2C_Mu%C4%9Fla_Province%2C_Turkey_-_panoramio_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bodrum,_Mu%C4%9Fla_Province,_Turkey_-_panoramio_(12).jpg",
+    "credit": "karel291",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "description": "Bodrum, Muğla Province, Turkey"
+   }
+  ]
+ },
+ {
+  "id": "2add97c3-9c2d-4a79-b056-abc5f610a334",
+  "name": "Gibraltar",
+  "slug": "gibraltar",
+  "type": "Port",
+  "country": "Gibraltar",
+  "transit_hub": true,
+  "current": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Port_of_Gibraltar_(Aerial_View_from_the_North_West).jpg",
+  "current_credit": "Port of Gibraltar",
+  "articles": [
+   "en:Gibraltar",
+   "en:Port of Gibraltar"
+  ],
+  "candidates": [
+   {
+    "title": "File:View from top of Gib rock.jpg",
+    "article": "en:Gibraltar",
+    "score": 7,
+    "width": 7966,
+    "height": 1312,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/View_from_top_of_Gib_rock.jpg/500px-View_from_top_of_Gib_rock.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:View_from_top_of_Gib_rock.jpg",
+    "credit": "Rockybiggs",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "View from top of Gibraltar Rock, seeing Morocco, Spain, Gib and Bay"
+   },
+   {
+    "title": "File:K20P1600.JPG",
+    "article": "en:Gibraltar",
+    "score": 1,
+    "width": 4672,
+    "height": 3104,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/K20P1600.JPG/500px-K20P1600.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:K20P1600.JPG",
+    "credit": "Joe Vinent",
+    "licence": "CC BY 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0",
+    "description": "Royal Gibraltar Police Marine Section Semi-Rigid Inflatable (RIB)"
+   },
+   {
+    "title": "File:Great Synagogue Engineer's Ln.jpg",
+    "article": "en:Gibraltar",
+    "score": 1,
+    "width": 4288,
+    "height": 2848,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Great_Synagogue_Engineer%27s_Ln.jpg/500px-Great_Synagogue_Engineer%27s_Ln.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Great_Synagogue_Engineer%27s_Ln.jpg",
+    "credit": "Moshi Anahory",
+    "licence": "CC BY-SA 2.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "description": "inside Sha'ar Hashamayim Synagogue (aka La Esnoga Grande/Great Synagogue), Engineer's Lane, Gibraltar"
+   }
+  ]
+ },
+ {
+  "id": "bbbf36b7-5ba3-4a45-8dce-0d8293107754",
+  "name": "La Ciotat",
+  "slug": "la-ciotat",
+  "type": "Port",
+  "country": "France",
+  "transit_hub": false,
+  "current": "own:monaco-marine-la-ciotat-eclipse.jpg",
+  "current_credit": "Revolution Fuel",
+  "articles": [
+   "en:La Ciotat",
+   "fr:La Ciotat"
+  ],
+  "candidates": [
+   {
+    "title": "File:La Ciotat - Marina.jpg",
+    "article": "en:La Ciotat",
+    "score": 13,
+    "width": 4752,
+    "height": 3168,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/La_Ciotat_-_Marina.jpg/500px-La_Ciotat_-_Marina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:La_Ciotat_-_Marina.jpg",
+    "credit": "Raffaele pagani",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "La Ciotat - Marina"
+   },
+   {
+    "title": "File:La Ciotat Marina.jpg",
+    "article": "en:La Ciotat",
+    "score": 11,
+    "width": 4608,
+    "height": 2592,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/La_Ciotat_Marina.jpg/500px-La_Ciotat_Marina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:La_Ciotat_Marina.jpg",
+    "credit": "Gtx5841",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Waterfront marina, La Ciotat"
+   },
+   {
+    "title": "File:La CIotat - Port de plaisance.jpg",
+    "article": "fr:La Ciotat",
+    "score": 7,
+    "width": 5163,
+    "height": 1702,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/La_CIotat_-_Port_de_plaisance.jpg/500px-La_CIotat_-_Port_de_plaisance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:La_CIotat_-_Port_de_plaisance.jpg",
+    "credit": "Depompip",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Port de plaisance de La Ciotat, Bouches du Rhône, France, avec l'église Notre-Dame de l'Assomption et le musée Ciotaden"
+   },
+   {
+    "title": "File:Les frères Lumiéres quai de la gare de la Ciotat france.jpg",
+    "article": "fr:La Ciotat",
+    "score": 1,
+    "width": 4080,
+    "height": 2708,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Les_fr%C3%A8res_Lumi%C3%A9res_quai_de_la_gare_de_la_Ciotat_france.jpg/500px-Les_fr%C3%A8res_Lumi%C3%A9res_quai_de_la_gare_de_la_Ciotat_france.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Les_fr%C3%A8res_Lumi%C3%A9res_quai_de_la_gare_de_la_Ciotat_france.jpg",
+    "credit": "Toutaitanous 2",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "les frères Lumiéres quai de la gare de la Ciotat"
+   },
+   {
+    "title": "File:L'Illustration 1862 gravure Lancement de l'Erymanthe le 17 février 1862 dans les chantiers de La Ciotat.jpg",
+    "article": "fr:La Ciotat",
+    "score": 1,
+    "width": 6454,
+    "height": 4181,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/L%27Illustration_1862_gravure_Lancement_de_l%27Erymanthe_le_17_f%C3%A9vrier_1862_dans_les_chantiers_de_La_Ciotat.jpg/500px-L%27Illustration_1862_gravure_Lancement_de_l%27Erymanthe_le_17_f%C3%A9vrier_1862_dans_les_chantiers_de_La_Ciotat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:L%27Illustration_1862_gravure_Lancement_de_l%27Erymanthe_le_17_f%C3%A9vrier_1862_dans_les_chantiers_de_La_Ciotat.jpg",
+    "credit": "Unknown authorUnknown author",
+    "licence": "Public domain",
+    "licence_url": null,
+    "description": "L'Illustration 1862 gravure Lancement de l'Erymanthe le 17 février 1862 dans les chantiers de La Ciotat"
+   },
+   {
+    "title": "File:Eden Théâtre (La Ciotat).jpeg",
+    "article": "fr:La Ciotat",
+    "score": 1,
+    "width": 4032,
+    "height": 3024,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Eden_Th%C3%A9%C3%A2tre_%28La_Ciotat%29.jpeg/500px-Eden_Th%C3%A9%C3%A2tre_%28La_Ciotat%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Eden_Th%C3%A9%C3%A2tre_(La_Ciotat).jpeg",
+    "credit": "Un Fou",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Cinéma l'Eden Théâtre à La Ciotat, 11 janvier 2016."
+   },
+   {
+    "title": "File:Chapelle Notre-Dame-de-la-Garde de La Ciotat.jpg",
+    "article": "fr:La Ciotat",
+    "score": 1,
+    "width": 4608,
+    "height": 3456,
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Chapelle_Notre-Dame-de-la-Garde_de_La_Ciotat.jpg/500px-Chapelle_Notre-Dame-de-la-Garde_de_La_Ciotat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Chapelle_Notre-Dame-de-la-Garde_de_La_Ciotat.jpg",
+    "credit": "Rémih",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "La Ciotat depuis la chapelle Notre-Dame-de-la-Garde, Bouches-du-Rhône, France"
+   }
+  ]
+ },
+ {
+  "id": "f540333a-26b0-40e9-9393-bfcbe5a77c13",
+  "name": "Palma",
+  "slug": "palma",
+  "type": "Port",
+  "country": "Spain",
+  "transit_hub": true,
+  "current": "https://upload.wikimedia.org/wikipedia/commons/5/50/Port_de_Palma_01.JPG",
+  "current_credit": "Olaf Tausch",
+  "articles": [
+   "en:Palma",
+   "en:Port of Palma",
+   "es:Palma",
+   "es:Puerto de Palma de Mallorca"
+  ],
+  "candidates": []
+ }
+]
