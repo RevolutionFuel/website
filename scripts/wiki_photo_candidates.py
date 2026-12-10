@@ -34,9 +34,25 @@ from site_chrome import ROOT  # noqa: E402
 
 OUT = ROOT / "tools" / "wiki-photo-candidates"
 NEW_PER_PLACE = 7
+WIDE = any(a == "--wide" for a in sys.argv)   # also city glamour shots (skylines, bridges, sunsets) and landmark articles
 PORTISH = re.compile(r"\b(port|harbou?r|marina|yacht|quay|wharf|dock|pier|mole|anchorage|bay|cove|lagoon|shipyard|terminal)\b", re.I)
+GLAM = re.compile(r"skyline|panorama|bridge|aerial|sunset|sunrise|night|waterfront|promenade|seafront|lighthouse|"
+                  r"old port|vieux.port|bay\b|beach|view (of|from)|vista|veduta|vue", re.I)
 LANG_BY_COUNTRY = {"France": "fr", "Monaco": "fr", "Italy": "it", "Spain": "es", "Germany": "de", "Portugal": "pt",
                    "Netherlands": "nl", "Greece": "el", "Croatia": "hr", "Turkey": "tr", "Belgium": "nl"}
+
+
+def _shown():
+    """Photos already put in front of John in earlier pickers, per location: not offered again."""
+    seen = {}
+    for f in (ROOT / "tools" / "photo-candidates" / "candidates.json", OUT / "candidates.json"):
+        if f.exists():
+            for r in json.loads(f.read_text(encoding="utf-8")):
+                seen.setdefault(r["slug"], set()).update(c["title"] for c in r.get("candidates", [])[:8])
+    return seen
+
+
+SHOWN = _shown()
 
 
 def wapi(lang, params):
@@ -55,10 +71,13 @@ def wapi(lang, params):
 def articles(p, country):
     """Wikipedia article titles about the place, as (lang, title, port_specific)."""
     name = re.sub(r"\(.*?\)", "", p["name"]).split(",")[0].strip()
+    town = (p.get("city") or "").strip()
     langs = ["en"] + ([LANG_BY_COUNTRY[country]] if country in LANG_BY_COUNTRY else [])
     found = {}
     for lang in langs:
         guesses = [f"Port of {name}", f"{name} Harbour", f"{name} Harbor", f"{name} Marina", f"Port {name}", name]
+        if town and town.lower() != name.lower():
+            guesses += [town, f"Port of {town}", f"{town} Harbour"]
         if lang == "fr":
             guesses += [f"Port de {name}", f"Port d'{name}", f"Vieux-Port de {name}"]
         if lang == "it":
@@ -77,6 +96,8 @@ def articles(p, country):
                 t = g["title"]
                 if PORTISH.search(t) and (name.lower() in t.lower() or g.get("dist", 99999) < 3000):
                     found.setdefault((lang, t), True)
+                elif WIDE and re.search(r"bridge|lighthouse|waterfront|promenade|old town|harbou?r|marina|pier|beach", t, re.I):
+                    found.setdefault((lang, t), False)          # landmark articles for a city's glamour shot
     return found
 
 
@@ -103,6 +124,7 @@ def commons_info(titles):
 
 
 def candidates(p, country, current_title):
+    shown = SHOWN.get(p["slug"], set()) if any(a == "--fresh" for a in sys.argv) else set()
     name = re.sub(r"\(.*?\)", "", p["name"]).split(",")[0].strip()
     arts = articles(p, country)
     seen = {}
@@ -127,15 +149,16 @@ def candidates(p, country, current_title):
         if not ALLOWED.match(lic) or re.search(r"\b(nc|nd)\b", lic, re.I):
             continue
         bare = title.removeprefix("File:")
-        if BAD.search(title) or bare in REJECTED or bare.replace(" ", "_") == current_title:
+        if BAD.search(title) or bare in REJECTED or bare.replace(" ", "_") == current_title or title in shown:
             continue
         desc = strip((meta.get("ImageDescription") or {}).get("value"))[:300]
         text = f"{title} {desc}"
         src = seen.get(title) or {}
-        if not (GOOD.search(text) or YACHT.search(text) or src.get("port_article")):
+        if not (GOOD.search(text) or YACHT.search(text) or src.get("port_article")
+                or (WIDE and (GLAM.search(text) or src.get("lead")))):
             continue                                 # castles, churches, streets: the page wants the waterfront
         score = (6 if SUPERYACHT.search(text) else 0) + (4 if YACHT.search(text) else 0) \
-            + (3 if GOOD.search(text) else 0) + (2 if name.lower() in text.lower() else 0) \
+            + (3 if GOOD.search(text) else 0) + (2 if GLAM.search(text) else 0) + (2 if name.lower() in text.lower() else 0) \
             + (3 if src.get("port_article") else 0) + (2 if src.get("lead") else 0) \
             + min(ii["width"] // 1500, 2) - (2 if SHIPPING.search(text) else 0)
         out.append({
@@ -152,13 +175,15 @@ def candidates(p, country, current_title):
 def main():
     which = next((a[8:] for a in sys.argv if a.startswith("--which=")), "ports")
     ports = rest("ports", "id,name,slug,location_type,latitude,longitude,country_id,transit_hub,public_visibility,"
-                          "photo_file_url,photo_credit", "&is_current=eq.true&order=name")
+                          "photo_file_url,photo_credit,city", "&is_current=eq.true&order=name")
     countries = {c["id"]: c for c in rest("countries", "id,name,public_hidden")}
     ports = [p for p in ports if p.get("public_visibility") != "hidden"
              and not (countries.get(p["country_id"]) or {}).get("public_hidden")]
     if which.startswith("slugs:"):
         want = which[6:].split(",")
         ports = [p for p in ports if p["slug"] in want]
+    elif which == "missing":
+        ports = [p for p in ports if not p.get("photo_file_url")]
     else:
         ports = [p for p in ports if p.get("location_type") == "Port" or p.get("transit_hub")]
     OUT.mkdir(parents=True, exist_ok=True)

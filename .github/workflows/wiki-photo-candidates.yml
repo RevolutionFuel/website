@@ -7,9 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       which:
-        description: "ports, or slugs:a,b,c"
+        description: "ports, missing (every location with no photo), or slugs:a,b,c"
         required: true
         default: ports
+      wide:
+        description: "yes = also city glamour shots (skylines, bridges, sunsets)"
+        required: false
+        default: "no"
 
 permissions:
   contents: write
@@ -32,7 +36,7 @@ jobs:
       - name: Search Wikipedia and Commons
         run: |
           pip install pillow
-          python3 scripts/wiki_photo_candidates.py --which="${{ inputs.which }}" --sprites=/tmp/sprites
+          python3 scripts/wiki_photo_candidates.py --which="${{ inputs.which }}" ${{ inputs.wide == 'yes' && '--wide --fresh' || '' }} --sprites=/tmp/sprites
       - name: Commit the candidates
         run: |
           git config user.name "Revolution Fuel location builder"
