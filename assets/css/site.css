@@ -87,22 +87,48 @@ header.site nav.menu {
   box-shadow: 0 18px 40px rgb(31 6 79 / 0.4);
   max-height: calc(100vh - var(--menu-top, 4.5rem)); max-height: calc(100dvh - var(--menu-top, 4.5rem));
   overflow-y: auto; overscroll-behavior: contain; scrollbar-color: rgb(255 255 255 / 0.35) transparent;
-  visibility: hidden; opacity: 0; transform: translateY(-0.5rem); pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  /* closed: rolled up behind the header. Closing is quicker than opening, and eases in */
+  visibility: hidden; opacity: 0; pointer-events: none;
+  clip-path: inset(0 0 100% 0); transform: translateY(-0.75rem);
+  transition: clip-path 0.24s cubic-bezier(0.4, 0, 1, 1), transform 0.24s cubic-bezier(0.4, 0, 1, 1),
+    opacity 0.18s ease-in 0.06s, visibility 0s linear 0.24s;
 }
 body.nav-open header.site nav.menu {
-  visibility: visible; opacity: 1; transform: none; pointer-events: auto;
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+  /* open: drops down like a blind (the clip runs past the bottom so the shadow shows) */
+  visibility: visible; opacity: 1; pointer-events: auto;
+  clip-path: inset(0 0 -4rem 0); transform: none;
+  transition: clip-path 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s ease-out, visibility 0s;
 }
+/* the contents follow the panel down, one after another: the search, then each column, then the contact strip */
+.menu-search, .menu-cols > .nav-group, .menu-foot {
+  opacity: 0; transform: translateY(-0.6rem);
+  transition: opacity 0.15s ease-in, transform 0.15s ease-in;
+}
+body.nav-open .menu-search, body.nav-open .menu-cols > .nav-group, body.nav-open .menu-foot {
+  opacity: 1; transform: none;
+  transition: opacity 0.35s ease-out var(--d, 0s), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+.menu-search { --d: 0.06s; }
+.menu-cols > .nav-group:nth-child(1) { --d: 0.1s; }
+.menu-cols > .nav-group:nth-child(2) { --d: 0.14s; }
+.menu-cols > .nav-group:nth-child(3) { --d: 0.18s; }
+.menu-cols > .nav-group:nth-child(4) { --d: 0.22s; }
+.menu-foot { --d: 0.26s; }
 body.nav-open { overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { header.site nav.menu, body.nav-open header.site nav.menu { transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) {   /* a plain quick fade */
+  header.site nav.menu, body.nav-open header.site nav.menu { clip-path: none; transform: none; transition: opacity 0.15s, visibility 0s linear 0.15s; }
+  body.nav-open header.site nav.menu { transition: opacity 0.15s, visibility 0s; }
+  .menu-search, .menu-cols > .nav-group, .menu-foot,
+  body.nav-open .menu-search, body.nav-open .menu-cols > .nav-group, body.nav-open .menu-foot { opacity: 1; transform: none; transition: none; }
+}
 .menu-inner { max-width: 76rem; margin: 0 auto; padding: 1.4rem 1.5rem 0; }
 .menu .nav-heading {
   display: block; color: var(--rf-gold-300); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
   text-transform: uppercase; padding: 0 0.75rem 0.4rem;
 }
 /* search */
-.menu-search { position: relative; margin: 0 0 1.4rem; }
+.menu-search { position: relative; z-index: 3; margin: 0 0 1.4rem; }   /* above the columns, so its results drop over them */
 .menu-search-box { position: relative; display: flex; align-items: center; }
 .menu-search-box svg { position: absolute; left: 0.9rem; color: var(--rf-purple-300); pointer-events: none; }
 .menu-search input {
