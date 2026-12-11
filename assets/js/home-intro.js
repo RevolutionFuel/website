@@ -30,7 +30,7 @@ const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ
 const MAPBOX = 'https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl';
 const STYLE = 'mapbox://styles/mapbox/satellite-v9';
 const TEMPO = logo.globePlan();                  // the logo's tempo and the globe's cues, in seconds
-const LOOP_SECONDS = 16 * TEMPO.bar;             // the 30 s Earth Studio path over sixteen turns of the propeller (38.4 s)
+const LOOP_SECONDS = 20 * TEMPO.bar;             // the 30 s Earth Studio path over twenty turns of the propeller (48 s; was 16, John 11 Dec)
 const PIN_SIZE = { loc: 0.55, hub: 0.95 };     // pin images are @2x: 32 px and 30 px across at 1.0
 const ZOOM_OUT = Math.log2(1 / 0.9);             // globe shown 10% smaller than the Earth Studio framing
 const VIEW_SCALE = 1.25;                         // matches the scale(1.25) on .hi-globe in site.css
@@ -354,6 +354,7 @@ async function startGlobe() {
   map = new mapboxgl.Map({
     container: mapEl, style: STYLE, projection: 'globe', interactive: false, attributionControl: false,
     center: [PATH.lon[0], PATH.lat[0]], zoom: 3.8, pitch: PATH.pitch[0], bearing: PATH.bearing[0], fadeDuration: 0,
+    maxTileCacheSize: TILE_CACHE,          // keeps the tiles for the whole turn, so later laps never fetch them again
     pixelRatio: GLOBE_DPR * VIEW_SCALE      // drawn sharper to make up for the CSS enlargement
   });
   applyFov();
@@ -368,9 +369,12 @@ async function startGlobe() {
 // Before the globe is shown, run the camera quickly through the whole rotation so the
 // tiles for every view download in one go: the first turn is then smooth, and the
 // page's network goes quiet early instead of fetching tiles for the first 40 s.
-// Capped at 0.8 s so the globe isn't kept waiting; anything not fetched by then simply
-// loads as the globe turns.
-const WARM_KEYS = 12, WARM_MAX_MS = 800;
+// Capped at 1.2 s (and the bar line it enters on) so the globe isn't kept waiting. Views are
+// visited coarse to fine (every fourth first), so a warm-up cut short still covers the whole
+// turn; anything not fetched by then loads as the globe turns, and stays in the tile cache.
+const WARM_KEYS = 24, WARM_MAX_MS = 1200;
+// tiles kept in memory: enough for every view of the loop (fewer on phones, to spare their memory)
+const TILE_CACHE = Math.min(innerWidth, innerHeight) < 700 ? 160 : 320;
 function idleOr(ms) {
   return new Promise(res => { const tm = setTimeout(res, ms); map.once('idle', () => { clearTimeout(tm); res(); }); });
 }
@@ -381,8 +385,9 @@ function nextEntrance() {
 }
 async function warmUp() {
   const stop = Math.min(performance.now() + WARM_MAX_MS, intro && !still ? Math.max(performance.now() + 250, nextEntrance()) : Infinity);
-  for (let i = 0; i < WARM_KEYS && performance.now() < stop; i++) {
-    camera(i * LOOP_SECONDS / WARM_KEYS);
+  const order = [0, 2, 1, 3].flatMap(r => Array.from({ length: WARM_KEYS / 4 }, (_, k) => 4 * k + r));
+  for (let i = 0; i < order.length && performance.now() < stop; i++) {
+    camera(order[i] * LOOP_SECONDS / WARM_KEYS);
     await idleOr(Math.max(50, Math.min(450, stop - performance.now())));
   }
 }
@@ -403,6 +408,18 @@ function showGlobe(now, late = 0) {                       // late: seconds since
   globeOn = true; globeT0 = now - late * 1000;
   backdrop.style.setProperty('--globe-delay', (-late).toFixed(3) + 's');
   backdrop.classList.add('globe-on');
+}
+// The camera runs on its own clock, which never jumps: when a frame is late (Mapbox decoding new
+// tiles, say), it moves on by at most CAM_STEP and then eases back into time over about half a
+// second, so a stall shows as a barely visible slowing rather than a jump. The glows stay on the beat.
+const CAM_STEP = 1 / 40, CAM_CATCH = 0.08, CAM_SNAP = 1;   // s per frame at most; share of the lag made up per frame; s
+let camT = null, camNow = 0;
+function cameraTime(now, g) {
+  if (camT === null || Math.abs(g - camT) > CAM_SNAP) { camT = g; camNow = now; return camT; }
+  camT += Math.min((now - camNow) / 1000, CAM_STEP);
+  camT += (g - camT) * CAM_CATCH;
+  camNow = now;
+  return camT;
 }
 let lastPose = null;
 function frame(now) {
@@ -425,7 +442,8 @@ function frame(now) {
     }
     if (TAG.length && p < 1 && tagBase !== null && t < tagEnd() + 0.1) placeTag();
     lastPose = pose;
-    if (ready && globeOn && globeVisible && !globePaused) { const g = (now - globeT0) / 1000; camera(g); fxTick(now, g, TEMPO.bar); }
+    if (ready && globeOn && globeVisible && !globePaused) { const g = (now - globeT0) / 1000; camera(cameraTime(now, g)); fxTick(now, g, TEMPO.bar); }
+    else camT = null;                                     // not drawing: pick up the time again on return, without a spin
   } else if (ready && !globeOn) showGlobe(now);
   if (anim) {
     const u = clamp((now - anim.t0) / anim.dur, 0, 1);

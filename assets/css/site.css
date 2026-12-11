@@ -1315,8 +1315,8 @@ main.home ~ footer.site { display: none; }
 .fx-ghosts i:nth-child(1) { background: radial-gradient(circle, rgb(247 191 74 / 0.22) 0, rgb(247 191 74 / 0.1) 55%, rgb(247 191 74 / 0) 70%); }
 .fx-ghosts i:nth-child(2) { background: radial-gradient(circle, rgb(90 171 240 / 0.18) 0, rgb(90 171 240 / 0.08) 60%, rgb(90 171 240 / 0) 70%); }
 .fx-ghosts i:nth-child(3) { background: radial-gradient(circle, rgb(90 171 240 / 0) 52%, rgb(150 120 255 / 0.12) 62%, rgb(247 191 74 / 0.08) 66%, rgb(247 191 74 / 0) 70%); }
-.fl-drift .fx-flare { animation: fl-drift calc(var(--turn, 2.4s) * 8) ease-in-out infinite alternate; }   /* there and back in sixteen turns: one globe loop */
-.fl-drift .fx-ghosts { animation: fl-ghost calc(var(--turn, 2.4s) * 8) ease-in-out infinite alternate; }
+.fl-drift .fx-flare { animation: fl-drift calc(var(--turn, 2.4s) * 10) ease-in-out infinite alternate; }   /* there and back in twenty turns: one globe loop */
+.fl-drift .fx-ghosts { animation: fl-ghost calc(var(--turn, 2.4s) * 10) ease-in-out infinite alternate; }
 @keyframes fl-drift { from { translate: -14px 6px; filter: brightness(0.9); } to { translate: 14px -6px; filter: brightness(1.12); } }
 @keyframes fl-ghost { from { translate: 10px -4px; } to { translate: -10px 4px; } }
 /* film grain: a small noise tile, shifted a few times a second when "moving" */
