@@ -24,7 +24,7 @@ const LETTERS=[{"id": "g0", "ch": "R", "d": "M 207.54 79.85 L 207.54 15.57 L 235
 //   Bar 1  Draw   beats 0–5    the outline draws in, Revolution opens from the middle, the propeller spins up
 //   Bar 2  Fill   beats 5–10   the fill fades in, Fuel stamps on beat 7, the propeller warms to gold
 //   Bar 3  Shine  beats 10–15  the light pass; the camera settles on the bar line
-//   World  (front page) the globe fades in from the bar line at beat 10, over five bars
+//   World  (front page) the globe fades in from the first bar line from beat 5 once Mapbox is ready, over two bars
 export const DEFAULTS = {
   turn: 2.4,                              // tempo: seconds per propeller turn (one bar of five beats)
   outlineIn:  { start: 0, dur: 5 },       // the outline draws in over bar 1, closing on the bar line
@@ -56,9 +56,9 @@ export const DEFAULTS = {
   glint: { on: true, start: 10, dur: 2.5, width: 36, strength: 0.8, dim: 0.06, angle: 22 },   // light pass from the bar line
   tag:   { delay: 5, step: 1, dur: 1.5 },                // front page only: the tagline comes in one word per beat, a bar after the
                                                          // globe enters, each word over a beat and a half
-  globe: { load: 7.5, at: 10, fade: 25 },               // front page only: Mapbox starts loading once Fuel has landed; the globe
-                                                         // enters on the first bar line from beat 10 (logo complete) once ready,
-                                                         // fading in over five bars
+  globe: { load: 2.5, at: 5, fade: 10 },                // front page only: Mapbox starts loading half way through bar 1; the globe
+                                                         // enters on the first bar line from beat 5 once ready, fading in over
+                                                         // two bars (John, 11 Dec: earlier and shorter; was 7.5 / 10 / 25)
   minLinePx: 1.0                                         // never draw the outline thinner than this on screen (stops shimmer on phones)
 };
 const clone = o => JSON.parse(JSON.stringify(o));

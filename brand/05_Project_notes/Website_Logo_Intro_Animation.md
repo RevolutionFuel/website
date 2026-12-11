@@ -65,7 +65,7 @@ Total (beat grid): logo complete 4.8 s, light pass ends 6.0 s, globe from 7.2 s.
  "spark": {"on": true, "strength": 0.2, "tail": 30, "flare": 0.5}, "gold": {"on": true, "start": 8, "dur": 2},
  "haze": {"strength": 0.5, "start": 7, "dur": 5},
  "glint": {"on": true, "start": 10, "dur": 2.5, "width": 36, "strength": 0.8, "dim": 0.06, "angle": 22},
- "tag": {"delay": 5, "step": 1, "dur": 1.5}, "globe": {"load": 7.5, "at": 10, "fade": 25}, "minLinePx": 1}
+ "tag": {"delay": 5, "step": 1, "dur": 1.5}, "globe": {"load": 2.5, "at": 5, "fade": 10}, "minLinePx": 1}
 ```
 
 **How the engine works now:**
@@ -149,3 +149,5 @@ Spin: `afterIntro: 'settle'` eases the propeller to rest **exactly on its normal
 **Header (10 Dec, John):** on the front page the header's logo stays in the middle over the hero; moving on to the next section it slides to the left, where it sits on every other page, and the hero heading flies up word by word into the tagline beside it, changing from the heading's look to the tagline's (white to gold, large to small capitals) over the same 0.9 s as the slide. Back up to the hero it plays in reverse. Each word lands within 0.1 px of the real tagline, which then takes over. Tablets and phones (860 px wide and below) have no tagline in the header, so there only the logo moves (and on phones it is already on the left). Code: "the header" in `home-sections.js`, `.hdr-docked` / `.hdr-tag` / `.hdr-fly` in `site.css`. With reduced motion the header simply switches once the sections cover the hero. **Other pages:** the header now stays at the top of the screen, slides away while scrolling down and comes back on any scroll up (`assets/js/site-header.js`, loaded through `cta.js` so every page has it, location pages included, without a rebuild). Sticky panels (the guide's contents, the planner's results, the glossary card) sit below it while it shows.
 
 **Hero heading styled as the tagline (10 Dec, John):** the hero heading is now the header tagline enlarged: Revolution Gold (`--rf-gold-300`), capitals, weight 600, letter-spacing 0.04em, line height 1.3, and the same width in proportion (13rem at 0.78rem, i.e. 16.7em), so it breaks into the same two lines, "Worldwide Superyacht / Fuel and Bunkering", at every screen size (1.2rem on phones up to 1.85rem). The tagline under the intro logo takes the same look. With the two now alike, the heading flies up into the header as one block (`FLY_LAG = 0` in `home-sections.js`; raise it to stagger the words again).
+
+**Globe entrance earlier and quicker (11 Dec 2026, John):** Mapbox starts loading at beat 2.5 (1.2 s); the globe enters on the first bar line from beat 5 (2.4 s) once Mapbox is ready, otherwise on the next one (4.8 s), and fades in over two bars (4.8 s, was 12 s). The tagline still follows a bar after the globe enters. Mapbox's start-up now overlaps the logo's fill bar; if that stutters on any device, move "Globe starts loading" later.

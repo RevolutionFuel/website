@@ -1150,7 +1150,7 @@ body.home { background: var(--bg); }
    at 1.25x resolution to stay sharp: change both together (VIEW_SCALE there) */
 .hi-globe { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 0 0; transform: scale(1.25); opacity: 0; }
 .hi-backdrop:not(.globe-on) .hi-globe { opacity: 0 !important; }
-.hi-backdrop.globe-on .hi-mask { animation: hi-fade var(--globe-fade, 12s) linear var(--globe-delay, 0s) both; }   /* five turns of the propeller, from a bar line */
+.hi-backdrop.globe-on .hi-mask { animation: hi-fade var(--globe-fade, 4.8s) linear var(--globe-delay, 0s) both; }   /* two turns of the propeller, from a bar line (set by home-intro.js) */
 /* the globe a little darker: a black veil over the map (cheaper than a filter on the WebGL canvas) */
 .hi-mask::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 0.25); pointer-events: none; }
 .hi-backdrop.globe-on .hi-globe { opacity: 1; }
@@ -1348,7 +1348,7 @@ main.home ~ footer.site { display: none; }
    Their strengths come in as custom properties from globe-fx.js. */
 .hi-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .hi-backdrop:not(.globe-on) .hi-fx { opacity: 0; }
-.hi-backdrop.globe-on .hi-fx { animation: hi-fade var(--globe-fade, 12s) linear var(--globe-delay, 0s) both; }
+.hi-backdrop.globe-on .hi-fx { animation: hi-fade var(--globe-fade, 4.8s) linear var(--globe-delay, 0s) both; }
 .fx-tint { position: absolute; inset: 0; background: var(--rf-purple-900); mix-blend-mode: soft-light; opacity: var(--tint, 0); }
 .fx-vignette { position: absolute; inset: 0; opacity: var(--vig, 0);
   background: radial-gradient(ellipse 75% 70% at 50% 50%, rgb(0 0 0 / 0) var(--vig-size, 45%), rgb(0 0 0 / 0.95) 100%); }
