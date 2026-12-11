@@ -10,7 +10,7 @@
   <link rel="icon" href="../../../brand/02_Vector_logo_set_rebuilt/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../../brand/02_Vector_logo_set_rebuilt/png/favicon-32.png">
   <link rel="apple-touch-icon" href="../../../brand/02_Vector_logo_set_rebuilt/png/favicon-180.png">
-  <link rel="stylesheet" href="../../../assets/css/site.css?v=29efa771">
+  <link rel="stylesheet" href="../../../assets/css/site.css?v=36d16284">
   <meta name="rf-location" content="{&quot;name&quot;: &quot;Dégrad des Cannes, Cayenne&quot;, &quot;parents&quot;: &quot;French Guiana&quot;, &quot;kind&quot;: &quot;Port&quot;}">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Yacht fuel worldwide", "item": "https://revolutionfuel.github.io/website/yacht-fuel/"}, {"@type": "ListItem", "position": 2, "name": "French Guiana", "item": "https://revolutionfuel.github.io/website/yacht-fuel/french-guiana/"}, {"@type": "ListItem", "position": 3, "name": "Dégrad des Cannes, Cayenne"}]}, {"@context": "https://schema.org", "@type": "Place", "name": "Dégrad des Cannes, Cayenne", "address": {"@type": "PostalAddress", "addressCountry": "GF", "addressLocality": "Cayenne"}, "geo": {"@type": "GeoCoordinates", "latitude": 4.8561, "longitude": -52.2801}}]</script>
 </head>
@@ -27,32 +27,67 @@
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
       <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
     </button>
-    <nav id="site-nav" aria-label="Main">
-      <div class="nav-group">
-        <span class="nav-heading">Get fuel</span>
-        <a href="../../../yacht-fuel/" aria-current="page">Fuel locations</a>
-        <a href="../../../enquiry.html">Make a fuel enquiry</a>
-        <a href="../../../credit-application.html">Apply for a credit account</a>
+    <nav id="site-nav" class="menu" aria-label="Main">
+      <div class="menu-inner">
+      <form class="menu-search" role="search" action="../../../yacht-fuel/" autocomplete="off">
+        <label class="nav-heading" for="menu-q">Find yacht fuel</label>
+        <div class="menu-search-box">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="menu-q" name="q" type="search" placeholder="Search 600+ ports, marinas and islands" role="combobox" aria-expanded="false" aria-controls="menu-results" aria-autocomplete="list" enterkeyhint="search" data-index="../../../yacht-fuel/search-index.json" data-base="../../../yacht-fuel/">
+        </div>
+        <ul id="menu-results" class="menu-results" role="listbox" aria-label="Locations" hidden></ul>
+      </form>
+      <div class="menu-cols">
+        <div class="nav-group">
+          <span class="nav-heading">Get fuel</span>
+          <a href="../../../yacht-fuel/" aria-current="page"><span class="nav-label">Fuel locations</span><span class="nav-desc">Ports, marinas and islands in 115 countries</span></a>
+          <a href="../../../enquiry.html"><span class="nav-label">Make a fuel enquiry</span><span class="nav-desc">Prices, delivery and tax for your next bunkering</span></a>
+          <a href="../../../credit-application.html"><span class="nav-label">Apply for a credit account</span><span class="nav-desc">An account for your yacht or fleet</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-heading">Plan a voyage</span>
+          <a href="../../../tools/fuel-calculator.html"><span class="nav-label">Voyage planner</span><span class="nav-desc">Fuel, range and cost for a passage</span></a>
+          <a href="../../../tools/fuel-converter.html"><span class="nav-label">Fuel converter</span><span class="nav-desc">Litres, gallons and tonnes, and prices per unit</span></a>
+          <a href="../../../tools/market-prices.html"><span class="nav-label">Market prices</span><span class="nav-desc">Brent crude and how fuel prices are moving</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-heading">Learn</span>
+          <a href="../../../products.html"><span class="nav-label">Fuel products and specifications</span><span class="nav-desc">MGO, AGO, ULSD, HVO and lubricants</span></a>
+          <a href="../../../guide/"><span class="nav-label">Yacht Fuel Guide</span><span class="nav-desc">Twelve chapters on fuelling superyachts</span></a>
+          <a href="../../../glossary.html"><span class="nav-label">Glossary</span><span class="nav-desc">Marine fuel and bunkering terms explained</span></a>
+        </div>
+        <div class="nav-group nav-places">
+          <span class="nav-heading">Popular cruising grounds</span>
+          <div class="nav-place-links">
+            <a href="../../../yacht-fuel/areas/french-riviera/">French Riviera</a>
+            <a href="../../../yacht-fuel/areas/balearic-islands/">Balearic Islands</a>
+            <a href="../../../yacht-fuel/greece/">Greece</a>
+            <a href="../../../yacht-fuel/croatia/">Croatia</a>
+            <a href="../../../yacht-fuel/areas/leeward-islands/">Leeward Islands</a>
+            <a href="../../../yacht-fuel/sint-maarten/">St Maarten</a>
+            <a href="../../../yacht-fuel/bahamas/">Bahamas</a>
+            <a href="../../../yacht-fuel/united-states/florida/">Florida</a>
+          </div>
+          <a class="nav-all" href="../../../yacht-fuel/">All locations and map &rsaquo;</a>
+        </div>
       </div>
-      <div class="nav-group">
-        <span class="nav-heading">Plan</span>
-        <a href="../../../tools/fuel-calculator.html">Voyage planner</a>
-        <a href="../../../tools/fuel-converter.html">Fuel converter</a>
-        <a href="../../../tools/market-prices.html">Market prices</a>
+      <div class="menu-foot">
+        <a class="menu-about" href="../../../about.html">About Revolution Fuel</a>
+        <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>
+        <a href="tel:+442073837072">+44 20 7383 7072</a>
+        <a class="btn btn-gold menu-cta" href="../../../enquiry.html">Make a fuel enquiry</a>
       </div>
-      <div class="nav-group">
-        <span class="nav-heading">Learn</span>
-        <a href="../../../products.html">Products and specs</a>
-        <a href="../../../guide/">Guide and glossary</a>
-        <a href="../../../about.html">About us</a>
       </div>
     </nav>
     <script>
-    (() => {                                   // open and close the menu
-      const btn = document.currentScript.parentElement.querySelector('.nav-toggle');
-      const set = open => { btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open); };
+    (() => {                                   // open and close the menu (site-menu.js adds the rest)
+      const hdr = document.currentScript.parentElement, btn = hdr.querySelector('.nav-toggle');
+      const set = open => {
+        if (open) document.documentElement.style.setProperty('--menu-top', hdr.getBoundingClientRect().bottom + 'px');
+        btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open);
+      };
       btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
       document.addEventListener('click', e => { if (!e.target.closest('header.site')) set(false); });
     })();
     </script>
@@ -69,7 +104,7 @@
         <ul class="map-key"><li><img class="k-own" src="../../../brand/03_Brand_pack/map-pins/pin-port.svg" alt="">Dégrad des Cannes, Cayenne</li><li><img class="k-hub-round" src="../../../brand/03_Brand_pack/map-pins/round-hub-other-port.svg" alt="">Transit hubs</li><li><img class="k-other" src="../../../brand/03_Brand_pack/map-pins/round-other-port.svg" alt="">Other fuelling locations</li></ul>
       </div>
     </div>
-    <div class="loc-map" data-map="{&quot;focus&quot;: &quot;port&quot;, &quot;key&quot;: &quot;french-guiana/degrad-des-cannes-cayenne/&quot;}" data-src="../../../yacht-fuel/map-data.json?v=8d306610"></div>
+    <div class="loc-map" data-map="{&quot;focus&quot;: &quot;port&quot;, &quot;key&quot;: &quot;french-guiana/degrad-des-cannes-cayenne/&quot;}" data-src="../../../yacht-fuel/map-data.json?v=7c4b17fd"></div>
     <script type="module" src="../../../assets/js/location-map.js?v=62e5dee1"></script>
   </section>
   <main class="loc with-hero">
@@ -130,6 +165,6 @@
       </div>
     </div>
   </footer>
-  <script type="module" src="../../../assets/js/cta.js?v=c6620824"></script>
+  <script type="module" src="../../../assets/js/cta.js?v=2023708c"></script>
 </body>
 </html>
