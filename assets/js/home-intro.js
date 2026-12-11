@@ -156,7 +156,7 @@ const tagEnd = () => tagBase === null ? Infinity : tagBase + logo.sec(tagCfg().d
 function placeTag() {
   if (!TAG.length || TAG[0].ix === undefined) return;
   const t = logo.time(), force = smooth(0, 0.2, p);         // scrolling early brings it in at once
-  const done = scrollY >= Math.round(L.end), e = joinProgress(p, TAG_PE), ex = joinProgress(p, TAG_PX);
+  const done = scrollY >= L.end - 1, e = joinProgress(p, TAG_PE), ex = joinProgress(p, TAG_PX);
   TAG.forEach((w, i) => {
     const r0 = tagBase === null ? 0 : clamp((t - tagBase - logo.sec(tagCfg().delay + tagCfg().step * i)) / Math.max(1e-3, logo.sec(tagCfg().dur)), 0, 1);
     const rv = 1 - Math.pow(1 - r0, 3), a = Math.max(rv, force);
