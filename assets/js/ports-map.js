@@ -64,6 +64,9 @@ window.addEventListener('resize', sizeHero);
 // ---------- Search
 
 let index = [];
+// a search passed in the address (?q=, from the menu's location search) fills the box
+const passedQ = new URLSearchParams(location.search).get('q');
+if (passedQ) input.value = passedQ;
 fetch(new URL('./search-index.json', document.querySelector('script[src*="ports-map.js"]').src.replace(/assets\/js\/.*$/, 'yacht-fuel/')))
   .then(r => r.json()).then(d => { index = d.map(x => ({ ...x, k: fold(`${x.n} ${x.a || ''} ${x.c || ''}`) })); render(); });
 

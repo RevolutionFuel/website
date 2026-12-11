@@ -8,7 +8,7 @@
 // all of it, and the visitor can leave the pages and the plan out.
 
 import { SUPABASE_URL, supabase, esc } from './supabase.js?v=db21f6e7';
-import { getVisits, getLaunch, getPlan } from './cta.js?v=c6620824';
+import { getVisits, getLaunch, getPlan } from './cta.js?v=2023708c';
 
 const ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-enquiry`;
 const FALLBACK_EMAIL = 'fuel@revolutionfuel.com';

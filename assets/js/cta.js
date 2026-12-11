@@ -13,6 +13,8 @@
 
 import { headroom } from './site-header.js?v=798ef88b';
 headroom();                               // the header slides away on scrolling down, back on scrolling up
+import { siteMenu } from './site-menu.js?v=cde94458';
+siteMenu();                               // the menu's location search, focus and closing (site-menu.js)
 
 const VISITS = 'rf.visits', LAUNCH = 'rf.launch', PLAN = 'rf.plan';
 const MAX_VISITS = 25;                    // kept in the browser

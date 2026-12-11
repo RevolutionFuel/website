@@ -9,7 +9,7 @@ has its own builder (scripts/build_guide.py).
 import re
 from pathlib import Path
 
-from site_chrome import TAGLINE, cta_panel, footer, head, header, v
+from site_chrome import NAV_PLACES, TAGLINE, cta_panel, footer, head, header, v
 import specs
 import forms
 import version_assets
@@ -218,7 +218,7 @@ PAGES = {
   </main>""",
     ),
     "glossary.html": dict(
-        current="Guide and glossary",
+        current="Glossary",
         title="Yacht Fuel and Bunkering Glossary | Revolution Fuel",
         desc="Plain-English definitions of marine fuel, bunkering and lubricant terms for superyacht captains, engineers and managers.",
         body="""  <main>
@@ -594,6 +594,9 @@ def main():
 </head><body><p>This page has moved: <a href="{target}">continue</a>.</p></body></html>
 """, encoding="utf-8")
     print(f"Built {len(PAGES) + len(specs.pages())} pages, {len(REDIRECTS)} redirects")
+    for label, href in NAV_PLACES:   # the menu's popular cruising grounds must point at real pages
+        if not (ROOT / href / "index.html").exists():
+            print(f"WARNING: menu link '{label}' points at {href}, which has no page")
 
 
 if __name__ == "__main__":

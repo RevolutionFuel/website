@@ -19,13 +19,39 @@ def v(path):
     return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
-# The main menu, in groups by what a visitor has come to do. Each label is also the
-# `current` value a page passes to header() to highlight itself.
+# The main menu, in groups by what a visitor has come to do: (label, address, one-line
+# description, the `current` values that highlight it). A page passes `current` to header().
 NAV = [
-    ("Get fuel", [("Fuel locations", "yacht-fuel/"), ("Make a fuel enquiry", "enquiry.html"), ("Apply for a credit account", "credit-application.html")]),
-    ("Plan", [("Voyage planner", "tools/fuel-calculator.html"), ("Fuel converter", "tools/fuel-converter.html"), ("Market prices", "tools/market-prices.html")]),
-    ("Learn", [("Products and specs", "products.html"), ("Guide and glossary", "guide/"), ("About us", "about.html")]),
+    ("Get fuel", [
+        ("Fuel locations", "yacht-fuel/", "Ports, marinas and islands in 115 countries", ("Fuel locations",)),
+        ("Make a fuel enquiry", "enquiry.html", "Prices, delivery and tax for your next bunkering", ("Make a fuel enquiry",)),
+        ("Apply for a credit account", "credit-application.html", "An account for your yacht or fleet", ("Apply for a credit account",)),
+    ]),
+    ("Plan a voyage", [
+        ("Voyage planner", "tools/fuel-calculator.html", "Fuel, range and cost for a passage", ("Voyage planner",)),
+        ("Fuel converter", "tools/fuel-converter.html", "Litres, gallons and tonnes, and prices per unit", ("Fuel converter",)),
+        ("Market prices", "tools/market-prices.html", "Brent crude and how fuel prices are moving", ("Market prices",)),
+    ]),
+    ("Learn", [
+        ("Fuel products and specifications", "products.html", "MGO, AGO, ULSD, HVO and lubricants", ("Products and specs",)),
+        ("Yacht Fuel Guide", "guide/", "Twelve chapters on fuelling superyachts", ("Guide and glossary",)),
+        ("Glossary", "glossary.html", "Marine fuel and bunkering terms explained", ("Glossary",)),
+    ]),
 ]
+# Popular cruising grounds: quick links to busy location pages (and links into the
+# location pages from every page). build_pages.py warns if one of these pages is missing.
+NAV_PLACES = [
+    ("French Riviera", "yacht-fuel/areas/french-riviera/"),
+    ("Balearic Islands", "yacht-fuel/areas/balearic-islands/"),
+    ("Greece", "yacht-fuel/greece/"),
+    ("Croatia", "yacht-fuel/croatia/"),
+    ("Leeward Islands", "yacht-fuel/areas/leeward-islands/"),
+    ("St Maarten", "yacht-fuel/sint-maarten/"),
+    ("Bahamas", "yacht-fuel/bahamas/"),
+    ("Florida", "yacht-fuel/united-states/florida/"),
+]
+CONTACT_EMAIL = "fuel@revolutionfuel.com"
+CONTACT_PHONE = ("+442073837072", "+44 20 7383 7072")
 
 
 def head(prefix, title, description):
@@ -42,15 +68,28 @@ def head(prefix, title, description):
 
 
 def header(prefix, current):
-    """Site header: logo and tagline, with the menu behind a hamburger button."""
+    """Site header: logo and tagline, the enquiry button, the map button and the menu.
+    The menu opens as a panel under the header (full screen on phones): a location search,
+    the three groups with a line on each page, popular cruising grounds and the contact details.
+    The inline script opens and closes it; assets/js/site-menu.js adds the search and the rest."""
+    def cur(keys):
+        return ' aria-current="page"' if current in keys else ""
     groups = []
     for heading, items in NAV:
-        links = []
-        for label, href in items:
-            cur = ' aria-current="page"' if label == current else ""
-            links.append(f'        <a href="{prefix}{href or "./"}"{cur}>{label}</a>')
-        groups.append(f'      <div class="nav-group">\n        <span class="nav-heading">{heading}</span>\n' + "\n".join(links) + "\n      </div>")
+        links = "\n".join(
+            f'          <a href="{prefix}{href}"{cur(keys)}><span class="nav-label">{label}</span><span class="nav-desc">{desc}</span></a>'
+            for label, href, desc, keys in items)
+        groups.append(f'        <div class="nav-group">\n          <span class="nav-heading">{heading}</span>\n{links}\n        </div>')
+    places = "\n".join(f'            <a href="{prefix}{href}">{label}</a>' for label, href in NAV_PLACES)
+    groups.append(f"""        <div class="nav-group nav-places">
+          <span class="nav-heading">Popular cruising grounds</span>
+          <div class="nav-place-links">
+{places}
+          </div>
+          <a class="nav-all" href="{prefix}yacht-fuel/">All locations and map &rsaquo;</a>
+        </div>""")
     nav = "\n".join(groups)
+    tel, tel_text = CONTACT_PHONE
     return f"""  <header class="site">
     <a class="brand" href="{prefix or './'}" title="Home"{' aria-current="page"' if current == "Home" else ""}>
       <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
@@ -63,15 +102,36 @@ def header(prefix, current):
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
       <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
     </button>
-    <nav id="site-nav" aria-label="Main">
+    <nav id="site-nav" class="menu" aria-label="Main">
+      <div class="menu-inner">
+      <form class="menu-search" role="search" action="{prefix}yacht-fuel/" autocomplete="off">
+        <label class="nav-heading" for="menu-q">Find yacht fuel</label>
+        <div class="menu-search-box">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="menu-q" name="q" type="search" placeholder="Search 600+ ports, marinas and islands" role="combobox" aria-expanded="false" aria-controls="menu-results" aria-autocomplete="list" enterkeyhint="search" data-index="{prefix}yacht-fuel/search-index.json" data-base="{prefix}yacht-fuel/">
+        </div>
+        <ul id="menu-results" class="menu-results" role="listbox" aria-label="Locations" hidden></ul>
+      </form>
+      <div class="menu-cols">
 {nav}
+      </div>
+      <div class="menu-foot">
+        <a class="menu-about" href="{prefix}about.html"{cur(("About us",))}>About Revolution Fuel</a>
+        <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
+        <a href="tel:{tel}">{tel_text}</a>
+        <a class="btn btn-gold menu-cta" href="{prefix}enquiry.html">Make a fuel enquiry</a>
+      </div>
+      </div>
     </nav>
     <script>
-    (() => {{                                   // open and close the menu
-      const btn = document.currentScript.parentElement.querySelector('.nav-toggle');
-      const set = open => {{ btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open); }};
+    (() => {{                                   // open and close the menu (site-menu.js adds the rest)
+      const hdr = document.currentScript.parentElement, btn = hdr.querySelector('.nav-toggle');
+      const set = open => {{
+        if (open) document.documentElement.style.setProperty('--menu-top', hdr.getBoundingClientRect().bottom + 'px');
+        btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open);
+      }};
       btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-      document.addEventListener('keydown', e => {{ if (e.key === 'Escape') set(false); }});
+      document.addEventListener('keydown', e => {{ if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {{ set(false); btn.focus(); }} }});
       document.addEventListener('click', e => {{ if (!e.target.closest('header.site')) set(false); }});
     }})();
     </script>
