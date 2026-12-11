@@ -2,6 +2,29 @@
    Colours come only from the brand tokens (--rf-*); see brand/03_Brand_pack. */
 @import url("../../brand/03_Brand_pack/colour-tokens/revolution-fuel-colours.css");
 
+/* The scrollbar, in the brand colours. Browsers that take scrollbar-color (Chrome, Edge, Firefox) use
+   that; Safari uses the -webkit- rules. It is inherited, so scrolling lists and panels match. */
+html { scrollbar-color: var(--rf-purple-400) var(--rf-purple-50); }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--rf-purple-50); }
+  ::-webkit-scrollbar-thumb { background: var(--rf-purple-400); border: 3px solid var(--rf-purple-50); border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--rf-purple-600); }
+}
+/* The front page: the browser's scrollbar is replaced by a rail that follows the opening and the
+   sections (assets/js/home-sections.js, "the scroll rail"); the page no longer scrolls once the hero is reached. */
+html.has-rail { scrollbar-width: none; }
+html.has-rail::-webkit-scrollbar { display: none; }
+.page-rail { position: fixed; top: 0; right: 0; bottom: 0; width: 14px; z-index: 1160; cursor: pointer; touch-action: none; }
+.page-rail::before { content: ""; position: absolute; top: 4px; bottom: 4px; right: 3px; width: 6px; border-radius: 3px;
+  background: rgb(31 6 79 / 0.22); transition: width 0.15s, background 0.15s; }
+.page-rail-thumb { position: absolute; top: 4px; right: 3px; width: 6px; border-radius: 3px; background: var(--rf-gold-300);
+  box-shadow: 0 0 0 1px rgb(31 6 79 / 0.45); transition: width 0.15s; }
+.page-rail.glide .page-rail-thumb { transition: width 0.15s, transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), height 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+.page-rail:hover::before, .page-rail.held::before { width: 9px; background: rgb(31 6 79 / 0.35); }
+.page-rail:hover .page-rail-thumb, .page-rail.held .page-rail-thumb { width: 9px; }
+@media (hover: none) { .page-rail { width: 10px; } }   /* touch screens: a slimmer guide */
+
 :root {
   --ink: var(--rf-neutral-900);
   --muted: var(--rf-neutral-600);
@@ -55,6 +78,7 @@ header.site { position: relative; z-index: 1100; flex-wrap: nowrap; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
+header.site nav { scrollbar-color: rgb(255 255 255 / 0.35) transparent; }
 header.site nav {
   display: none; position: absolute; top: 100%; right: 1rem; min-width: 15rem; flex-direction: column; gap: 0.1rem;
   background: var(--rf-purple-900); padding: 0.5rem; border-radius: 0 0 10px 10px; box-shadow: 0 10px 24px rgb(31 6 79 / 0.35);

@@ -165,6 +165,7 @@ function show(i, animate = true) {
   for (const el of movers) el.style.setProperty('--deck-y', -stops[at] + 'px');
   hero?.style.setProperty('--cover', at > 0 ? '1' : '0');
   setDock(at > 0, animate);
+  railPlace(animate);
   intro?.globe?.(true);                          // drawn while the hero is (or is becoming) visible
   clearTimeout(show.t);
   if (animate) {
@@ -261,6 +262,52 @@ function onClick(e) {
   if (i >= 0) { e.preventDefault(); show(i); }
 }
 
+// ---------------------------------------------------------------- the scroll rail
+
+// With the opening and the sections moving by script the browser's scrollbar can't show where the visitor
+// is (once the hero is reached the page itself no longer scrolls), so it is hidden (html.has-rail, set by
+// the inline script at the top of the page) and this rail stands in for it, styled like the scrollbar on
+// the other pages: the thumb is the screen's share of the whole front page, opening to footer, and sits
+// where the screen is. Click or drag it to move between sections.
+let rail = null, thumb = null, railDrag = null;
+function railLength() {                         // how far the whole page moves, opening to footer
+  if (deck) return base + stops[stops.length - 1];
+  const end = intro?.end?.() ?? 0, h = innerHeight - (header?.offsetHeight || 0);
+  return end + secs.length * h + (footer?.offsetHeight || 0);   // the sections fill one screen each
+}
+function railPlace(animate) {
+  if (!rail) return;
+  const len = Math.max(1, railLength()), pos = deck ? base + stops[at] : scrollY;
+  const H = rail.clientHeight, th = Math.max(36, H * innerHeight / (len + innerHeight));
+  rail.classList.toggle('glide', !!animate);
+  thumb.style.height = th + 'px';
+  thumb.style.transform = `translateY(${((H - th) * Math.min(1, Math.max(0, pos / len))).toFixed(1)}px)`;
+}
+function railTo(clientY) {                       // the section nearest a point on the rail
+  if (!deck) return;
+  const r = rail.getBoundingClientRect(), f = (clientY - r.top) / r.height;
+  const want = f * (base + stops[stops.length - 1]) - base;
+  let i = 0;
+  for (let k = 0; k < stops.length; k++) if (Math.abs(stops[k] - want) < Math.abs(stops[i] - want)) i = k;
+  if (i !== at) show(i);
+}
+function railStart() {
+  rail = document.createElement('div'); rail.className = 'page-rail'; rail.setAttribute('aria-hidden', 'true');
+  thumb = document.createElement('div'); thumb.className = 'page-rail-thumb'; rail.append(thumb);
+  document.body.append(rail);
+  rail.addEventListener('pointerdown', e => {
+    if (!deck) return;
+    e.preventDefault(); rail.setPointerCapture(e.pointerId); railDrag = e.pointerId; rail.classList.add('held');
+    railTo(e.clientY);
+  });
+  rail.addEventListener('pointermove', e => { if (railDrag === e.pointerId) railTo(e.clientY); });   // the move re-aims mid-flight
+  const end = e => { if (railDrag === e.pointerId) { railTo(e.clientY); railDrag = null; rail.classList.remove('held'); } };
+  rail.addEventListener('pointerup', end); rail.addEventListener('pointercancel', end);
+  addEventListener('scroll', () => { if (!deck) railPlace(false); }, { passive: true });
+  addEventListener('resize', () => railPlace(false));
+  railPlace(false);
+}
+
 // ---------------------------------------------------------------- start
 
 let lastW = innerWidth, lastH = innerHeight, rq = 0;
@@ -290,6 +337,7 @@ planGrid?.querySelectorAll('.plan-tabs [data-tab]').forEach(btn => btn.addEventL
 function start() {
   if (!secs.length) return;
   if (still || !intro) {                          // no deck: the page scrolls, but sections still fit
+    root.classList.remove('has-rail');            // so the browser's own scrollbar does the job
     const fitOnly = () => fit(innerHeight - (header?.offsetHeight || 0));
     fitOnly(); addEventListener('resize', fitOnly); addEventListener('load', fitOnly);
     // the header docks (logo left, tagline beside it) once the sections cover the hero
@@ -298,6 +346,7 @@ function start() {
     return;
   }
   fit(innerHeight - (header?.offsetHeight || 0));
+  if (root.classList.contains('has-rail')) railStart();
   // the market strip fills in after the first scroll: fit the hero text again straight away, so it
   // doesn't shrink just after the opening move lands (home-intro.js re-aims the tagline at it)
   const strip = hero?.querySelector('.hh-market');

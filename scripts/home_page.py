@@ -66,7 +66,7 @@ def _chapters():
         for no, title, href in CHAPTERS)
 
 
-HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('intro');</script>
+HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ document.body.classList.add('intro'); document.documentElement.classList.add('has-rail'); }}</script>
   <div class="home-intro" aria-hidden="true"></div>
   <main class="home">
 
