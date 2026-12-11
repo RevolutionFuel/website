@@ -25,7 +25,9 @@ const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<'
 // adds to the 24-hour change is always in the same place, where site.css masks it out (.mk-day).
 // TradingView lays these widgets out differently at different widths (the price unit wraps when narrow, the
 // change moves up beside the price when wide, the dial is cut off below about 240 px), so they are always drawn
-// at one width, where the crops and the "1 day" mask are set, and scaled down to fit a narrower column (CSS zoom).
+// at one width, where the crops and the "1 day" mask are set, and scaled down to fit a narrower column. The scaling
+// is a transform, not CSS zoom: Safari on iPhone draws a zoomed TradingView frame wrongly (a white box beside it);
+// negative margins take back the space the unscaled box would still hold.
 const DRAW_W = { chart: 200, dial: 240 };
 // TradingView's price and change sit at the left of its box (16 to 144 px of the 200), so where the column
 // has room the box is moved to put them in the middle, in line with the centred gauge.
@@ -33,8 +35,12 @@ const INK = { left: 16, right: 144 };
 function fitWidgets() {
   document.querySelectorAll('.hh-market [data-mini], #miniGauge').forEach(el => {
     const w = el.id === 'miniGauge' ? DRAW_W.dial : DRAW_W.chart, have = el.parentElement.clientWidth;
+    const k = Math.min(1, have / w), h = el.offsetHeight;
     el.style.width = w + 'px';
-    el.style.zoom = Math.min(1, have / w).toFixed(3);
+    el.style.transformOrigin = '0 0';
+    el.style.transform = k < 1 ? `scale(${k.toFixed(3)})` : '';
+    el.style.marginRight = k < 1 ? -(w * (1 - k)).toFixed(1) + 'px' : '';
+    el.style.marginBottom = k < 1 ? -(h * (1 - k)).toFixed(1) + 'px' : '';
     if (el.id !== 'miniGauge')
       el.style.marginLeft = have >= w ? Math.min(have - INK.right, (have - (INK.left + INK.right)) / 2) + 'px' : '';
   });

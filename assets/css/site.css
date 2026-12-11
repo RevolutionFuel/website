@@ -962,6 +962,9 @@ main.home .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 .mk-more { font-size: 0.85rem; font-weight: 600; color: var(--rf-gold-300); margin-top: 0.35rem; }
 .mk-title:hover .mk-more { text-decoration: underline; }
 .mk-tile { min-width: 0; }
+/* Touch screens: the widgets are pictures, not controls. Touches go to the page (or the gauge's link),
+   so the gauge's frame can't be scrolled inside and a swipe over the strip scrolls the page. */
+@media (hover: none) { .hh-market iframe { pointer-events: none; } }
 .hh-market [data-mini] { height: 80px; } .hh-market #miniGauge { height: 126px; }   /* the widgets' cropped heights, reserved before they load */
 /* the three readings centred in their columns (the charts' figures are centred by home.js); phones keep them left */
 @media (min-width: 761px) { .mk-day .mk-label, .mk-week .mk-label, .mk-gauge .mk-label { text-align: center; } }
