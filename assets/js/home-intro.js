@@ -236,8 +236,11 @@ function onKey(e) {
   if (down && inMove()) { e.preventDefault(); animateTo(L.end); }
   else if (up && atOrInMove()) { e.preventDefault(); animateTo(0); }
 }
+// Phones (html.free-scroll, set by the inline script at the top of the page): a swipe scrolls
+// the page normally and the opening simply follows the finger.
+const freeScroll = document.documentElement.classList.contains('free-scroll');
 function onTouchMove(e) {
-  if (locked) return;
+  if (locked || freeScroll) return;
   if (anim) { e.preventDefault(); return; }
   if (touchY === null) return;
   const dy = touchY - e.touches[0].clientY;

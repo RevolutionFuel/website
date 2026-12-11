@@ -8,9 +8,12 @@
 // transform transition, which the graphics hardware runs on its own, so nothing can stutter,
 // stop half way or snap back. The rest of a trackpad flick is swallowed.
 //
-// Without JavaScript, or with reduced motion, the page simply scrolls.
+// Without JavaScript, with reduced motion, or on phones (html.free-scroll, set by the inline
+// script at the top of the page), the page simply scrolls; on phones the sections also keep
+// their natural height instead of being fitted to the screen.
 const MOVE_MS = 900;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const freeScroll = document.documentElement.classList.contains('free-scroll');
 const intro = window.rfHomeIntro;
 const root = document.documentElement;
 const header = document.querySelector('header.site');
@@ -41,6 +44,7 @@ function fitHero() {
 
 function fit(view) {
   fitHero();
+  if (freeScroll) return;                        // phones: sections keep their natural height
   root.style.setProperty('--deck-h', view + 'px');
   for (const s of secs) {
     const wrap = s.querySelector(':scope > .wrap');
@@ -336,7 +340,7 @@ planGrid?.querySelectorAll('.plan-tabs [data-tab]').forEach(btn => btn.addEventL
 
 function start() {
   if (!secs.length) return;
-  if (still || !intro) {                          // no deck: the page scrolls, but sections still fit
+  if (still || !intro || freeScroll) {            // no deck: the page scrolls (sections fit, except on phones)
     root.classList.remove('has-rail');            // so the browser's own scrollbar does the job
     const fitOnly = () => fit(innerHeight - (header?.offsetHeight || 0));
     fitOnly(); addEventListener('resize', fitOnly); addEventListener('load', fitOnly);
