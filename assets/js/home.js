@@ -27,11 +27,16 @@ const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<'
 // change moves up beside the price when wide, the dial is cut off below about 240 px), so they are always drawn
 // at one width, where the crops and the "1 day" mask are set, and scaled down to fit a narrower column (CSS zoom).
 const DRAW_W = { chart: 200, dial: 240 };
+// TradingView's price and change sit at the left of its box (16 to 144 px of the 200), so where the column
+// has room the box is moved to put them in the middle, in line with the centred gauge.
+const INK = { left: 16, right: 144 };
 function fitWidgets() {
   document.querySelectorAll('.hh-market [data-mini], #miniGauge').forEach(el => {
-    const w = el.id === 'miniGauge' ? DRAW_W.dial : DRAW_W.chart;
+    const w = el.id === 'miniGauge' ? DRAW_W.dial : DRAW_W.chart, have = el.parentElement.clientWidth;
     el.style.width = w + 'px';
-    el.style.zoom = Math.min(1, el.parentElement.clientWidth / w).toFixed(3);
+    el.style.zoom = Math.min(1, have / w).toFixed(3);
+    if (el.id !== 'miniGauge')
+      el.style.marginLeft = have >= w ? Math.min(have - INK.right, (have - (INK.left + INK.right)) / 2) + 'px' : '';
   });
 }
 fitWidgets();
