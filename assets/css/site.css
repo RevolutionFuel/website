@@ -1280,6 +1280,9 @@ body.home { background: var(--bg); }
 
 /* Phones (html.free-scroll): no deck, the page scrolls normally and each section is as tall as its content. */
 html.free-scroll .home-after > .home-sec { min-height: 0; padding: 2.25rem 0; }
+/* ...and the hero scrolls away with the page instead of staying put while the next section covers it */
+html.free-scroll .home .home-hero { position: relative; top: auto; }
+html.free-scroll .home .home-hero::after { display: none; }
 /* Deck mode (html.deck, set by home-sections.js once the hero is reached): the page no longer
    scrolls; the content below the hero and the footer are moved up a slide at a time with a
    transform transition, and each section is exactly the screen height below the header. */
