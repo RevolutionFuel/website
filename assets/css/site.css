@@ -211,6 +211,10 @@ body.nav-open { overflow: hidden; }
   .menu .nav-group > a { min-height: 2.5rem; padding: 0.4rem 0.75rem; }
   .menu-foot { padding-top: 0.6rem; }
 }
+/* while the menu is open, nothing that floats over the page shows through it: the opening's logo and
+   tagline, the Scroll hint, the heading flying into the header, the scroll rail and the dev-site buttons */
+body.nav-open :is(.hi-logo, .hi-tag, .hi-hint, .hdr-fly, .page-rail, .fx-panel, .lt-btn.lt-alone) { visibility: hidden !important; }
+body.nav-open.intro header.site .brand img { opacity: 1 !important; }   /* ...and the header shows its own logo instead */
 @media print { header.site nav.menu { display: none !important; } }
 /* the old dropdown, for pages built before the new menu (location pages until their next hourly rebuild) */
 header.site nav:not(.menu) {
