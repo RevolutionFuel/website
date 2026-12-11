@@ -87,7 +87,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
           <div class="mk-tile mk-week"><span class="mk-label">Week</span><div data-mini="5D"></div></div>
           <a class="mk-tile mk-gauge" href="tools/market-prices.html" aria-label="Brent crude: market outlook">
             <span class="mk-label">Market outlook</span><div id="miniGauge"></div>
-            <span class="mk-key"><span class="k-down">Red: falling</span> <span class="k-up">Blue: rising</span></span>
+            <span class="mk-key"><span class="k-down">Falling</span> <span class="k-up">Rising</span></span>
           </a>
         </div>
       </div>
