@@ -21,8 +21,8 @@
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
 // by scripts/build_locations.py).
 
-import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc } from './rf-map.js?v=b4154901';
-import { addWeather } from './weather.js?v=4e307bb0';
+import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc, pinUrl } from './rf-map.js?v=7ee99304';
+import { addWeather } from './weather.js?v=cba881a5';
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
@@ -61,11 +61,19 @@ function loadData(src) {
   return dataPromise;
 }
 
+// Popup for a location: the name and place on a purple band, the type (with its pin) and transit hub
+// as tags, and a gold button to the location's page (not on its own page). site.css .map-pop
 function popupHtml(p, base, isSelf) {
-  const kind = `${esc(p.type)}${p.hub ? ' &middot; <span class="map-hub">Transit hub</span>' : ''}`;
-  const name = isSelf ? `<strong>${esc(p.name)}</strong>` : `<a href="${base}${esc(p.path)}"><strong>${esc(p.name)}</strong></a>`;
-  return `<div class="map-pop">${name}<span>${kind}</span>${p.place ? `<span class="map-place">${esc(p.place)}</span>` : ''}`
-    + (isSelf ? '' : `<a class="map-more" href="${base}${esc(p.path)}">Yacht fuel at ${esc(p.name)} &rsaquo;</a>`) + '</div>';
+  const href = `${base}${esc(p.path)}`;
+  const name = isSelf ? `<span class="mp-name">${esc(p.name)}</span>` : `<a class="mp-name" href="${href}">${esc(p.name)}</a>`;
+  return `<div class="map-pop">`
+    + `<div class="mp-head">${name}${p.place ? `<span class="mp-place">${esc(p.place)}</span>` : ''}</div>`
+    + `<div class="mp-body"><div class="mp-tags">`
+    + `<span class="mp-tag"><img src="${pinUrl(p.type)}" alt="" width="12" height="16">${esc(p.type)}</span>`
+    + (p.hub ? '<span class="mp-tag mp-hub">Transit hub</span>' : '')
+    + `</div>`
+    + (isSelf ? '' : `<a class="mp-go" href="${href}">Yacht fuel at ${esc(p.name)}<span aria-hidden="true">&rsaquo;</span></a>`)
+    + `</div></div>`;
 }
 
 async function build(el) {

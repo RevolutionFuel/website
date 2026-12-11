@@ -44,6 +44,9 @@ export const MARKERS = {
   hubGold:  { file: 'round-hub-{t}.svg', size: [28 * 56 / 53.5, 28 * 56 / 53.5], round: true, z: 100 },
 };
 
+// The standard pin artwork for a location type (popups show it beside the type)
+export const pinUrl = locationType => new URL(`pin-${TYPE_KEY[locationType] || 'port'}.svg`, PINS).href;
+
 const iconCache = new Map();
 // scale: draw the marker smaller or larger than its standard map size (the Ports map uses 2/3).
 export function markerIcon(kind, locationType, scale = 1) {

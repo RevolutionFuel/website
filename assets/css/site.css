@@ -742,14 +742,36 @@ body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
 /* Leaflet parts, in brand colours (shared by every map) */
 .leaflet-container { font: inherit; }
 .leaflet-container a.leaflet-popup-close-button { color: var(--rf-purple-900); }
-.leaflet-popup-content-wrapper { border-radius: 8px; border-top: 3px solid var(--rf-gold-300); box-shadow: 0 4px 16px rgb(31 6 79 / 0.22); }
+/* Location popups (assets/js/location-map.js popupHtml): name and place on a purple band, the type and
+   transit hub as tags, a gold button to the location's page. Fades and rises in as it opens. */
+.leaflet-popup:has(.map-pop) .leaflet-popup-content-wrapper { padding: 0; border-top: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgb(31 6 79 / 0.3), 0 2px 6px rgb(31 6 79 / 0.15); }
+.leaflet-popup:has(.map-pop) .leaflet-popup-content { margin: 0; line-height: 1.35; }
+.leaflet-popup:has(.map-pop) .leaflet-popup-tip { box-shadow: 0 3px 8px rgb(31 6 79 / 0.2); }
+.leaflet-popup-content-wrapper { border-radius: 8px; border-top: 3px solid var(--rf-gold-300); box-shadow: 0 4px 16px rgb(31 6 79 / 0.22); }   /* other popups (the planner's) */
 .leaflet-popup-content { margin: 0.6rem 0.85rem; line-height: 1.4; }
-.map-pop { display: grid; gap: 0.1rem; font-size: 0.85rem; color: var(--ink); min-width: 9rem; }
-.map-pop strong { color: var(--rf-purple-900); font-size: 0.95rem; }
-.map-pop a { text-decoration: none; }
-.map-pop .map-place { color: var(--muted); }
-.map-pop .map-hub { color: var(--rf-gold-700); font-weight: 700; }
-.map-pop .map-more { margin-top: 0.3rem; font-weight: 600; color: var(--link); }
+.map-pop { min-width: 12.5rem; max-width: 17rem; font-size: 0.85rem; color: var(--ink); animation: mp-in 0.18s ease-out; }
+@keyframes mp-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .map-pop { animation: none; } }
+.map-pop .mp-head { display: grid; gap: 0.1rem; padding: 0.7rem 0.95rem 0.6rem; background: var(--rf-purple-900); }
+.map-pop .mp-name { color: #fff; font-size: 1rem; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.map-pop a.mp-name:hover { color: var(--rf-gold-300); }
+.map-pop .mp-place { color: var(--rf-purple-200); font-size: 0.8rem; }
+.map-pop .mp-body { display: grid; gap: 0.65rem; padding: 0.7rem 0.95rem 0.85rem; }
+.map-pop .mp-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.map-pop .mp-tag {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.55rem 0.15rem 0.4rem; border-radius: 999px;
+  background: var(--rf-purple-50); color: var(--rf-purple-900); font-size: 0.75rem; font-weight: 600;
+}
+.map-pop .mp-tag img { display: block; }
+.map-pop .mp-hub { background: var(--rf-gold-300); padding-left: 0.55rem; }
+.map-pop .mp-go {
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem;
+  border-radius: 8px; background: var(--rf-gold-300); color: var(--rf-purple-900); font-weight: 700; font-size: 0.82rem;
+  text-decoration: none; transition: background-color 0.15s;
+}
+.map-pop .mp-go span { font-size: 1.15rem; line-height: 1; transition: transform 0.15s; }
+.map-pop .mp-go:hover { background: var(--rf-gold-400); color: var(--rf-purple-900); }
+.map-pop .mp-go:hover span { transform: translateX(2px); }
 .leaflet-bar a, .leaflet-control-layers { color: var(--rf-purple-900); }
 .leaflet-bar a:hover { background: var(--rf-purple-50); }
 .leaflet-control-layers-expanded { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
