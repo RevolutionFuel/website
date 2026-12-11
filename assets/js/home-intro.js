@@ -170,7 +170,7 @@ function placeTag() {
 
 // ---------------------------------------------------------------- the scroll
 
-let p = intro ? 0 : 1, scrolled = !intro;
+let p = intro ? 0 : 1, scrolled = !intro, headerKept = false;
 
 function place() {
   if (!L.vw) return;                            // not measured yet (first frame)
@@ -179,8 +179,10 @@ function place() {
 
   globeEl.style.opacity = L.phone ? lerp(1, 0.5, e).toFixed(3) : '';
 
-  // header fades in over the second half; the logo lands last; the hero text catches up
-  const hdr = smooth(0.35, 0.85, p), land = smooth(0.86, 1, p);
+  // header fades in over the second half; the logo lands last; the hero text catches up.
+  // Once it has arrived the header (and its menu button) stays, even scrolling back up into the opening (phones).
+  if (p >= 1) headerKept = true;
+  const hdr = headerKept ? 1 : smooth(0.35, 0.85, p), land = smooth(0.86, 1, p);
   header.style.setProperty('--hdr-o', hdr.toFixed(3));
   header.style.setProperty('--brand-o', land.toFixed(3));
   header.classList.toggle('hdr-live', hdr > 0.5);

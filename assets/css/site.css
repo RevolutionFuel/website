@@ -171,7 +171,7 @@ body.nav-open { overflow: hidden; }
 }
 .menu-foot a { color: var(--rf-purple-100); text-decoration: none; font-size: 0.92rem; }
 .menu-foot a:hover { color: #fff; text-decoration: underline; }
-.menu-foot .menu-about {   /* an outline button in gold, balancing the gold enquiry button at the other end */
+.menu-foot .menu-about {   /* an outline button in gold */
   display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; padding: 0.5rem 1rem;
   font-weight: 600; color: var(--rf-gold-300); border: 1.5px solid var(--rf-gold-300); border-radius: 8px;
   transition: background-color 0.15s, color 0.15s;
@@ -179,8 +179,8 @@ body.nav-open { overflow: hidden; }
 .menu-foot .menu-about::after { content: "\203A"; font-size: 1.15em; line-height: 1; transition: transform 0.15s; }
 .menu-foot .menu-about:hover, .menu-foot .menu-about[aria-current="page"] { background: var(--rf-gold-300); color: var(--rf-purple-900); text-decoration: none; }
 .menu-foot .menu-about:hover::after { transform: translateX(2px); }
-.menu-foot .menu-cta { margin: 0 0 0 auto; color: var(--rf-purple-900); font-size: 0.95rem; text-decoration: none; }
-.menu-foot .menu-cta:hover { color: var(--rf-purple-900); text-decoration: none; }
+/* no enquiry button in the menu: the header's stays in view while the menu is open (hidden here too on pages built before it went) */
+.menu-foot .menu-cta { display: none; }
 /* tablets and phones: a full-screen panel */
 @media (max-width: 860px) {
   header.site nav.menu {
@@ -192,7 +192,6 @@ body.nav-open { overflow: hidden; }
   .menu .nav-group > a { min-height: 2.9rem; justify-content: center; }
   .menu-foot { position: sticky; bottom: 0; margin: auto -1rem 0; padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
     background: var(--rf-purple-900); gap: 0.4rem 1.25rem; }
-  .menu-foot .menu-cta { order: -1; flex: 1 0 100%; justify-content: center; text-align: center; padding: 0.8rem 1rem; }
 }
 @media (max-width: 560px) {
   .nav-toggle-label { display: none; }
@@ -202,6 +201,15 @@ body.nav-open { overflow: hidden; }
   .menu-search { margin-bottom: 1rem; }
   .menu-search input { font-size: 1rem; }   /* 16px: phones don't zoom into the field */
   .menu-results .r-meta { display: none; }
+}
+/* shorter phones: tighter rows, so the whole menu fits without scrolling */
+@media (max-width: 560px) and (max-height: 760px) {
+  .menu-inner { padding-top: 0.75rem; }
+  .menu-search { margin-bottom: 0.6rem; }
+  .menu-cols { gap: 0.5rem; }
+  .menu .nav-group { gap: 0; }
+  .menu .nav-group > a { min-height: 2.5rem; padding: 0.4rem 0.75rem; }
+  .menu-foot { padding-top: 0.6rem; }
 }
 @media print { header.site nav.menu { display: none !important; } }
 /* the old dropdown, for pages built before the new menu (location pages until their next hourly rebuild) */

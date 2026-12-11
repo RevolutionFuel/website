@@ -21,10 +21,10 @@ LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
 # The main menu, in groups by what a visitor has come to do: (label, address, one-line
 # description, the `current` values that highlight it). A page passes `current` to header().
+# The enquiry page isn't in the menu: the header's enquiry button stays in view while the menu is open.
 NAV = [
     ("Get fuel", [
         ("Fuel locations", "yacht-fuel/", "Ports, marinas and islands in 115 countries", ("Fuel locations",)),
-        ("Make a fuel enquiry", "enquiry.html", "Prices, delivery and tax for your next bunkering", ("Make a fuel enquiry",)),
         ("Apply for a credit account", "credit-application.html", "An account for your yacht or fleet", ("Apply for a credit account",)),
     ]),
     ("Plan a voyage", [
@@ -99,7 +99,6 @@ def header(prefix, current):
         <a class="menu-about" href="{prefix}about.html"{cur(("About us",))}>About Revolution Fuel</a>
         <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>
         <a href="tel:{tel}">{tel_text}</a>
-        <a class="btn btn-gold menu-cta" href="{prefix}enquiry.html">Make a fuel enquiry</a>
       </div>
       </div>
     </nav>
