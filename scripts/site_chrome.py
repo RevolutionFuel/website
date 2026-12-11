@@ -38,18 +38,6 @@ NAV = [
         ("Glossary", "glossary.html", "Marine fuel and bunkering terms explained", ("Glossary",)),
     ]),
 ]
-# Popular cruising grounds: quick links to busy location pages (and links into the
-# location pages from every page). build_pages.py warns if one of these pages is missing.
-NAV_PLACES = [
-    ("French Riviera", "yacht-fuel/areas/french-riviera/"),
-    ("Balearic Islands", "yacht-fuel/areas/balearic-islands/"),
-    ("Greece", "yacht-fuel/greece/"),
-    ("Croatia", "yacht-fuel/croatia/"),
-    ("Leeward Islands", "yacht-fuel/areas/leeward-islands/"),
-    ("St Maarten", "yacht-fuel/sint-maarten/"),
-    ("Bahamas", "yacht-fuel/bahamas/"),
-    ("Florida", "yacht-fuel/united-states/florida/"),
-]
 CONTACT_EMAIL = "fuel@revolutionfuel.com"
 CONTACT_PHONE = ("+442073837072", "+44 20 7383 7072")
 
@@ -70,7 +58,7 @@ def head(prefix, title, description):
 def header(prefix, current):
     """Site header: logo and tagline, the enquiry button, the map button and the menu.
     The menu opens as a panel under the header (full screen on phones): a location search,
-    the three groups with a line on each page, popular cruising grounds and the contact details.
+    the three groups with a line on each page, and the contact details.
     The inline script opens and closes it; assets/js/site-menu.js adds the search and the rest."""
     def cur(keys):
         return ' aria-current="page"' if current in keys else ""
@@ -80,14 +68,6 @@ def header(prefix, current):
             f'          <a href="{prefix}{href}"{cur(keys)}><span class="nav-label">{label}</span><span class="nav-desc">{desc}</span></a>'
             for label, href, desc, keys in items)
         groups.append(f'        <div class="nav-group">\n          <span class="nav-heading">{heading}</span>\n{links}\n        </div>')
-    places = "\n".join(f'            <a href="{prefix}{href}">{label}</a>' for label, href in NAV_PLACES)
-    groups.append(f"""        <div class="nav-group nav-places">
-          <span class="nav-heading">Popular cruising grounds</span>
-          <div class="nav-place-links">
-{places}
-          </div>
-          <a class="nav-all" href="{prefix}yacht-fuel/">All locations and map &rsaquo;</a>
-        </div>""")
     nav = "\n".join(groups)
     tel, tel_text = CONTACT_PHONE
     return f"""  <header class="site">

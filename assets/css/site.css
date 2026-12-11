@@ -79,7 +79,7 @@ header.site { position: relative; z-index: 1100; flex-wrap: nowrap; }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-6px) rotate(-45deg); }
 /* The menu panel (scripts/site_chrome.py header(), assets/js/site-menu.js). Wide screens: a panel the
-   width of the header with a location search, four columns and a contact strip. Up to 860px: a full-screen
+   width of the header with a location search, three columns and a contact strip. Up to 860px: a full-screen
    panel under the header with its own scrolling and the enquiry button fixed at the bottom. */
 header.site nav.menu {
   position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
@@ -113,8 +113,7 @@ body.nav-open .menu-search, body.nav-open .menu-cols > .nav-group, body.nav-open
 .menu-cols > .nav-group:nth-child(1) { --d: 0.1s; }
 .menu-cols > .nav-group:nth-child(2) { --d: 0.14s; }
 .menu-cols > .nav-group:nth-child(3) { --d: 0.18s; }
-.menu-cols > .nav-group:nth-child(4) { --d: 0.22s; }
-.menu-foot { --d: 0.26s; }
+.menu-foot { --d: 0.22s; }
 body.nav-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {   /* a plain quick fade */
   header.site nav.menu, body.nav-open header.site nav.menu { clip-path: none; transform: none; transition: opacity 0.15s, visibility 0s linear 0.15s; }
@@ -153,7 +152,7 @@ body.nav-open { overflow: hidden; }
 .menu-results .r-none { padding: 0.6rem 0.75rem; color: var(--rf-purple-700); }
 .menu-results .r-all { color: var(--rf-purple-700); font-weight: 600; font-size: 0.92rem; }
 /* columns */
-.menu-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.05fr); gap: 1.25rem 1.5rem; }
+.menu-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; }
 .menu .nav-group { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
 .menu .nav-group > a { display: flex; flex-direction: column; gap: 0.1rem; text-decoration: none; padding: 0.55rem 0.75rem; border-radius: 8px; }
 .menu .nav-label { color: #fff; font-weight: 600; }
@@ -163,15 +162,8 @@ body.nav-open { overflow: hidden; }
 .menu .nav-group > a[aria-current="page"] { background: var(--rf-purple-800); box-shadow: inset 3px 0 0 var(--rf-gold-300); }
 .menu .nav-group > a[aria-current="page"] .nav-label { color: var(--rf-gold-300); }
 .menu a:focus-visible, .menu-results a:focus-visible { outline: 2px solid var(--rf-gold-300); outline-offset: 1px; }
-.nav-places { background: var(--rf-purple-800); border-radius: 12px; padding: 0.9rem 0.6rem 0.6rem; align-self: start; }
-.nav-place-links { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.15rem 0.5rem; }
-.nav-place-links a {
-  color: #fff; text-decoration: none; font-size: 0.9rem; padding: 0.35rem 0.75rem; border-radius: 999px;
-  border: 1px solid var(--rf-purple-600); background: var(--rf-purple-900); min-height: 2.25rem; display: inline-flex; align-items: center;
-}
-.nav-place-links a:hover { border-color: var(--rf-gold-300); color: var(--rf-gold-300); }
-.menu .nav-places > a.nav-all { flex-direction: row; color: var(--rf-gold-300); font-weight: 600; font-size: 0.92rem; padding: 0.45rem 0.6rem; }
-.menu .nav-places > a.nav-all:hover { background: var(--rf-purple-900); }
+/* on a standard-sized screen and up, every label and description stays on one line */
+@media (min-width: 1200px) { .menu .nav-label, .menu .nav-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 /* contact strip */
 .menu-foot {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-top: 1.4rem;
@@ -183,11 +175,6 @@ body.nav-open { overflow: hidden; }
 .menu-foot .menu-about[aria-current="page"] { color: var(--rf-gold-300); }
 .menu-foot .menu-cta { margin: 0 0 0 auto; color: var(--rf-purple-900); font-size: 0.95rem; text-decoration: none; }
 .menu-foot .menu-cta:hover { color: var(--rf-purple-900); text-decoration: none; }
-@media (max-width: 1080px) {
-  .menu-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .nav-places { grid-column: 1 / -1; }
-  .nav-places .nav-place-links { padding-bottom: 0.3rem; }
-}
 /* tablets and phones: a full-screen panel */
 @media (max-width: 860px) {
   header.site nav.menu {
