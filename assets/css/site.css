@@ -171,8 +171,14 @@ body.nav-open { overflow: hidden; }
 }
 .menu-foot a { color: var(--rf-purple-100); text-decoration: none; font-size: 0.92rem; }
 .menu-foot a:hover { color: #fff; text-decoration: underline; }
-.menu-foot .menu-about { font-weight: 600; color: #fff; }
-.menu-foot .menu-about[aria-current="page"] { color: var(--rf-gold-300); }
+.menu-foot .menu-about {   /* an outline button in gold, balancing the gold enquiry button at the other end */
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; padding: 0.5rem 1rem;
+  font-weight: 600; color: var(--rf-gold-300); border: 1.5px solid var(--rf-gold-300); border-radius: 8px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.menu-foot .menu-about::after { content: "\203A"; font-size: 1.15em; line-height: 1; transition: transform 0.15s; }
+.menu-foot .menu-about:hover, .menu-foot .menu-about[aria-current="page"] { background: var(--rf-gold-300); color: var(--rf-purple-900); text-decoration: none; }
+.menu-foot .menu-about:hover::after { transform: translateX(2px); }
 .menu-foot .menu-cta { margin: 0 0 0 auto; color: var(--rf-purple-900); font-size: 0.95rem; text-decoration: none; }
 .menu-foot .menu-cta:hover { color: var(--rf-purple-900); text-decoration: none; }
 /* tablets and phones: a full-screen panel */
