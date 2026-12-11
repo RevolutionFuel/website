@@ -1244,7 +1244,7 @@ def build(site):
     <div class="loc-hero-inner">
       <div class="loc-hero-top">
         <p class="loc-kind">{n_ports:,} locations in {n_countries} countries</p>
-        <h1>Yacht fuel worldwide</h1>
+        <h1>Yacht fuel worldwide: more than 600 ports and marinas</h1>
         <div class="ports-search">
           <input id="loc-search" type="search" placeholder="Search ports, marinas, islands and countries" aria-label="Search locations" autocomplete="off">
           <div class="view-switch" role="group" aria-label="View">
@@ -1274,7 +1274,7 @@ def build(site):
     <section class="loc-section"><h2>Cruising areas</h2><ul class="loc-list columns">{areas}</ul></section>
     {f'<section class="loc-section"><h2>US states</h2><ul class="loc-list columns">{states}</ul></section>' if states else ""}
     </div>"""
-    page("", "Yacht Fuel Worldwide: Ports, Marinas and Islands | Revolution Fuel",
+    page("", "Yacht Fuel Worldwide: 600+ Ports and Marinas | Revolution Fuel",
          f"Superyacht fuel delivery at {n_ports:,} ports, marinas, fuel docks and shipyards in {n_countries} countries. "
          f"Find yacht fuel by country, island or cruising area.",
          hub, [("Yacht fuel worldwide", None)], hero=hero)

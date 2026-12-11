@@ -68,7 +68,7 @@ UNITS = ["Litres", "Cubic metres (m³)", "US gallons", "Imperial gallons", "Metr
 
 ENQUIRY_BODY = f"""  <main class="form-page">
     <section class="form-head">
-      <h1>Make a fuel enquiry</h1>
+      <h1>Yacht fuel enquiry and bunker quote</h1>
       <p>Tell us where and when the yacht needs fuel. We will come back with prices, delivery options and the tax position for that location. It takes about two minutes; only the starred questions are essential.</p>
       <noscript><p class="warning">This form needs JavaScript. Please email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or call <a href="tel:+442073837072">+44 20 7383 7072</a>.</p></noscript>
     </section>
@@ -116,7 +116,7 @@ ENQUIRY_BODY = f"""  <main class="form-page">
 
 CREDIT_BODY = f"""  <main class="form-page">
     <section class="form-head">
-      <h1>Apply for a credit account</h1>
+      <h1>Yacht fuel credit account application</h1>
       <p>A credit account lets the yacht take fuel without prepaying for each delivery. Tell us about the company and the yachts it covers, and our accounts team will review the application and come back to you, usually within a few working days.</p>
       <p class="hint">Have to hand: the company&rsquo;s registration details, the directors and beneficial owners, two trade references and your bank&rsquo;s name. We may ask for supporting documents, such as the certificate of incorporation or recent accounts, by email once we have your application.</p>
       <noscript><p class="warning">This form needs JavaScript. Please email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> for a credit application form.</p></noscript>

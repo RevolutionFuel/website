@@ -11,9 +11,9 @@ GRADES = {
     "ago": dict(
         short="AGO", name="AGO EN 590", standard="EN&nbsp;590:2025",
         file="ago-en590-specifications.html",
-        title="AGO EN 590 Specifications: Diesel Limits for Superyachts | Revolution Fuel",
+        title="AGO EN 590 Diesel Specifications for Yachts | Revolution Fuel",
         desc="EN 590 diesel (AGO) specification limits for superyachts: sulphur 10 mg/kg, density, cetane, flash point, lubricity, FAME and cold flow, with what to check before bunkering.",
-        h1="AGO EN&nbsp;590 specifications",
+        h1="AGO EN&nbsp;590 diesel specifications for yachts",
         intro="""<p><strong>AGO EN&nbsp;590</strong> is automotive gas oil, or road diesel, supplied to EN&nbsp;590, the European standard for diesel fuel. Many superyachts in Europe take EN&nbsp;590 for its 10&nbsp;mg/kg (10&nbsp;ppm) sulphur limit and high cetane number, and at some EU ports it is the only duty-paid diesel available. The current edition is EN&nbsp;590:2025.</p>
     <p>The table below summarises the main EN&nbsp;590 diesel specification limits, followed by the points a captain or chief engineer should check when EN&nbsp;590 is supplied to a yacht.</p>""",
         checks="""<li><strong>Flash point:</strong> EN&nbsp;590 only requires a flash point above 55&nbsp;&deg;C. Where the 60&nbsp;&deg;C SOLAS minimum applies, get the supplier&rsquo;s written confirmation before bunkering that the delivery meets it.</li>
@@ -25,9 +25,9 @@ GRADES = {
     "mgo": dict(
         short="MGO", name="MGO (ISO 8217 DMA)", standard="ISO&nbsp;8217:2024 DMA",
         file="mgo-specifications.html",
-        title="MGO Specifications: ISO 8217 DMA Marine Gas Oil Limits | Revolution Fuel",
+        title="MGO Specifications: ISO 8217 DMA Marine Gas Oil | Revolution Fuel",
         desc="Marine gas oil (MGO) specifications to ISO 8217:2024 grade DMA: viscosity, density, flash point 60 °C, cetane index, sulphur, lubricity and FAME, with what to check for a superyacht.",
-        h1="MGO specifications (ISO&nbsp;8217 DMA)",
+        h1="Marine gas oil (MGO) specifications: ISO&nbsp;8217 DMA",
         intro="""<p><strong>Marine gas oil (MGO)</strong> is the distillate marine fuel many superyachts take for their main engines and generators. Suppliers usually quote MGO to grade <strong>DMA</strong> of ISO&nbsp;8217, the international standard for marine fuels; the current edition is ISO&nbsp;8217:2024. MGO ordered with a maximum of 0.10% sulphur is often called <strong>LSMGO</strong> (low-sulphur marine gas oil), which meets the limit in emission control areas such as the Mediterranean, the North Sea and the Baltic.</p>
     <p>The table below summarises the main ISO&nbsp;8217 DMA specification limits for MGO, followed by the points to check when ordering MGO for a yacht.</p>""",
         checks="""<li><strong>Sulphur:</strong> ISO&nbsp;8217 leaves sulphur to statutory limits and the buyer, so state the maximum the yacht needs on the order, usually 0.10% for LSMGO.</li>
@@ -40,9 +40,9 @@ GRADES = {
     "ulsd": dict(
         short="ULSD", name="ULSD (ASTM D975)", standard="ASTM&nbsp;D975 No.&nbsp;2-D&nbsp;S15",
         file="ulsd-specifications.html",
-        title="ULSD Specifications: ASTM D975 No. 2-D S15 Diesel Limits | Revolution Fuel",
+        title="ULSD Specifications: ASTM D975 S15 Diesel | Revolution Fuel",
         desc="Ultra-low sulphur diesel (ULSD) specifications to ASTM D975 No. 2-D S15: 15 ppm sulphur, flash point, viscosity, cetane, lubricity and biodiesel, with what to check for a superyacht.",
-        h1="ULSD specifications (ASTM&nbsp;D975 No.&nbsp;2-D&nbsp;S15)",
+        h1="ULSD specifications: ASTM&nbsp;D975 S15 diesel",
         intro="""<p><strong>Ultra-low sulphur diesel (ULSD)</strong> is the diesel most often offered to yachts in the United States, the Caribbean and much of the Americas. It is usually supplied to grade <strong>No.&nbsp;2-D&nbsp;S15</strong> of ASTM&nbsp;D975, the US standard for diesel fuel oils, with a maximum of 15&nbsp;ppm sulphur.</p>
     <p>The table below summarises the main ASTM&nbsp;D975 No.&nbsp;2-D&nbsp;S15 specification limits for ULSD, followed by the points to check when ULSD is supplied to a yacht.</p>""",
         checks="""<li><strong>Flash point:</strong> D975 only requires 52&nbsp;&deg;C (125&nbsp;&deg;F). Where the yacht needs 60&nbsp;&deg;C (140&nbsp;&deg;F), specify it when ordering and get written confirmation before bunkering. A typical value above 60&nbsp;&deg;C on a data sheet is not a guarantee.</li>
@@ -264,7 +264,7 @@ def comparison_page():
     links = " &middot; ".join(f'<a href="{GRADES[g]["file"]}">{GRADES[g]["name"]} specifications</a>' for g in ORDER)
     body = f"""  <main>
     <p class="crumbs"><a href="../products.html">Products and specifications</a></p>
-    <h1>Fuel specifications compared: AGO, MGO and ULSD</h1>
+    <h1>Marine fuel specifications compared: AGO, MGO and ULSD</h1>
     <p>The main specification limits for the three diesel grades a superyacht is most likely to be offered: automotive gas oil to EN&nbsp;590, marine gas oil to ISO&nbsp;8217 grade DMA, and ultra-low sulphur diesel to ASTM&nbsp;D975 grade No.&nbsp;2-D&nbsp;S15. Select a grade for its own page.</p>
     {NOTICE}
     <div class="matrix-wrap spec-wrap">
@@ -292,7 +292,7 @@ def comparison_page():
   </main>"""
     return dict(
         current="Products and specs",
-        title="Diesel and MGO Specifications Compared: EN 590, ISO 8217 DMA, ASTM D975 | Revolution Fuel",
+        title="MGO vs EN 590 vs ULSD: Specifications Compared | Revolution Fuel",
         desc="Side-by-side specification limits for AGO EN 590, MGO to ISO 8217 DMA and ULSD to ASTM D975 No. 2-D S15: sulphur, density, viscosity, flash point, cetane, lubricity, FAME and more.",
         body=body,
     )

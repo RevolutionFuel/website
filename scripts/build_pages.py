@@ -21,7 +21,7 @@ from home_page import HOME_BODY
 PAGES = {
     "index.html": dict(
         current="Home",
-        title=f"Revolution Fuel | {TAGLINE}",
+        title="Superyacht Fuel and Bunkering Worldwide | Revolution Fuel",
         desc="Superyacht fuel delivery and bunkering at more than 500 ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
         body=HOME_BODY,
         body_class="home",
@@ -38,11 +38,11 @@ PAGES = {
     ),
     "about.html": dict(
         current="About us",
-        title="About Revolution Fuel: Independent Superyacht Fuel Supplier Since 2016",
+        title="About Revolution Fuel | Independent Superyacht Fuel Supplier",
         desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with over 40 years of combined experience, more than 200 trusted suppliers, over 250 clients in 115 countries and more than 150 million litres of yacht fuel supplied at over 500 ports and marinas worldwide.",
         body="""  <main>
     <section class="hero">
-      <h1>Yacht fuel, handled properly, anywhere in the world</h1>
+      <h1>About Revolution Fuel: independent superyacht fuel supplier</h1>
       <p>Revolution Fuel is an independent superyacht fuel company, headquartered in London. Because we are not tied to any supplier, we find the best fuel and price for each delivery, then look after every detail before, during and after it, at <span class="stat">more than 500 ports and marinas worldwide</span>.</p>
       <p>We remain on hand after the fuel is on board and the invoice is paid, and that long-term care is why so many captains, engineers and yacht managers have stayed with us year after year.</p>
       <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a></div>
@@ -155,10 +155,10 @@ PAGES = {
     ),
     "products.html": dict(
         current="Products and specs",
-        title="Superyacht Fuel, Lubricants and Fuel Specifications: MGO, EN 590, ULSD, HVO, GTL | Revolution Fuel",
+        title="Superyacht Fuel and Lubricants: MGO, AGO, ULSD, HVO | Revolution Fuel",
         desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol and gasoline, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
         body="""  <main>
-    <h1>Products and specifications</h1>
+    <h1>Superyacht fuel products and specifications</h1>
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 500 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
     <div id="catalogue" class="catalogue">
       <section data-group="fuels">
@@ -219,11 +219,11 @@ PAGES = {
     ),
     "glossary.html": dict(
         current="Guide and glossary",
-        title="Yacht Fuel Glossary | Revolution Fuel",
+        title="Yacht Fuel and Bunkering Glossary | Revolution Fuel",
         desc="Plain-English definitions of marine fuel, bunkering and lubricant terms for superyacht captains, engineers and managers.",
         body="""  <main>
     <p class="crumbs"><a href="guide/">Yacht Fuel Guide</a></p>
-    <h1>Yacht fuel glossary</h1>
+    <h1>Yacht fuel and bunkering glossary</h1>
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search terms and definitions" aria-label="Search glossary">
     </div>
@@ -235,10 +235,10 @@ PAGES = {
     ),
     "tools/fuel-converter.html": dict(
         current="Fuel converter",
-        title="Fuel Converter: Litres, Gallons, Tonnes and Fuel Prices per Unit | Revolution Fuel",
+        title="Fuel Converter: Litres, Gallons, Tonnes and Prices | Revolution Fuel",
         desc="Convert superyacht fuel quantities between litres, US and imperial gallons, cubic metres and tonnes with API gravity and temperature correction, and fuel prices per litre, gallon and tonne in USD, EUR, GBP, CAD, AUD, NZD and JPY.",
         body="""  <main>
-    <h1>Fuel converter</h1>
+    <h1>Yacht fuel converter: litres, gallons and tonnes</h1>
     <p>Convert superyacht fuel quantities and prices between the units and currencies used around the world: litres, US and imperial gallons, cubic metres and tonnes, per-litre, per-gallon and per-tonne prices in seven currencies.</p>
     <p class="hint">Planning a passage? The <a href="fuel-calculator.html">voyage planner</a> works out the distance, fuel and cost.</p>
     <div class="tabs" role="tablist" aria-label="Converter">
@@ -335,13 +335,13 @@ PAGES = {
     ),
     "tools/fuel-calculator.html": dict(
         current="Voyage planner",
-        title="Voyage Planner and Yacht Fuel Calculator for Superyachts: Passage Fuel, Range and Cost | Revolution Fuel",
+        title="Yacht Fuel Calculator and Voyage Planner | Revolution Fuel",
         desc="Free yacht fuel calculator for superyachts: sea-route distance between ports, time underway, fuel for main engines and generators, reserve, how much yacht fuel to order, cost and refuelling stops.",
         head_extra="""
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>""",
         body="""  <main class="calc-page">
-    <h1>Voyage planner</h1>
+    <h1>Yacht fuel voyage planner and range calculator</h1>
     <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. This yacht fuel calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
     <p class="hint">Need to convert litres, gallons or tonnes, or a price per unit? Use the <a href="fuel-converter.html">fuel converter</a>.</p>
     <section class="route-panel">
@@ -444,10 +444,10 @@ PAGES = {
     ),
     "tools/market-prices.html": dict(
         current="Market prices",
-        title="Brent Crude Oil Price Today and Superyacht Fuel Prices | Revolution Fuel",
+        title="Yacht Fuel Prices Today and Brent Crude Price | Revolution Fuel",
         desc="Live Brent crude oil price chart with the change over 24 hours, a week, a month and a year, and how oil market movements feed through to yacht fuel and superyacht diesel prices.",
         body="""  <main>
-    <h1>Yacht fuel market prices</h1>
+    <h1>Yacht fuel prices and Brent crude today</h1>
     <p class="lead">Yacht fuel prices follow the oil market. Brent crude is the benchmark that marine gasoil, and so superyacht diesel, moves with. Follow it here to see which way fuel prices are heading before you plan a fill.</p>
 
     <section class="market-changes" aria-label="Brent crude oil price change">
@@ -515,14 +515,14 @@ PAGES = {
     ),
     "enquiry.html": dict(
         current="Make a fuel enquiry",
-        title="Make a Superyacht Fuel Enquiry | Revolution Fuel",
+        title="Yacht Fuel Quote and Bunker Enquiry | Revolution Fuel",
         desc="Ask Revolution Fuel for prices and delivery options for yacht fuel at any port, marina or anchorage worldwide. A short step-by-step enquiry form.",
         body=forms.ENQUIRY_BODY,
         script="assets/js/forms.js",
     ),
     "credit-application.html": dict(
         current="Apply for a credit account",
-        title="Apply for a Yacht Fuel Credit Account | Revolution Fuel",
+        title="Yacht Fuel Credit Account Application | Revolution Fuel",
         desc="Apply for a Revolution Fuel credit account for superyacht fuel deliveries: company details, yachts covered, credit requested and references.",
         body=forms.CREDIT_BODY,
         script="assets/js/forms.js",

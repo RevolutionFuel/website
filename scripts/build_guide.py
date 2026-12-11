@@ -48,6 +48,34 @@ def split_chapters(md):
     return preamble, chapters
 
 
+# Search titles and headings per chapter number: (title before " | Revolution Fuel", H1 after the number).
+# Kept apart from the chapter names in content/yacht-fuel-guide.md, which set the page addresses and contents list.
+SEO = {
+    1: ("What Is Yacht Fuel? Superyacht Fuel Explained", "What is yacht fuel? Superyacht fuel explained"),
+    2: ("Types of Yacht Fuel: MGO, Diesel, HVO and Alternatives", "Types of yacht fuel: MGO, diesel, HVO and alternatives"),
+    3: ("Yacht Fuel Specifications: ISO 8217 and EN 590", "Yacht fuel specifications and standards: ISO 8217 and EN 590"),
+    4: ("Yacht Fuel Quality and Engine Compatibility", "Yacht fuel quality and engine compatibility"),
+    5: ("Yacht Fuel Prices: How Superyacht Fuel Is Priced", "Yacht fuel prices: how superyacht fuel is priced"),
+    6: ("Yacht Fuel Tax and Duty-Free Fuel Worldwide", "Yacht fuel tax, duties and duty-free fuel worldwide"),
+    7: ("Superyacht Bunkering by Pipeline, Truck and Barge", "Superyacht bunkering worldwide: pipeline, road tanker and barge"),
+    8: ("Yacht Bunkering Procedures and Best Practices", "Yacht bunkering procedures and best practices"),
+    9: ("Bunker Disputes: Fuel Quality and Quantity Claims", "Bunker disputes: yacht fuel quality and quantity claims"),
+    10: ("Yacht Fuel Storage, Treatment and Management", "Yacht fuel storage, treatment and management"),
+    11: ("Yacht Fuel FAQs: Superyacht Bunkering Questions", "Yacht fuel FAQs: superyacht bunkering questions answered"),
+    12: ("Worldwide Superyacht Fuel Supply", "Worldwide superyacht fuel supply from Revolution Fuel"),
+}
+
+
+def seo_for(page):
+    """(page title, H1) for a chapter, falling back to its name in the guide."""
+    m = re.match(r"^(\d+)\.", page["title"])
+    n = int(m.group(1)) if m else None
+    if n in SEO:
+        t, h = SEO[n]
+        return f"{t} | Revolution Fuel", f"{n}. {h}"
+    return f"{strip_number(page['title'])} | Yacht Fuel Guide | Revolution Fuel", page["title"]
+
+
 def desc_for(page):
     """Meta description: the chapter's 'In brief' text, trimmed."""
     for line in page["body"]:
@@ -146,9 +174,10 @@ def main():
         prev_link = f'<a class="prev" href="{pages[i-1]["file"]}">← {html.escape(strip_number(pages[i-1]["title"]))}</a>' if i > 0 else "<span></span>"
         next_link = f'<a class="next" href="{pages[i+1]["file"]}">{html.escape(strip_number(pages[i+1]["title"]))} →</a>' if i + 1 < len(pages) else "<span></span>"
         pager = f'      <nav class="guide-pager">{prev_link}{next_link}</nav>'
-        body = f"      <h1>{html.escape(p['title'])}</h1>\n{body_html}"
+        seo_title, seo_h1 = seo_for(p)
+        body = f"      <h1>{html.escape(seo_h1)}</h1>\n{body_html}"
         (OUT / p["file"]).write_text(
-            PAGE.format(head=head("../", f"{html.escape(strip_number(p['title']))} | Yacht Fuel Guide | Revolution Fuel", html.escape(desc_for(p))),
+            PAGE.format(head=head("../", html.escape(seo_title), html.escape(desc_for(p))),
                         header=header("../", "Guide and glossary"), footer=footer("../"),
                         toc=toc(p["file"]), body=body, pager=pager,
                         cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),
@@ -168,7 +197,7 @@ def main():
       </ol>
       <p>Looking for a term? The <a href="../glossary.html">yacht fuel glossary</a> gives plain-English definitions of marine fuel, bunkering and lubricant terms.</p>"""
     (OUT / "index.html").write_text(
-        PAGE.format(head=head("../", "Yacht Fuel Guide: Fuelling Superyachts | Revolution Fuel",
+        PAGE.format(head=head("../", "The Yacht Fuel Guide: Fuelling Superyachts | Revolution Fuel",
                              "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management."),
                         header=header("../", "Guide and glossary"), footer=footer("../"),
                         toc=toc("index.html"), body=index_body, pager="",
