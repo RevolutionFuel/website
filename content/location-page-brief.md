@@ -24,8 +24,10 @@ The aim is to rank first for every location we list, not just the busy ones: the
 2. **Opening text** (`intro_text`): the sales pitch, tax position, products and delivery methods. Two or three short paragraphs.
 3. **Products, delivery methods and tax status** (automatic, from the database with inheritance).
 4. **Call to action** (automatic placeholder, to be replaced by the site-wide call-to-action module).
-5. **Fuelling locations** (automatic list, where the page has them).
+5. **Fuelling locations** (automatic list, where the page has them; nearby locations on port pages).
 6. **Nearest transit hubs** (automatic).
+
+On wide screens every location page has two columns: the opening text, superyacht information and guest section on the left, and the photo, the fuelling locations (or nearby locations), the nearest transit hubs and the links up in a narrower column on the right (John, 11 Dec 2026). On phones the right-hand column comes after the opening text.
 7. **Superyacht information** (`guide_text`): practical guidance for captains and engineers, under `##` headings.
 8. **For guests ashore** (`visitor_text`): a short bulleted list of things superyacht guests would enjoy nearby. Every page has one, including shipyards and fuel docks.
 9. **Call to action again** (automatic, only on pages with superyacht or guest text).

@@ -1360,3 +1360,6 @@ main.home ~ footer.site { display: none; }
 .fx-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .fx-actions button { flex: 1; background: var(--rf-purple-700); color: #fff; border: 0; border-radius: 6px; padding: 6px; font: inherit; cursor: pointer; }
 .fx-actions button:hover { background: var(--rf-purple-600); }
+/* location lists in the side column are set a little tighter, like the nearby list on port pages */
+.loc-side .loc-list li { padding: 0.3rem 0.2rem; }
+.loc-side .loc-section h3 { font-size: 1rem; margin: 0.9rem 0 0.3rem; }
