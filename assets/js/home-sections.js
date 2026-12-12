@@ -10,7 +10,9 @@
 //
 // Without JavaScript, with reduced motion, or on phones (html.free-scroll, set by the inline
 // script at the top of the page), the page simply scrolls; on phones the sections also keep
-// their natural height instead of being fitted to the screen.
+// their natural height instead of being fitted to the screen. On phones the first swipe still
+// plays the opening's move, and once the hero is reached home-intro.js takes the opening out
+// of the page, so there too scrolling back up stops at the hero.
 const MOVE_MS = 900;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const freeScroll = document.documentElement.classList.contains('free-scroll');

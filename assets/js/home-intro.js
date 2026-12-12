@@ -78,8 +78,8 @@ function measure() {
   const br = brandImg.getBoundingClientRect();
   const bH = Math.max(vh, heroH);
   // where the hero has arrived: the foot of the first screen (the hero's own box moves once it sticks)
-  const end = intro ? spacer.getBoundingClientRect().bottom + scrollY : 0;
-  const start = intro ? spacer.getBoundingClientRect().top + scrollY : 0;
+  const end = intro && !collapsed ? spacer.getBoundingClientRect().bottom + scrollY : 0;
+  const start = intro && !collapsed ? spacer.getBoundingClientRect().top + scrollY : 0;
   const phone = vw <= 760;
   const w0 = Math.min(vw <= 640 ? vw * 0.78 : Math.min(vw * 0.34, 720), vw - 32);
   const stick = Math.min(0, vh - heroH);        // a hero taller than the screen sticks once its foot is in view
@@ -170,11 +170,11 @@ function placeTag() {
 
 // ---------------------------------------------------------------- the scroll
 
-let p = intro ? 0 : 1, scrolled = !intro, headerKept = false;
+let p = intro ? 0 : 1, scrolled = !intro, headerKept = false, collapsed = false;
 
 function place() {
   if (!L.vw) return;                            // not measured yet (first frame)
-  p = intro ? clamp((scrollY - L.start) / Math.max(1, L.end - L.start), 0, 1) : 1;
+  p = intro && !collapsed ? clamp((scrollY - L.start) / Math.max(1, L.end - L.start), 0, 1) : 1;
   const e = p;                                  // the move itself is eased in time (animateTo)
 
   globeEl.style.opacity = L.phone ? lerp(1, 0.5, e).toFixed(3) : '';
@@ -238,11 +238,8 @@ function onKey(e) {
   if (down && inMove()) { e.preventDefault(); animateTo(L.end); }
   else if (up && atOrInMove()) { e.preventDefault(); animateTo(0); }
 }
-// Phones (html.free-scroll, set by the inline script at the top of the page): a swipe scrolls
-// the page normally and the opening simply follows the finger.
-const freeScroll = document.documentElement.classList.contains('free-scroll');
 function onTouchMove(e) {
-  if (locked || freeScroll) return;
+  if (locked) return;
   if (anim) { e.preventDefault(); return; }
   if (touchY === null) return;
   const dy = touchY - e.touches[0].clientY;
@@ -260,6 +257,24 @@ hint?.addEventListener('click', () => { if (!locked) animateTo(L.end); });
 // for assets/js/home-sections.js, which pages through the sections below the hero
 // lock(): once the hero is reached the opening is over for good (no way back up to it);
 // globe(false): the hero is covered, so stop drawing the globe.
+// Phones (html.free-scroll: no deck, the page below the hero scrolls normally): once the hero is
+// reached the opening's screen is taken out of the page, so scrolling back up stops at the hero,
+// as the deck does on computers. (At launch: bring the opening back at most once a day; see
+// content/Launch_Migration_and_Redirects.md in the project.)
+const freeScroll = document.documentElement.classList.contains('free-scroll');
+function collapse() {
+  if (collapsed || !intro || anim || scrollY < L.end - 1) return;
+  const y = scrollY - L.end;
+  collapsed = true; locked = true;
+  if (hint) hint.style.display = 'none';
+  spacer.style.display = 'none';
+  scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+  measure(); place();
+}
+if (freeScroll) {
+  document.addEventListener('rf:hero-reached', collapse);
+  addEventListener('scroll', () => { if (!collapsed && !anim && scrollY >= L.end - 1) collapse(); }, { passive: true });
+}
 let globePaused = false;
 window.rfHomeIntro = {
   end: () => L.end, busy: () => !!anim,
