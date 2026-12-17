@@ -1,0 +1,36 @@
+# Tries the https:// version of the official websites listed in tools/website-candidates/https-check.txt
+# and writes the results to https-results.txt (pre-launch list B13). Nothing is written to the database.
+name: Check https websites
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/website-candidates/https-check.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Try each website over https
+        run: python3 scripts/check_https.py
+      - name: Commit the results
+        run: |
+          git config user.name "Revolution Fuel location builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add tools/website-candidates/https-results.txt
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "https check results"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep $((i * 7)); done
+          fi
