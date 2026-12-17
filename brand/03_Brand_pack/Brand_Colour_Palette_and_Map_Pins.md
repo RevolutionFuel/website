@@ -71,8 +71,8 @@ Each design comes in five artworks, one per `ports.location_type`. SVGs are in `
 | Main map (all locations) | Transit hubs | Transit hub pin: gold body, purple artwork, purple-gold-purple double rule | `pin-hub-{type}.svg` | 40 px pin body (image 47 × 58 px) | Tip (23.3, 53.8) |
 | Main map (all locations) | All other locations | Standard pin: purple body, gold artwork, gold outline | `pin-{type}.svg` | 32 px (image 32 × 41 px) | Tip (16, 40.3) |
 | A location's own map (location pages) | The location the page is about | Standard pin, large: the standard pin drawn bigger | `pin-{type}.svg` | 40 px (image 40 × 52 px) | Tip (20, 50.4) |
-| A location's own map | Other transit hubs | Other transit hub, round: purple disc, white artwork, purple-white-purple double rule (from 1 Dec 2026; the gold version looked too like the place's own pins) | `round-hub-other-{type}.svg` | 28 px across the outer ring (image 29.3 px square) | Centre |
-| A location's own map | Other nearby locations | Other location, round: Ocean Blue disc, white artwork, white rim | `round-other-{type}.svg` | 20 px | Centre |
+| A location's own map | Other transit hubs | Other transit hub, round: purple disc, gold artwork, purple-gold-purple double rule (from 17 Dec 2026, to stand out on the Ocean Blue sea of the new base map; 1–17 Dec: white artwork, purple-white-purple rule) | `round-hub-other-{type}.svg` | 28 px across the outer ring (image 29.3 px square) | Centre |
+| A location's own map | Other nearby locations | Other location, round: purple disc, white artwork, white rim (Ocean Blue disc until 17 Dec 2026) | `round-other-{type}.svg` | 20 px | Centre |
 | Not yet assigned | — | Standard pin, round: the standard style as a disc | `round-{type}.svg` | 32 px | Centre |
 | Not yet assigned | — | Transit hub, round (gold): gold disc, purple artwork, purple-gold-purple double rule; used for other transit hubs until 30 Nov 2026 | `round-hub-{type}.svg` | 28 px across the outer ring | Centre |
 
@@ -100,15 +100,15 @@ PNG names: `pin-{type}`, `pin-{type}-large`, `pin-hub-{type}`, `round-hub-{type}
 - Drop shadow tinted Purple 900 at 50%
 - Pin viewBox `0 0 56 70` (the 48 × 62 pin moved 4 units in to make room for the rings), tip at (28, 64.5); round viewBox `0 0 56 56`, centre (28, 28), outer ring diameter 53.5 units
 
-**Other transit hub, round (purple and white):**
+**Other transit hub, round (purple and gold, from 17 Dec 2026):**
 - Body purple: radial Purple 700 `#493689` → Purple 800 `#341D6D` → Purple 900 `#1F064F`
-- Artwork white, shading to Purple 100 `#EAE6FE` at the bottom
-- Double rule: Purple 900 outline (2.5 units), white band, Purple 900 outer line; same geometry as the gold round hub (viewBox `0 0 56 56`)
+- Artwork gold: `#FEEED2` → Gold `#F7BF4A` → `#E3A21F` from top to bottom
+- Double rule: Purple 900 outline (2.5 units), gold band `#F7BF4A`, Purple 900 outer line; same geometry as the gold round hub (viewBox `0 0 56 56`)
 - Drop shadow tinted Purple 900 at 50%
 
-**Other location, round:**
-- Body Ocean Blue: radial Blue 400 `#5AABF0` → Blue 500 `#0093EB` → Blue 600 `#0476BE`
-- Artwork white, slightly smaller than in the other designs (fitted to 36 of the 48 units) so it has room at 20 px
+**Other location, round (purple and white, from 17 Dec 2026):**
+- Body purple: radial Purple 700 `#493689` → Purple 800 `#341D6D` → Purple 900 `#1F064F` (Ocean Blue until 17 Dec 2026, when the base map's sea became Ocean Blue)
+- Artwork white, shading to Purple 100 `#EAE6FE`, slightly smaller than in the other designs (fitted to 36 of the 48 units) so it has room at 20 px
 - White rim (3 units), drop shadow Purple 900 at 35%
 - viewBox `0 0 48 48`
 

@@ -4,9 +4,10 @@ Source: brand/03_Brand_pack/map-pins/pin-{type}.svg (the agreed standard pins).
 Writes, into the same folder:
   pin-hub-{type}.svg      transit hub pin: gold body, purple artwork, double rule
   round-hub-{type}.svg    transit hub, round: the same as a disc (gold; not used on the maps since 1 Dec 2026)
-  round-hub-other-{type}.svg  other transit hub, round: purple disc, white artwork, purple-white-purple
+  round-hub-other-{type}.svg  other transit hub, round: purple disc, gold artwork, purple-gold-purple
                           double rule (other transit hubs on a location's own map)
-  round-other-{type}.svg  other location, round: Ocean Blue disc, white artwork
+  round-other-{type}.svg  other location, round: purple disc, white artwork, white rim
+  (both purple since 17 Dec 2026, so they stand out on the Ocean Blue sea of the base map)
   round-{type}.svg        standard pin as a disc
 and PNGs at 1x/2x/3x of each design's map size into png/ (needs rsvg-convert).
 
@@ -100,19 +101,20 @@ def round_hub(t):
 
 
 def round_hub_other(t):
-    """Other transit hubs on a location's own map: purple disc, white artwork, purple-white-purple
-    double rule, so they stand out from the blue other-location discs without looking like the
-    gold-and-purple pins of the place the map is about."""
+    """Other transit hubs on a location's own map: purple disc, gold artwork, purple-gold-purple
+    double rule (17 Dec 2026, John: purple and gold, to stand out on the Ocean Blue sea; until then
+    white artwork and a purple-white-purple rule). Smaller than the place's own pin, and round, so
+    they don't read as the place the map is about."""
     _, key, name, mask = source(t)
     p = f"rf-hubo-{key}"
     defs = "\n".join([
         f'<radialGradient id="{p}-body" gradientUnits="userSpaceOnUse" cx="16" cy="12" r="40"><stop offset="0" '
         'stop-color="#493689"/><stop offset="0.45" stop-color="#341D6D"/><stop offset="1" stop-color="#1F064F"/></radialGradient>',
         f'<linearGradient id="{p}-ink" gradientUnits="userSpaceOnUse" x1="0" y1="3" x2="0" y2="45"><stop offset="0" '
-        'stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAE6FE"/></linearGradient>',
+        'stop-color="#FEEED2"/><stop offset="0.4" stop-color="#F7BF4A"/><stop offset="1" stop-color="#E3A21F"/></linearGradient>',
         shadow(p, 0.5), mask.replace(f"rf-{key}-art", f"{p}-art")])
     rings = (f'<path d="{DISC}" fill="none" stroke="#1F064F" stroke-width="8.5"/>'
-             f'<path d="{DISC}" fill="none" stroke="#FFFFFF" stroke-width="5.5"/>')
+             f'<path d="{DISC}" fill="none" stroke="#F7BF4A" stroke-width="5.5"/>')
     body = (f'<g transform="translate(4 4)" filter="url(#{p}-shadow)">{rings}'
             f'<path d="{DISC}" fill="url(#{p}-body)" stroke="#1F064F" stroke-width="2.5"/>'
             f'<rect x="3" y="3" width="42" height="42" fill="url(#{p}-ink)" mask="url(#{p}-art)"/></g>')
@@ -127,9 +129,9 @@ def round_other(t):
     mask = mask.replace('<svg x="3" y="3" width="42" height="42"', '<svg x="6" y="6" width="36" height="36"')
     defs = "\n".join([
         f'<radialGradient id="{p}-body" gradientUnits="userSpaceOnUse" cx="16" cy="12" r="40"><stop offset="0" '
-        'stop-color="#5AABF0"/><stop offset="0.55" stop-color="#0093EB"/><stop offset="1" stop-color="#0476BE"/></radialGradient>',
+        'stop-color="#493689"/><stop offset="0.45" stop-color="#341D6D"/><stop offset="1" stop-color="#1F064F"/></radialGradient>',
         f'<linearGradient id="{p}-ink" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="42"><stop offset="0" '
-        'stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF4FD"/></linearGradient>',
+        'stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAE6FE"/></linearGradient>',
         shadow(p, 0.35), mask])
     body = (f'<g filter="url(#{p}-shadow)"><path d="{DISC}" fill="url(#{p}-body)" stroke="#FFFFFF" stroke-width="3"/>'
             f'<rect x="3" y="3" width="42" height="42" fill="url(#{p}-ink)" mask="url(#{p}-art)"/></g>')
