@@ -1061,7 +1061,7 @@ def build(site):
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
         # A shared island named like a country (Ireland, Saint Martin) is "the island of ..." so the two
         # pages don't compete for the same search (John, 17 Dec 2026, pre-launch list B4).
-        same_as_country = shared and any(c["name"] == i["name"] for c in site.countries.values())
+        same_as_country = shared and any(c["name"] == sname(i) for c in site.countries.values())
         h1 = f"Yacht fuel on the island of {sname(i)}" if same_as_country else f"Yacht fuel in {the_name(sname(i))}"
         hero = group_hero(site, path, f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}",
                           h1, f"on {i['name']}", ports, isup, dv, aka(i))
