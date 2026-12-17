@@ -671,7 +671,7 @@ dl.hero-facts ul.chips li, .loc-hero .hub-badge, .ports-search, #loc-results, .p
 .map-error { color: var(--muted); margin: 0; text-align: center; }
 .loc-hero-inner {
   position: relative; z-index: 1; height: 100%; max-width: 1100px; margin: 0 auto;
-  padding: 1.4rem 1.5rem 2.6rem;          /* bottom: clear of the MapTiler logo */
+  padding: 1.4rem 1.5rem 2.6rem;          /* bottom: clear of the map's credits */
   display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
   pointer-events: none;                   /* the map stays draggable under and around the text */
 }
@@ -756,7 +756,7 @@ main.loc.with-hero { padding-top: 1.5rem; }
 .loc-card .loc-h1-pin { flex: none; width: auto; height: 0.95em; }
 .loc-rule { width: 3rem; height: 4px; border-radius: 2px; background: var(--rf-gold-300); margin: 0.7rem 0 0.75rem; }
 .loc-card .loc-note { margin: 0; font-size: 1rem; font-weight: 600; color: var(--rf-purple-800, var(--rf-purple-900)); }
-/* the map's own controls (zoom; the MapTiler logo and credits at launch) sit above the card */
+/* the map's own controls (zoom; the map credits at launch) sit above the card */
 .loc-hero-card .leaflet-bottom { bottom: var(--overlap); }
 /* map key: a small panel over the top left of the map, lined up with the page content */
 .loc-hero.loc-hero-card > .map-key {
@@ -912,7 +912,6 @@ body[data-ports-view="list"] main.loc.with-hero { padding-top: 0.75rem; }
 .leaflet-bar a:hover { background: var(--rf-purple-50); }
 .leaflet-control-layers-expanded { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
 .leaflet-tooltip { font: inherit; font-size: 0.8rem; color: var(--rf-purple-900); border-color: var(--line); }
-.maptiler-logo img { display: block; }
 /* Current weather on a location's own map, top right, straight on the map with the same
    soft glow as the heading (assets/js/weather.js) */
 .leaflet-top.leaflet-right .rf-weather { margin: 1.1rem 1.5rem 0 0; }

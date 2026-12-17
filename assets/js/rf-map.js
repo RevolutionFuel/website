@@ -1,7 +1,7 @@
 // Shared map module for every map on the site: base layers, brand markers, popups.
 //
 // Base layers follow the trade system's proven setup (handover, 30 Nov 2026):
-// Leaflet 1.9.4, with MapTiler Ocean drawn by MapLibre GL (vector), OpenStreetMap
+// Leaflet 1.9.4, with the OpenFreeMap map in brand colours drawn by MapLibre GL (vector), OpenStreetMap
 // "Street" as the automatic fallback if Ocean can't load, and OpenSeaMap sea marks
 // on top. There is no layer switch.
 //
@@ -9,11 +9,10 @@
 // usage in Brand_Colour_Palette_and_Map_Pins.md section 4). Teardrop pins anchor
 // at the tip, round markers at their centre.
 
-// MapTiler key: for now the trade system's key (free plan, origin-locked to
-// revolutionfuel.github.io and revolutionfuel.com). Before launch: the Flex plan
-// and a website-only key (see the Marine Map Handover).
-const MAPTILER_KEY = 'Zmoqkdc0jG25vtz9HcDw';
-const OCEAN_STYLE_URL = `https://api.maptiler.com/maps/ocean-v4/style.json?key=${MAPTILER_KEY}`;
+// Base map (decided 17 Dec 2026, pre-launch list A3): OpenFreeMap's free vector tiles (no key, commercial use
+// allowed, https://openfreemap.org), Positron style recoloured in brand colours: the sea in Ocean Blue, land in
+// the pale purple neutrals. Replaced MapTiler Ocean, which needed a paid plan for a commercial site.
+const BASE_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
 const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
 const MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl';
 const MAPLIBRE_LEAFLET_JS = 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
@@ -22,8 +21,8 @@ const CLUSTER = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/';
 const ROOT = new URL('../../', import.meta.url);
 const PINS = new URL('brand/03_Brand_pack/map-pins/', ROOT);
 
-// The MapTiler logo and the attribution line (MapTiler, OpenStreetMap, OpenSeaMap) are hidden on the dev site
-// for now, at John's request (10 Dec 2026). BOTH ARE REQUIRED ON THE LIVE SITE (MapTiler's free plan and the
+// The attribution line (OpenFreeMap, OpenMapTiles, OpenStreetMap, OpenSeaMap) is hidden on the dev site
+// for now, at John's request (10 Dec 2026). IT IS REQUIRED ON THE LIVE SITE (OpenFreeMap's terms and the
 // OpenStreetMap / OpenSeaMap licences): set this back to true before launch.
 const SHOW_MAP_CREDITS = false;
 
@@ -108,12 +107,9 @@ export function clusterIcon(cluster) {
   return L.divIcon({ html: `<span>${n}</span>`, className: 'rf-cluster', iconSize: [size, size] });
 }
 
-// PREVIEW (17 Dec 2026, pre-launch list A3): add ?map=brand to any page's address to see its maps
-// on the free OpenFreeMap map in brand colours (sea in Ocean Blue) instead of MapTiler Ocean.
-// Nothing changes without it. Remove once a map is chosen.
-const BRAND_PREVIEW = new URLSearchParams(location.search).get('map') === 'brand';
+// The brand colours, applied to the style's layers when it loads.
 async function brandStyle() {
-  const s = await fetch('https://tiles.openfreemap.org/styles/positron').then(r => r.json());
+  const s = await fetch(BASE_STYLE_URL).then(r => r.json());
   const set = (l, k, v) => { l.paint = { ...(l.paint || {}), [k]: v }; };
   for (const l of s.layers) {
     const id = l.id;
@@ -128,7 +124,6 @@ async function brandStyle() {
   }
   return s;
 }
-const mapStyle = () => BRAND_PREVIEW ? brandStyle() : Promise.resolve(OCEAN_STYLE_URL);
 
 let maplibreLoading = null;
 function loadMaplibre() {
@@ -139,17 +134,18 @@ function loadMaplibre() {
   return maplibreLoading;
 }
 
-// A Leaflet layer showing MapTiler Ocean through MapLibre. Fires 'fail' if it
-// can't get the map up (MapLibre blocked, key refused, allowance used up).
+// A Leaflet layer showing the brand-coloured base map through MapLibre. Fires 'fail' if it
+// can't get the map up (MapLibre or OpenFreeMap unreachable).
 function oceanLayer() {
   const Ocean = L.Layer.extend({
     getAttribution() {
-      return '<a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">&copy; MapTiler</a> '
+      return '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> '
+        + '<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> '
         + '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>';
     },
     onAdd(map) {
       this._wanted = true;
-      Promise.all([mapStyle(), loadMaplibre()]).then(([style]) => {
+      Promise.all([brandStyle(), loadMaplibre()]).then(([style]) => {
         if (!this._wanted || this._gl || !this._map) return;
         this._gl = L.maplibreGL({ style, attributionControl: false, interactive: false }).addTo(map);
         const gl = this._gl.getMaplibreMap();
@@ -179,23 +175,13 @@ function addBaseLayers(map) {
   ocean.addTo(map);
   seamarks.addTo(map);
 
-  // The MapTiler logo is required on the free plan while Ocean is showing.
-  const logo = L.control({ position: 'bottomleft' });
-  logo.onAdd = () => {
-    const a = L.DomUtil.create('a', 'maptiler-logo');
-    a.href = 'https://www.maptiler.com'; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = '<img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler" height="20">';
-    return a;
-  };
-  if (SHOW_MAP_CREDITS && map.hasLayer(ocean)) logo.addTo(map);
-
   // Never leave a blank map: if Ocean can't load, switch to Street without
   // overwriting the visitor's saved choice.
   ocean.on('fail', () => {
     if (!map.hasLayer(ocean)) return;
-    map.removeLayer(ocean); street.addTo(map); logo.remove();
+    map.removeLayer(ocean); street.addTo(map);
   });
-  // No layer switch: every map shows Ocean with sea marks (Street only as the fallback).
+  // No layer switch: every map shows the brand map with sea marks (Street only as the fallback).
 }
 
 // A map in `el`. By default zooming is only with the on-screen + and - buttons
