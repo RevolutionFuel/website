@@ -459,6 +459,24 @@ class Site:
 
 # ---------------------------------------------------------------- rendering
 
+def unrepeat_h2(doc):
+    """A section heading in the location text that repeats the page heading ("Yacht fuel in Messina"
+    twice) becomes "Superyacht bunkering in Messina" (or "Fuel delivery in Messina" if the page
+    already has that heading): a second search phrase instead of a repeat (pre-launch list B6)."""
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", doc, re.S)
+    if not m:
+        return doc
+    h1 = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+    if not h1.startswith("Yacht fuel "):
+        return doc
+    rest = h1[len("Yacht fuel "):]
+    h2s = {re.sub(r"<[^>]+>", "", t).strip().lower() for t in re.findall(r"<h2[^>]*>(.*?)</h2>", doc, re.S)}
+    new = next((c for c in (f"Superyacht bunkering {rest}", f"Fuel delivery {rest}") if c.lower() not in h2s), None)
+    if not new:
+        return doc
+    return re.sub(r"(<h2[^>]*>)\s*" + re.escape(h1) + r"\s*(</h2>)", lambda g: g.group(1) + new + g.group(2), doc, count=1)
+
+
 def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero="", kind=None):
     """hero: the map banner under the site header (see hero_block); it carries the breadcrumbs.
     kind: Country, Island, Cruising area or the port's location type; the page is then tagged
@@ -508,6 +526,7 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""
 </body>
 </html>
 """
+    doc = unrepeat_h2(doc)
     out = OUT / path / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(relink(doc, f"yacht-fuel/{path}index.html"), encoding="utf-8")   # page addresses (B3)
