@@ -96,7 +96,7 @@ const maps = styles.map((style, i) => {
 await import('https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl.js');
 const mb = window.mapboxgl;
 mb.accessToken = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
-const mbx = new mb.Map({ container: 'm4', style: 'mapbox://styles/mapbox/light-v11', ...VIEW, projection: 'mercator' });
+const mbx = window.mbx = new mb.Map({ container: 'm4', style: 'mapbox://styles/mapbox/light-v11', ...VIEW, projection: 'mercator' });
 mbx.addControl(new mb.NavigationControl({ showCompass: false }));
 mbx.on('load', () => {
   const layers = mbx.getStyle().layers;
