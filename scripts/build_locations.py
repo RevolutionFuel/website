@@ -639,19 +639,37 @@ def tax_phrase(sup):
     return ""
 
 
+DESC_FIT = 160     # Google cuts descriptions at about 155-160 characters (pre-launch list B10)
+AVIATION = re.compile(r"^(Jet|Avgas)", re.I)   # delivered and taxed differently from the main engine fuel
+
+
 def seo_desc(site, sup, name, n_ports=None, in_phrase=None):
     """Meta description that works in the main search phrasings: yacht fuel, superyacht fuel,
-    yacht bunkers / bunkering, marine diesel, and duty-free or tax-free fuel where it applies."""
+    yacht bunkers / bunkering, marine diesel, and duty-free or tax-free fuel where it applies.
+    The tax status and delivery methods describe the main engine fuel (location page brief), so
+    aviation fuel is named apart from them, and other products (lubricants) not at all."""
     prods = short_products(site, sup.get("product_ids"))
+    main = [p for p in prods if not AVIATION.match(p)]
+    air = [p for p in prods if AVIATION.match(p)]
     methods = [DELIVERY_LABEL.get(m, m).lower() for m in (sup.get("delivery_methods") or [])]
     tax = tax_phrase(sup)
-    what = join_words(prods) if prods else "marine gas oil and diesel"
+    what = join_words(main) if main else "marine gas oil and diesel"
     first = f"Yacht fuel and superyacht bunkers {in_phrase or 'in ' + the_name(name)}"
     first += f": {tax} {what}" if tax else f": {what}"
     if methods:
         first += " by " + join_words(methods)
+    also = f"; {join_words(air)} also available" if air else ""
     where = f" at {plural(n_ports, 'location')}" if n_ports and n_ports > 1 else ""
-    return f"{first}. Revolution Fuel arranges yacht bunkering and refuelling{where}, with clear prices and delivery details."
+    return fit_desc([
+        f"{first}{also}. Revolution Fuel arranges yacht bunkering and refuelling{where}, with clear prices and delivery details.",
+        f"{first}{also}. Revolution Fuel arranges yacht bunkering{where}, with clear prices.",
+        f"{first}{also}. Prices and delivery from Revolution Fuel.",
+        f"{first}. Prices and delivery from Revolution Fuel.",
+        f"{first}."])
+
+
+def fit_desc(candidates):
+    return next((d for d in candidates if len(d) <= DESC_FIT), min(candidates, key=len))
 
 
 TITLE_FIT = 65     # Google shows about the first 60 characters of a title (pre-launch list B8)

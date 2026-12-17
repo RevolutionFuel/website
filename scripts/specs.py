@@ -12,7 +12,7 @@ GRADES = {
         short="AGO", name="AGO EN 590", standard="EN&nbsp;590:2025",
         file="ago-en590-specifications.html",
         title="AGO EN 590 Diesel Specifications for Yachts | Revolution Fuel",
-        desc="EN 590 diesel (AGO) specification limits for superyachts: sulphur 10 mg/kg, density, cetane, flash point, lubricity, FAME and cold flow, with what to check before bunkering.",
+        desc="EN 590 diesel (AGO) specification limits for superyachts: sulphur, density, cetane, flash point, lubricity and FAME, and what to check before bunkering.",
         h1="AGO EN&nbsp;590 diesel specifications for yachts",
         intro="""<p><strong>AGO EN&nbsp;590</strong> is automotive gas oil, or road diesel, supplied to EN&nbsp;590, the European standard for diesel fuel. Many superyachts in Europe take EN&nbsp;590 for its 10&nbsp;mg/kg (10&nbsp;ppm) sulphur limit and high cetane number, and at some EU ports it is the only duty-paid diesel available. The current edition is EN&nbsp;590:2025.</p>
     <p>The table below summarises the main EN&nbsp;590 diesel specification limits, followed by the points a captain or chief engineer should check when EN&nbsp;590 is supplied to a yacht.</p>""",
@@ -26,7 +26,7 @@ GRADES = {
         short="MGO", name="MGO (ISO 8217 DMA)", standard="ISO&nbsp;8217:2024 DMA",
         file="mgo-specifications.html",
         title="MGO Specifications: ISO 8217 DMA Marine Gas Oil | Revolution Fuel",
-        desc="Marine gas oil (MGO) specifications to ISO 8217:2024 grade DMA: viscosity, density, flash point 60 °C, cetane index, sulphur, lubricity and FAME, with what to check for a superyacht.",
+        desc="Marine gas oil (MGO) to ISO 8217:2024 grade DMA: viscosity, density, flash point, sulphur and lubricity, and what to check for a superyacht.",
         h1="Marine gas oil (MGO) specifications: ISO&nbsp;8217 DMA",
         intro="""<p><strong>Marine gas oil (MGO)</strong> is the distillate marine fuel many superyachts take for their main engines and generators. Suppliers usually quote MGO to grade <strong>DMA</strong> of ISO&nbsp;8217, the international standard for marine fuels; the current edition is ISO&nbsp;8217:2024. MGO ordered with a maximum of 0.10% sulphur is often called <strong>LSMGO</strong> (low-sulphur marine gas oil), which meets the limit in emission control areas such as the Mediterranean, the North Sea and the Baltic.</p>
     <p>The table below summarises the main ISO&nbsp;8217 DMA specification limits for MGO, followed by the points to check when ordering MGO for a yacht.</p>""",
@@ -41,7 +41,7 @@ GRADES = {
         short="ULSD", name="ULSD (ASTM D975)", standard="ASTM&nbsp;D975 No.&nbsp;2-D&nbsp;S15",
         file="ulsd-specifications.html",
         title="ULSD Specifications: ASTM D975 S15 Diesel | Revolution Fuel",
-        desc="Ultra-low sulphur diesel (ULSD) specifications to ASTM D975 No. 2-D S15: 15 ppm sulphur, flash point, viscosity, cetane, lubricity and biodiesel, with what to check for a superyacht.",
+        desc="Ultra-low sulphur diesel (ULSD) to ASTM D975 No. 2-D S15: 15 ppm sulphur, flash point, viscosity, cetane and lubricity, and what to check for a superyacht.",
         h1="ULSD specifications: ASTM&nbsp;D975 S15 diesel",
         intro="""<p><strong>Ultra-low sulphur diesel (ULSD)</strong> is the diesel most often offered to yachts in the United States, the Caribbean and much of the Americas. It is usually supplied to grade <strong>No.&nbsp;2-D&nbsp;S15</strong> of ASTM&nbsp;D975, the US standard for diesel fuel oils, with a maximum of 15&nbsp;ppm sulphur.</p>
     <p>The table below summarises the main ASTM&nbsp;D975 No.&nbsp;2-D&nbsp;S15 specification limits for ULSD, followed by the points to check when ULSD is supplied to a yacht.</p>""",
@@ -293,7 +293,7 @@ def comparison_page():
     return dict(
         current="Products and specs",
         title="MGO vs EN 590 vs ULSD: Specifications Compared | Revolution Fuel",
-        desc="Side-by-side specification limits for AGO EN 590, MGO to ISO 8217 DMA and ULSD to ASTM D975 No. 2-D S15: sulphur, density, viscosity, flash point, cetane, lubricity, FAME and more.",
+        desc="Side-by-side specification limits for AGO EN 590, MGO (ISO 8217 DMA) and ULSD (ASTM D975): sulphur, density, viscosity, flash point and more.",
         body=body,
     )
 

@@ -53,6 +53,8 @@ def relink(html, built_at, final_at=None):
     def fix(m):
         url = m.group(2)
         absolute = url.startswith(SITE_URL)
+        if m.group(1).startswith("content") and not absolute:
+            return m.group(0)                     # meta content is text (descriptions), unless it is a site address
         if absolute:
             rel = url[len(SITE_URL):]
         elif (not url or url.startswith(("#", "/", "mailto:", "tel:", "data:", "javascript:", "{"))
