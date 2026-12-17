@@ -1200,6 +1200,11 @@ def build(site):
                           if x and norm(x) != norm(p["name"])) or c["name"]   # "Miami, Florida", "Genova Marina, Genoa, Italy"
         # "Key West port" when a port has exactly the name of its island or city; not "Nice Port port"
         title_name = sname(p) if p["name"].strip().lower() != pname.strip().lower() else f'{sname(p)} {p["location_type"].lower()}'
+        # Heading: what people search for (John, 17 Dec 2026): "Yacht fuel in Messina" when the name is a place,
+        # "Yacht fuel at Grand Harbour Marina" / "at Port of Naxos" / "at Lefkada port" when it names a facility.
+        facility = re.search(r"\b(marina|port|harbou?r|dock|quay|wharf|pier|shipyard|yard|yacht club|basin|"
+                             r"terminal|anchorage|island|marine)\b", title_name, re.I)
+        h1_text = f"Yacht fuel {'at' if facility else 'in'} {title_name}"
 
         # Links up: the page above, and the island or country page as well when the page above is a city.
         if kind == "country":
@@ -1212,7 +1217,7 @@ def build(site):
             ups.append(top)
         kind_line = p['location_type'][0].upper() + p['location_type'][1:].lower() + (" · Transit hub" if p.get("transit_hub") else "")
         hero = port_hero(site, p, kind_line,
-                         title_name, facts, note, dv)
+                         h1_text, facts, note, dv)
         body = columns(
             actions(p["name"]),
             [intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
