@@ -15,7 +15,7 @@ import markdown
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_chrome import head, header, footer, cta_panel, TAGLINE  # noqa: E402
+from site_chrome import head, header, footer, cta_panel, fill_counts, TAGLINE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "content" / "yacht-fuel-guide.md"
@@ -118,7 +118,7 @@ PAGE = """<!DOCTYPE html>
 
 
 def main():
-    md = SOURCE.read_text(encoding="utf-8")
+    md = fill_counts(SOURCE.read_text(encoding="utf-8"))
     preamble, chapters = split_chapters(md)
 
     guide_title = chapters[0][0]

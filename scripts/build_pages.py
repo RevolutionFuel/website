@@ -9,7 +9,7 @@ has its own builder (scripts/build_guide.py).
 import re
 from pathlib import Path
 
-from site_chrome import SITE_URL, TAGLINE, cta_panel, footer, head, header, v
+from site_chrome import SITE_URL, TAGLINE, fill_counts, cta_panel, footer, head, header, v
 import specs
 import forms
 import version_assets
@@ -22,7 +22,7 @@ PAGES = {
     "index.html": dict(
         current="Home",
         title="Superyacht Fuel and Bunkering Worldwide | Revolution Fuel",
-        desc="Superyacht fuel delivery and bunkering at more than 500 ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
+        desc="Superyacht fuel delivery and bunkering at more than {LOCATIONS_CLAIM} ports and marinas worldwide. Grades, specifications, taxes and delivery arranged around your yacht's itinerary.",
         body=HOME_BODY,
         body_class="home",
         # The opening's logo and camera-path modules are fetched at once rather than only
@@ -39,18 +39,18 @@ PAGES = {
     "about.html": dict(
         current="About us",
         title="About Revolution Fuel | Independent Superyacht Fuel Supplier",
-        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with over 40 years of combined experience, more than 200 trusted suppliers, over 250 clients in 115 countries and more than 150 million litres of yacht fuel supplied at over 500 ports and marinas worldwide.",
+        desc="Revolution Fuel is an independent, London-based superyacht fuel and bunkering company founded in 2016, with over 40 years of combined experience, more than 200 trusted suppliers, over 250 clients in more than {COUNTRIES_CLAIM} countries and more than 150 million litres of yacht fuel supplied at more than {LOCATIONS_CLAIM} ports and marinas worldwide.",
         body="""  <main>
     <section class="hero">
       <h1>About Revolution Fuel: independent superyacht fuel supplier</h1>
-      <p>Revolution Fuel is an independent superyacht fuel company, headquartered in London. Because we are not tied to any supplier, we find the best fuel and price for each delivery, then look after every detail before, during and after it, at <span class="stat">more than 500 ports and marinas worldwide</span>.</p>
+      <p>Revolution Fuel is an independent superyacht fuel company, headquartered in London. Because we are not tied to any supplier, we find the best fuel and price for each delivery, then look after every detail before, during and after it, at <span class="stat">more than {LOCATIONS_CLAIM} ports and marinas worldwide</span>.</p>
       <p>We remain on hand after the fuel is on board and the invoice is paid, and that long-term care is why so many captains, engineers and yacht managers have stayed with us year after year.</p>
       <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a></div>
     </section>
 
     <ul class="about-stats" aria-label="Revolution Fuel in numbers">
-      <li><strong>500+</strong><span>ports and marinas covered worldwide</span></li>
-      <li><strong>115</strong><span>countries supplied</span></li>
+      <li><strong>{LOCATIONS_CLAIM}+</strong><span>ports and marinas covered worldwide</span></li>
+      <li><strong>{COUNTRIES_CLAIM}+</strong><span>countries supplied</span></li>
       <li><strong>200+</strong><span>trusted suppliers</span></li>
       <li><strong>250+</strong><span>yachts who rely on us</span></li>
       <li><strong data-experience="2001,2008">{EXPERIENCE}</strong><span>years&rsquo; combined experience in yacht fuel</span></li>
@@ -78,7 +78,7 @@ PAGES = {
         <article class="why">
           <span class="why-num">1</span>
           <h3>The right supplier, wherever you are</h3>
-          <p>We work with more than 200 trusted suppliers in 115 countries, each with a proven record on yacht deliveries, including in places yachts rarely visit. For every delivery we compare the options and recommend the best combination of price, product and service. Because we are not tied to any supplier, that recommendation is always made for the yacht.</p>
+          <p>We work with more than 200 trusted suppliers in more than {COUNTRIES_CLAIM} countries, each with a proven record on yacht deliveries, including in places yachts rarely visit. For every delivery we compare the options and recommend the best combination of price, product and service. Because we are not tied to any supplier, that recommendation is always made for the yacht.</p>
         </article>
         <article class="why">
           <span class="why-num">2</span>
@@ -159,7 +159,7 @@ PAGES = {
         desc="Marine gas oil, EN 590 diesel, ADO, ULSD, HVO, GTL, hydrogen, petrol and gasoline, Jet A-1, Shell and Mobil lubricants and AdBlue for superyachts, delivered worldwide.",
         body="""  <main>
     <h1>Superyacht fuel products and specifications</h1>
-    <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 500 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
+    <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than {LOCATIONS_CLAIM} ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
     <div id="catalogue" class="catalogue">
       <section data-group="fuels" id="fuels">
         <h2>Marine and diesel fuels</h2>
@@ -644,11 +644,11 @@ def main():
         html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-{head(prefix, p["title"], p["desc"])}{p.get("head_extra", "")}
+{head(prefix, fill_counts(p["title"]), fill_counts(p["desc"]))}{p.get("head_extra", "")}
 </head>
 <body{' class="' + p["body_class"] + '"' if p.get("body_class") else ""}>
 {header(prefix, p["current"])}
-{stamp_images(p["body"].replace("{EXPERIENCE}", experience([2001, 2008])), prefix)}
+{stamp_images(fill_counts(p["body"]).replace("{EXPERIENCE}", experience([2001, 2008])), prefix)}
 {footer(prefix)}
 {script}</body>
 </html>

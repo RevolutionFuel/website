@@ -13,6 +13,12 @@ on:
     paths:
       - scripts/build_locations.py
       - scripts/build_data_pages.py
+      - scripts/build_pages.py
+      - scripts/build_guide.py
+      - scripts/home_page.py
+      - scripts/forms.py
+      - scripts/specs.py
+      - content/yacht-fuel-guide.md
       - scripts/site_chrome.py
       - .github/workflows/build-locations.yml
       # the pages carry version stamps of these files, so rebuild when they change
@@ -44,11 +50,17 @@ jobs:
         run: python3 scripts/build_locations.py
       - name: Write the glossary and product catalogue into their pages
         run: python3 scripts/build_data_pages.py
+      # The other pages and the guide carry the location counts (yacht-fuel/counts.json) and the
+      # stylesheet and script stamps, so they are rebuilt here too (pre-launch list A9 and I1).
+      - name: Build the other pages
+        run: python3 scripts/build_pages.py
+      - name: Build the Yacht Fuel Guide
+        run: python3 scripts/build_guide.py
       - name: Commit if anything changed
         run: |
           git config user.name "Revolution Fuel location builder"
           git config user.email "actions@users.noreply.github.com"
-          git add -A yacht-fuel scripts/location-data-report.md glossary.html products.html
+          git add -A yacht-fuel scripts/location-data-report.md guide tools assets/js ':(glob)*.html'
           if [ -d assets/img/locations ]; then git add -A assets/img/locations; fi
           if git diff --cached --quiet; then
             echo "No changes."

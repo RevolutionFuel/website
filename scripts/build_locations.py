@@ -39,7 +39,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_chrome import ROOT, SITE_URL, footer, head, header, v  # noqa: E402
+from site_chrome import ROOT, SITE_URL, _below, footer, head, header, v  # noqa: E402
 
 OUT = ROOT / "yacht-fuel"
 for _a in sys.argv:                      # --out=DIR: build somewhere else (local testing; never commit fixture pages)
@@ -1284,13 +1284,16 @@ def build(site):
                      for aid, path in sorted(site.area_path.items(), key=lambda t: site.areas[t[0]]["name"])
                      if aid in site.state_areas)
     n_ports, n_countries = len(site.ports), len(site.country_path)
+    # the counts every page's claims are rounded from (site_chrome.py reads this file)
+    (OUT / "counts.json").write_text(json.dumps({"locations": n_ports, "countries": n_countries}) + "\n", encoding="utf-8")
+    loc_claim = _below(n_ports, 50)
     key_items = [map_key_item("pin-hub-port.svg", "Transit hubs", "k-hub-pin"),
                  map_key_item("pin-port.svg", "Fuelling locations", "k-pin")]
     hero = f"""  <section class="loc-hero ports-hero" aria-label="Map of every yacht fuelling location">
     <div class="loc-hero-inner">
       <div class="loc-hero-top">
         <p class="loc-kind">{n_ports:,} locations in {n_countries} countries</p>
-        <h1>Yacht fuel worldwide: more than 600 ports and marinas</h1>
+        <h1>Yacht fuel worldwide: more than {loc_claim} ports and marinas</h1>
         <div class="ports-search">
           <input id="loc-search" type="search" placeholder="Search ports, marinas, islands and countries" aria-label="Search locations" autocomplete="off">
           <div class="view-switch" role="group" aria-label="View">
@@ -1320,7 +1323,7 @@ def build(site):
     <section class="loc-section"><h2>Cruising areas</h2><ul class="loc-list columns">{areas}</ul></section>
     {f'<section class="loc-section"><h2>US states</h2><ul class="loc-list columns">{states}</ul></section>' if states else ""}
     </div>"""
-    page("", "Yacht Fuel Worldwide: 600+ Ports and Marinas | Revolution Fuel",
+    page("", f"Yacht Fuel Worldwide: {loc_claim}+ Ports and Marinas | Revolution Fuel",
          f"Superyacht fuel delivery at {n_ports:,} ports, marinas, fuel docks and shipyards in {n_countries} countries. "
          f"Find yacht fuel by country, island or cruising area.",
          hub, [("Yacht fuel worldwide", None)], hero=hero)

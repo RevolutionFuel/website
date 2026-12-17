@@ -8,7 +8,7 @@ page it leads to: fuel locations (search and map), the voyage planner and fuel
 converter (working mini versions), products, the guide and glossary, and why
 Revolution Fuel. The scripts are assets/js/home.js and assets/js/location-map.js.
 """
-from site_chrome import COMPANY_LINE  # noqa: E402
+from site_chrome import COMPANY_LINE, COUNTRIES_CLAIM, LOCATIONS_CLAIM  # noqa: E402
 
 # Example destinations under the location search (17 Dec 2026, John): "popular" = the transit
 # hubs, "further afield" = the list below. assets/js/home-examples.js shows a fresh random mix on
@@ -93,7 +93,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
       <div class="wrap hh-inner">
         <div class="hh-text">
           <h1 id="home-h1">Worldwide superyacht fuel and bunkering</h1>
-          <p>Revolution Fuel helps captains, chief engineers, yacht managers and owners plan where to bunker and arrange superyacht fuel deliveries around the yacht&rsquo;s schedule, at <span class="stat">more than 500 ports and marinas worldwide</span>.</p>
+          <p>Revolution Fuel helps captains, chief engineers, yacht managers and owners plan where to bunker and arrange superyacht fuel deliveries around the yacht&rsquo;s schedule, at <span class="stat">more than {LOCATIONS_CLAIM} ports and marinas worldwide</span>.</p>
           <p>Diesel grades including MGO, AGO EN&nbsp;590 and ULSD, delivered by road tanker, pipeline, fuel dock or bunker barge, with duty-free supply where the yacht qualifies.</p>
           <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="#plan">Plan a voyage</a></div>
         </div>
@@ -117,7 +117,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
         <div class="hs-copy">
           <p class="kicker">Fuel locations</p>
           <h2 id="h-locations">Where do you need fuel?</h2>
-          <p>Revolution Fuel arranges superyacht fuel and bunker deliveries at ports, marinas, fuel docks, anchorages and shipyards in more than 110 countries: the busy Mediterranean and Caribbean harbours, and the remote islands where fuel is hardest to arrange.<span class="sm-hide"> Explore our delivery locations on the map and visit the location pages for further information on available products, delivery methods and taxes.</span></p>
+          <p>Revolution Fuel arranges superyacht fuel and bunker deliveries at ports, marinas, fuel docks, anchorages and shipyards in more than {COUNTRIES_CLAIM} countries: the busy Mediterranean and Caribbean harbours, and the remote islands where fuel is hardest to arrange.<span class="sm-hide"> Explore our delivery locations on the map and visit the location pages for further information on available products, delivery methods and taxes.</span></p>
           <div class="home-search">
             <label for="homeSearch" class="visually-hidden">Find a location</label>
             <input id="homeSearch" type="search" placeholder="Port, marina, island or country" autocomplete="off" aria-controls="homeResults">
@@ -229,8 +229,8 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
             <div class="btn-row"><a class="btn btn-gold" href="about.html">About us</a></div>
           </div>
           <ul class="why-stats">
-            <li><b>115</b> countries supplied</li>
-            <li><b>500+</b> ports and marinas covered</li>
+            <li><b>{COUNTRIES_CLAIM}+</b> countries supplied</li>
+            <li><b>{LOCATIONS_CLAIM}+</b> ports and marinas covered</li>
             <li><b>200+</b> trusted suppliers</li>
             <li><b>24/7</b> support, wherever you are</li>
           </ul>

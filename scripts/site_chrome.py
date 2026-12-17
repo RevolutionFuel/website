@@ -3,6 +3,7 @@
 `prefix` is the relative path back to the site root: "" for root pages, "../" for guide/.
 """
 import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,12 +20,38 @@ def v(path):
     return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
 
+
+# How many fuelling locations and countries the site covers, for the claims in the page text.
+# build_locations.py writes yacht-fuel/counts.json from the database on every build; claims are
+# rounded down (locations to 50, countries to 10) so "more than ..." stays true as the list grows
+# (decided 17 Dec 2026, pre-launch list A9). Pages use the tokens below, filled in by fill_counts().
+def _counts():
+    try:
+        c = json.loads((ROOT / "yacht-fuel" / "counts.json").read_text(encoding="utf-8"))
+        return int(c["locations"]), int(c["countries"])
+    except (OSError, ValueError, KeyError):
+        return 564, 113          # last known figures (17 Dec 2026), if the file is missing
+
+
+def _below(n, step):
+    """The largest multiple of step that n is more than (564 -> 550, 550 -> 500)."""
+    return (n - 1) // step * step
+
+
+N_LOCATIONS, N_COUNTRIES = _counts()
+LOCATIONS_CLAIM = _below(N_LOCATIONS, 50)     # "more than 550 ports and marinas", "550+"
+COUNTRIES_CLAIM = _below(N_COUNTRIES, 10)     # "more than 110 countries", "110+"
+
+
+def fill_counts(text):
+    return text.replace("{LOCATIONS_CLAIM}", str(LOCATIONS_CLAIM)).replace("{COUNTRIES_CLAIM}", str(COUNTRIES_CLAIM))
+
 # The main menu, in groups by what a visitor has come to do: (label, address, one-line
 # description, the `current` values that highlight it). A page passes `current` to header().
 # The enquiry page isn't in the menu: the header's enquiry button stays in view while the menu is open.
 NAV = [
     ("Get fuel", [
-        ("Fuel locations", "yacht-fuel/", "Ports, marinas and islands in 115 countries", ("Fuel locations",)),
+        ("Fuel locations", "yacht-fuel/", f"Ports, marinas and islands in more than {COUNTRIES_CLAIM} countries", ("Fuel locations",)),
         ("Apply for a credit account", "credit-application.html", "An account for your yacht or fleet", ("Apply for a credit account",)),
     ]),
     ("Plan a voyage", [
@@ -88,7 +115,7 @@ def header(prefix, current):
         <label class="nav-heading" for="menu-q">Find yacht fuel</label>
         <div class="menu-search-box">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-          <input id="menu-q" name="q" type="search" placeholder="Search 600+ ports, marinas and islands" role="combobox" aria-expanded="false" aria-controls="menu-results" aria-autocomplete="list" enterkeyhint="search" data-index="{prefix}yacht-fuel/search-index.json" data-base="{prefix}yacht-fuel/">
+          <input id="menu-q" name="q" type="search" placeholder="Search {LOCATIONS_CLAIM}+ ports, marinas and islands" role="combobox" aria-expanded="false" aria-controls="menu-results" aria-autocomplete="list" enterkeyhint="search" data-index="{prefix}yacht-fuel/search-index.json" data-base="{prefix}yacht-fuel/">
         </div>
         <ul id="menu-results" class="menu-results" role="listbox" aria-label="Locations" hidden></ul>
       </form>
