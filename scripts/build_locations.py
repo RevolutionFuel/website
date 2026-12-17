@@ -1059,8 +1059,12 @@ def build(site):
         intro = (f"Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), 'location')} on "
                  f"{esc(i['name'])}{' (' + esc(cnames) + ')' if shared else ''}: {type_summary(ports)}.")
         isup = site.supply_for_group(i, None if shared else site.countries.get(i["country_id"]), ports)
+        # A shared island named like a country (Ireland, Saint Martin) is "the island of ..." so the two
+        # pages don't compete for the same search (John, 17 Dec 2026, pre-launch list B4).
+        same_as_country = shared and any(c["name"] == i["name"] for c in site.countries.values())
+        h1 = f"Yacht fuel on the island of {sname(i)}" if same_as_country else f"Yacht fuel in {the_name(sname(i))}"
         hero = group_hero(site, path, f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}",
-                          f"Yacht fuel in {the_name(sname(i))}", f"on {i['name']}", ports, isup, dv, aka(i))
+                          h1, f"on {i['name']}", ports, isup, dv, aka(i))
         side = [f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(i["name"])}</h2><ul class="loc-list">'
                 + "".join(port_row(site, p) for p in ports) + "</ul></section>", hubs_block(site, ports)]
         if shared:
@@ -1078,7 +1082,8 @@ def build(site):
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
-        page(path, seo_title(sname(i), isup), seo_desc(site, isup, sname(i), len(ports)),
+        tname = f"on the Island of {sname(i)}: {cnames}" if same_as_country else sname(i)
+        page(path, seo_title(tname, isup), seo_desc(site, isup, sname(i), len(ports), f"on the island of {sname(i)}" if same_as_country else None),
              "\n".join(b for b in body if b), crumbs, hero=hero, kind="Island")
         search_index.append({"n": i["name"], "p": path, "t": "Island", "c": cnames, **({"a": " ".join(i.get("aliases") or [])} if i.get("aliases") else {})})
 
