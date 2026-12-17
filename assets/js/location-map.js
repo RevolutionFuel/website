@@ -7,8 +7,8 @@
 // location is a round marker (gold for transit hubs, blue for the rest); the current
 // weather there sits top right (weather.js).
 //
-// The map is the page header: the heading sits over its top left and the key facts
-// over its bottom left (on narrow screens they sit below the map instead).
+// The map is the page header: its key sits over the top left and a card with the heading
+// overlaps its bottom edge (the Ports page has its heading over the map's top left instead).
 //
 // The all-locations map (the Ports page, {"focus": "all"}): every location with the
 // main-map pins, at 2/3 size (grouping into numbered badges is available but off).
@@ -32,19 +32,39 @@ const GROUP_MAX_ZOOM = 11;
 const CLUSTER_ALL = false;
 const ALL_SCALE = 2 / 3;
 const PORT_MAX_ZOOM = 13;
-// Fit the starting view into the part of the map between the heading (top left)
-// and the facts (bottom left), with more room at the top because pins stand up from their point.
+// Fit the starting view into the part of the map that is clear of the text: on the card layout the key
+// (top left) and the card overlapping the bottom; on the Ports page the heading (top left) and the facts
+// (bottom left). More room at the top because pins stand up from their point.
 function fitOptions(el) {
-  const over = getComputedStyle(el).position === 'absolute';      // text sits over the map (wide screens)
   const box = el.getBoundingClientRect();
-  const top = el.parentElement.querySelector('.loc-hero-top');
-  const bottom = el.parentElement.querySelector('.loc-hero-bottom');
-  const padTop = over && top ? top.getBoundingClientRect().bottom - box.top + 56 : 64;
-  const padBottom = over && bottom && bottom.offsetHeight ? box.bottom - bottom.getBoundingClientRect().top + 16 : 30;
+  const hero = el.parentElement;
+  let padTop = 64, padBottom = 30;
+  if (hero.classList.contains('loc-hero-card')) {
+    const key = hero.querySelector('.map-key');
+    const card = hero.querySelector('.loc-card');
+    if (key) padTop = key.getBoundingClientRect().bottom - box.top + 48;
+    if (card) padBottom = Math.max(0, box.bottom - card.getBoundingClientRect().top) + 24;
+  } else {
+    const over = getComputedStyle(el).position === 'absolute';      // text sits over the map (wide screens)
+    const top = hero.querySelector('.loc-hero-top');
+    const bottom = hero.querySelector('.loc-hero-bottom');
+    if (over && top) padTop = top.getBoundingClientRect().bottom - box.top + 56;
+    if (over && bottom && bottom.offsetHeight) padBottom = box.bottom - bottom.getBoundingClientRect().top + 16;
+  }
   // never squeeze the map into less than 40% of its height
   const spare = Math.max(0, padTop + padBottom - box.height * 0.6);
   return { paddingTopLeft: [40, padTop - spare / 2], paddingBottomRight: [70, padBottom - spare / 2], animate: false };
 }
+
+// The copy button next to a location's position (key facts)
+document.addEventListener('click', e => {
+  const b = e.target.closest('.copy-pos');
+  if (!b) return;
+  navigator.clipboard?.writeText(b.dataset.copy).then(() => {
+    b.classList.add('copied');
+    setTimeout(() => b.classList.remove('copied'), 1600);
+  }).catch(() => {});
+});
 
 const rad = d => d * Math.PI / 180;
 function distNm(a, b) {

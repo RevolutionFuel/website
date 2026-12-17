@@ -471,10 +471,20 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""
         for i, (name, href) in enumerate(crumbs)]}]
     if extra_ld:
         ld.append(extra_ld)
+    shown = crumbs[:-1] if hero and len(crumbs) > 1 and "loc-hero-card" in hero else crumbs
     crumb_html = " &rsaquo; ".join(
         f'<a href="{prefix}yacht-fuel/{href}">{esc(name)}</a>' if href is not None and i < len(crumbs) - 1
         else f'<span aria-current="page">{esc(name)}</span>'
-        for i, (name, href) in enumerate(crumbs))
+        for i, (name, href) in enumerate(shown))
+    # Key facts (hero_block): one copy in the header card for phones, one at the top of the side
+    # column for wide screens (site.css .loc-facts-narrow / .loc-facts-wide).
+    wide = re.search(r"<!--facts-->(.*?)<!--/facts-->", hero or "", re.S)
+    if wide:
+        hero = hero.replace(wide.group(0), "")
+        if '<aside class="loc-side">' in body:
+            body = body.replace('<aside class="loc-side">', '<aside class="loc-side">\n' + wide.group(1), 1)
+        else:                                          # no side column: the card's copy shows on every screen
+            hero = hero.replace("loc-facts loc-facts-narrow", "loc-facts")
     canon = f'\n  <link rel="canonical" href="{SITE_URL}yacht-fuel/{canonical}">' if canonical is not None else ""
     if kind:
         tag = {"name": crumbs[-1][0], "parents": ", ".join(n for n, _ in reversed(crumbs[1:-1])), "kind": kind}
@@ -884,32 +894,39 @@ def map_data(site):
     return json.dumps({"t": TYPE_ORDER, "k": keys, "p": rows}, ensure_ascii=False, separators=(",", ":"))
 
 
-def map_key_item(file, label, cls):
-    return f'<li><img class="{cls}" src="{PIN_DIR}{file}" alt="">{label}</li>'
+def map_key_item(file, label, cls, short=None):
+    """short: a shorter label for phones."""
+    text = f'<span class="k-long">{label}</span><span class="k-short">{short}</span>' if short else label
+    return f'<li><img class="{cls}" src="{PIN_DIR}{file}" alt="">{text}</li>'
 
 
-def hero_block(focus, key, label, kind, title, facts, key_items, data_version, note=""):
-    """The page header: a full-width map (drawn by assets/js/location-map.js) with the breadcrumbs, what the
-    place is and the heading over its top left, and the key facts and map key over its bottom left."""
+def hero_block(focus, key, label, kind, title, facts, key_items, data_version, note="", pin=None):
+    """The page header: a full-width map (drawn by assets/js/location-map.js) with its key over the top
+    left, and a white card overlapping the map's bottom edge with the breadcrumbs, what the place is,
+    the heading (with the location's own pin on port pages) and a line about it.
+    The key facts go in the card on phones and at the top of the side column on wide screens (page())."""
     cfg = esc(json.dumps({"focus": focus, "key": key}), quote=True)
     rows = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
-    # the map's (empty) box comes after the heading and facts in the code, so they come first; CSS puts it behind them
-    return (f'  <section class="loc-hero" aria-label="{esc(label, quote=True)}">\n'
+    facts_html = f'<dl class="loc-facts-list">{rows}</dl>' if rows else ""
+    pin_html = f'<img class="loc-h1-pin" src="{PIN_DIR}{pin}" alt="" width="30" height="39">' if pin else ""
+    # the card comes before the map's (empty) box in the code, so search engines read the heading first; CSS shows the map first
+    return (f'  <section class="loc-hero loc-hero-card" aria-label="{esc(label, quote=True)}">\n'
             f'    <div class="loc-hero-inner">\n'
-            f'      <div class="loc-hero-top">\n'
+            f'      <div class="loc-card">\n'
             f'        <nav class="crumbs" aria-label="Breadcrumb">{{CRUMBS}}</nav>\n'
             f'        <p class="loc-kind">{esc(kind)}</p>\n'
-            f'        <h1>{esc(title)}</h1>\n'
+            f'        <h1>{pin_html}<span>{esc(title)}</span></h1>\n'
+            f'        <div class="loc-rule" aria-hidden="true"></div>\n'
             + (f'        <p class="loc-note">{note}</p>\n' if note else "")
-            + f'      </div>\n'
-            f'      <div class="loc-hero-bottom">\n'
-            + (f'        <dl class="hero-facts">{rows}</dl>\n' if rows else "")
-            + (f'        <ul class="map-key">{"".join(key_items)}</ul>\n' if key_items else "")
+            + (f'        <div class="loc-facts loc-facts-narrow">{facts_html}</div>\n' if facts_html else "")
             + f'      </div>\n'
             f'    </div>\n'
-            f'    <div class="loc-map" data-map="{cfg}" data-src="{{P}}yacht-fuel/{MAP_DATA}{data_version}"></div>\n'
+            + (f'    <ul class="map-key">{"".join(key_items)}</ul>\n' if key_items else "")
+            + f'    <div class="loc-map" data-map="{cfg}" data-src="{{P}}yacht-fuel/{MAP_DATA}{data_version}"></div>\n'
             f'    <script type="module" src="{{P}}assets/js/location-map.js{v("assets/js/location-map.js")}"></script>\n'
-            f'  </section>\n')
+            + (f'<!--facts-->    <section class="loc-facts loc-facts-wide" aria-label="Key details">{facts_html}</section>\n<!--/facts-->'
+               if facts_html else "")
+            + f'  </section>\n')
 
 
 def supply_facts(site, sup):
@@ -931,6 +948,7 @@ def group_hero(site, key, kind, title, phrase, ports, sup, data_version, note=""
         items.append(map_key_item("pin-hub-port.svg", f"Transit hubs {esc(phrase)}", "k-hub-pin"))
     items += [map_key_item("round-hub-other-port.svg", "Other transit hubs", "k-hub-round"),
               map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
+    kind = re.split(r" (?:in|on|shared by) ", kind)[0]
     return hero_block("group", key, f"Map of yacht fuelling locations {phrase}", kind, title,
                       supply_facts(site, sup), items, data_version, note)
 
@@ -938,12 +956,12 @@ def group_hero(site, key, kind, title, phrase, ports, sup, data_version, note=""
 def port_hero(site, p, kind, title, facts, note, data_version):
     own = PIN.get(p["location_type"], PIN["Port"])
     items = [map_key_item(own, esc(p["name"]), "k-own"),
-             map_key_item("round-hub-other-port.svg", "Transit hubs", "k-hub-round"),
-             map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
+             map_key_item("round-hub-other-port.svg", "Transit hubs", "k-hub-round", "Hubs"),
+             map_key_item("round-other-port.svg", "Other fuelling locations", "k-other", "Other locations")]
     has_map = p.get("latitude") is not None
     return hero_block("port" if has_map else "none", site.port_path[p["id"]],
                       f"Map of {p['name']} and nearby yacht fuelling locations", kind, title, facts, items if has_map else [],
-                      data_version, note)
+                      data_version, note, pin=own)
 
 
 def build(site):
@@ -1137,19 +1155,21 @@ def build(site):
         # Facts in the header card: type and location are in the line above the heading.
         facts = []
         former = site.old_ports.get(p.get("previous_name_id"))
-        if city:
-            facts.append(("City", link(site.city_path[city["id"]], city["name"])))
-        if iid and iid in site.island_path and iid not in site.merged_island:
-            facts.append(("Island", link(site.island_path[iid], site.islands[iid]["name"])))
+        # (city and island are in the breadcrumb, so they aren't repeated here)
         if p.get("latitude") is not None:
-            facts.append(("Position", f'{abs(p["latitude"]):.4f}&deg;{"N" if p["latitude"] >= 0 else "S"}, '
-                                      f'{abs(p["longitude"]):.4f}&deg;{"E" if p["longitude"] >= 0 else "W"}'))
+            pos = (f'{abs(p["latitude"]):.4f}&deg;{"N" if p["latitude"] >= 0 else "S"}, '
+                   f'{abs(p["longitude"]):.4f}&deg;{"E" if p["longitude"] >= 0 else "W"}')
+            facts.append(("Position", f'<span class="pos">{pos}</span><button type="button" class="copy-pos" '
+                          f'data-copy="{float(p["latitude"]):.4f}, {float(p["longitude"]):.4f}" '
+                          f'aria-label="Copy position" title="Copy position">'
+                          f'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/>'
+                          f'<path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>'))
         if aid in site.area_path:
             facts.append(("State" if aid in site.state_areas else "Cruising area",
                           link(site.area_path[aid], site.areas[aid]["name"])))
         facts += supply_facts(site, site.supply_for_port(p))
         note = " ".join(x for x in (
-            '<span class="hub-badge">Transit hub</span> A key refuelling stop on long passages.' if p.get("transit_hub") else "",
+            'A key refuelling stop on long passages.' if p.get("transit_hub") else "",
             f'Formerly {esc(former["name"])}.' if former else "", aka(p)) if x)
         near = site.nearest(p)
         near_html = "".join(f'<li>{link(site.port_path[q["id"]], q["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
@@ -1171,8 +1191,8 @@ def build(site):
                 and iid not in site.merged_island and site.islands[iid].get("country_id") == p["country_id"] \
                 else (site.country_path[c["id"]], the_name(sname(c)))
             ups.append(top)
-        on = f"in {city['name']}, {c['name']}" if city else f"on {isl_name}, {c['name']}" if isl_name else (f"in {p['city']}, {c['name']}" if p.get("city") and norm(p["city"]) != norm(p["name"]) else f"in {c['name']}")
-        hero = port_hero(site, p, f"{p['location_type'][0].upper() + p['location_type'][1:].lower()} {on}",
+        kind_line = p['location_type'][0].upper() + p['location_type'][1:].lower() + (" · Transit hub" if p.get("transit_hub") else "")
+        hero = port_hero(site, p, kind_line,
                          title_name, facts, note, dv)
         body = columns(
             actions(p["name"]),

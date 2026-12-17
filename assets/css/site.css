@@ -684,6 +684,86 @@ main.loc.with-hero { padding-top: 1.5rem; }
   dl.hero-facts dt { min-width: 8rem; }
 }
 
+/* ---------- Location page header, card version (country, island, city, area and port pages; John,
+   17 Dec 2026): the map full width with its key over the top left, then a white card overlapping
+   the map's bottom edge with the breadcrumbs, the type, the heading (with the location's own pin)
+   and a line about it. The key facts sit at the top of the side column on wide screens, and in the
+   card on phones (scripts/build_locations.py hero_block). The Ports page keeps the version above. ---------- */
+.loc-hero.loc-hero-card {
+  --overlap: 4.25rem;
+  height: auto; display: flex; flex-direction: column; background: none; border-bottom: 0;
+}
+.loc-hero-card > .loc-map { order: -1; position: relative; inset: auto; height: 460px; border-bottom: 1px solid var(--line); }
+.loc-hero-card .loc-hero-inner {
+  height: auto; width: 100%; display: block; padding: 0 1.5rem; margin-top: calc(-1 * var(--overlap));
+  pointer-events: none;
+}
+.loc-hero.loc-hero-card * { -webkit-text-stroke: 0; text-shadow: none; }
+.loc-card {
+  position: relative; z-index: 1; pointer-events: auto; max-width: 46rem;
+  background: #fff; border: 1px solid var(--rf-purple-100); border-radius: 16px;
+  padding: 1.15rem 1.6rem 1.3rem; box-shadow: 0 8px 28px rgb(31 6 79 / 0.16), 0 2px 6px rgb(31 6 79 / 0.08);
+}
+.loc-card .crumbs { font-size: 0.88rem; font-weight: 600; color: var(--muted); margin: 0 0 0.55rem; }
+.loc-card .crumbs a { color: var(--rf-blue-700); font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.loc-card .crumbs a:hover { color: var(--rf-purple-900); }
+.loc-card .loc-kind { margin: 0 0 0.25rem; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.09em; color: var(--rf-gold-700); }
+.loc-card h1 {
+  display: flex; align-items: center; gap: 0.6rem; margin: 0;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--rf-purple-900);
+}
+.loc-card .loc-h1-pin { flex: none; width: auto; height: 0.95em; }
+.loc-rule { width: 3rem; height: 4px; border-radius: 2px; background: var(--rf-gold-300); margin: 0.7rem 0 0.75rem; }
+.loc-card .loc-note { margin: 0; font-size: 1rem; font-weight: 600; color: var(--rf-purple-800, var(--rf-purple-900)); }
+/* the map's own controls (zoom; the MapTiler logo and credits at launch) sit above the card */
+.loc-hero-card .leaflet-bottom { bottom: var(--overlap); }
+/* map key: a small panel over the top left of the map, lined up with the page content */
+.loc-hero.loc-hero-card > .map-key {
+  position: absolute; z-index: 2; top: 0.9rem; left: max(1rem, calc((100% - 1100px) / 2 + 1.5rem)); margin: 0;
+  max-width: calc(100% - 9rem); pointer-events: none;
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.4rem 0.75rem;
+  background: rgb(255 255 255 / 0.9); border-radius: 10px; box-shadow: 0 2px 8px rgb(31 6 79 / 0.15);
+  font-size: 0.82rem; font-weight: 700; color: var(--rf-purple-900); list-style: none;
+}
+.loc-hero-card .map-key img { filter: none; }
+.loc-hero-card .map-key .k-own { height: 22px; }
+.loc-hero-card .map-key .k-pin { height: 18px; }
+.loc-hero-card .map-key .k-hub-pin { height: 22px; }
+.loc-hero-card .map-key .k-hub-round { height: 16px; }
+.loc-hero-card .map-key .k-other { height: 12px; }
+.map-key .k-short { display: none; }
+/* key facts */
+.loc-facts { margin: 0 0 1.4rem; padding: 0.85rem 1rem; background: var(--rf-purple-50); border: 1px solid var(--rf-purple-100); border-radius: 12px; }
+dl.loc-facts-list { margin: 0; display: grid; gap: 0.7rem; }
+dl.loc-facts-list > div + div { border-top: 1px solid var(--rf-purple-100); padding-top: 0.6rem; }
+dl.loc-facts-list dt { margin: 0 0 0.25rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rf-purple-600); }
+dl.loc-facts-list dd { margin: 0; font-size: 0.92rem; font-weight: 600; color: var(--rf-purple-900); }
+dl.loc-facts-list dd a { color: var(--rf-blue-700); }
+dl.loc-facts-list ul.chips { margin: 0; }
+dl.loc-facts-list ul.chips li { background: #fff; border-color: var(--rf-purple-200); font-size: 0.8rem; font-weight: 600; }
+.copy-pos {
+  margin-left: 0.4rem; padding: 0.15rem; vertical-align: -0.2rem; border: 0; border-radius: 4px; background: none; cursor: pointer;
+  color: var(--rf-blue-700); line-height: 0;
+}
+.copy-pos svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.copy-pos:hover { background: var(--rf-purple-100); }
+.copy-pos.copied { color: var(--rf-purple-900); }
+.copy-pos.copied::after { content: "Copied"; margin-left: 0.3rem; font-size: 0.75rem; font-weight: 700; vertical-align: 0.25rem; line-height: 1; }
+.loc-facts-narrow { display: none; }
+@media (max-width: 760px) {
+  .loc-hero.loc-hero-card { --overlap: 2.5rem; }
+  .loc-hero-card > .loc-map { height: 300px; }
+  .loc-hero-card .loc-hero-inner { padding: 0 0.85rem; }
+  .loc-card { padding: 0.9rem 1rem 1rem; border-radius: 14px; }
+  .loc-card h1 { font-size: 1.85rem; }
+  .loc-card .loc-note { font-size: 0.95rem; }
+  .loc-facts-narrow { display: block; margin: 0.9rem 0 0; padding: 0.75rem 0.85rem; }
+  .loc-facts-wide { display: none; }
+  .loc-hero.loc-hero-card > .map-key { top: 0.6rem; left: 0.6rem; max-width: calc(100% - 8.5rem); gap: 0.2rem 0.7rem; padding: 0.3rem 0.6rem; font-size: 0.74rem; }
+  .map-key .k-long:has(+ .k-short) { display: none; }
+  .map-key .k-short { display: inline; }
+}
+
 /* ---------- Ports page (yacht-fuel/): full-screen map with the title, search and Map / List
    switch over it; list view swaps the map for the region lists (assets/js/ports-map.js) ---------- */
 /* map view: the map fills the window below the header and the page itself doesn't scroll */
