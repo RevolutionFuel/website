@@ -10,7 +10,7 @@
   <link rel="icon" href="https://revolutionfuel.github.io/website/brand/02_Vector_logo_set_rebuilt/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="https://revolutionfuel.github.io/website/brand/02_Vector_logo_set_rebuilt/png/favicon-32.png">
   <link rel="apple-touch-icon" href="https://revolutionfuel.github.io/website/brand/02_Vector_logo_set_rebuilt/png/favicon-180.png">
-  <link rel="stylesheet" href="https://revolutionfuel.github.io/website/assets/css/site.css?v=b69497b5">
+  <link rel="stylesheet" href="https://revolutionfuel.github.io/website/assets/css/site.css?v=aa1fce6b">
 </head>
 <body>
   <header class="site">
@@ -76,23 +76,30 @@
   </header>
   <main>
     <section class="hero not-found">
+      <p class="nf-kicker">Error 404</p>
       <h1>Page not found</h1>
-      <p>Sorry, there is no page at this address. It may have moved when we rebuilt our website, or the link may be mistyped.</p>
-      <div class="btn-row"><a class="btn btn-gold" href="https://revolutionfuel.github.io/website/enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="https://revolutionfuel.github.io/website/yacht-fuel/">Find a port or marina</a></div>
+      <p>This page seems to have drifted off course. It may have moved when we rebuilt our website, or the link may be mistyped.</p>
+      <div id="nf-suggest" class="nf-suggest" hidden>
+        <p>Were you looking for:</p>
+        <ul></ul>
+      </div>
+      <form class="nf-search" action="https://revolutionfuel.github.io/website/yacht-fuel/#list" method="get" role="search">
+        <label for="nf-q">Search our fuelling locations</label>
+        <div><input id="nf-q" name="q" type="search" placeholder="Port, marina, island or country" autocomplete="off"><button class="btn btn-gold" type="submit">Search</button></div>
+      </form>
     </section>
-    <section class="prose">
-      <h2>Where to next</h2>
-      <ul>
-        <li><a href="https://revolutionfuel.github.io/website/">Home</a></li>
-        <li><a href="https://revolutionfuel.github.io/website/yacht-fuel/">Yacht fuel worldwide: ports, marinas and islands</a></li>
-        <li><a href="https://revolutionfuel.github.io/website/products.html">Products and specifications</a></li>
-        <li><a href="https://revolutionfuel.github.io/website/guide/">The Yacht Fuel Guide</a></li>
-        <li><a href="https://revolutionfuel.github.io/website/glossary.html">Glossary</a></li>
-        <li><a href="https://revolutionfuel.github.io/website/about.html">About Revolution Fuel</a></li>
-      </ul>
-      <p>Need fuel urgently? Call us 24/7 on <a href="tel:+442073837072">+44 20 7383 7072</a> or email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>.</p>
+    <section class="nf-more">
+      <h2>Or start from here</h2>
+      <div class="cards">
+        <a class="card" href="https://revolutionfuel.github.io/website/yacht-fuel/"><h3>Fuel locations</h3><p>Ports, marinas and islands worldwide, with delivery and tax notes for each.</p></a>
+        <a class="card" href="https://revolutionfuel.github.io/website/products.html"><h3>Products and specifications</h3><p>MGO, AGO EN 590, ULSD, Jet A-1 and lubricants, with spec sheets.</p></a>
+        <a class="card" href="https://revolutionfuel.github.io/website/guide/"><h3>The Yacht Fuel Guide</h3><p>Grades, pricing, taxes, bunkering procedures and disputes, explained.</p></a>
+        <a class="card" href="https://revolutionfuel.github.io/website/tools/fuel-calculator.html"><h3>Voyage planner</h3><p>Fuel, range and refuelling stops for a passage between any two ports.</p></a>
+      </div>
+      <p class="nf-call">Need fuel urgently? Call us 24/7 on <a href="tel:+442073837072">+44 20 7383 7072</a> or email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>.</p>
     </section>
   </main>
+  <script type="module" src="https://revolutionfuel.github.io/website/assets/js/not-found.js?v=a259a31a"></script>
   <footer class="site">
     <div class="inner">
       <div>

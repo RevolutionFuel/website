@@ -573,23 +573,30 @@ PAGES = {
 
 NOT_FOUND_BODY = """  <main>
     <section class="hero not-found">
+      <p class="nf-kicker">Error 404</p>
       <h1>Page not found</h1>
-      <p>Sorry, there is no page at this address. It may have moved when we rebuilt our website, or the link may be mistyped.</p>
-      <div class="btn-row"><a class="btn btn-gold" href="{P}enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="{P}yacht-fuel/">Find a port or marina</a></div>
+      <p>This page seems to have drifted off course. It may have moved when we rebuilt our website, or the link may be mistyped.</p>
+      <div id="nf-suggest" class="nf-suggest" hidden>
+        <p>Were you looking for:</p>
+        <ul></ul>
+      </div>
+      <form class="nf-search" action="{P}yacht-fuel/#list" method="get" role="search">
+        <label for="nf-q">Search our fuelling locations</label>
+        <div><input id="nf-q" name="q" type="search" placeholder="Port, marina, island or country" autocomplete="off"><button class="btn btn-gold" type="submit">Search</button></div>
+      </form>
     </section>
-    <section class="prose">
-      <h2>Where to next</h2>
-      <ul>
-        <li><a href="{P}">Home</a></li>
-        <li><a href="{P}yacht-fuel/">Yacht fuel worldwide: ports, marinas and islands</a></li>
-        <li><a href="{P}products.html">Products and specifications</a></li>
-        <li><a href="{P}guide/">The Yacht Fuel Guide</a></li>
-        <li><a href="{P}glossary.html">Glossary</a></li>
-        <li><a href="{P}about.html">About Revolution Fuel</a></li>
-      </ul>
-      <p>Need fuel urgently? Call us 24/7 on <a href="tel:+442073837072">+44 20 7383 7072</a> or email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>.</p>
+    <section class="nf-more">
+      <h2>Or start from here</h2>
+      <div class="cards">
+        <a class="card" href="{P}yacht-fuel/"><h3>Fuel locations</h3><p>Ports, marinas and islands worldwide, with delivery and tax notes for each.</p></a>
+        <a class="card" href="{P}products.html"><h3>Products and specifications</h3><p>MGO, AGO EN 590, ULSD, Jet A-1 and lubricants, with spec sheets.</p></a>
+        <a class="card" href="{P}guide/"><h3>The Yacht Fuel Guide</h3><p>Grades, pricing, taxes, bunkering procedures and disputes, explained.</p></a>
+        <a class="card" href="{P}tools/fuel-calculator.html"><h3>Voyage planner</h3><p>Fuel, range and refuelling stops for a passage between any two ports.</p></a>
+      </div>
+      <p class="nf-call">Need fuel urgently? Call us 24/7 on <a href="tel:+442073837072">+44 20 7383 7072</a> or email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>.</p>
     </section>
-  </main>"""
+  </main>
+  <script type="module" src="{P}assets/js/not-found.js{V}"></script>"""
 
 
 # Retired URLs that forward to their new home.
@@ -659,7 +666,7 @@ def main():
 </head>
 <body>
 {header(SITE_URL, "")}
-{NOT_FOUND_BODY.replace("{P}", SITE_URL)}
+{NOT_FOUND_BODY.replace("{P}", SITE_URL).replace("{V}", v("assets/js/not-found.js"))}
 {footer(SITE_URL)}
 </body>
 </html>

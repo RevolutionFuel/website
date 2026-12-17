@@ -1553,3 +1553,21 @@ footer.site .footer-legal a { color: #fff; white-space: nowrap; }
   .kv-table th { border-bottom: 0; padding-bottom: 0.1rem; }
   .kv-table td { padding-top: 0.1rem; }
 }
+
+/* Page not found (404.html, assets/js/not-found.js) */
+.not-found .nf-kicker { margin: 0 0 0.3rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rf-gold-300); }
+.nf-suggest { margin: 1.4rem 0 0; }
+.nf-suggest > p { margin: 0 0 0.6rem; font-weight: 600; }
+.nf-suggest ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; }
+.nf-suggest li { display: flex; flex-direction: column; gap: 0.25rem; }
+.nf-suggest li .btn { margin: 0; }
+.nf-suggest li span { font-size: 0.82rem; color: var(--rf-purple-200); padding-left: 0.2rem; }
+.nf-search { margin: 1.6rem 0 0; max-width: 34rem; }
+.nf-search label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.nf-search > div { display: flex; gap: 0.5rem; }
+.nf-search input { flex: 1; min-width: 0; font: inherit; padding: 0.6rem 0.8rem; border-radius: 8px; border: 2px solid var(--rf-purple-300); }
+.nf-search .btn { margin: 0; }
+.nf-more { margin-top: 2.5rem; }
+.nf-more h2 { margin-bottom: 1rem; }
+@media (min-width: 800px) { .nf-more .cards { grid-template-columns: repeat(4, 1fr); } }
+.nf-call { margin-top: 1.5rem; }
