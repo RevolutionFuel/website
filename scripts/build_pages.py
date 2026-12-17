@@ -10,7 +10,7 @@ import posixpath
 import re
 from pathlib import Path
 
-from site_chrome import MOVES, SITE_URL, TAGLINE, fill_counts, final_path, relink, cta_panel, footer, head, header, v
+from site_chrome import MOVES, SITE_URL, org_ld, TAGLINE, fill_counts, final_path, relink, cta_panel, footer, head, header, v
 import specs
 import forms
 import version_assets
@@ -646,7 +646,7 @@ def main():
         html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-{head(prefix, fill_counts(p["title"]), fill_counts(p["desc"]), "" if path == "index.html" else path)}{p.get("head_extra", "")}
+{head(prefix, fill_counts(p["title"]), fill_counts(p["desc"]), "" if path == "index.html" else path)}{org_ld() if path in ("index.html", "about.html") else ""}{p.get("head_extra", "")}
 </head>
 <body{' class="' + p["body_class"] + '"' if p.get("body_class") else ""}>
 {header(prefix, p["current"])}

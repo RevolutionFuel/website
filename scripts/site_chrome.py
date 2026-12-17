@@ -175,6 +175,39 @@ def head(prefix, title, description, canonical=None, image=None):
   <link rel="stylesheet" href="{prefix}assets/css/site.css{v('assets/css/site.css')}">"""
 
 
+# Structured data about the company (pre-launch list B7): the Organization and WebSite on the front
+# page and About page; guide chapters name it as author and publisher.
+ORG_ID = SITE_URL + "#organization"
+ORG_LOGO = SITE_URL + LOGO_DIR + "png/RevolutionFuel_lockup-horizontal_purple_2000w.png"
+ORGANIZATION = {
+    "@type": "Organization", "@id": ORG_ID,
+    "name": "Revolution Fuel", "legalName": "Revolution Fuel (Marine) Limited",
+    "url": SITE_URL, "logo": ORG_LOGO, "image": SITE_URL + "assets/img/share/revolution-fuel-share.png",
+    "description": "Independent superyacht fuel and bunkering company, arranging yacht fuel deliveries worldwide.",
+    "foundingDate": "2016-05", "founder": [{"@type": "Person", "name": "Barnaby Skipwith"}, {"@type": "Person", "name": "John Sipson"}],
+    "email": CONTACT_EMAIL, "telephone": "+44 20 7383 7072",
+    "address": {"@type": "PostalAddress", "streetAddress": "Silverstream House, 45 Fitzroy Street", "addressLocality": "London",
+                "postalCode": "W1T 6EB", "addressCountry": "GB"},
+    "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": "+44 20 7383 7072", "email": CONTACT_EMAIL,
+                      "availableLanguage": "English", "hoursAvailable": "Mo-Su 00:00-23:59"}],
+    "identifier": [{"@type": "PropertyValue", "propertyID": "UK company number", "value": "10142387"}],
+    "vatID": "GB243763792",
+    "sameAs": ["https://uk.linkedin.com/company/revolution-fuel", "https://maps.google.com/?cid=7595443574803995428"],
+}
+WEBSITE = {
+    "@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL, "name": "Revolution Fuel", "inLanguage": "en-GB",
+    "publisher": {"@id": ORG_ID},
+    "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": SITE_URL + "yacht-fuel/?q={search_term_string}"},
+                        "query-input": "required name=search_term_string"},
+}
+
+
+def org_ld():
+    """<script> with the Organization and WebSite, for the front page and About page."""
+    data = {"@context": "https://schema.org", "@graph": [ORGANIZATION, WEBSITE]}
+    return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
 def header(prefix, current):
     """Site header: logo and tagline, the enquiry button, the map button and the menu.
     The menu opens as a panel under the header (full screen on phones): a location search,

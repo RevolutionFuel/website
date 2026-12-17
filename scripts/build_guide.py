@@ -15,7 +15,8 @@ import markdown
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_chrome import head, header, footer, cta_panel, fill_counts, relink, TAGLINE  # noqa: E402
+from site_chrome import ORG_ID, ORG_LOGO, SITE_URL, head, header, footer, cta_panel, fill_counts, relink, TAGLINE
+import json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "content" / "yacht-fuel-guide.md"
@@ -64,6 +65,17 @@ SEO = {
     11: ("Yacht Fuel FAQs: Superyacht Bunkering Questions", "Yacht fuel FAQs: superyacht bunkering questions answered"),
     12: ("Worldwide Superyacht Fuel Supply", "Worldwide superyacht fuel supply from Revolution Fuel"),
 }
+
+
+def article_ld(p, headline):
+    """Structured data for a chapter: an Article by Revolution Fuel (pre-launch list B7)."""
+    org = {"@type": "Organization", "@id": ORG_ID, "name": "Revolution Fuel", "url": SITE_URL,
+           "logo": {"@type": "ImageObject", "url": ORG_LOGO}}
+    data = {"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc_for(p),
+            "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + "guide/" + p["file"],
+            "isPartOf": {"@type": "Book", "name": "The Yacht Fuel Guide", "url": SITE_URL + "guide/"},
+            "author": org, "publisher": org, "image": SITE_URL + "assets/img/share/revolution-fuel-share.png"}
+    return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
 def seo_for(page):
@@ -177,7 +189,7 @@ def main():
         seo_title, seo_h1 = seo_for(p)
         body = f"      <h1>{html.escape(seo_h1)}</h1>\n{body_html}"
         (OUT / p["file"]).write_text(
-            PAGE.format(head=head("../", html.escape(seo_title), html.escape(desc_for(p)), "guide/" + p["file"]),
+            PAGE.format(head=head("../", html.escape(seo_title), html.escape(desc_for(p)), "guide/" + p["file"]) + article_ld(p, seo_h1),
                         header=header("../", "Guide and glossary"), footer=footer("../"),
                         toc=toc(p["file"]), body=body, pager=pager,
                         cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),
