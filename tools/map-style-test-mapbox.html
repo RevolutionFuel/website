@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Map style test: Mapbox option (development only)</title>
+<!-- Shown in a frame on map-style-test.html (option 5). Delete with it. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl.css">
+<style>
+  html, body, #map { margin: 0; height: 100%; }
+  .pin { width: 34px; height: 42px; background: url(../brand/03_Brand_pack/map-pins/pin-port.svg) center bottom / contain no-repeat; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script type="module">
+await import('https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl.js');
+const mb = window.mapboxgl;
+mb.accessToken = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
+const map = window.mbx = new mb.Map({ container: 'map', style: 'mapbox://styles/mapbox/light-v11',
+  center: [-5.35, 36.135], zoom: 11.5, projection: 'mercator' });
+map.addControl(new mb.NavigationControl({ showCompass: false }));
+map.on('load', () => {
+  // Mapbox Bathymetry v2 (GEBCO data): depth bands drawn just above the sea, below land and labels
+  map.addSource('bathy', { type: 'vector', url: 'mapbox://mapbox.mapbox-bathymetry-v2' });
+  map.addLayer({ id: 'bathy', type: 'fill', source: 'bathy', 'source-layer': 'depth',
+    paint: { 'fill-antialias': false, 'fill-color': ['interpolate', ['linear'], ['get', 'min_depth'],
+      0, '#DCEEFE', 50, '#B8DAFA', 200, '#8DC4F5', 1000, '#5AABF0', 3000, '#0476BE', 6000, '#0A5C93'] } }, 'land-structure-polygon');
+  map.setPaintProperty('land', 'background-color', '#F4F2F9');
+  map.setPaintProperty('water', 'fill-color', '#DCEEFE');
+  for (const l of map.getStyle().layers) if (l.type === 'symbol') {
+    try { map.setPaintProperty(l.id, 'text-color', /water|marine|ocean|sea/.test(l.id) ? '#0A5C93' : '#493689'); } catch {}
+  }
+  map.addSource('seamarks', { type: 'raster', tiles: ['https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png'], tileSize: 256,
+    attribution: '&copy; <a href="https://www.openseamap.org">OpenSeaMap</a> contributors' });
+  map.addLayer({ id: 'seamarks', type: 'raster', source: 'seamarks' });
+});
+const el = document.createElement('div'); el.className = 'pin';
+new mb.Marker({ element: el, anchor: 'bottom' }).setLngLat([-5.3536, 36.1432]).addTo(map);
+// follow the other maps on the page, and lead them when moved here
+let fromParent = false;
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data?.rfView) return;
+  fromParent = true; map.jumpTo(e.data.rfView); fromParent = false;
+});
+map.on('move', () => { if (!fromParent) parent.postMessage({ rfView: { center: map.getCenter(), zoom: map.getZoom() } }, location.origin); });
+</script>
+</body>
+</html>

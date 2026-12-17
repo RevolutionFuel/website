@@ -8,7 +8,6 @@
 <!-- Development page (17 Dec 2026): compares the current MapTiler Ocean map with free OpenFreeMap
      styles, at Gibraltar. Not linked from the site. Delete once a map is chosen (pre-launch list A3). -->
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl.css">
 <style>
   body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1F064F; background: #FAF9FF; }
   header { padding: 1rem 1.25rem 0.5rem; }
@@ -34,7 +33,7 @@
   <figure><div class="map" id="m1"></div><figcaption><strong>2. OpenFreeMap, recoloured in brand colours</strong>Free. Positron style with the sea in Revolution blue, land in the brand's pale purple-grey.</figcaption></figure>
   <figure><div class="map" id="m2"></div><figcaption><strong>3. OpenFreeMap Liberty, as it comes</strong>Free. A standard street-map look.</figcaption></figure>
   <figure><div class="map" id="m3"></div><figcaption><strong>4. Option 2 with GEBCO depth shading</strong>Free. The brand-coloured map with GEBCO's world depth chart showing through the sea (GEBCO's map service).</figcaption></figure>
-  <figure><div class="map" id="m4"></div><figcaption><strong>5. Mapbox in brand colours with Mapbox depths</strong>Free up to 50,000 map loads a month (your Mapbox account). Mapbox Light, recoloured, with Mapbox's bathymetry layer (GEBCO data).</figcaption></figure>
+  <figure><iframe class="map" id="m4" src="map-style-test-mapbox.html" title="Mapbox option" style="border:0;width:100%;display:block"></iframe><figcaption><strong>5. Mapbox in brand colours with Mapbox depths</strong>Free up to 50,000 map loads a month (your Mapbox account). Mapbox Light, recoloured, with Mapbox's bathymetry layer (GEBCO data).</figcaption></figure>
 </div>
 <script type="module">
 import 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js';
@@ -92,38 +91,20 @@ const maps = styles.map((style, i) => {
   return map;
 });
 
-// Option 5: Mapbox (the front page's token, URL-restricted to the site) with its bathymetry tileset.
-await import('https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl.js');
-const mb = window.mapboxgl;
-mb.accessToken = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
-const mbx = window.mbx = new mb.Map({ container: 'm4', style: 'mapbox://styles/mapbox/light-v11', ...VIEW, projection: 'mercator' });
-mbx.addControl(new mb.NavigationControl({ showCompass: false }));
-mbx.on('load', () => {
-  const layers = mbx.getStyle().layers;
-  const after = layers[layers.findIndex(l => l.id === 'water') + 1]?.id;
-  mbx.addSource('bathy', { type: 'vector', url: 'mapbox://mapbox.mapbox-bathymetry-v2' });
-  mbx.addLayer({ id: 'bathy', type: 'fill', source: 'bathy', 'source-layer': 'depth',
-    paint: { 'fill-color': ['interpolate', ['linear'], ['coalesce', ['get', 'min_depth'], 0],
-      0, '#DCEEFE', 50, '#B8DAFA', 200, '#8DC4F5', 1000, '#5AABF0', 3000, '#0476BE', 6000, '#0A5C93'], 'fill-opacity': 0.9 } }, after);
-  for (const l of layers) {
-    if (l.type === 'background' || l.id === 'land') { try { mbx.setPaintProperty(l.id, 'background-color', '#F4F2F9'); } catch {} }
-    if (l.id === 'water') mbx.setPaintProperty('water', 'fill-color', '#DCEEFE');
-    if (l.type === 'symbol') { try { mbx.setPaintProperty(l.id, 'text-color', /water|marine|ocean|sea/.test(l.id) ? '#0A5C93' : '#493689'); } catch {} }
-  }
-  mbx.addSource('seamarks', SEAMARKS);
-  mbx.addLayer({ id: 'seamarks', type: 'raster', source: 'seamarks' });
-});
-const el5 = document.createElement('div'); el5.className = 'pin';
-new mb.Marker({ element: el5, anchor: 'bottom' }).setLngLat([-5.3536, 36.1432]).addTo(mbx);
-maps.push(mbx);
-
-// keep the views together
+// keep the views together (option 5 runs in its own frame: Mapbox and MapLibre clash on one page)
+const frame = document.getElementById('m4');
 let syncing = false;
+const view = m => ({ center: m.getCenter(), zoom: m.getZoom() });
 maps.forEach(a => a.on('move', () => {
   if (syncing) return; syncing = true;
-  for (const b of maps) if (b !== a) b.jumpTo({ center: a.getCenter(), zoom: a.getZoom(), bearing: a.getBearing(), pitch: a.getPitch() });
+  for (const b of maps) if (b !== a) b.jumpTo(view(a));
+  frame.contentWindow?.postMessage({ rfView: view(a) }, location.origin);
   syncing = false;
 }));
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data?.rfView) return;
+  syncing = true; for (const m of maps) m.jumpTo(e.data.rfView); syncing = false;
+});
 </script>
 </body>
 </html>
