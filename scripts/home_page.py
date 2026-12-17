@@ -10,18 +10,30 @@ Revolution Fuel. The scripts are assets/js/home.js and assets/js/location-map.js
 """
 from site_chrome import COMPANY_LINE  # noqa: E402
 
-# Example destinations under the location search: busy places next to remote ones.
+# Example destinations under the location search (17 Dec 2026, John): "popular" = the transit
+# hubs, "further afield" = the list below. assets/js/home-examples.js shows a fresh random mix on
+# each visit (6 hubs from yacht-fuel/map-data.json, 4 from FURTHER_AFIELD, no two from the same
+# country); EXAMPLES is the fixed set in the HTML, for search engines and visitors without JavaScript.
 EXAMPLES = [
     ("Antibes", "france/antibes/"),
-    ("Mallorca", "spain/mallorca/"),
-    ("Mykonos", "greece/mykonos/"),
-    ("Montenegro", "montenegro/"),
-    ("Antigua", "antigua-and-barbuda/antigua/"),
-    ("Bahamas", "bahamas/"),
-    ("Canary Islands", "areas/canary-islands/"),
+    ("Palma", "spain/mallorca/palma/"),
+    ("Gibraltar", "gibraltar/gibraltar/"),
+    ("Falmouth Harbour Marina", "antigua-and-barbuda/falmouth-harbour/falmouth-harbour-marina/"),
+    ("Valletta", "malta/valletta/"),
+    ("Fort Lauderdale", "united-states/fort-lauderdale/"),
     ("Seychelles", "seychelles/"),
-    ("Tahiti", "french-polynesia/tahiti/"),
+    ("Bahamas", "bahamas/"),
+    ("Spitsbergen", "norway/spitsbergen/"),
     ("Fiji", "fiji/"),
+]
+FURTHER_AFIELD = [
+    ("Bahamas", "bahamas/"), ("Sint Maarten", "sint-maarten/"), ("Canary Islands", "areas/canary-islands/"),
+    ("Seychelles", "seychelles/"), ("Maldives", "maldives/"), ("Dubai", "united-arab-emirates/dubai/"),
+    ("Fiji", "fiji/"), ("Norway", "norway/"), ("Spitsbergen", "norway/spitsbergen/"), ("Tromsø", "norway/tromso/"),
+    ("Iceland", "iceland/"), ("Alaska", "united-states/alaska/"), ("Falkland Islands", "falkland-islands/"),
+    ("Tonga", "tonga/"), ("Vanuatu", "vanuatu/"), ("New Caledonia", "new-caledonia/"), ("Palau", "palau/"),
+    ("Bali", "indonesia/bali/"), ("Japan", "japan/"), ("Langkawi", "malaysia/langkawi/"), ("Mauritius", "mauritius/"),
+    ("Grenada", "grenada/"), ("Belize", "belize/"), ("Costa Rica", "costa-rica/"), ("Chile", "chile/"),
 ]
 
 PRODUCTS = [
@@ -51,6 +63,11 @@ CHAPTERS = [   # all twelve chapters of the guide, in order, with a short title 
 
 def _examples():
     return "\n".join(f'          <li><a href="yacht-fuel/{path}">{name}</a></li>' for name, path in EXAMPLES)
+
+
+def _further_json():
+    import html, json
+    return html.escape(json.dumps(FURTHER_AFIELD, ensure_ascii=False), quote=True)
 
 
 def _products():
@@ -107,7 +124,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
             <ul id="homeResults" class="home-results" hidden></ul>
           </div>
           <p class="examples-label">Popular and further afield:</p>
-          <ul class="examples">
+          <ul class="examples" data-further="{_further_json()}">
 {_examples()}
           </ul>
           <a class="btn btn-outline" href="yacht-fuel/">See every location on the map</a>
