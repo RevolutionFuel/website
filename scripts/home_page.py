@@ -252,7 +252,10 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
        after the page content in the code so the heading and text come first; their place on screen is set by CSS. -->
   <div class="hi-backdrop" aria-hidden="true">
     <div class="hi-mask"><div class="hi-globe"><div id="globeMap"></div></div></div>
-    <div class="hi-credits"><a class="mapboxgl-ctrl-logo" href="https://www.mapbox.com/" aria-label="Mapbox logo" tabindex="-1"></a><span>&copy; <a href="https://www.mapbox.com/about/maps/" tabindex="-1">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright" tabindex="-1">OpenStreetMap</a></span></div>
+  </div>
+  <div class="hi-credits">
+    <a class="mapboxgl-ctrl-logo" href="https://www.mapbox.com/" aria-label="Mapbox logo" tabindex="-1"></a>
+    <details class="hi-attrib"><summary aria-label="Map credits" tabindex="-1">i</summary><span>&copy; <a href="https://www.mapbox.com/about/maps/" tabindex="-1">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright" tabindex="-1">OpenStreetMap</a> <a href="https://apps.mapbox.com/feedback/" tabindex="-1">Improve this map</a></span></details>
   </div>
   <div class="hi-logo" aria-hidden="true">
       <div class="intro-logo-box">

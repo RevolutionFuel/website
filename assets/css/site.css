@@ -1294,13 +1294,25 @@ body.home { background: var(--bg); }
 #globeMap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 #globeMap .mapboxgl-canvas { transform: rotate(var(--roll, 0deg)); transform-origin: 50% 50%; }
 #globeMap .mapboxgl-control-container { display: none; }
-/* Mapbox's terms need its logo and credits visible: top right, under the header */
-.hi-credits { position: absolute; right: 10px; top: calc(var(--hdr-h, 72px) + 8px); display: flex; align-items: center; gap: 8px;
-  font: 11px/1.3 system-ui, sans-serif; color: rgb(255 255 255 / 0.6); }
-.hi-credits a { color: inherit; pointer-events: auto; }
+/* Mapbox's terms need its logo and its text credits on the map (logo unstyled, in any corner; text may be
+   smaller but legible). The quietest compliant form: the logo bottom left, the text folded into an "i"
+   button bottom right that opens it (as Mapbox's own compact attribution does). Both show only while the
+   globe is on screen. They sit just after the backdrop at the hero's level (z-index 1), so they can be tapped
+   over the opening and the hero, and the rest of the page (z-index 2) slides over them. */
+.hi-credits { position: fixed; inset: auto 0 8px 0; display: flex; justify-content: space-between;
+  align-items: flex-end; padding: 0 10px; pointer-events: none; z-index: 1; font: 11px/1.3 system-ui, sans-serif; color: rgb(255 255 255 / 0.75); }
+.hi-credits a, .hi-credits summary { pointer-events: auto; }
+.hi-credits a { color: inherit; }
 .hi-credits .mapboxgl-ctrl-logo { margin: 0; }
-.hi-backdrop:not(.globe-on) .hi-credits { visibility: hidden; }
-/* TRIAL (1 Dec 2026): Mapbox logo and credits hidden to see the hero without them.
+.hi-attrib { position: relative; }
+.hi-attrib summary { list-style: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: rgb(255 255 255 / 0.18); color: #fff; font: italic 700 12px/1 Georgia, serif; }
+.hi-attrib summary::-webkit-details-marker { display: none; }
+/* opened: the credits line above the button, clear of the logo */
+.hi-attrib span { position: absolute; right: 0; bottom: 26px; width: max-content; max-width: calc(100vw - 20px); background: rgb(0 0 0 / 0.6); padding: 3px 9px; border-radius: 10px; }
+.hi-attrib span a + a { margin-left: 4px; }
+.hi-backdrop:not(.globe-on) + .hi-credits { visibility: hidden; }
+/* TRIAL (1 Dec 2026, kept 17 Dec at John's choice): Mapbox logo and credits hidden.
    Mapbox's terms require them on a public page: remove this line before launch. */
 .hi-credits { display: none; }
 

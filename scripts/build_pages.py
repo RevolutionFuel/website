@@ -9,7 +9,7 @@ has its own builder (scripts/build_guide.py).
 import re
 from pathlib import Path
 
-from site_chrome import TAGLINE, cta_panel, footer, head, header, v
+from site_chrome import SITE_URL, TAGLINE, cta_panel, footer, head, header, v
 import specs
 import forms
 import version_assets
@@ -571,6 +571,27 @@ PAGES = {
 }
 
 
+NOT_FOUND_BODY = """  <main>
+    <section class="hero not-found">
+      <h1>Page not found</h1>
+      <p>Sorry, there is no page at this address. It may have moved when we rebuilt our website, or the link may be mistyped.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="{P}enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="{P}yacht-fuel/">Find a port or marina</a></div>
+    </section>
+    <section class="prose">
+      <h2>Where to next</h2>
+      <ul>
+        <li><a href="{P}">Home</a></li>
+        <li><a href="{P}yacht-fuel/">Yacht fuel worldwide: ports, marinas and islands</a></li>
+        <li><a href="{P}products.html">Products and specifications</a></li>
+        <li><a href="{P}guide/">The Yacht Fuel Guide</a></li>
+        <li><a href="{P}glossary.html">Glossary</a></li>
+        <li><a href="{P}about.html">About Revolution Fuel</a></li>
+      </ul>
+      <p>Need fuel urgently? Call us 24/7 on <a href="tel:+442073837072">+44 20 7383 7072</a> or email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>.</p>
+    </section>
+  </main>"""
+
+
 # Retired URLs that forward to their new home.
 REDIRECTS = {
     "tools/index.html": "../",
@@ -628,6 +649,22 @@ def main():
         out = ROOT / path
         out.parent.mkdir(exist_ok=True)
         out.write_text(keep_data_blocks(html, out), encoding="utf-8")
+    # "Page not found": GitHub Pages (and Cloudflare Pages) serve 404.html for any missing address,
+    # at whatever depth it was asked for, so its links use the full site address (SITE_URL) instead
+    # of the relative paths every other page uses.
+    nf = f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+{head(SITE_URL, "Page not found | Revolution Fuel", "This page could not be found. Search Revolution Fuel's yacht fuel locations, or make a fuel enquiry.")}
+</head>
+<body>
+{header(SITE_URL, "")}
+{NOT_FOUND_BODY.replace("{P}", SITE_URL)}
+{footer(SITE_URL)}
+</body>
+</html>
+"""
+    (ROOT / "404.html").write_text(nf, encoding="utf-8")
     for path, target in REDIRECTS.items():
         (ROOT / path).write_text(f"""<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex">
