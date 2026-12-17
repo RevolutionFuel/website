@@ -445,10 +445,10 @@ PAGES = {
     ),
     "tools/market-prices.html": dict(
         current="Market prices",
-        title="Yacht Fuel Prices Today and Brent Crude Price | Revolution Fuel",
-        desc="Live Brent crude oil price chart, with how oil market movements feed through to yacht fuel and superyacht diesel prices.",
+        title="Market Report and Yacht Fuel Prices | Revolution Fuel",
+        desc="The oil market today and what it means for yacht fuel prices: which way superyacht diesel and marine gas oil prices are heading, from Revolution Fuel.",
         body="""  <main>
-    <h1>Yacht fuel prices and Brent crude today</h1>
+    <h1>Market report and yacht fuel prices</h1>
     <p class="lead">Yacht fuel prices follow the oil market. Brent crude is the benchmark that marine gasoil, and so superyacht diesel, moves with. Follow it here to see which way fuel prices are heading before you plan a fill.</p>
 
     <section class="market-changes" aria-label="Brent crude oil price change">
