@@ -69,11 +69,26 @@ CONTACT_EMAIL = "fuel@revolutionfuel.com"
 CONTACT_PHONE = ("+442073837072", "+44 20 7383 7072")
 
 
-def head(prefix, title, description, canonical=None):
+SHARE_IMAGE = "assets/img/share/revolution-fuel-share.png"     # 1200 x 630, from the official logo file
+
+
+def head(prefix, title, description, canonical=None, image=None):
     """canonical: the page's own address, relative to the site root ("about.html", "guide/",
     "" for the front page), written as a canonical link on SITE_URL (pre-launch list B1).
     None: no canonical link (the 404 page; location pages that point Google elsewhere add their own)."""
     canon = f'\n  <link rel="canonical" href="{SITE_URL}{canonical}">' if canonical is not None else ""
+    # Link previews (WhatsApp, LinkedIn, email, X): pre-launch list B2. image: a site-relative path
+    # (a location's own photo); otherwise the branded share image. Previews carry no photo credit.
+    img = image or SHARE_IMAGE
+    size = '\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">' if not image else ""
+    canon += (f'\n  <meta property="og:type" content="website">'
+              f'\n  <meta property="og:site_name" content="Revolution Fuel">'
+              f'\n  <meta property="og:locale" content="en_GB">'
+              f'\n  <meta property="og:title" content="{title}">'
+              f'\n  <meta property="og:description" content="{description}">'
+              + (f'\n  <meta property="og:url" content="{SITE_URL}{canonical}">' if canonical is not None else "")
+              + f'\n  <meta property="og:image" content="{SITE_URL}{img}">{size}'
+              f'\n  <meta name="twitter:card" content="summary_large_image">')
     return f"""  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">

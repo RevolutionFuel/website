@@ -486,14 +486,16 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""
         else:                                          # no side column: the card's copy shows on every screen
             hero = hero.replace("loc-facts loc-facts-narrow", "loc-facts")
     # every page names its own address as canonical; a port page that stands for its parent names the parent
-    canon = f'\n  <link rel="canonical" href="{SITE_URL}yacht-fuel/{canonical if canonical is not None else path}">'
+    canon = ""      # the canonical link comes from head(): the page's own address, or its parent's
     if kind:
         tag = {"name": crumbs[-1][0], "parents": ", ".join(n for n, _ in reversed(crumbs[1:-1])), "kind": kind}
         canon += f'\n  <meta name="rf-location" content="{esc(json.dumps(tag, ensure_ascii=False), quote=True)}">'
+    photo_m = re.search(r'src="(?:\.\./)*(assets/img/(?:locations|own)/[^"?]+)', body + (hero or ""))
+    photo = photo_m.group(1) if photo_m else None    # the page's own photo for link previews (B2)
     doc = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-{head(prefix, esc(title), esc(desc))}{canon}
+{head(prefix, esc(title), esc(desc), "yacht-fuel/" + (canonical if canonical is not None else path), image=photo)}{canon}
   <script type="application/ld+json">{json.dumps(ld if len(ld) > 1 else ld[0], ensure_ascii=False)}</script>
 </head>
 <body>
