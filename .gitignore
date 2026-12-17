@@ -15,3 +15,6 @@ Thumbs.db
 node_modules/
 dist/
 scripts/briefs/
+
+# Live-site copy (scripts/build_live.py)
+_live/
