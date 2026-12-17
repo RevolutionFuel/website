@@ -8,6 +8,7 @@ page it leads to: fuel locations (search and map), the voyage planner and fuel
 converter (working mini versions), products, the guide and glossary, and why
 Revolution Fuel. The scripts are assets/js/home.js and assets/js/location-map.js.
 """
+from site_chrome import COMPANY_LINE  # noqa: E402
 
 # Example destinations under the location search: busy places next to remote ones.
 EXAMPLES = [
@@ -236,12 +237,13 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
         <div class="close-contact">
           <div><span class="close-label">Email</span><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></div>
           <div><span class="close-label">Call us, 24/7</span><a href="tel:+442073837072">+44 20 7383 7072</a></div>
-          <div><span class="close-label">Head office</span><span>Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB</span></div>
+          <div><span class="close-label">Head office</span><span>Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</span></div>
         </div>
         <nav class="close-links" aria-label="Site">
           <a href="yacht-fuel/">Ports</a><a href="tools/market-prices.html">Market prices</a><a href="tools/fuel-calculator.html">Calculator and converter</a><a href="products.html">Products and specs</a><a href="guide/">Yacht Fuel Guide</a><a href="glossary.html">Glossary</a><a href="about.html">About us</a><a href="credit-application.html">Credit account</a>
         </nav>
         <p class="close-tag">Worldwide Superyacht Fuel and Bunkering</p>
+        <p class="close-legal">{COMPANY_LINE} <a href="company-details.html">Company details</a></p>
       </div>
     </section>
     </div>

@@ -527,6 +527,47 @@ PAGES = {
         body=forms.CREDIT_BODY,
         script="assets/js/forms.js",
     ),
+    # The company's registered details (also in every footer) and invoicing instructions for
+    # suppliers, from the billing instructions John sends them (17 Dec 2026).
+    "company-details.html": dict(
+        current="Company details",
+        title="Company Details and Invoicing Instructions | Revolution Fuel",
+        desc="Registered details of Revolution Fuel (Marine) Limited: company number, registered office and VAT number, and how suppliers should address invoices to Revolution Fuel.",
+        body="""  <main>
+    <section class="hero">
+      <h1>Company details</h1>
+      <p>Revolution Fuel is a trading name of Revolution Fuel (Marine) Limited, a company registered in England and Wales.</p>
+    </section>
+
+    <section class="prose company-details">
+      <h2>Registered details</h2>
+      <table class="kv-table">
+        <tbody>
+          <tr><th scope="row">Company name</th><td>Revolution Fuel (Marine) Limited</td></tr>
+          <tr><th scope="row">Trading name</th><td>Revolution Fuel</td></tr>
+          <tr><th scope="row">Registered in</th><td>England and Wales</td></tr>
+          <tr><th scope="row">Company number</th><td>10142387</td></tr>
+          <tr><th scope="row">Registered office</th><td>Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</td></tr>
+          <tr><th scope="row">VAT number</th><td>GB 243 7637 92</td></tr>
+          <tr><th scope="row">Telephone</th><td><a href="tel:+442073837072">+44 20 7383 7072</a></td></tr>
+          <tr><th scope="row">Email</th><td><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Invoicing instructions for suppliers</h2>
+      <p>Please address all invoices for Revolution Fuel as follows:</p>
+      <p class="billing-address">Revolution Fuel (Marine) Limited<br>Silverstream House<br>45 Fitzroy Street<br>London<br>W1T&nbsp;6EB<br>United Kingdom</p>
+      <ul>
+        <li><strong>VAT number:</strong> GB 243 7637 92. Suppliers in the European Union, please show it on every invoice.</li>
+        <li><strong>Company number:</strong> 10142387, if required.</li>
+        <li>To ensure timely payment, invoices must be addressed as above and should reach us as soon as possible after delivery.</li>
+        <li>Please confirm your full bank details: beneficiary name and address, intermediary bank details, and SWIFT/BIC code and IBAN.</li>
+      </ul>
+      <p class="notice"><strong>Our bank details never change by email.</strong> If you receive a message asking you to pay Revolution Fuel into a different account, or to change our details on file, do not act on it: call us first on <a href="tel:+442073837072">+44 20 7383 7072</a>.</p>
+      <p>Questions about these instructions: call <a href="tel:+442073837072">+44 20 7383 7072</a> or email <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>.</p>
+    </section>
+  </main>""",
+    ),
 }
 
 

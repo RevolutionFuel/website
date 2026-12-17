@@ -117,6 +117,13 @@ def header(prefix, current):
   </header>"""
 
 
+# The company's registered details (UK Companies Act disclosure). Shown in every page's
+# footer and on the front page's closing slide; company-details.html has them in full.
+COMPANY_LINE = ("Revolution Fuel is a trading name of Revolution Fuel (Marine) Limited, registered in England and Wales, "
+                "company number 10142387. Registered office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom. "
+                "VAT number GB&nbsp;243&nbsp;7637&nbsp;92.")
+
+
 def footer(prefix):
     return f"""  <footer class="site">
     <div class="inner">
@@ -133,8 +140,9 @@ def footer(prefix):
       <div>
         <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
         <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
-        <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB</p>
+        <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</p>
       </div>
+      <p class="footer-legal">{COMPANY_LINE} <a href="{prefix}company-details.html">Company details</a></p>
     </div>
   </footer>
   <script type="module" src="{prefix}assets/js/cta.js{v('assets/js/cta.js')}"></script>"""

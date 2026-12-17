@@ -1536,3 +1536,22 @@ main.home ~ footer.site { display: none; }
 /* location lists in the side column are set a little tighter, like the nearby list on port pages */
 .loc-side .loc-list li { padding: 0.3rem 0.2rem; }
 .loc-side .loc-section h3 { font-size: 1rem; margin: 0.9rem 0 0.3rem; }
+
+/* Registered company details: a line across the foot of every page's footer and of the front
+   page's closing slide (text from COMPANY_LINE in scripts/site_chrome.py). */
+.footer-legal { flex-basis: 100%; margin: 0.5rem 0 0; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.15);
+  font-size: 0.8rem; line-height: 1.5; color: var(--rf-purple-100); }
+footer.site .footer-legal a { color: #fff; white-space: nowrap; }
+.close-legal { max-width: 54rem; margin: 1.2rem 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--rf-purple-100); opacity: 0.85; }
+.close-legal a { color: #fff; white-space: nowrap; }
+
+/* Company details page */
+.company-details h2 { margin-top: 2rem; }
+.kv-table th { width: 12rem; text-transform: none; letter-spacing: 0; font-size: 0.92rem; vertical-align: top; }
+.kv-table td { vertical-align: top; }
+.billing-address { padding: 0.9rem 1.1rem; border-left: 4px solid var(--rf-purple-900); background: var(--rf-purple-50); line-height: 1.55; }
+@media (max-width: 640px) {
+  .kv-table, .kv-table tbody, .kv-table tr, .kv-table th, .kv-table td { display: block; width: auto; }
+  .kv-table th { border-bottom: 0; padding-bottom: 0.1rem; }
+  .kv-table td { padding-top: 0.1rem; }
+}
