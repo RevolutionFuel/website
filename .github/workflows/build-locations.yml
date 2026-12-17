@@ -55,7 +55,9 @@ jobs:
       - name: Build the other pages
         run: python3 scripts/build_pages.py
       - name: Build the Yacht Fuel Guide
-        run: python3 scripts/build_guide.py
+        run: |
+          pip install --quiet markdown
+          python3 scripts/build_guide.py
       - name: Commit if anything changed
         run: |
           git config user.name "Revolution Fuel location builder"
