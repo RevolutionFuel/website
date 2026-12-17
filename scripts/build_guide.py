@@ -177,7 +177,7 @@ def main():
         seo_title, seo_h1 = seo_for(p)
         body = f"      <h1>{html.escape(seo_h1)}</h1>\n{body_html}"
         (OUT / p["file"]).write_text(
-            PAGE.format(head=head("../", html.escape(seo_title), html.escape(desc_for(p))),
+            PAGE.format(head=head("../", html.escape(seo_title), html.escape(desc_for(p)), "guide/" + p["file"]),
                         header=header("../", "Guide and glossary"), footer=footer("../"),
                         toc=toc(p["file"]), body=body, pager=pager,
                         cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),
@@ -198,7 +198,7 @@ def main():
       <p>Looking for a term? The <a href="../glossary.html">yacht fuel glossary</a> gives plain-English definitions of marine fuel, bunkering and lubricant terms.</p>"""
     (OUT / "index.html").write_text(
         PAGE.format(head=head("../", "The Yacht Fuel Guide: Fuelling Superyachts | Revolution Fuel",
-                             "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management."),
+                             "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management.", "guide/"),
                         header=header("../", "Guide and glossary"), footer=footer("../"),
                         toc=toc("index.html"), body=index_body, pager="",
                         cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),

@@ -485,7 +485,8 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""
             body = body.replace('<aside class="loc-side">', '<aside class="loc-side">\n' + wide.group(1), 1)
         else:                                          # no side column: the card's copy shows on every screen
             hero = hero.replace("loc-facts loc-facts-narrow", "loc-facts")
-    canon = f'\n  <link rel="canonical" href="{SITE_URL}yacht-fuel/{canonical}">' if canonical is not None else ""
+    # every page names its own address as canonical; a port page that stands for its parent names the parent
+    canon = f'\n  <link rel="canonical" href="{SITE_URL}yacht-fuel/{canonical if canonical is not None else path}">'
     if kind:
         tag = {"name": crumbs[-1][0], "parents": ", ".join(n for n, _ in reversed(crumbs[1:-1])), "kind": kind}
         canon += f'\n  <meta name="rf-location" content="{esc(json.dumps(tag, ensure_ascii=False), quote=True)}">'

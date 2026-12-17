@@ -644,7 +644,7 @@ def main():
         html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-{head(prefix, fill_counts(p["title"]), fill_counts(p["desc"]))}{p.get("head_extra", "")}
+{head(prefix, fill_counts(p["title"]), fill_counts(p["desc"]), "" if path == "index.html" else path)}{p.get("head_extra", "")}
 </head>
 <body{' class="' + p["body_class"] + '"' if p.get("body_class") else ""}>
 {header(prefix, p["current"])}

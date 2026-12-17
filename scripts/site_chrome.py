@@ -69,12 +69,16 @@ CONTACT_EMAIL = "fuel@revolutionfuel.com"
 CONTACT_PHONE = ("+442073837072", "+44 20 7383 7072")
 
 
-def head(prefix, title, description):
+def head(prefix, title, description, canonical=None):
+    """canonical: the page's own address, relative to the site root ("about.html", "guide/",
+    "" for the front page), written as a canonical link on SITE_URL (pre-launch list B1).
+    None: no canonical link (the 404 page; location pages that point Google elsewhere add their own)."""
+    canon = f'\n  <link rel="canonical" href="{SITE_URL}{canonical}">' if canonical is not None else ""
     return f"""  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>{title}</title>
-  <meta name="description" content="{description}">
+  <meta name="description" content="{description}">{canon}
   <meta name="theme-color" content="#1F064F">
   <link rel="icon" href="{prefix}{LOGO_DIR}favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{prefix}{LOGO_DIR}png/favicon-32.png">
