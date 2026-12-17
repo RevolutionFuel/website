@@ -467,14 +467,6 @@ td .type img { width: 20px; height: auto; }
 .btn { font: inherit; font-weight: 600; background: var(--rf-purple-900); color: #fff; border: 0; border-radius: 8px; padding: 0.6rem 1.1rem; cursor: pointer; margin-top: 0.75rem; }
 .btn:hover { background: var(--rf-purple-800); }
 @media (max-width: 860px) { .route-inputs { grid-template-columns: 1fr; } .map { height: 320px; } }
-/* TESTING (2 Dec 2026): the planner map's credits strip clipped off its foot (fuel-calculator.js
-   measures it into --attr-h); the map keeps its 420 / 320 px on the page. Delete before launch:
-   OpenStreetMap requires the credits to be visible. */
-@media screen {
-  #map.map { --map-h: 420px; height: calc(var(--map-h) + var(--attr-h, 0px)); margin-bottom: calc(-1 * var(--attr-h, 0px));
-    clip-path: inset(0 0 var(--attr-h, 0px) 0 round 8px); }
-}
-@media screen and (max-width: 860px) { #map.map { --map-h: 320px; } }
 
 @media print {
   header.site nav, .nav-toggle, footer.site, .crumbs, .btn, .btn-row, .btn-row + .hint, .btn-link, .leaflet-control-container { display: none !important; }
@@ -814,11 +806,6 @@ a.chip-link:hover, a.chip-link:focus-visible { background: var(--rf-purple-100);
 body[data-ports-view="map"] { height: 100dvh; overflow: hidden; }
 body[data-ports-view="map"] .ports-hero { height: calc(100dvh - var(--chrome-h, 110px)); min-height: 0; border-bottom: 0; }
 body[data-ports-view="map"] main.loc, body[data-ports-view="map"] footer.site { display: none; }
-/* TESTING (2 Dec 2026): the map's credits strip pushed just below the window (ports-map.js
-   measures it into --attr-h) and the zoom buttons raised to match. Delete before launch:
-   the map data providers require the credits to be visible. */
-body[data-ports-view="map"] .ports-hero .loc-map { bottom: calc(-1 * var(--attr-h, 0px)); }
-body[data-ports-view="map"] .ports-hero .leaflet-bottom .leaflet-control-zoom { margin-bottom: calc(10px + var(--attr-h, 0px)); }
 .ports-hero .loc-hero-top { max-width: min(40rem, 100%); }
 .ports-search { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; max-width: 40rem; pointer-events: auto; text-shadow: none; }
 .ports-search input {

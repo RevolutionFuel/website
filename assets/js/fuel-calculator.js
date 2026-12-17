@@ -10,7 +10,7 @@
 import { supabase } from './supabase.js?v=db21f6e7';
 import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
 import { savePlan } from './cta.js?v=2023708c';
-import { markerIcon } from './rf-map.js?v=eeb13789';
+import { markerIcon, createMap } from './rf-map.js?v=eeb13789';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
@@ -199,25 +199,13 @@ const seaReady = () => sea.path && sea.key === routeKey(userPoints());
 
 // ---------- map ----------
 function initMap() {
-  map = L.map('map', { worldCopyJump: true }).setView([38, 5], 4);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 12,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(map);
+  // The site's shared map: the brand-coloured base map with OpenSeaMap sea marks, OpenStreetMap as the
+  // fallback, and the credits behind the site-wide SHOW_MAP_CREDITS switch (rf-map.js).
+  map = createMap(document.getElementById('map'), { freeZoom: true, locate: false, maxZoom: 12 }).setView([38, 5], 4);
   map.on('click', e => {
     route.waypoints.push({ lat: e.latlng.lat, lon: e.latlng.lng, label: 'Waypoint' });
     update(true);
   });
-  // TESTING (2 Dec 2026): the map is made taller by the height of its credits strip and that
-  // strip is clipped off (site.css), so the credits are out of sight while the map keeps its
-  // size on the page. OpenStreetMap requires the credits on a public page: delete this and the
-  // matching TESTING rule in site.css before launch.
-  const el = map.getContainer(), credits = el.querySelector('.leaflet-control-attribution');
-  if (credits) {
-    const fit = () => { el.style.setProperty('--attr-h', credits.offsetHeight + 2 + 'px'); map.invalidateSize(); };   // +2: the text's descenders
-    fit();
-    new ResizeObserver(fit).observe(credits);
-  }
 }
 
 function pin(color) {
