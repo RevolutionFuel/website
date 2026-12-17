@@ -1,0 +1,37 @@
+http://www.puertocoruna.com/	https FAIL 0 - URLError: <urlopen error timed out>	http-ends 0 - URLError: <urlopen error timed out>
+http://www.puertoalicante.com/	https OK 200 https://www.puertoalicante.com/	http-ends 200 https://www.puertoalicante.com/
+http://www.amico.it/	https OK 200 https://amicoshipyard.com/	http-ends 200 https://amicoshipyard.com/
+http://www.portofalaska.com/	https OK 200 https://www.portofalaska.com/	http-ends 200 https://www.portofalaska.com/
+http://www.athens-marina.com/	https OK 200 https://www.athens-marina.com/	http-ends 200 https://www.athens-marina.com/
+http://bkp.port.co.th/cs/internet/bkp/index.html	https FAIL 0 - URLError: <urlopen error timed out>	http-ends 0 - URLError: <urlopen error timed out>
+http://www.lukabar.me	https OK 200 https://www.lukabar.me	http-ends 200 https://www.lukabar.me/
+http://www.bergenhavn.no/	https OK 200 https://www.bergenhavn.no/	http-ends 200 https://www.bergenhavn.no/
+http://www.blohmvoss.com/	https OK 200 https://www.blohmvoss.com/	http-ends 200 https://blohmvoss.com/
+http://www.puertocadiz.com/	https OK 200 https://www.puertocadiz.com/	http-ends 200 https://www.puertocadiz.com/
+http://www.cpa.gov.ph/	https OK 200 https://www.cpa.gov.ph/	http-ends 200 https://www.cpa.gov.ph/
+http://www.port-of-rome.org	https OK 200 https://www.port-of-rome.org	http-ends 200 https://www.port-of-rome.org/
+http://www.cochinport.com/	https FAIL 0 - URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-	http-ends 0 - URLError: <urlopen error timed out>
+http://www.slpa.lk/	https OK 200 https://www.slpa.lk/	http-ends 0 - URLError: <urlopen error timed out>
+http://www.palmasport.es	https FAIL 0 - URLError: <urlopen error timed out>	http-ends 0 - URLError: <urlopen error timed out>
+http://consorzio.marinagenova.net/	https FAIL 0 - URLError: <urlopen error timed out>	http-ends 0 - URLError: <urlopen error timed out>
+http://portofinverness.co.uk/	https FAIL 401 https://portofinverness.co.uk/	http-ends 401 http://portofinverness.co.uk/
+http://www.porto.livorno.it	https OK 307 https://www.portialtotirreno.it/	http-ends 307 https://www.portialtotirreno.it/
+http://www.puertomalaga.com	https OK 200 https://www.puertomalaga.com	http-ends 200 https://www.puertomalaga.com:443/
+http://www.enapor.cv	https OK 200 https://www.enapor.cv/en_US/	http-ends 0 - URLError: <urlopen error timed out>
+http://www.ports-monaco.com/en/the-hercule-port.html	https OK 200 https://www.ports-monaco.com/en/the-ports-of-monaco/port-hercule/	http-ends 200 https://www.ports-monaco.com/en/the-ports-of-monaco/port-hercule/
+http://www.portno.com/	https OK 200 https://www.portno.com/	http-ends 200 http://www.portno.com/
+http://www.oslohavn.no/en	https FAIL 0 - URLError: <urlopen error [Errno 104] Connection reset by peer>	http-ends 0 - TimeoutError: timed out
+http://www.portcanaveral.org/	https FAIL 0 - URLError: <urlopen error timed out>	http-ends 0 - URLError: <urlopen error timed out>
+http://www.miamidade.gov/portmiami	https FAIL 403 https://www.miamidade.gov/portmiami	http-ends 403 http://www.miamidade.gov/portmiami
+http://www.portofpalmbeach.com/	https OK 200 https://www.portofpalmbeach.com/	http-ends 200 https://www.portofpalmbeach.com/
+http://www.portodorecife.pe.gov.br/	https FAIL 0 - URLError: <urlopen error timed out>	http-ends 0 - URLError: <urlopen error timed out>
+http://www.salalahport.com/	https OK 200 https://www.salalahport.com.om/	http-ends 200 https://www.salalahport.com.om/
+http://www.porto.salerno.it	https FAIL 0 - URLError: <urlopen error timed out>	http-ends 0 - URLError: <urlopen error timed out>
+http://www.portofsandiego.org	https OK 200 https://www.portofsandiego.org	http-ends 200 https://www.portofsandiego.org/
+http://www.sansouci.com.do/en/index.html	https FAIL 404 https://www.sansouci.com.do/en/index.html	http-ends 404 https://www.sansouci.com.do/en/index.html
+http://www.puertosdetenerife.org/	https OK 200 https://www.puertosdetenerife.org/	http-ends 200 https://www.puertosdetenerife.org/
+http://www.skdocks.co.uk/	https OK 200 https://www.skdocks.co.uk/	http-ends 200 https://www.skdocks.co.uk/
+http://www.marinadistabia.it/	https OK 200 https://www.marinadistabia.it/	http-ends 200 https://www.marinadistabia.it/
+http://www.swanseamarina.org.uk/	https OK 200 https://www.swanseamarina.org.uk/	http-ends 200 http://www.swanseamarina.org.uk/
+http://www.apvigo.com/	https FAIL 0 - URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostn	http-ends 403 http://www.apvigo.com/
+http://www.portofzeebrugge.be/	https OK 200 https://www.portofantwerpbruges.com/en	http-ends 200 https://www.portofantwerpbruges.com/en
