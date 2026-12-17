@@ -285,10 +285,21 @@ def footer(prefix):
         <p class="tagline">{TAGLINE}</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="{prefix or './'}">Home</a>
-        <a href="{prefix}about.html">About us</a>
-        <a href="{prefix}enquiry.html">Make a fuel enquiry</a>
-        <a href="{prefix}credit-application.html">Apply for a credit account</a>
+        <div><h2>Fuel and services</h2>
+          <a href="{prefix}yacht-fuel/">Fuel locations</a>
+          <a href="{prefix}products.html">Products and specifications</a>
+          <a href="{prefix}enquiry.html">Make a fuel enquiry</a>
+          <a href="{prefix}credit-application.html">Apply for a credit account</a></div>
+        <div><h2>Tools and guides</h2>
+          <a href="{prefix}tools/fuel-calculator.html">Voyage planner</a>
+          <a href="{prefix}tools/fuel-converter.html">Fuel converter</a>
+          <a href="{prefix}tools/market-prices.html">Market prices</a>
+          <a href="{prefix}guide/">The Yacht Fuel Guide</a>
+          <a href="{prefix}glossary.html">Glossary</a></div>
+        <div><h2>Company</h2>
+          <a href="{prefix or './'}">Home</a>
+          <a href="{prefix}about.html">About us</a>
+          <a href="{prefix}company-details.html">Company details</a></div>
       </nav>
       <div>
         <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
