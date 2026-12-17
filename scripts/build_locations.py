@@ -654,10 +654,22 @@ def seo_desc(site, sup, name, n_ports=None, in_phrase=None):
     return f"{first}. Revolution Fuel arranges yacht bunkering and refuelling{where}, with clear prices and delivery details."
 
 
+TITLE_FIT = 65     # Google shows about the first 60 characters of a title (pre-launch list B8)
+
+
+def fit_title(candidates):
+    """The first title that fits TITLE_FIT characters, or the shortest if none does."""
+    return next((t for t in candidates if len(t) <= TITLE_FIT), min(candidates, key=len))
+
+
 def seo_title(name, sup=None):
     tax = tax_phrase(sup or {})
-    tail = f"{tax[0].upper() + tax[1:]} Superyacht Fuel Bunkers" if tax else "Superyacht Fuel Bunkers"
-    return f"Yacht Fuel {name} | {tail} | Revolution Fuel"
+    tax_cap = tax[0].upper() + tax[1:] if tax else ""
+    return fit_title([t for t in (
+        f"Yacht Fuel {name} | {tax_cap + ' ' if tax else ''}Superyacht Fuel Bunkers | Revolution Fuel",
+        f"Yacht Fuel {name} | {tax_cap} Fuel Bunkers | Revolution Fuel" if tax else None,
+        f"Yacht Fuel {name} | Revolution Fuel",
+        f"Yacht Fuel {name}") if t])
 
 
 # Products in the key facts: a short label on the chip, the full name (without the abbreviation) when
@@ -1280,8 +1292,24 @@ def build(site):
                                *(c.get("aliases") or []), *((city or {}).get("aliases") or [])] if x]
         name_first = any(re.search(r"\b" + re.escape(x.lower()) + r"\b", p["name"].lower()) for x in parents) \
             and norm(p["name"]) not in {norm(x) for x in parents}
-        ptitle = (f"{title_name}: Yacht Fuel and Superyacht Bunkers | {place} | Revolution Fuel" if name_first
-                  else f"Yacht Fuel {title_name}, {place} | Superyacht Bunkers | Revolution Fuel")
+        # Long titles are shortened, step by step, until they fit (pre-launch list B8): the middle
+        # parent goes first (keeping the country), then "Superyacht Bunkers", then the brand.
+        country = place.split(", ")[-1]
+        short_country = re.sub(r"\s*\([^)]*\)$", "", country)
+        if name_first:
+            ptitle = fit_title([
+                f"{title_name}: Yacht Fuel and Superyacht Bunkers | {place} | Revolution Fuel",
+                f"{title_name}: Yacht Fuel and Superyacht Bunkers | {country} | Revolution Fuel",
+                f"{title_name}: Yacht Fuel | {country} | Revolution Fuel",
+                f"{title_name}: Yacht Fuel | {short_country} | Revolution Fuel",
+                f"{title_name}: Yacht Fuel | {short_country}"])
+        else:
+            ptitle = fit_title([
+                f"Yacht Fuel {title_name}, {place} | Superyacht Bunkers | Revolution Fuel",
+                f"Yacht Fuel {title_name}, {country} | Superyacht Bunkers | Revolution Fuel",
+                f"Yacht Fuel {title_name}, {country} | Revolution Fuel",
+                f"Yacht Fuel {title_name}, {short_country} | Revolution Fuel",
+                f"Yacht Fuel {title_name}, {short_country}"])
         page(path, ptitle,
              seo_desc(site, psup, f"{title_name}, {place}"),
              "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld, hero=hero,
