@@ -2,41 +2,41 @@
 // temperature, conditions, and the wind (an arrow showing where it blows, compass
 // direction, speed and gusts in knots, Beaufort force).
 //
-// Source: Open-Meteo (https://open-meteo.com), current conditions, no key needed.
-// Its free API is for non-commercial use only: before the site launches, either take
-// an Open-Meteo API plan (add the key in FORECAST_URL) or switch to MET Norway through
-// a small caching proxy. Only fetchCurrent() needs changing for that.
+// Source: MET Norway's Locationforecast (free for commercial use, CC BY 4.0; decided 17 Dec 2026,
+// pre-launch list A5, replacing Open-Meteo whose free API is non-commercial only). MET Norway asks
+// that browsers don't call it directly, so the page asks the site's own `weather` Edge Function
+// (supabase/functions/weather), which identifies itself to MET Norway and caches each answer.
 
 import { esc } from './rf-map.js?v=eeb13789';
 
-const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
-const ATTRIBUTION = 'Weather &copy; <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)';
+const WEATHER_URL = 'https://rcmnlpnahbqfczudrftl.supabase.co/functions/v1/weather';
+const ATTRIBUTION = 'Weather: data from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> '
+  + '(<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)';
 
-// -> { temp °C, code (WMO), day (bool), windKn, gustKn, windFrom (degrees), time (local, "YYYY-MM-DDTHH:MM") }
+// -> { temp °C, code (our condition key), day (bool), windKn, gustKn, windFrom (degrees), time (UTC, ISO) }
 async function fetchCurrent(lat, lon) {
-  const q = new URLSearchParams({
-    latitude: lat.toFixed(4), longitude: lon.toFixed(4),
-    current: 'temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m',
-    wind_speed_unit: 'kn', timezone: 'auto',
-  });
-  const r = await fetch(`${FORECAST_URL}?${q}`);
+  const r = await fetch(`${WEATHER_URL}?lat=${lat.toFixed(2)}&lon=${lon.toFixed(2)}`);
   if (!r.ok) throw new Error(`weather: ${r.status}`);
-  const c = (await r.json()).current;
-  return { temp: c.temperature_2m, code: c.weather_code, day: !!c.is_day, windKn: c.wind_speed_10m,
-    gustKn: c.wind_gusts_10m, windFrom: c.wind_direction_10m, time: c.time };
+  const w = await r.json();
+  if (w.error) throw new Error(w.error);
+  const sym = w.symbol || 'cloudy';
+  return { temp: w.temp, code: sym.replace(/_(day|night|polartwilight)$/, ''), day: !/_night$/.test(sym),
+    windKn: w.windKn, gustKn: w.gustKn, windFrom: w.windFrom, time: w.time };
 }
 
 // ---------- describing it
 
-// WMO weather codes -> words and icon
+// MET Norway symbol codes (without _day / _night) -> words and icon
 const CONDITIONS = [
-  [[0], 'Clear', 'clear'], [[1], 'Mainly clear', 'clear'], [[2], 'Partly cloudy', 'partly'], [[3], 'Overcast', 'cloud'],
-  [[45, 48], 'Fog', 'fog'], [[51, 53, 55, 56, 57], 'Drizzle', 'drizzle'], [[61, 63, 66], 'Rain', 'rain'],
-  [[65, 67], 'Heavy rain', 'rain'], [[71, 73, 75, 77], 'Snow', 'snow'], [[80, 81], 'Showers', 'showers'],
-  [[82], 'Heavy showers', 'showers'], [[85, 86], 'Snow showers', 'snow'], [[95], 'Thunderstorm', 'thunder'],
-  [[96, 99], 'Thunderstorm with hail', 'thunder'],
+  [['clearsky'], 'Clear', 'clear'], [['fair'], 'Mainly clear', 'clear'], [['partlycloudy'], 'Partly cloudy', 'partly'],
+  [['cloudy'], 'Overcast', 'cloud'], [['fog'], 'Fog', 'fog'],
+  [['lightrain'], 'Light rain', 'drizzle'], [['rain'], 'Rain', 'rain'], [['heavyrain'], 'Heavy rain', 'rain'],
+  [['lightrainshowers', 'rainshowers'], 'Showers', 'showers'], [['heavyrainshowers'], 'Heavy showers', 'showers'],
+  [['lightsleet', 'sleet', 'heavysleet', 'lightsleetshowers', 'sleetshowers', 'heavysleetshowers'], 'Sleet', 'snow'],
+  [['lightsnow', 'snow', 'heavysnow'], 'Snow', 'snow'], [['lightsnowshowers', 'snowshowers', 'heavysnowshowers'], 'Snow showers', 'snow'],
 ];
 const condition = code => {
+  if (/thunder/.test(code)) return { text: 'Thunderstorm', icon: 'thunder' };
   const c = CONDITIONS.find(([codes]) => codes.includes(code));
   return c ? { text: c[1], icon: c[2] } : { text: 'Weather', icon: 'cloud' };
 };
@@ -73,7 +73,7 @@ const iconSvg = (name, day) => `<svg viewBox="0 0 48 48" width="44" height="44" 
 const windArrow = from => `<svg class="wx-arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="transform: rotate(${(from + 180) % 360}deg)">`
   + '<path d="M12 2l6 9h-4.2v11h-3.6V11H6z" fill="#1F064F"/></svg>';
 
-const fmtTime = t => (t || '').slice(11, 16);
+const fmtTime = t => (t || '').slice(11, 16);   // UTC hour from MET Norway
 
 function panelHtml(w) {
   const c = condition(w.code);
@@ -82,7 +82,7 @@ function panelHtml(w) {
   return `<div class="wx-main">${iconSvg(c.icon, w.day)}<div><div class="wx-temp">${Math.round(w.temp)}&deg;C</div>`
     + `<div class="wx-cond">${esc(c.text)}</div></div></div>`
     + `<div class="wx-wind">${kn < 1 ? '' : windArrow(w.windFrom)}<div><strong>${wind}</strong>`
-    + (gust > kn + 2 ? `<span> gusts ${gust} kn</span>` : '') + `<div class="wx-force">Force ${beaufort(w.windKn)} &middot; ${fmtTime(w.time)} local</div></div></div>`;
+    + (gust > kn + 2 ? `<span> gusts ${gust} kn</span>` : '') + `<div class="wx-force">Force ${beaufort(w.windKn)} &middot; ${fmtTime(w.time)} UTC</div></div></div>`;
 }
 
 // A Leaflet control, top right, with the current weather at lat, lon. Hides itself if
