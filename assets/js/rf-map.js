@@ -108,6 +108,28 @@ export function clusterIcon(cluster) {
   return L.divIcon({ html: `<span>${n}</span>`, className: 'rf-cluster', iconSize: [size, size] });
 }
 
+// PREVIEW (17 Dec 2026, pre-launch list A3): add ?map=brand to any page's address to see its maps
+// on the free OpenFreeMap map in brand colours (sea in Ocean Blue) instead of MapTiler Ocean.
+// Nothing changes without it. Remove once a map is chosen.
+const BRAND_PREVIEW = new URLSearchParams(location.search).get('map') === 'brand';
+async function brandStyle() {
+  const s = await fetch('https://tiles.openfreemap.org/styles/positron').then(r => r.json());
+  const set = (l, k, v) => { l.paint = { ...(l.paint || {}), [k]: v }; };
+  for (const l of s.layers) {
+    const id = l.id;
+    if (l.type === 'background') set(l, 'background-color', '#F4F2F9');
+    else if (/^water$|water_shadow|ocean/.test(id) && l.type === 'fill') set(l, 'fill-color', '#0093EB');
+    else if (/waterway/.test(id) && l.type === 'line') set(l, 'line-color', '#0093EB');
+    else if (/landcover|park|landuse/.test(id) && l.type === 'fill') set(l, 'fill-color', '#ECEAF3');
+    else if (/building/.test(id) && l.type === 'fill') set(l, 'fill-color', '#E2DFEC');
+    else if (/boundary/.test(id) && l.type === 'line') set(l, 'line-color', '#9A83F4');
+    else if (l.type === 'symbol' && /water|ocean|sea|marine/.test(id)) { set(l, 'text-color', '#FFFFFF'); set(l, 'text-halo-color', 'rgba(4,118,190,0.6)'); }
+    else if (l.type === 'symbol') set(l, 'text-color', '#493689');
+  }
+  return s;
+}
+const mapStyle = () => BRAND_PREVIEW ? brandStyle() : Promise.resolve(OCEAN_STYLE_URL);
+
 let maplibreLoading = null;
 function loadMaplibre() {
   if (window.maplibregl && L.maplibreGL) return Promise.resolve();
@@ -127,9 +149,9 @@ function oceanLayer() {
     },
     onAdd(map) {
       this._wanted = true;
-      loadMaplibre().then(() => {
+      Promise.all([mapStyle(), loadMaplibre()]).then(([style]) => {
         if (!this._wanted || this._gl || !this._map) return;
-        this._gl = L.maplibreGL({ style: OCEAN_STYLE_URL, attributionControl: false, interactive: false }).addTo(map);
+        this._gl = L.maplibreGL({ style, attributionControl: false, interactive: false }).addTo(map);
         const gl = this._gl.getMaplibreMap();
         let loaded = false;
         gl.once('load', () => { loaded = true; this.fire('ready'); });
