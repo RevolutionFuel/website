@@ -741,6 +741,9 @@ dl.loc-facts-list dd { margin: 0; font-size: 0.92rem; font-weight: 600; color: v
 dl.loc-facts-list dd a { color: var(--rf-blue-700); }
 dl.loc-facts-list ul.chips { margin: 0; }
 dl.loc-facts-list ul.chips li { background: #fff; border-color: var(--rf-purple-200); font-size: 0.8rem; font-weight: 600; }
+ul.chips li:has(> a.chip-link) { padding: 0; }
+a.chip-link { display: block; padding: 0.1rem 0.6rem; border-radius: 999px; color: inherit; text-decoration: none; }
+a.chip-link:hover, a.chip-link:focus-visible { background: var(--rf-purple-100); color: var(--rf-purple-900); }
 .copy-pos {
   margin-left: 0.4rem; padding: 0.15rem; vertical-align: -0.2rem; border: 0; border-radius: 4px; background: none; cursor: pointer;
   color: var(--rf-blue-700); line-height: 0;

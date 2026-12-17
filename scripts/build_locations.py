@@ -638,8 +638,27 @@ def seo_title(name, sup=None):
     return f"Yacht Fuel {name} | {tail} | Revolution Fuel"
 
 
+# Products in the key facts: a short label on the chip, the full name (without the abbreviation) when
+# hovered, and a link to the product's specifications, or to its section of the products page where it
+# has none (John, 17 Dec 2026). Keyed by products.public_name; others show their full public name.
+PRODUCT_CHIPS = {
+    "Marine gas oil (MGO)": ("MGO", "Marine gas oil", "tools/mgo-specifications.html"),
+    "Ultra-low sulphur diesel (ULSD)": ("ULSD", "Ultra-low sulphur diesel", "tools/ulsd-specifications.html"),
+    "Automotive gas oil (AGO EN 590)": ("AGO EN 590", "Automotive gas oil", "tools/ago-en590-specifications.html"),
+    "Automotive diesel oil (ADO)": ("ADO", "Automotive diesel oil", "products.html#fuels"),
+    "Jet A-1": ("Jet A-1", "Jet A-1 aviation fuel", "products.html#aviation"),
+    "Shell Oils": ("Shell Oils", "Shell lubricants", "products.html#lubricants"),
+}
+
+
 def chips(items):
-    return '<ul class="chips">' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>"
+    def chip(x):
+        if x in PRODUCT_CHIPS:
+            short, full, href = PRODUCT_CHIPS[x]
+            return (f'<li><a class="chip-link" href="{{P}}{href}" title="{esc(full, quote=True)}">'
+                    f'{esc(short)}</a></li>')
+        return f"<li>{esc(x)}</li>"
+    return '<ul class="chips">' + "".join(chip(x) for x in items) + "</ul>"
 
 
 def supply_box(site, sup):

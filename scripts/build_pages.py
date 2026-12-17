@@ -161,7 +161,7 @@ PAGES = {
     <h1>Superyacht fuel products and specifications</h1>
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than 500 ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
     <div id="catalogue" class="catalogue">
-      <section data-group="fuels">
+      <section data-group="fuels" id="fuels">
         <h2>Marine and diesel fuels</h2>
         <p>Diesel grades for main engines and generators, supplied to the specification agreed for each delivery. Compare the grades in the <a href="tools/fuel-specifications.html">specification table</a>.</p>
         <div class="items"><!--data:products-fuels--><!--/data:products-fuels--></div>
@@ -176,12 +176,12 @@ PAGES = {
         <p>For tenders, personal watercraft and other petrol equipment on board. European grades are rated by research octane number (RON); US gasoline grades are rated by anti-knock index (AKI), the figure on US pumps, so the numbers are lower for similar fuel: regular 87 AKI is roughly equivalent to 91&ndash;92 RON. When ordering, state the octane rating and the rating system the equipment manufacturer uses, and any limit on ethanol content.</p>
         <div class="items"><!--data:products-petrol--><!--/data:products-petrol--></div>
       </section>
-      <section data-group="aviation">
+      <section data-group="aviation" id="aviation">
         <h2>Aviation fuels</h2>
         <p>For yachts equipped to refuel helicopters. Confirm the aircraft&rsquo;s required grade with each enquiry.</p>
         <div class="items"><!--data:products-aviation--><!--/data:products-aviation--></div>
       </section>
-      <section data-group="lubricants">
+      <section data-group="lubricants" id="lubricants">
         <h2>Lubricants and greases</h2>
         <p>Engine oils, gear oils, hydraulic fluids and greases, including environmentally acceptable lubricants (EAL). Select a range to see the products.</p>
         <div class="items"><!--data:products-lubricants--><!--/data:products-lubricants--></div>
