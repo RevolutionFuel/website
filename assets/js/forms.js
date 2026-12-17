@@ -1,5 +1,5 @@
-// Step-by-step forms: the fuel enquiry (enquiry.html) and the credit account
-// application (credit-application.html). The markup comes from scripts/forms.py,
+// Step-by-step forms: the fuel enquiry (enquiry/) and the credit account
+// application (credit-application/). The markup comes from scripts/forms.py,
 // which explains the data-* attributes used here.
 //
 // On sending, the visitor's answers go first, then what the site adds (enquiry
@@ -8,7 +8,9 @@
 // all of it, and the visitor can leave the pages and the plan out.
 
 import { SUPABASE_URL, supabase, esc } from './supabase.js?v=db21f6e7';
-import { getVisits, getLaunch, getPlan } from './cta.js?v=2023708c';
+import { getVisits, getLaunch, getPlan } from './cta.js?v=fa8ead98';
+
+const ROOT = new URL('../../', import.meta.url);   // the site root, for links written below
 
 const ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-enquiry`;
 const FALLBACK_EMAIL = 'fuel@revolutionfuel.com';
@@ -342,12 +344,12 @@ function done(ref, contact) {
       <h3>Optional: apply for a credit account</h3>
       <p>With a credit account the yacht can take fuel without prepaying for each delivery. You don&rsquo;t need one to receive a quote: you can apply now, or later once you have accepted a quote.</p>
       <p>We have kept the company, yacht and contact details from this enquiry in this browser, so the application will be partly filled in whenever you open it.</p>
-      <div class="btn-row"><a class="btn btn-gold" href="credit-application.html">Complete a credit application</a><a class="btn btn-outline" href="./">Not now</a></div>
+      <div class="btn-row"><a class="btn btn-gold" href="${new URL('credit-application/', ROOT).href}">Complete a credit application</a><a class="btn btn-outline" href="${ROOT.href}">Not now</a></div>
     </div>`}
-    <p class="hint"><a href="enquiry.html">Make another enquiry</a> &middot; <a href="tools/fuel-calculator.html">Plan a passage</a></p>` : `
+    <p class="hint"><a href="${new URL('enquiry/', ROOT).href}">Make another enquiry</a> &middot; <a href="${new URL('voyage-planner/', ROOT).href}">Plan a passage</a></p>` : `
     <h2>Thank you</h2>
     <p>Your credit account application has been sent. Your reference is <strong>${esc(ref)}</strong>.</p>
-    <p>Our accounts team will review it and reply to <strong>${esc(contact.email)}</strong>, and may ask for supporting documents. Meanwhile you can still <a href="enquiry.html">make a fuel enquiry</a>; we will arrange payment for it with you.</p>`;
+    <p>Our accounts team will review it and reply to <strong>${esc(contact.email)}</strong>, and may ask for supporting documents. Meanwhile you can still <a href="${new URL('enquiry/', ROOT).href}">make a fuel enquiry</a>; we will arrange payment for it with you.</p>`;
   form.hidden = true;
   $('contextBanner')?.setAttribute('hidden', '');
   box.hidden = false;

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="../tools/width=device-width, initial-scale=1">
+  <meta name="robots" content="../tools/noindex, nofollow">
+  <title>Fuel Converter: Litres, Gallons, Tonnes and Prices | Revolution Fuel</title>
+  <meta name="description" content="../tools/Convert superyacht fuel quantities between litres, US and imperial gallons, cubic metres and tonnes with API gravity and temperature correction, and fuel prices per litre, gallon and tonne in USD, EUR, GBP, CAD, AUD, NZD and JPY.">
+  <link rel="canonical" href="https://revolutionfuel.github.io/website/fuel-converter/">
+  <meta property="og:type" content="../tools/website">
+  <meta property="og:site_name" content="../tools/Revolution Fuel">
+  <meta property="og:locale" content="../tools/en_GB">
+  <meta property="og:title" content="../tools/Fuel Converter: Litres, Gallons, Tonnes and Prices | Revolution Fuel">
+  <meta property="og:description" content="../tools/Convert superyacht fuel quantities between litres, US and imperial gallons, cubic metres and tonnes with API gravity and temperature correction, and fuel prices per litre, gallon and tonne in USD, EUR, GBP, CAD, AUD, NZD and JPY.">
+  <meta property="og:url" content="https://revolutionfuel.github.io/website/fuel-converter/">
+  <meta property="og:image" content="https://revolutionfuel.github.io/website/assets/img/share/revolution-fuel-share.png">
+  <meta property="og:image:width" content="../tools/1200">
+  <meta property="og:image:height" content="../tools/630">
+  <meta name="twitter:card" content="../tools/summary_large_image">
+  <meta name="theme-color" content="#1F064F">
+  <link rel="icon" href="../brand/02_Vector_logo_set_rebuilt/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../brand/02_Vector_logo_set_rebuilt/png/favicon-32.png">
+  <link rel="apple-touch-icon" href="../brand/02_Vector_logo_set_rebuilt/png/favicon-180.png">
+  <link rel="stylesheet" href="../assets/css/site.css?v=aa1fce6b">
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="../" title="Home">
+      <img src="../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
+      <span class="tagline">Worldwide Superyacht Fuel and Bunkering</span>
+    </a>
+    <a class="header-cta" href="../enquiry/"><span class="long">Make a fuel enquiry</span><span class="short">Enquire</span></a>
+    <a class="header-map" href="../yacht-fuel/#map" title="Map of fuelling locations" aria-label="Map of fuelling locations">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="menu" aria-label="Main">
+      <div class="menu-inner">
+      <form class="menu-search" role="search" action="../yacht-fuel/" autocomplete="off">
+        <label class="nav-heading" for="menu-q">Find yacht fuel</label>
+        <div class="menu-search-box">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="menu-q" name="q" type="search" placeholder="Search 550+ ports, marinas and islands" role="combobox" aria-expanded="false" aria-controls="menu-results" aria-autocomplete="list" enterkeyhint="search" data-index="../yacht-fuel/search-index.json" data-base="../yacht-fuel/">
+        </div>
+        <ul id="menu-results" class="menu-results" role="listbox" aria-label="Locations" hidden></ul>
+      </form>
+      <div class="menu-cols">
+        <div class="nav-group">
+          <span class="nav-heading">Get fuel</span>
+          <a href="../yacht-fuel/"><span class="nav-label">Fuel locations</span><span class="nav-desc">Ports, marinas and islands in more than 110 countries</span></a>
+          <a href="../credit-application/"><span class="nav-label">Apply for a credit account</span><span class="nav-desc">An account for your yacht or fleet</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-heading">Plan a voyage</span>
+          <a href="../voyage-planner/"><span class="nav-label">Voyage planner</span><span class="nav-desc">Fuel, range and cost for a passage</span></a>
+          <a href="./" aria-current="page"><span class="nav-label">Fuel converter</span><span class="nav-desc">Litres, gallons and tonnes, and prices per unit</span></a>
+          <a href="../market-prices/"><span class="nav-label">Market prices</span><span class="nav-desc">Brent crude and how fuel prices are moving</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-heading">Learn</span>
+          <a href="../products/"><span class="nav-label">Fuel products and specifications</span><span class="nav-desc">MGO, AGO, ULSD, HVO and lubricants</span></a>
+          <a href="../guide/"><span class="nav-label">Yacht Fuel Guide</span><span class="nav-desc">Twelve chapters on fuelling superyachts</span></a>
+          <a href="../glossary/"><span class="nav-label">Glossary</span><span class="nav-desc">Marine fuel and bunkering terms explained</span></a>
+        </div>
+      </div>
+      <div class="menu-foot">
+        <a class="menu-about" href="../about/">About Revolution Fuel</a>
+        <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>
+        <a href="tel:+442073837072">+44 20 7383 7072</a>
+      </div>
+      </div>
+    </nav>
+    <script>
+    (() => {                                   // open and close the menu (site-menu.js adds the rest)
+      const hdr = document.currentScript.parentElement, btn = hdr.querySelector('.nav-toggle');
+      const set = open => {
+        if (open) document.documentElement.style.setProperty('--menu-top', hdr.getBoundingClientRect().bottom + 'px');
+        btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open);
+      };
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+      document.addEventListener('click', e => { if (!e.target.closest('header.site')) set(false); });
+    })();
+    </script>
+  </header>
+  <main>
+    <h1>Yacht fuel converter: litres, gallons and tonnes</h1>
+    <p>Convert superyacht fuel quantities and prices between the units and currencies used around the world: litres, US and imperial gallons, cubic metres and tonnes, per-litre, per-gallon and per-tonne prices in seven currencies.</p>
+    <p class="hint">Planning a passage? The <a href="../voyage-planner/">voyage planner</a> works out the distance, fuel and cost.</p>
+    <div class="tabs" role="tablist" aria-label="Converter">
+      <button type="button" role="tab" id="tab-quantity" aria-controls="quantity" aria-selected="true">Quantity</button>
+      <button type="button" role="tab" id="tab-price" aria-controls="price" aria-selected="false" tabindex="-1">Price</button>
+    </div>
+    <section id="quantity" class="tab-panel" role="tabpanel" aria-labelledby="tab-quantity">
+      <p>Convert litres or gallons to tonnes, or tonnes to litres and gallons, for diesel and other fuels. Volumes measured at a different temperature are corrected to the 15&nbsp;&deg;C standard.</p>
+      <div class="calc">
+        <form class="calc-inputs" onsubmit="return false">
+          <fieldset>
+            <legend>Quantity</legend>
+            <div class="toggle" role="radiogroup" aria-label="Conversion direction">
+              <label><input type="radio" name="dir" value="volume" checked><span>Volume &rarr; weight</span></label>
+              <label><input type="radio" name="dir" value="mass"><span>Weight &rarr; volume</span></label>
+            </div>
+            <div class="row">
+              <label>Amount <input id="qty" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
+              <label>Unit <select id="unit"></select></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Fuel density <span class="hint">enter any one</span></legend>
+            <div class="row three">
+              <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="density" type="number" inputmode="decimal" step="any" value="845"></label>
+              <label>API gravity (&deg;) <input id="api" type="number" inputmode="decimal" step="any"></label>
+              <label>Specific gravity (60/60&nbsp;&deg;F) <input id="sg" type="number" inputmode="decimal" step="any"></label>
+            </div>
+            <p class="hint">Use the density from the product data sheet or bunker delivery note. 845&nbsp;kg/m&sup3; is a typical value for EN590 diesel.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Fuel temperature</legend>
+            <div class="row">
+              <label>Fuel temperature <input id="temp" type="number" inputmode="decimal" step="any" value="15"></label>
+              <label>Unit <select id="tempUnit"><option value="C">&deg;C</option><option value="F">&deg;F</option></select></label>
+            </div>
+            <label class="check"><input id="air" type="checkbox" checked> Weight in air (density less 1.1&nbsp;kg/m&sup3;), the bunkering norm. Untick for weight in vacuum.</label>
+          </fieldset>
+        </form>
+        <section class="calc-results" aria-live="polite">
+          <h2>Results</h2>
+          <p id="error" class="error"></p>
+          <p id="answer" class="answer"></p>
+          <div id="results"></div>
+          <p id="notes" class="hint"></p>
+        </section>
+      </div>
+      <p class="disclaimer">Temperature correction uses the ASTM D1250 / API MPMS 11.1 Table 54B formulas for generalised products. API gravity and specific gravity are referenced to 60&nbsp;&deg;F and converted to density at 15&nbsp;&deg;C approximately. Results are for planning only: delivered quantities are settled on the measurement method and tables in the supply terms.</p>
+    </section>
+    <section id="price" class="tab-panel" role="tabpanel" aria-labelledby="tab-price" hidden>
+      <p>Compare fuel quotes on the same basis. Enter a price in any currency and unit to see it per tonne, per litre, per gallon, per m&sup3; and per barrel, in seven currencies.</p>
+      <div class="calc">
+        <form class="calc-inputs" onsubmit="return false">
+          <fieldset>
+            <legend>Price</legend>
+            <div class="row three">
+              <label>Price <input id="p-price" type="number" inputmode="decimal" min="0" step="any" value="1.00"></label>
+              <label>Currency <select id="p-currency"></select></label>
+              <label>Unit <select id="p-unit"></select></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Fuel density</legend>
+            <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="p-density" type="number" inputmode="decimal" step="any" value="845"></label>
+            <p class="hint">Needed to convert between prices per tonne and per litre or gallon. 845&nbsp;kg/m&sup3; is a typical value for EN590 diesel. Use the <a href="#quantity" data-tab="quantity">quantity converter</a> to work it out from API gravity.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Exchange rates</legend>
+            <p id="p-rateNote" class="hint"></p>
+            <details class="rates-edit">
+              <summary>Use your own exchange rates</summary>
+              <table class="rates-table">
+                <thead><tr><th scope="col">Currency</th><th scope="col">Rate per 1 USD</th></tr></thead>
+                <tbody id="p-rates"></tbody>
+              </table>
+              <button type="button" id="p-resetRates" class="btn-link" hidden>Restore today&rsquo;s reference rates</button>
+            </details>
+          </fieldset>
+        </form>
+        <section class="calc-results" aria-live="polite">
+          <h2>Results</h2>
+          <p id="p-error" class="error"></p>
+          <div id="p-answer"></div>
+        </section>
+      </div>
+      <section class="matrix-section" aria-live="polite">
+        <h2>All units and currencies</h2>
+        <div id="p-matrix"></div>
+      </section>
+      <p class="disclaimer">Prices per litre, gallon, m&sup3; and barrel are per unit of volume at 15&nbsp;&deg;C. Exchange rates are daily mid-market reference rates, not the rate a bank or card provider will charge. Quotations are confirmed in the currency and unit stated on the quote.</p>
+    </section>
+  </main>
+  <footer class="site">
+    <div class="inner">
+      <div>
+        <img src="../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel" width="118" height="32">
+        <p class="tagline">Worldwide Superyacht Fuel and Bunkering</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../about/">About us</a>
+        <a href="../enquiry/">Make a fuel enquiry</a>
+        <a href="../credit-application/">Apply for a credit account</a>
+      </nav>
+      <div>
+        <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
+        <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
+        <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</p>
+      </div>
+      <p class="footer-legal">Revolution Fuel is a trading name of Revolution Fuel (Marine) Limited, registered in England and Wales, company number 10142387. Registered office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom. VAT number GB&nbsp;243&nbsp;7637&nbsp;92. <a href="../company-details/">Company details</a></p>
+    </div>
+  </footer>
+  <script type="module" src="../assets/js/cta.js?v=fa8ead98"></script>
+  <script type="module" src="../assets/js/converters.js?v=e12599ac"></script>
+</body>
+</html>

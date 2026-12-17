@@ -77,7 +77,7 @@ function render() {
     .slice(0, 8);
   results.innerHTML = found.length
     ? found.map(x => `<li><a href="yacht-fuel/${esc(x.p)}">${esc(x.n)}</a> <span class="loc-type">${esc(x.t)}</span>${x.c ? `<span class="loc-where">${esc(x.c)}</span>` : ''}</li>`).join('')
-    : '<li class="none">No matching locations. We may still be able to supply there: <a href="enquiry.html">make a fuel enquiry</a>.</li>';
+    : '<li class="none">No matching locations. We may still be able to supply there: <a href="enquiry/">make a fuel enquiry</a>.</li>';
   results.hidden = false;
 }
 input.addEventListener('input', render);

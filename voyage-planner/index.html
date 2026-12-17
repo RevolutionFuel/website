@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="../tools/width=device-width, initial-scale=1">
+  <meta name="robots" content="../tools/noindex, nofollow">
+  <title>Yacht Fuel Calculator and Voyage Planner | Revolution Fuel</title>
+  <meta name="description" content="../tools/Free yacht fuel calculator for superyachts: sea-route distance between ports, time underway, fuel for main engines and generators, reserve, how much yacht fuel to order, cost and refuelling stops.">
+  <link rel="canonical" href="https://revolutionfuel.github.io/website/voyage-planner/">
+  <meta property="og:type" content="../tools/website">
+  <meta property="og:site_name" content="../tools/Revolution Fuel">
+  <meta property="og:locale" content="../tools/en_GB">
+  <meta property="og:title" content="../tools/Yacht Fuel Calculator and Voyage Planner | Revolution Fuel">
+  <meta property="og:description" content="../tools/Free yacht fuel calculator for superyachts: sea-route distance between ports, time underway, fuel for main engines and generators, reserve, how much yacht fuel to order, cost and refuelling stops.">
+  <meta property="og:url" content="https://revolutionfuel.github.io/website/voyage-planner/">
+  <meta property="og:image" content="https://revolutionfuel.github.io/website/assets/img/share/revolution-fuel-share.png">
+  <meta property="og:image:width" content="../tools/1200">
+  <meta property="og:image:height" content="../tools/630">
+  <meta name="twitter:card" content="../tools/summary_large_image">
+  <meta name="theme-color" content="#1F064F">
+  <link rel="icon" href="../brand/02_Vector_logo_set_rebuilt/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../brand/02_Vector_logo_set_rebuilt/png/favicon-32.png">
+  <link rel="apple-touch-icon" href="../brand/02_Vector_logo_set_rebuilt/png/favicon-180.png">
+  <link rel="stylesheet" href="../assets/css/site.css?v=aa1fce6b">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="../" title="Home">
+      <img src="../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
+      <span class="tagline">Worldwide Superyacht Fuel and Bunkering</span>
+    </a>
+    <a class="header-cta" href="../enquiry/"><span class="long">Make a fuel enquiry</span><span class="short">Enquire</span></a>
+    <a class="header-map" href="../yacht-fuel/#map" title="Map of fuelling locations" aria-label="Map of fuelling locations">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="menu" aria-label="Main">
+      <div class="menu-inner">
+      <form class="menu-search" role="search" action="../yacht-fuel/" autocomplete="off">
+        <label class="nav-heading" for="menu-q">Find yacht fuel</label>
+        <div class="menu-search-box">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="menu-q" name="q" type="search" placeholder="Search 550+ ports, marinas and islands" role="combobox" aria-expanded="false" aria-controls="menu-results" aria-autocomplete="list" enterkeyhint="search" data-index="../yacht-fuel/search-index.json" data-base="../yacht-fuel/">
+        </div>
+        <ul id="menu-results" class="menu-results" role="listbox" aria-label="Locations" hidden></ul>
+      </form>
+      <div class="menu-cols">
+        <div class="nav-group">
+          <span class="nav-heading">Get fuel</span>
+          <a href="../yacht-fuel/"><span class="nav-label">Fuel locations</span><span class="nav-desc">Ports, marinas and islands in more than 110 countries</span></a>
+          <a href="../credit-application/"><span class="nav-label">Apply for a credit account</span><span class="nav-desc">An account for your yacht or fleet</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-heading">Plan a voyage</span>
+          <a href="./" aria-current="page"><span class="nav-label">Voyage planner</span><span class="nav-desc">Fuel, range and cost for a passage</span></a>
+          <a href="../fuel-converter/"><span class="nav-label">Fuel converter</span><span class="nav-desc">Litres, gallons and tonnes, and prices per unit</span></a>
+          <a href="../market-prices/"><span class="nav-label">Market prices</span><span class="nav-desc">Brent crude and how fuel prices are moving</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-heading">Learn</span>
+          <a href="../products/"><span class="nav-label">Fuel products and specifications</span><span class="nav-desc">MGO, AGO, ULSD, HVO and lubricants</span></a>
+          <a href="../guide/"><span class="nav-label">Yacht Fuel Guide</span><span class="nav-desc">Twelve chapters on fuelling superyachts</span></a>
+          <a href="../glossary/"><span class="nav-label">Glossary</span><span class="nav-desc">Marine fuel and bunkering terms explained</span></a>
+        </div>
+      </div>
+      <div class="menu-foot">
+        <a class="menu-about" href="../about/">About Revolution Fuel</a>
+        <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>
+        <a href="tel:+442073837072">+44 20 7383 7072</a>
+      </div>
+      </div>
+    </nav>
+    <script>
+    (() => {                                   // open and close the menu (site-menu.js adds the rest)
+      const hdr = document.currentScript.parentElement, btn = hdr.querySelector('.nav-toggle');
+      const set = open => {
+        if (open) document.documentElement.style.setProperty('--menu-top', hdr.getBoundingClientRect().bottom + 'px');
+        btn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('nav-open', open);
+      };
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+      document.addEventListener('click', e => { if (!e.target.closest('header.site')) set(false); });
+    })();
+    </script>
+  </header>
+  <main class="calc-page">
+    <h1>Yacht fuel voyage planner and range calculator</h1>
+    <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. This yacht fuel calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
+    <p class="hint">Need to convert litres, gallons or tonnes, or a price per unit? Use the <a href="../fuel-converter/">fuel converter</a>.</p>
+    <section class="route-panel">
+      <h2>1. Passage route</h2>
+      <div class="calc-inputs route-inputs">
+        <label>From <input id="from" list="portList" placeholder="Port, island or country" autocomplete="off"><span id="fromNote" class="hint"></span></label>
+        <label>To <input id="to" list="portList" placeholder="Port, island or country" autocomplete="off"><span id="toNote" class="hint"></span></label>
+        <datalist id="portList"></datalist>
+      </div>
+      <div id="map" class="map" role="application" aria-label="Route map. Click to add a waypoint."></div>
+      <p class="hint">The route is worked out through open water, keeping a few miles off the coast and using the Suez, Panama and Kiel canals where they are shorter. Click the map to add waypoints if the yacht will take a different way; drag a waypoint to move it, or click it to remove it. <button type="button" id="clearWaypoints" class="btn-link">Clear waypoints</button></p>
+      <p id="routeDistance" class="status"></p>
+    </section>
+    <div class="calc">
+      <form class="calc-inputs" onsubmit="return false">
+        <fieldset>
+          <legend>2. Passage</legend>
+          <div class="row">
+            <label>Cruising speed (knots) <input id="speed" type="number" inputmode="decimal" min="0" step="any" value="12"></label>
+            <label>Or enter a known distance (nm) <input id="distanceOverride" type="number" inputmode="decimal" min="0" step="any" placeholder="optional"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>3. Consumption</legend>
+          <div class="row">
+            <label>Units <select id="unit"><option value="L">Litres</option><option value="usg">US gallons</option><option value="ig">Imperial gallons</option></select></label>
+            <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="density" type="number" inputmode="decimal" step="any" value="845"></label>
+          </div>
+          <div class="row">
+            <label><span>Main engines at that speed, all engines (<span data-unit>litres</span> per hour) </span><input id="mainBurn" type="number" inputmode="decimal" min="0" step="any" value="300"></label>
+            <label><span>Generators underway (<span data-unit>litres</span> per hour) </span><input id="genUnderway" type="number" inputmode="decimal" min="0" step="any" value="25"></label>
+          </div>
+          <p class="hint">Example figures: replace them with the yacht&rsquo;s own, from the engine log or the builder&rsquo;s data.</p>
+          <p class="hint saved-note">The yacht&rsquo;s consumption, tank and reserve figures are saved in this browser as you enter them, ready for your next visit. <span id="savedNote" hidden><button type="button" id="forgetFigures" class="btn-link">Forget my figures</button></span><span id="forgotNote" hidden>Forgotten: they won&rsquo;t be filled in next time.</span></p>
+        </fieldset>
+        <fieldset>
+          <legend>4. Time in port or at anchor</legend>
+          <div class="row three">
+            <label>Days <input id="portDays" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+            <label>Generator hours per day <input id="portGenHours" type="number" inputmode="decimal" min="0" max="24" step="any" value="24"></label>
+            <label><span>Generator burn (<span data-unit>litres</span> per hour) </span><input id="portGenBurn" type="number" inputmode="decimal" min="0" step="any" value="20"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>5. Tanks and price</legend>
+          <div class="row three">
+            <label><span>Fuel on board (<span data-unit>litres</span>) </span><input id="onBoard" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+            <label><span>Usable tank capacity (<span data-unit>litres</span>) </span><input id="capacity" type="number" inputmode="decimal" min="0" step="any" placeholder="optional"></label>
+            <label>Reserve (%) <input id="reserve" type="number" inputmode="decimal" min="0" step="any" value="10"></label>
+          </div>
+          <div class="row">
+            <label>Fuel price per unit (optional) <input id="price" type="number" inputmode="decimal" min="0" step="any"></label>
+            <label>Currency <select id="currency"><option value="€">EUR (&euro;)</option><option value="$">USD ($)</option><option value="£">GBP (&pound;)</option><option value="C$">CAD (C$)</option><option value="A$">AUD (A$)</option><option value="NZ$">NZD (NZ$)</option><option value="¥">JPY (&yen;)</option></select></label>
+          </div>
+          <p class="hint">Need to convert a quote first? Use the <a href="../fuel-converter/#price">price converter</a>.</p>
+        </fieldset>
+      </form>
+      <section class="calc-results" aria-live="polite">
+        <h2>Results</h2>
+        <div id="results"></div>
+        <div class="btn-row">
+          <a id="enquire" class="btn btn-gold" href="../enquiry/" data-source="planner">Make a fuel enquiry</a>
+          <button type="button" id="print" class="btn">Print this plan</button>
+        </div>
+        <p class="hint">The enquiry form adds this passage plan to your enquiry, so our fuel desk sees the route, consumption and quantity.</p>
+      </section>
+    </div>
+    <section class="calc-extra">
+      <h2>Speed and yacht fuel consumption</h2>
+      <p class="hint">Estimate only. Main-engine burn is scaled with the cube of speed, which is typical of displacement hulls; planing and semi-displacement yachts differ, so check against the yacht&rsquo;s own figures.</p>
+      <div id="speedTable"></div>
+      <h2>Refuelling stops</h2>
+      <p class="hint">Stops are planned around the yacht&rsquo;s range on full tanks, keeping the reserve: each is chosen towards the end of a leg, preferring key transit ports, then the shortest detour. On longer passages a larger detour is accepted, so hubs such as the Canary Islands are included on an Atlantic crossing.</p>
+      <div id="stops"></div>
+    </section>
+    <section class="howto">
+      <h2>How to use the yacht fuel calculator</h2>
+      <ol>
+        <li><strong>Set the route.</strong> Type the departure and destination: a port, an island or a country. The calculator draws a sea route around land, through the Suez, Panama or Kiel canals where they are shorter. To follow a different way, click the map to add waypoints; drag a waypoint to move it or click it to remove it. If you already have the distance from a passage plan, enter it instead.</li>
+        <li><strong>Enter the cruising speed</strong> in knots.</li>
+        <li><strong>Enter the yacht&rsquo;s fuel consumption</strong> at that speed: all main engines together, plus the generators while underway. Use the figures from the engine log or the builder&rsquo;s data rather than the examples, and choose litres, US gallons or imperial gallons. The density converts volumes to tonnes; 845&nbsp;kg/m&sup3; is typical for EN&nbsp;590 diesel.</li>
+        <li><strong>Add any time in port or at anchor</strong>, with the generator hours and burn, so their fuel is counted too.</li>
+        <li><strong>Enter the tanks:</strong> the fuel already on board and the usable tank capacity. With the capacity, the calculator works out the yacht&rsquo;s range and whether a refuelling stop is needed.</li>
+        <li><strong>Set the reserve</strong> you want to arrive with, as a percentage of the fuel needed. 10% is a common starting point; long ocean passages often carry more.</li>
+        <li><strong>Add a price</strong> per unit to estimate the cost. The <a href="../fuel-converter/#price">fuel price converter</a> turns a quote per tonne or per gallon into the same unit.</li>
+        <li><strong>Read the results:</strong> how much fuel to order, a breakdown by main engines, generators and reserve, the effect of going faster or slower, and any suggested refuelling stops.</li>
+        <li><strong>Print the plan or make a fuel enquiry.</strong> The enquiry form includes the plan, so you only add the yacht, dates and contact details. The yacht&rsquo;s consumption and tank figures are remembered in your browser for next time.</li>
+      </ol>
+      <h3>Tips for superyacht fuel planning</h3>
+      <ul>
+        <li>Fuel burn rises steeply with speed. The speed table shows how much yacht fuel a knot or two slower can save on a long passage.</li>
+        <li>Generators keep running at anchor and alongside, so include days in port when planning a season or a long charter.</li>
+        <li>Refuelling stops are suggested towards the end of each leg, preferring key transit ports such as Gibraltar, the Canary Islands, Panama or Suez, then the shortest detour from the route.</li>
+        <li>Prices, taxes and delivery options vary from port to port. The <a href="../guide/">Yacht Fuel Guide</a> explains how to compare them, and the <a href="../products/specifications/">specification table</a> how the diesel grades differ.</li>
+      </ul>
+    </section>
+    <p class="disclaimer">For planning only. The sea route is an approximation drawn from a world coastline map, not a charted passage plan, and does not account for traffic separation schemes, restricted areas or canal regulations. Actual consumption depends on loading, sea state, weather, currents and hull condition. Keep a reserve that suits the passage and follow the yacht&rsquo;s own procedures.</p>
+  </main>
+  <footer class="site">
+    <div class="inner">
+      <div>
+        <img src="../brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel" width="118" height="32">
+        <p class="tagline">Worldwide Superyacht Fuel and Bunkering</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Home</a>
+        <a href="../about/">About us</a>
+        <a href="../enquiry/">Make a fuel enquiry</a>
+        <a href="../credit-application/">Apply for a credit account</a>
+      </nav>
+      <div>
+        <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
+        <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
+        <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</p>
+      </div>
+      <p class="footer-legal">Revolution Fuel is a trading name of Revolution Fuel (Marine) Limited, registered in England and Wales, company number 10142387. Registered office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom. VAT number GB&nbsp;243&nbsp;7637&nbsp;92. <a href="../company-details/">Company details</a></p>
+    </div>
+  </footer>
+  <script type="module" src="../assets/js/cta.js?v=fa8ead98"></script>
+  <script type="module" src="../assets/js/fuel-calculator.js?v=ea0a6c4e"></script>
+</body>
+</html>

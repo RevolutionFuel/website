@@ -76,7 +76,7 @@ export function siteMenu() {
       ? found.map((x, i) => `<li role="none"><a role="option" id="menu-r${i}" href="${esc(new URL(x.p, base).href)}" aria-selected="false">`
           + `<span class="r-name">${esc(x.n)}</span><span class="r-meta">${esc(x.t)}${x.c ? ' · ' + esc(x.c) : ''}</span></a></li>`).join('')
         + (all.length > MAX ? `<li role="none"><a role="option" class="r-all" href="${esc(more)}">All ${all.length} results &rsaquo;</a></li>` : '')
-      : `<li class="r-none">No locations match “${esc(input.value.trim())}”. <a href="${esc(new URL('../enquiry.html', base).href)}">Ask us about it</a>.</li>`;
+      : `<li class="r-none">No locations match “${esc(input.value.trim())}”. <a href="${esc(new URL('../enquiry/', base).href)}">Ask us about it</a>.</li>`;
     list.hidden = false;
     input.setAttribute('aria-expanded', 'true');
     input.removeAttribute('aria-activedescendant');

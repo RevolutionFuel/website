@@ -54,7 +54,7 @@ async function suggest() {
   const path = location.pathname.replace(/^\/website\//, '/');
   const q = words(path);
   let shown = 0;
-  if (/glossary/i.test(path)) { add(new URL('glossary.html', ROOT).href, 'The yacht fuel glossary'); shown++; }
+  if (/glossary/i.test(path)) { add(new URL('glossary/', ROOT).href, 'The yacht fuel glossary'); shown++; }
   if (/guide|blog|article/i.test(path)) { add(new URL('guide/', ROOT).href, 'The Yacht Fuel Guide'); shown++; }
   if (q.length) {
     const index = await fetch(new URL('yacht-fuel/search-index.json', ROOT)).then(r => r.json()).catch(() => []);

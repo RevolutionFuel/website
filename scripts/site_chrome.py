@@ -4,6 +4,8 @@
 """
 import hashlib
 import json
+import posixpath
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -11,6 +13,78 @@ TAGLINE = "Worldwide Superyacht Fuel and Bunkering"
 # Absolute address of the site, for canonical links, structured data and the sitemap.
 # Change to https://www.revolutionfuel.com/ at launch.
 SITE_URL = "https://revolutionfuel.github.io/website/"
+
+
+# Page addresses (decided 17 Dec 2026, pre-launch list B3): directory-style addresses for the
+# static pages and the tools. The builders still write links and pages under the old names;
+# relink() turns every link (relative, or absolute on SITE_URL) into the new address, and
+# final_path() gives the file a page is written to. Old addresses forward to the new ones
+# (redirect pages from build_pages.py; on the live host, its redirect list).
+MOVES = {
+    "about.html": "about/",
+    "products.html": "products/",
+    "enquiry.html": "enquiry/",
+    "credit-application.html": "credit-application/",
+    "company-details.html": "company-details/",
+    "glossary.html": "glossary/",
+    "tools/fuel-calculator.html": "voyage-planner/",
+    "tools/fuel-converter.html": "fuel-converter/",
+    "tools/market-prices.html": "market-prices/",
+    "tools/fuel-specifications.html": "products/specifications/",
+    "tools/mgo-specifications.html": "products/mgo-specifications/",
+    "tools/ulsd-specifications.html": "products/ulsd-specifications/",
+    "tools/ago-en590-specifications.html": "products/ago-en590-specifications/",
+}
+
+
+def final_path(path):
+    """The file a page built as `path` is written to (about.html -> about/index.html)."""
+    return MOVES[path] + "index.html" if path in MOVES else path
+
+
+_LINK = re.compile(r'(\b(?:href|src|action|content)=")([^"]*)(")')
+
+
+def relink(html, built_at, final_at=None):
+    """Rewrite the links in a page built as `built_at` for its final file `final_at`, applying MOVES."""
+    final_at = final_at or final_path(built_at)
+    base_old, base_new = posixpath.dirname(built_at), posixpath.dirname(final_at)
+
+    def fix(m):
+        url = m.group(2)
+        absolute = url.startswith(SITE_URL)
+        if absolute:
+            rel = url[len(SITE_URL):]
+        elif (not url or url.startswith(("#", "/", "mailto:", "tel:", "data:", "javascript:", "{"))
+              or re.match(r"^[a-z][a-z0-9+.-]*:", url)):
+            return m.group(0)
+        else:
+            rel = url
+        path, sep, rest = re.match(r"([^?#]*)([?#]?)(.*)", rel).groups()
+        if not absolute:
+            joined = posixpath.normpath(posixpath.join(base_old, path)) if path else built_at
+            if joined.startswith(".."):
+                return m.group(0)                 # outside the site
+            if path.endswith("/") or path in ("", "."):
+                joined = joined.rstrip("/") + "/" if joined != "." else ""
+        else:
+            joined = path
+        root = "" if joined in (".", "./", "index.html") else joined
+        if root.endswith("/index.html"):
+            root = root[: -len("index.html")]
+        new = MOVES.get(root, root)
+        if absolute:
+            out = SITE_URL + new
+        elif not path and sep:                    # "#top", "?q=" on the page itself
+            return m.group(0)
+        else:
+            target = new or "."
+            out = posixpath.relpath(target, base_new or ".")
+            if (new.endswith("/") or new == "") and not out.endswith("/"):
+                out = "./" if out == "." else out + "/"
+        return m.group(1) + out + sep + rest + m.group(3)
+
+    return _LINK.sub(fix, html)
 
 
 def v(path):

@@ -15,7 +15,7 @@ import markdown
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_chrome import head, header, footer, cta_panel, fill_counts, TAGLINE  # noqa: E402
+from site_chrome import head, header, footer, cta_panel, fill_counts, relink, TAGLINE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "content" / "yacht-fuel-guide.md"
@@ -204,6 +204,8 @@ def main():
                         cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),
         encoding="utf-8",
     )
+    for f in OUT.glob("*.html"):                     # page addresses (pre-launch list B3)
+        f.write_text(relink(f.read_text(encoding="utf-8"), f"guide/{f.name}"), encoding="utf-8")
     print(f"Built {len(pages)} chapter pages + contents in {OUT.relative_to(ROOT)}/")
 
 

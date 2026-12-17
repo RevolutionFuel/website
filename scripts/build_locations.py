@@ -39,7 +39,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_chrome import ROOT, SITE_URL, _below, footer, head, header, v  # noqa: E402
+from site_chrome import ROOT, SITE_URL, _below, footer, head, header, relink, v  # noqa: E402
 
 OUT = ROOT / "yacht-fuel"
 for _a in sys.argv:                      # --out=DIR: build somewhere else (local testing; never commit fixture pages)
@@ -510,7 +510,7 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""
 """
     out = OUT / path / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(doc, encoding="utf-8")
+    out.write_text(relink(doc, f"yacht-fuel/{path}index.html"), encoding="utf-8")   # page addresses (B3)
 
 
 def link(path, text):

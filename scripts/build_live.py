@@ -28,7 +28,9 @@ from site_chrome import SITE_URL  # noqa: E402
 
 # What goes live: (path in the repository, glob of files under it)
 INCLUDE = [
-    (".", "*.html"),                                      # front page, About, Products, forms, 404 ...
+    (".", "*.html"),                                      # front page, 404, forwarding pages for old addresses
+    (".", "*/index.html"),                                # about/, products/, enquiry/, glossary/, voyage-planner/ ...
+    ("products", "*/index.html"),                         # the specification sheets
     ("yacht-fuel", "**/*.html"),
     ("yacht-fuel", "map-data.json"),
     ("yacht-fuel", "search-index.json"),
@@ -45,6 +47,7 @@ INCLUDE = [
 ]
 # Never live, even inside an included folder
 EXCLUDE = [
+    re.compile(r"^_live/"),                               # the copy itself
     re.compile(r"^assets/video/"),                        # flyover films, not used by any page
     re.compile(r"^assets/img/hero-poster\.jpg$"),         # not used by any page
     re.compile(r"(^|/)README\.md$"),

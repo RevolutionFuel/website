@@ -58,6 +58,10 @@ Then commit both the Markdown and the regenerated `guide/` pages.
 
 On the dev site the front page has an **Adjust intro** button (bottom left, beside the globe's trial buttons) that opens live controls for the animated logo: `assets/js/logo-tuner.js`, adjusting `assets/js/logo-intro.js`. Adjustments are kept in that browser only; **Copy settings** gives the values to make into the built-in `DEFAULTS`. It switches itself on only on `*.github.io` and local test servers. Before launch, remove it from the front page's `script` list in `scripts/build_pages.py`. Notes: `brand/05_Project_notes/Website_Logo_Intro_Animation.md`.
 
+### Page addresses
+
+Static pages and tools use directory-style addresses (17 Dec 2026): `about/`, `products/`, `enquiry/`, `credit-application/`, `company-details/`, `glossary/`, `voyage-planner/`, `fuel-converter/`, `market-prices/`, and the spec sheets under `products/` (`products/mgo-specifications/` etc.). The builders still name pages by their old file names; `MOVES` in `scripts/site_chrome.py` maps them, `relink()` rewrites every link and `final_path()` gives the file written. The old addresses are small forwarding pages.
+
 ### Staging and live
 
 This repository, published by GitHub Pages at revolutionfuel.github.io/website, is the **staging** site: everything is on it, including working files, and it stays out of search engines. The **live** site gets only a clean copy: `python3 scripts/build_live.py` (or the "Build live site" job in GitHub Actions, run by hand) copies the pages, location pages, guide, tools, assets and the brand files the pages load into `_live/`, leaves out scripts, database files, content notes, brand notes, test pages and candidate sheets, and stops if any page refers to a file that isn't in the copy. Still to add once the host is chosen: live settings (real address, no `noindex`, live robots.txt and sitemap) and the upload.

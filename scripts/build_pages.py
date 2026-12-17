@@ -6,10 +6,11 @@ Usage (from the repository root):
 Edit page content here, not in the generated .html files. The Yacht Fuel Guide
 has its own builder (scripts/build_guide.py).
 """
+import posixpath
 import re
 from pathlib import Path
 
-from site_chrome import SITE_URL, TAGLINE, fill_counts, cta_panel, footer, head, header, v
+from site_chrome import MOVES, SITE_URL, TAGLINE, fill_counts, final_path, relink, cta_panel, footer, head, header, v
 import specs
 import forms
 import version_assets
@@ -602,9 +603,10 @@ NOT_FOUND_BODY = """  <main>
 # Retired URLs that forward to their new home.
 REDIRECTS = {
     "tools/index.html": "../",
-    "tools/price-converter.html": "fuel-converter.html#price",
+    "tools/price-converter.html": "../fuel-converter/#price",
     "ports.html": "yacht-fuel/",
 }
+REDIRECT_TO = {"tools/index.html": "", "tools/price-converter.html": "fuel-converter/", "ports.html": "yacht-fuel/"}   # from the site root
 
 
 def experience(since_years, step=5):
@@ -653,9 +655,9 @@ def main():
 {script}</body>
 </html>
 """
-        out = ROOT / path
-        out.parent.mkdir(exist_ok=True)
-        out.write_text(keep_data_blocks(html, out), encoding="utf-8")
+        out = ROOT / final_path(path)                # page addresses (B3): about.html -> about/index.html
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(keep_data_blocks(relink(html, path), out), encoding="utf-8")
     # "Page not found": GitHub Pages (and Cloudflare Pages) serve 404.html for any missing address,
     # at whatever depth it was asked for, so its links use the full site address (SITE_URL) instead
     # of the relative paths every other page uses.
@@ -671,14 +673,18 @@ def main():
 </body>
 </html>
 """
-    (ROOT / "404.html").write_text(nf, encoding="utf-8")
-    for path, target in REDIRECTS.items():
+    (ROOT / "404.html").write_text(relink(nf, "404.html"), encoding="utf-8")
+    # old addresses forward to the new ones (B3); on the live host its redirect list does this
+    stubs = {old: (posixpath.relpath(new, posixpath.dirname(old) or ".") + "/", new) for old, new in MOVES.items()}
+    stubs.update({old: (target, REDIRECT_TO[old]) for old, target in REDIRECTS.items()})
+    for path, (target, root) in stubs.items():
+        (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / path).write_text(f"""<!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<title>Moved</title><link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">
+<title>Moved</title><link rel="canonical" href="{SITE_URL}{root}"><meta http-equiv="refresh" content="0; url={target}">
 </head><body><p>This page has moved: <a href="{target}">continue</a>.</p></body></html>
 """, encoding="utf-8")
-    print(f"Built {len(PAGES) + len(specs.pages())} pages, {len(REDIRECTS)} redirects")
+    print(f"Built {len(PAGES) + len(specs.pages())} pages, {len(REDIRECTS) + len(MOVES)} redirects")
 
 
 if __name__ == "__main__":

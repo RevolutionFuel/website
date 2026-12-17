@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_locations import rest, slugify  # noqa: E402
-from site_chrome import SITE_URL  # noqa: E402
+from site_chrome import SITE_URL, final_path, relink  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -109,9 +109,12 @@ def products_html(products, group_name, gid):
 
 
 def fill(path, blocks):
-    page = ROOT / path
+    """path: the page's original name (glossary.html); it lives at final_path(path) since the
+    address change (B3), and the blocks' links are rewritten for it."""
+    page = ROOT / final_path(path)
     text = page.read_text(encoding="utf-8")
     for name, content in blocks.items():
+        content = relink(content, path)
         pat = re.compile(r"(<!--data:%s-->).*?(<!--/data:%s-->)" % (re.escape(name), re.escape(name)), re.S)
         text, n = pat.subn(lambda m: m.group(1) + content + m.group(2), text)
         if n != 1:

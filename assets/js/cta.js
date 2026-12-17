@@ -13,7 +13,7 @@
 
 import { headroom } from './site-header.js?v=798ef88b';
 headroom();                               // the header slides away on scrolling down, back on scrolling up
-import { siteMenu } from './site-menu.js?v=cde94458';
+import { siteMenu } from './site-menu.js?v=922db14d';
 siteMenu();                               // the menu's location search, focus and closing (site-menu.js)
 
 const VISITS = 'rf.visits', LAUNCH = 'rf.launch', PLAN = 'rf.plan';
@@ -78,10 +78,10 @@ export function getPlan() {
 }
 export const clearPlan = () => forget(PLAN);
 
-const isFormLink = a => /(?:^|\/)(enquiry|credit-application)\.html(?:[?#]|$)/.test(a.getAttribute('href') || '');
+const isFormLink = a => /(?:^|\/)(enquiry|credit-application)(?:\.html|\/)(?:[?#]|$)/.test(a.getAttribute('href') || '');
 
 recordVisit();
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href]');
-  if (a && isFormLink(a) && !/(enquiry|credit-application)\.html$/.test(location.pathname)) recordLaunch(a);
+  if (a && isFormLink(a) && !/(enquiry|credit-application)(\.html|\/(index\.html)?)$/.test(location.pathname)) recordLaunch(a);
 }, true);
