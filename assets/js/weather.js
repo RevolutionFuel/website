@@ -99,9 +99,26 @@ export function addWeather(map, lat, lon) {
       el.innerHTML = panelHtml(w);
       el.title = `Current weather, ${condition(w.code).text.toLowerCase()}, wind from ${compass(w.windFrom)}`;
       map.attributionControl.addAttribution(ATTRIBUTION);
+      clearKey(map, el);
     }).catch(() => ctl.remove());
     return el;
   };
   ctl.addTo(map);
   return ctl;
+}
+
+// On a narrow phone the map key (top left) can reach under the weather (top right):
+// if they would overlap, the weather moves down below the key (pre-launch list D1).
+function clearKey(map, el) {
+  const key = map.getContainer().closest('.loc-hero')?.querySelector(':scope > .map-key');
+  if (!key) return;
+  const fit = () => {
+    el.style.marginTop = '';
+    const k = key.getBoundingClientRect(), w = el.getBoundingClientRect();
+    if (k.width && k.right > w.left - 6 && k.bottom > w.top - 6 && k.top < w.bottom) {
+      el.style.marginTop = `${Math.ceil(parseFloat(getComputedStyle(el).marginTop) + k.bottom - w.top + 8)}px`;
+    }
+  };
+  fit();
+  window.addEventListener('resize', fit);
 }

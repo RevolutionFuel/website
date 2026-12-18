@@ -22,7 +22,7 @@
 // by scripts/build_locations.py).
 
 import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc, pinUrl } from './rf-map.js?v=eeb13789';
-import { addWeather } from './weather.js?v=9141cbb7';
+import { addWeather } from './weather.js?v=fdedad66';
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
