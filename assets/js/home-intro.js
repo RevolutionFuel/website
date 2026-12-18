@@ -27,7 +27,7 @@ import { fxMap, fxTick } from './globe-fx.js?v=11304537';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
 const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
-const MAPBOX = 'https://cdn.jsdelivr.net/npm/mapbox-gl@3.36.0/dist/mapbox-gl';
+const MAPBOX = new URL('../vendor/mapbox-gl-3.36.0/mapbox-gl', import.meta.url).href;   // served from the site (E4)
 const STYLE = 'mapbox://styles/mapbox/satellite-v9';
 const TEMPO = logo.globePlan();                  // the logo's tempo and the globe's cues, in seconds
 const LOOP_SECONDS = 20 * TEMPO.bar;             // the 30 s Earth Studio path over twenty turns of the propeller (48 s; was 16, John 11 Dec)

@@ -7,7 +7,7 @@
 // that browsers don't call it directly, so the page asks the site's own `weather` Edge Function
 // (supabase/functions/weather), which identifies itself to MET Norway and caches each answer.
 
-import { esc } from './rf-map.js?v=40162d6f';
+import { esc } from './rf-map.js?v=25f077a9';
 
 const WEATHER_URL = 'https://rcmnlpnahbqfczudrftl.supabase.co/functions/v1/weather';
 const ATTRIBUTION = 'Weather: data from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> '

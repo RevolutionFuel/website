@@ -355,8 +355,8 @@ PAGES = {
         title="Yacht Fuel Calculator and Voyage Planner | Revolution Fuel",
         desc="Free yacht fuel calculator: sea-route distance between ports, fuel for engines and generators, reserve, cost and refuelling stops for a superyacht passage.",
         head_extra="""
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>""",
+  <link rel="stylesheet" href="../assets/vendor/leaflet-1.9.4/leaflet.css">
+  <script src="../assets/vendor/leaflet-1.9.4/leaflet.js"></script>""",
         body="""  <main class="calc-page">
     <figure class="photo-band band-anchor"><img src="../assets/img/site/yachts-at-anchor.webp" alt="Superyachts at anchor off the Mediterranean coast, seen from above" width="1920" height="600" fetchpriority="high"></figure>
     <h1>Yacht fuel voyage planner and range calculator</h1>

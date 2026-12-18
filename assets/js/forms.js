@@ -7,7 +7,7 @@
 // latest passage plan from the fuel calculator (see cta.js). The review step shows
 // all of it, and the visitor can leave the pages and the plan out.
 
-import { SUPABASE_URL, supabase, esc } from './supabase.js?v=db21f6e7';
+import { SUPABASE_URL, supabase, esc } from './supabase.js?v=80eb2d99';
 import { getVisits, getLaunch, getPlan } from './cta.js?v=fa8ead98';
 
 const ROOT = new URL('../../', import.meta.url);   // the site root, for links written below

@@ -13,10 +13,12 @@
 // allowed, https://openfreemap.org), Positron style recoloured in brand colours: the sea in Ocean Blue, land in
 // the pale purple neutrals. Replaced MapTiler Ocean, which needed a paid plan for a commercial site.
 const BASE_STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
-const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet';
-const MAPLIBRE = 'https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl';
-const MAPLIBRE_LEAFLET_JS = 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
-const CLUSTER = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/';
+// The map libraries are served from the site itself (assets/vendor/, pre-launch list E4), not a public CDN.
+const VENDOR = new URL('../vendor/', import.meta.url).href;
+const LEAFLET = VENDOR + 'leaflet-1.9.4/leaflet';
+const MAPLIBRE = VENDOR + 'maplibre-gl-5.24.0/maplibre-gl';
+const MAPLIBRE_LEAFLET_JS = VENDOR + 'maplibre-gl-leaflet-0.1.4/leaflet-maplibre-gl.js';
+const CLUSTER = VENDOR + 'leaflet.markercluster-1.5.3/';
 
 const ROOT = new URL('../../', import.meta.url);
 const PINS = new URL('brand/03_Brand_pack/map-pins/', ROOT);

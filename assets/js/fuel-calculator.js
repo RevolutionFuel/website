@@ -7,10 +7,10 @@
 // Every fuelling location shows on the map under the route: transit hubs as the
 // gold round hub marker, the rest as small purple dots.
 
-import { supabase } from './supabase.js?v=db21f6e7';
+import { supabase } from './supabase.js?v=80eb2d99';
 import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
 import { savePlan } from './cta.js?v=fa8ead98';
-import { markerIcon, createMap } from './rf-map.js?v=40162d6f';
+import { markerIcon, createMap } from './rf-map.js?v=25f077a9';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
