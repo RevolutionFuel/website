@@ -726,6 +726,10 @@ def md(text, prefix_links=True):
     """Small Markdown subset for editorial text: paragraphs, ## / ### headings, - lists,
     **bold**, *italic* and [links](url). Relative links are treated as site paths."""
     def inline(t):
+        # Curly apostrophes, as on the hand-built pages (pre-launch list C9): "Grenada’s", "yachts’"
+        t = "".join(part if part.startswith("](") else
+                    re.sub(r"(?<=\w)'(?=\w)|(?<=s)'(?=[\s.,;:)]|$)", "\u2019", part)
+                    for part in re.split(r"(\]\([^)\s]+\))", t))      # not inside link addresses
         t = esc(t)
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
         t = re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*", r"<em>\1</em>", t)

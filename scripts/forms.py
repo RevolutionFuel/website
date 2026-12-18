@@ -137,7 +137,7 @@ CREDIT_BODY = f"""  <main class="form-page">
 {step("Yachts", "Yachts and ownership", "The yacht the account is for. You can add others below.",
     row(text("yachtName", "Yacht name", req=True, contact="yacht"), text("imo", "IMO number", attrs='inputmode="numeric"', send_label="IMO")),
     row(text("flag", "Flag"), text("loa", "Length overall (m)", kind="number", attrs='min="0" step="any" inputmode="decimal"', send_label="LOA (m)"),
-        text("gt", "Gross tonnage (GRT)", kind="number", attrs='min="0" step="any" inputmode="decimal"', send_label="GRT"), cls="three"),
+        text("gt", "Gross tonnage (GT)", kind="number", attrs='min="0" step="any" inputmode="decimal"', send_label="GT"), cls="three"),
     choices("use", "How is the yacht used?", ["Private", "Commercial (charter)"], cols=3),
     text("otherYachts", "Other yachts the account should cover (optional)", kind="textarea", wide=True,
          hint="For each: name, IMO number, flag, length, gross tonnage, and private or commercial."),
