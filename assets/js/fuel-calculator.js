@@ -10,7 +10,7 @@
 import { supabase } from './supabase.js?v=db21f6e7';
 import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
 import { savePlan } from './cta.js?v=fa8ead98';
-import { markerIcon, createMap } from './rf-map.js?v=eeb13789';
+import { markerIcon, createMap } from './rf-map.js?v=40162d6f';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;

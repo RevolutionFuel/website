@@ -48,11 +48,15 @@ export const pinUrl = locationType => new URL(`pin-${TYPE_KEY[locationType] || '
 
 const iconCache = new Map();
 // scale: draw the marker smaller or larger than its standard map size (the Ports map uses 2/3).
+const COARSE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 export function markerIcon(kind, locationType, scale = 1) {
   const t = TYPE_KEY[locationType] || 'port';       // unknown or blank types use the Port artwork
   const key = `${kind}:${t}:${scale}`;
   if (iconCache.has(key)) return iconCache.get(key);
   const m = MARKERS[kind];
+  // On touch screens the round markers are drawn at least 24 px across, the smallest tap target
+  // the accessibility standard allows (pre-launch list D2)
+  if (m.round && COARSE && m.size[0] * scale < 24) scale = 24 / m.size[0];
   const [w, h] = m.size.map(x => x * scale);
   const anchor = m.round ? [w / 2, h / 2] : m.anchor.map(x => x * scale);
   const top = m.round ? 0 : m.top * scale;

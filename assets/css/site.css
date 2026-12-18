@@ -1574,3 +1574,11 @@ footer.site .footer-legal a { color: #fff; white-space: nowrap; }
 .nf-more h2 { margin-bottom: 1rem; }
 @media (min-width: 800px) { .nf-more .cards { grid-template-columns: repeat(4, 1fr); } }
 .nf-call { margin-top: 1.5rem; }
+
+/* Touch screens: tap targets of at least 24 px, as the accessibility standard asks (pre-launch list D2).
+   Round map markers are enlarged in rf-map.js markerIcon(). */
+@media (pointer: coarse) {
+  .copy-pos { padding: 0.3rem; margin: -0.15rem -0.15rem -0.15rem 0.25rem; }
+  a.chip-link { padding: 0.25rem 0.7rem; }
+  .loc-list li > a, .loc-list li > span > a { display: inline-block; padding-block: 0.25rem; }
+}
