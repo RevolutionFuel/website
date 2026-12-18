@@ -59,10 +59,23 @@ function fastWebGL() {
     return !/swiftshader|llvmpipe|softpipe|software|basic render driver/i.test(renderer);
   } catch { return false; }
 }
-const noGlobe = saveData || /[?&]noglobe\b/.test(location.search) || !fastWebGL();
+// ?globeshot=winter or summer (dev): only the globe, frozen over that region, with a button that saves it as a picture.
+// The pictures stand in for the globe where it can't run (below). lat, lon, pitch, bearing and dist in the address adjust the view.
+const SHOT = (location.search.match(/[?&]globeshot=(winter|summer)\b/) || [])[1] || null;
+const SHOT_VIEWS = {
+  winter: { lat: 22.5, lon: -74.5 },   // November to April: the Americas, with the Bahamas and the Caribbean in view (John, 18 Dec)
+  summer: { lat: 44.4, lon: 10 },      // May to October: the Mediterranean and Europe
+};
+const noGlobe = !SHOT && (saveData || /[?&]noglobe\b/.test(location.search) || !fastWebGL());
+// Where there is no globe, a still picture of it takes its place, for the season (not on data saver)
+const SEASON = [10, 11, 0, 1, 2, 3].includes(new Date().getMonth()) ? 'winter' : 'summer';
+const STILL_URL = new URL(`../img/site/globe-${SEASON}`, import.meta.url).href;   // + '-1600.webp' / '-2800.webp'
+const STILL_SIZE = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) > 1300 ? 2800 : 1600;
+const stillGlobe = noGlobe && !navigator.connection?.saveData && !/[?&]noglobe=black\b/.test(location.search);
+if (SHOT) { body.classList.remove('intro'); body.classList.add('globeshot'); }
 // The globe is redrawn every frame, so its pixel density is capped: a phone at 3x would otherwise
 // draw about 14 times the pixels of a 1x laptop screen. 1.5x on phones and 2x elsewhere still look sharp.
-const GLOBE_DPR = Math.min(devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1.5 : 2);
+const GLOBE_DPR = SHOT ? 2 : Math.min(devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1.5 : 2);
 const intro = body.classList.contains('intro');   // class set by the inline script at the top of the page
 
 const header = document.querySelector('header.site');
@@ -107,6 +120,7 @@ function measure() {
   hero.style.setProperty('--hero-top', stick + 'px');
   globeEl.style.width = vw + 'px'; globeEl.style.height = vh + 'px';
   if (map) { sizeMap(); map.resize(); applyFov(); }
+  else if (mapEl.classList.contains('globe-still')) sizeMap();
   measureTag();
 }
 
@@ -334,7 +348,13 @@ function zoomFor(distR, lat) {
   }
   return z;
 }
+function shotView() {
+  const q = new URLSearchParams(location.search), num = (k, d) => (q.has(k) && isFinite(+q.get(k)) ? +q.get(k) : d);
+  const v = SHOT_VIEWS[SHOT];
+  return { lat: num('lat', v.lat), lon: num('lon', v.lon), pitch: num('pitch', 44.4), bearing: num('bearing', -1.5), dist: num('dist', 1.93) };
+}
 function camera(t) {
+  if (SHOT) { const v = shotView(); map.jumpTo({ center: [v.lon, v.lat], pitch: v.pitch, bearing: v.bearing, zoom: zoomFor(v.dist, v.lat) - ZOOM_OUT }); return; }
   const s = ((t % LOOP_SECONDS) / LOOP_SECONDS) * N, lat = sample('lat', s);
   map.jumpTo({ center: [((sample('lon', s) + 540) % 360) - 180, lat], pitch: sample('pitch', s), bearing: sample('bearing', s), zoom: zoomFor(sample('dist', s), lat) - ZOOM_OUT });
 }
@@ -382,8 +402,9 @@ async function addPins() {
 
 let globeStarted = false;
 async function startGlobe() {
-  if (globeStarted || noGlobe) return;
+  if (globeStarted) return;
   globeStarted = true;
+  if (noGlobe) { if (stillGlobe) showStill(); return; }
   try { await loadMapbox(); } catch (e) { return; }      // no globe: the black backdrop stays
   mapboxgl.accessToken = MAPBOX_TOKEN;
   if (!L.vw) measure();
@@ -392,7 +413,8 @@ async function startGlobe() {
     container: mapEl, style: STYLE, projection: 'globe', interactive: false, attributionControl: false,
     center: [PATH.lon[0], PATH.lat[0]], zoom: 3.8, pitch: PATH.pitch[0], bearing: PATH.bearing[0], fadeDuration: 0,
     maxTileCacheSize: TILE_CACHE,          // keeps the tiles for the whole turn, so later laps never fetch them again
-    pixelRatio: GLOBE_DPR * VIEW_SCALE      // drawn sharper to make up for the CSS enlargement
+    pixelRatio: GLOBE_DPR * VIEW_SCALE,     // drawn sharper to make up for the CSS enlargement
+    preserveDrawingBuffer: !!SHOT          // ?globeshot: the picture can be read back
   });
   applyFov();
   map.on('style.load', () => {
@@ -400,7 +422,33 @@ async function startGlobe() {
     // the cinematic finish (grade, space and rim, hub glow): globe-fx.js
     addPins().catch(() => {}).then(() => fxMap(map));
   });
-  map.on('load', () => warmUp().then(() => { camera(0); ready = true; }));
+  map.on('load', () => warmUp().then(() => { camera(0); ready = true; if (SHOT) shotTools(); }));
+}
+
+// ?globeshot: once every tile is in, offer the picture for download (and to tools/globe-still/)
+function shotTools() {
+  window.__globeShot = () => new Promise(res => map.once('idle', () => res(map.getCanvas().toDataURL('image/png'))));
+  const b = document.createElement('button');
+  b.className = 'globeshot-save'; b.textContent = 'Save picture';
+  b.onclick = async () => {
+    const a = document.createElement('a'); a.href = await window.__globeShot(); a.download = `globe-${SHOT}.png`; a.click();
+  };
+  document.body.append(b);
+}
+
+// No globe (no graphics chip, low-end device): the season's still picture of it, in the globe's place.
+// It is the map canvas as ?globeshot saved it, so the globe's CSS (roll, enlargement, slide into the hero) applies as usual.
+function showStill() {
+  if (!L.vw) measure();
+  sizeMap();
+  const url = `${STILL_URL}-${STILL_SIZE}.webp`;
+  const img = new Image();
+  img.onload = () => {
+    mapEl.style.backgroundImage = `url("${url}")`;
+    mapEl.classList.add('globe-still');
+    ready = true;
+  };
+  img.src = url;
 }
 
 // Before the globe is shown, run the camera quickly through the whole rotation so the
@@ -523,7 +571,7 @@ function frame(now) {
     }
     if (TAG.length && p < 1 && tagBase !== null && t < tagEnd() + 0.1) placeTag();
     lastPose = pose;
-    if (ready && globeOn && globeVisible && !globePaused) { const g = (now - globeT0) / 1000; camera(cameraTime(now, g)); fxTick(now, g, TEMPO.bar); }
+    if (map && ready && globeOn && globeVisible && !globePaused) { const g = (now - globeT0) / 1000; camera(cameraTime(now, g)); fxTick(now, g, TEMPO.bar); }
     else camT = null;                                     // not drawing: pick up the time again on return, without a spin
   } else if (ready && !globeOn) showGlobe(now);
   if (anim) {
@@ -545,6 +593,7 @@ addEventListener('scroll', place, { passive: true });
 if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); place(); });
 function openingDone() { window.rfOpeningDone = true; document.dispatchEvent(new Event('rf:opening-done')); }
 if (!noGlobe) { preloadMapbox(); loadPins(); }
+else if (stillGlobe) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = `${STILL_URL}-${STILL_SIZE}.webp`; document.head.appendChild(l); }
 if (!intro) { startGlobe(); openingDone(); }   // no opening: everything starts now
 // (with the opening, the Brent charts and glossary wait for the first scroll: openingDone in place())
 raf = requestAnimationFrame(frame);

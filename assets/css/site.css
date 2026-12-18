@@ -1337,6 +1337,12 @@ body.home { background: var(--bg); }
 .intro .hi-logo .glow { mix-blend-mode: screen; }
 /* the logo's opening as a pre-made transparent video (assets/js/logo-video.js) sits over the logo box, above the haze */
 .hi-logo-video { display: block; }
+/* The globe's still picture, where the globe can't run (home-intro.js showStill) */
+#globeMap.globe-still { background: #000 center / cover no-repeat; }
+/* ?globeshot (dev): only the globe, and a button to save it */
+body.globeshot > :not(.hi-backdrop):not(.globeshot-save), body.globeshot .hi-credits { visibility: hidden !important; }
+.globeshot-save { position: fixed; top: 1rem; left: 1rem; z-index: 99; padding: 0.6rem 1rem; border-radius: 999px; border: 0;
+  background: var(--rf-gold-300); color: var(--rf-purple-900); font: 600 1rem/1 Inter, sans-serif; cursor: pointer; }
 .intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 2rem; transform: translateX(-50%); cursor: pointer;
   color: rgb(255 255 255 / 0.75); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 2.1rem; }
 .hi-hint::after { content: ""; position: absolute; left: 50%; bottom: 0.5rem; width: 10px; height: 10px; margin-left: -6px;
