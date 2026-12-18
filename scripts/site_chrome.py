@@ -174,6 +174,7 @@ def head(prefix, title, description, canonical=None, image=None):
   <link rel="icon" href="{prefix}{LOGO_DIR}favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{prefix}{LOGO_DIR}png/favicon-32.png">
   <link rel="apple-touch-icon" href="{prefix}{LOGO_DIR}png/favicon-180.png">
+  <link rel="preload" href="{prefix}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{prefix}assets/css/site.css{v('assets/css/site.css')}">"""
 
 
