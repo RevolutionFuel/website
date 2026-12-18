@@ -19,6 +19,7 @@
 - `aliases` (on countries, islands, cities and ports) hold local names and other spellings (Genova, Napoli). They show as "Also known as" on the page and feed the site search.
 - Revolution Fuel's own photos (sent by John; decided 9 Dec 2026) go in `assets/img/own/` with `ports.photo_file_url = 'own:<file>'` and credit "Revolution Fuel". Resize to 1600 px and strip EXIF (no blurring needed; John, 9 Dec).
 - Otherwise, location photos are free-licence images from Wikimedia Commons only (public domain, CC0, CC BY, CC BY-SA; never NC or ND), with the author and licence shown under the photo. Never copy photos from other websites. Candidates: the "Find location photos" workflow writes a contact sheet to `tools/photo-candidates/`; the chosen photo's fields go in `ports.photo_*`, and the build downloads it to `assets/img/locations/`.
+- Photo sizes (E1, 18 Dec 2026): `scripts/responsive_images.py` runs last in the build. It makes 480/960 px (and 1280 px for stock and own photos) WebP copies in `assets/img/r/`, re-saves heavy JPEGs once at 1600 px, and adds `srcset`, `sizes`, `width` and `height` to every `<img>` of a photo in `assets/img/locations|own|site/`. New photos need nothing extra; after building pages by hand, run it too. CSS background photos need their phone copy named in `site.css`.
 - `tax_guidance` (on countries, islands, cruising areas and ports) is source material for writing the location page introductions; it is not trade-desk text.
 
 ## Content

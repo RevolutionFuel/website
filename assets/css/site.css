@@ -1695,7 +1695,7 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
 /* the yacht sits to the right, under the figures, leaving the text on open water */
 .hs-why { background: linear-gradient(90deg, rgb(18 3 47 / 0.9) 0, rgb(18 3 47 / 0.66) 45%, rgb(18 3 47 / 0.4) 100%), url(../img/site/yacht-lone-navy.webp) 0% 0% / 125% auto no-repeat #0b1a33; }
 .hs-close { background: radial-gradient(90% 70% at 50% 45%, rgb(31 6 79 / 0.82), rgb(31 6 79 / 0.55) 60%, rgb(18 3 47 / 0.35)), url(../img/site/yacht-lit-night.webp) 20% center / cover #12032f; }
-@media (max-width: 860px) { .hs-why { background: linear-gradient(rgb(18 3 47 / 0.78), rgb(18 3 47 / 0.88)), url(../img/site/yacht-lone-navy.webp) 55% 55% / cover #12032f; } }
+@media (max-width: 860px) { .hs-why { background: linear-gradient(rgb(18 3 47 / 0.78), rgb(18 3 47 / 0.88)), url(../img/r/site-yacht-lone-navy-960.webp) 55% 55% / cover #12032f; } }
 
 /* page banners */
 .photo-band { margin: 0 0 1.6rem; height: clamp(150px, 24vw, 280px); border-radius: 14px; overflow: hidden; background: var(--rf-purple-900); }
@@ -1709,7 +1709,7 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
 
 /* About: hero over the helicopter deck, and delivery photos */
 .hero.hero-helicopter { background: linear-gradient(90deg, rgb(31 6 79 / 0.96) 0, rgb(31 6 79 / 0.86) 50%, rgb(31 6 79 / 0.5) 100%), url(../img/site/helicopter-deck.webp) right 40% / cover var(--rf-purple-900); }
-@media (max-width: 700px) { .hero.hero-helicopter { background: linear-gradient(rgb(31 6 79 / 0.88), rgb(31 6 79 / 0.92)), url(../img/site/helicopter-deck.webp) 70% 40% / cover var(--rf-purple-900); } }
+@media (max-width: 700px) { .hero.hero-helicopter { background: linear-gradient(rgb(31 6 79 / 0.88), rgb(31 6 79 / 0.92)), url(../img/r/site-helicopter-deck-960.webp) 70% 40% / cover var(--rf-purple-900); } }
 .about-deliveries { margin: 0 0 2.5rem; }
 .delivery-photos, .product-photos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; }
 .product-photos { grid-template-columns: 1.4fr 1.4fr 0.8fr; margin: 1.2rem 0 2rem; }
@@ -1725,4 +1725,10 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
   .product-photos { grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
   .product-photos img { height: 170px; }
   .product-photos figcaption { font-size: 0.72rem; padding: 1.4rem 0.5rem 0.45rem; }
+}
+
+/* E1: phones get the 960 px copies of the front page background photos (made by scripts/responsive_images.py). */
+@media (max-width: 700px) {
+  .hs-plan { background-image: linear-gradient(rgb(31 6 79 / 0.55), rgb(18 3 47 / 0.75)), url(../img/r/site-yacht-wake-960.webp); }
+  .hs-close { background-image: radial-gradient(90% 70% at 50% 45%, rgb(31 6 79 / 0.82), rgb(31 6 79 / 0.55) 60%, rgb(18 3 47 / 0.35)), url(../img/r/site-yacht-lit-night-960.webp); }
 }
