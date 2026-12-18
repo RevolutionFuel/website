@@ -1093,6 +1093,7 @@ def build(site):
             parts.append("    </section>")
             side.append("\n".join(parts))
         side.append(hubs_block(site, ports))
+        side.insert(0, photo_block(c, c["name"]))           # the page's own photo, when one is chosen (18 Dec 2026)
         body = columns(actions(c["name"]), lead, side, [guide_block(c), visitor_block(c)], end_actions(c))
         tname = f"{sname(c)} ({c['name']})" if cid in site.alias_merged else sname(c)
         page(path, seo_title(tname, csup), seo_desc(site, csup, sname(c), len(ports)),
@@ -1130,6 +1131,7 @@ def build(site):
                       if x != iid and x in site.island_path and x not in site.merged_island]
             more = f' Other islands: {", ".join(link(site.island_path[x], site.islands[x]["name"]) for x in others)}.' if others else ""
             side.append(f'    <p class="loc-more">More in {link(site.country_path[c["id"]], "yacht fuel in " + c["name"])}.{more}</p>')
+        side.insert(0, photo_block(i, i["name"]))
         body = columns(actions(i["name"]), [intro_block(i, f'    <p class="lead">{intro}</p>')], side,
                        [guide_block(i), visitor_block(i)], end_actions(i))
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
@@ -1166,7 +1168,7 @@ def build(site):
         body = columns(
             actions(city["name"]),
             [intro_block(city, f'    <p class="lead">{lead}</p>'), links_block(site, town) if town else ""],
-            [photo_block(town, f"{city['name']}, {c['name']}") if town else "",
+            [photo_block(city, f"{city['name']}, {c['name']}") or (photo_block(town, f"{city['name']}, {c['name']}") if town else ""),
              f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(city["name"])}</h2><ul class="loc-list">'
              + "".join(port_row(site, p, in_city=True) for p in listed) + "</ul></section>",
              hubs_block(site, allp),
@@ -1208,7 +1210,8 @@ def build(site):
             actions(a["name"]),
             [intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), "location")} '
              f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>'],
-            [f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(a["name"])}</h2>{lists}</section>',
+            [photo_block(a, a["name"]),
+             f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(a["name"])}</h2>{lists}</section>',
              hubs_block(site, ports)],
             [guide_block(a), visitor_block(a)],
             end_actions(a))
