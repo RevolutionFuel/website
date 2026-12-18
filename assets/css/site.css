@@ -1582,3 +1582,23 @@ footer.site .footer-legal a { color: #fff; white-space: nowrap; }
   a.chip-link { padding: 0.25rem 0.7rem; }
   .loc-list li > a, .loc-list li > span > a { display: inline-block; padding-block: 0.25rem; }
 }
+
+/* The weather and the Ports page heading on the same white panel as the location heading card
+   and the map key, in place of the white glow (pre-launch list D3) */
+.rf-weather {
+  background: rgb(255 255 255 / 0.92); border-radius: 10px; box-shadow: 0 2px 8px rgb(31 6 79 / 0.15);
+  padding: 0.45rem 0.7rem 0.5rem; text-shadow: none;
+}
+.rf-weather svg { filter: none; }
+body[data-ports-view="map"] .ports-hero .loc-hero-top {
+  pointer-events: auto; background: rgb(255 255 255 / 0.92); border-radius: 14px;
+  box-shadow: 0 4px 18px rgb(31 6 79 / 0.16); padding: 1rem 1.25rem 1.1rem; text-shadow: none;
+}
+body[data-ports-view="map"] .ports-hero .loc-hero-top * { -webkit-text-stroke: 0; }
+body[data-ports-view="map"] .ports-hero .loc-hero-top .loc-kind { margin-top: 0; }
+body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
+@media (max-width: 760px) {
+  body[data-ports-view="map"] .ports-hero .loc-hero-top { text-shadow: none; padding: 0.8rem 0.9rem 0.9rem; }
+  body[data-ports-view="map"] .ports-hero .loc-hero-top .loc-kind, body[data-ports-view="map"] .ports-hero h1 { -webkit-text-stroke: 0; }
+  .rf-weather { padding: 0.35rem 0.55rem 0.4rem; }
+}
