@@ -42,7 +42,9 @@ def final_path(path):
     return MOVES[path] + "index.html" if path in MOVES else path
 
 
-_LINK = re.compile(r'(\b(?:href|src|action|content)=")([^"]*)(")')
+# data-index and data-base: the menu search's place list (they were missed until 18 Dec 2026, so
+# the search could not load on the moved pages)
+_LINK = re.compile(r'(\b(?:href|src|action|content|data-index|data-base)=")([^"]*)(")')
 
 
 def relink(html, built_at, final_at=None):
@@ -250,7 +252,7 @@ def header(prefix, current):
         <label class="nav-heading" for="menu-q">Find yacht fuel</label>
         <div class="menu-search-box">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-          <input id="menu-q" name="q" type="search" placeholder="Search {LOCATIONS_CLAIM}+ ports, marinas and islands" role="combobox" aria-expanded="false" aria-controls="menu-results" aria-autocomplete="list" enterkeyhint="search" data-index="{prefix}yacht-fuel/search-index.json" data-base="{prefix}yacht-fuel/">
+          <input id="menu-q" name="q" type="search" placeholder="Search ports, fuels and fuel terms" role="combobox" aria-expanded="false" aria-controls="menu-results" aria-autocomplete="list" enterkeyhint="search" data-index="{prefix}yacht-fuel/search-index.json" data-base="{prefix}yacht-fuel/">
         </div>
         <ul id="menu-results" class="menu-results" role="listbox" aria-label="Locations" hidden></ul>
       </form>

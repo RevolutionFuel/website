@@ -159,6 +159,7 @@ body.nav-open { overflow: hidden; }
 .menu-results .r-meta { color: var(--rf-purple-600); font-size: 0.85rem; text-align: right; }
 .menu-results .r-none { padding: 0.6rem 0.75rem; color: var(--rf-purple-700); }
 .menu-results .r-all { color: var(--rf-purple-700); font-weight: 600; font-size: 0.92rem; }
+.menu-results .r-group { margin-top: 0.35rem; padding: 0.55rem 0.75rem 0.25rem; border-top: 1px solid var(--line); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rf-purple-600); }   /* H3 */
 /* columns */
 .menu-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 2rem; }
 .menu .nav-group { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
@@ -1777,3 +1778,8 @@ html.deck .deck-nav { display: flex; flex-direction: column; gap: 0.5rem; positi
 .deck-nav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .deck-nav button:disabled { opacity: 0.35; cursor: default; }
 body.nav-open .deck-nav { visibility: hidden; }
+
+/* H3: the menu search opens the glossary at a term: clear of the header, and picked out for a moment */
+#glossary dt { scroll-margin-top: 6rem; }
+#glossary dt:target, #glossary dt:target + dd { background: var(--rf-gold-50); animation: gloss-hit 2.5s ease-out 0.4s both; }
+@keyframes gloss-hit { to { background: transparent; } }
