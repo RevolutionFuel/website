@@ -5,7 +5,7 @@ Runs after the other builders (build-locations.yml), and can be run by hand: pyt
 
 1. Photos in assets/img/locations/, assets/img/own/ and assets/img/site/ get WebP copies in assets/img/r/:
    480 and 960 px wide for all of them, plus 1280 px for stock and own photos at least 1400 px wide.
-   Copies are only made once: assets/img/r/manifest.json remembers each source by size and date.
+   Copies are only made once: assets/img/r/manifest.json remembers each source by its content hash.
 2. Big JPEG originals (location photos from Wikimedia Commons arrive at around 600 KB) are re-saved once at
    quality 82 and at most 1600 px wide. They stay JPEG: they are the fallback and the link-preview image.
 3. Every built page: each <img> of one of those photos gets srcset (the WebP copies plus the original),
@@ -14,6 +14,7 @@ Runs after the other builders (build-locations.yml), and can be run by hand: pyt
 
 Team portraits (480 px), the share image and the hero poster are already small and are left alone.
 """
+import hashlib
 import json
 import re
 import sys
@@ -66,7 +67,8 @@ def process_images():
             rel = src.relative_to(IMG).as_posix()
             st = src.stat()
             m = manifest.get(rel)
-            fresh = m and m.get("bytes") == st.st_size and m.get("mtime") == int(st.st_mtime)
+            digest = hashlib.sha1(src.read_bytes()).hexdigest()[:12]   # not the date: a git checkout resets it
+            fresh = m and m.get("sha") == digest
             if fresh and m["copies"] == widths_for(m["w"], folder) and all((OUT / copy_name(src, w)).exists() for w in m["copies"]):
                 info[rel] = m
                 keep.update(copy_name(src, w) for w in m["copies"])
@@ -82,6 +84,7 @@ def process_images():
                         im = im.resize((JPEG_MAX_W, round(im.height * JPEG_MAX_W / im.width)), Image.LANCZOS)
                     im.convert("RGB").save(src, "JPEG", quality=JPEG_Q, optimize=True, progressive=True)
                     st = src.stat()
+                    digest = hashlib.sha1(src.read_bytes()).hexdigest()[:12]
                 w, h = im.size
                 copies = widths_for(w, folder)
                 for cw in copies:
@@ -89,7 +92,7 @@ def process_images():
                     small.save(OUT / copy_name(src, cw), "WEBP", quality=WEBP_Q, method=5)
                     made += 1
             info[rel] = manifest[rel] = {"w": w, "h": h, "copies": copies,
-                                         "bytes": st.st_size, "mtime": int(st.st_mtime)}
+                                         "bytes": st.st_size, "sha": digest}
             keep.update(copy_name(src, x) for x in copies)
     for rel in [r for r in manifest if r not in info]:
         del manifest[rel]
