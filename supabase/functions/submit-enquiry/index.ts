@@ -13,6 +13,7 @@
 //   ENQUIRY_TO       comma-separated, default fuel@revolutionfuel.com
 //   CREDIT_TO        comma-separated, default = ENQUIRY_TO
 //   ALLOWED_ORIGINS  comma-separated; defaults below
+//   WARN_TO          who is warned when an email still fails; default fuel@revolutionfuel.com
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -28,7 +29,10 @@ const env = (k: string, d = "") => Deno.env.get(k) ?? d;
 const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 const ORIGINS = env("ALLOWED_ORIGINS") ? list(env("ALLOWED_ORIGINS")) : DEFAULT_ORIGINS;
 
-const MAX_BODY = 60_000;          // bytes
+const MAX_BODY = 60_000;          // bytes, without attachments
+const MAX_BODY_FILES = 12_000_000; // bytes, credit application with attachments (base64)
+const MAX_FILES = 3, MAX_FILE_BYTES = 8 * 1024 * 1024; // the 8 MB is per application, in total
+const BUCKET = "website-uploads";
 const MAX_TEXT = 3_000;           // characters per value
 const MIN_FILL_MS = 4_000;        // faster than this is a bot
 const RATE_PER_HOUR = 6;
@@ -44,6 +48,7 @@ type Payload = {
     locations?: { name: string; parents?: string; url?: string; views?: number; lastSeen?: string }[];
     plan?: { title?: string; url?: string; fields: Field[] };
   };
+  attachments?: { name: string; type: string; data: string }[];   // credit application only; data is base64
   website?: string;               // honeypot: must be empty
   elapsedMs?: number;
 };
@@ -102,6 +107,35 @@ function sanitise(p: Payload): Payload {
   };
 }
 
+// ---------- attachments ----------
+// Only PDF, JPEG and PNG, checked by the file's first bytes, not just its name.
+type Upload = { name: string; type: string; bytes: Uint8Array; b64: string };
+const SIGNATURES: [string, number[]][] = [
+  ["application/pdf", [0x25, 0x50, 0x44, 0x46]],
+  ["image/jpeg", [0xff, 0xd8, 0xff]],
+  ["image/png", [0x89, 0x50, 0x4e, 0x47]],
+];
+const EXT: Record<string, string> = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png" };
+function readFiles(list: unknown): Upload[] | string {
+  if (!Array.isArray(list) || !list.length) return [];
+  if (list.length > MAX_FILES) return `Please attach no more than ${MAX_FILES} files.`;
+  const out: Upload[] = [];
+  let total = 0;
+  for (const f of list) {
+    const b64 = String(f?.data ?? "").replace(/\s/g, "");
+    let bytes: Uint8Array;
+    try { bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)); } catch { return "An attachment could not be read."; }
+    total += bytes.length;
+    if (total > MAX_FILE_BYTES) return "Attachments must be 8 MB or less in total.";
+    const type = SIGNATURES.find(([, sig]) => sig.every((b, i) => bytes[i] === b))?.[0];
+    if (!type) return "Attachments must be PDF, JPG or PNG files.";
+    const base = clean(f?.name, 120).replace(/\.[A-Za-z0-9]{1,5}$/, "").replace(/[^A-Za-z0-9 ._-]+/g, "").trim().replace(/\s+/g, "-") || "attachment";
+    out.push({ name: `${base}.${EXT[type]}`, type, bytes, b64 });
+  }
+  return out;
+}
+const sizeText = (n: number) => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+
 function reference(kind: Payload["kind"]) {
   const d = new Date().toISOString().slice(0, 10).replaceAll("-", "");
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -122,7 +156,7 @@ const fmtWhen = (iso?: string) => {
 const safeUrl = (u?: string) => (u && /^https?:\/\//.test(u) ? u : "");
 
 // ---------- email ----------
-function renderEmail(p: Payload, ref: string) {
+function renderEmail(p: Payload, ref: string, files: Upload[] = []) {
   const c = p.contact, ctx = p.context ?? {};
   const isEnq = p.kind === "enquiry";
   // Subjects in the desk's format: "ENQUIRY: [VESSEL NAME] [PORT] [ETA]" and
@@ -146,13 +180,18 @@ function renderEmail(p: Payload, ref: string) {
       `<tr><th ${th}>${esc(f.label)}</th><td ${td}>${esc(f.value)}</td></tr>`).join("")}</table>`;
 
   let html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:720px;color:#181721">
-<p style="font-size:13px;color:#62626E;margin:0 0 4px">Website reference ${esc(ref)} &middot; sent from the website. Reply to this email to reach ${esc(c.name)}.</p>
 <h1 style="font-size:20px;margin:0 0 8px;color:#1F064F">${isEnq ? "Fuel enquiry" : "Credit application"}</h1>`;
-  let text = `${isEnq ? "FUEL ENQUIRY" : "CREDIT APPLICATION"} ${ref}\nReply to this email to reach ${c.name}.\n`;
+  let text = `${isEnq ? "FUEL ENQUIRY" : "CREDIT APPLICATION"}\n`;
 
   for (const s of p.sections) {
     html += `<h2 ${h2}>${esc(s.title)}</h2>${table(s.fields)}`;
     text += `\n== ${s.title} ==\n${s.fields.map((f) => `${f.label}: ${f.value}`).join("\n")}\n`;
+  }
+
+  if (files.length) {
+    const rows: Field[] = files.map((f) => ({ label: "Certificate of Registration", value: `${f.name} (${sizeText(f.bytes.length)}), attached` }));
+    html += `<h2 ${h2}>Attachments</h2>${table(rows)}`;
+    text += `\n== Attachments ==\n${rows.map((r) => `${r.label}: ${r.value}`).join("\n")}\n`;
   }
 
   // What the website adds, after the visitor's own answers.
@@ -183,22 +222,112 @@ function renderEmail(p: Payload, ref: string) {
   return { subject, html, text };
 }
 
-async function sendEmail(p: Payload, ref: string) {
+// The email comes from the website's own address (it must be on the verified
+// domain), but the inbox shows the visitor's name: "Sam Taylor via Revolution
+// Fuel website". Reply-To is the visitor, so replying goes straight to them.
+const safeName = (n: string) => n.replace(/[<>"\\,;:@\r\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+function fromHeader(name: string) {
+  const configured = env("MAIL_FROM", "Revolution Fuel website <website@revolutionfuel.com>");
+  const m = configured.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  const label = m ? m[1].replace(/"/g, "") : "Revolution Fuel website";
+  const address = m ? m[2] : configured.trim();
+  const n = safeName(name);
+  return `"${n ? `${n} via ${label}` : label}" <${address}>`;
+}
+
+async function sendEmail(p: Payload, ref: string, files: Upload[] = [], delayed = false) {
   const key = env("RESEND_API_KEY");
   if (!key) return "RESEND_API_KEY not set";
   const enquiryTo = list(env("ENQUIRY_TO", "fuel@revolutionfuel.com"));
   const to = p.kind === "credit_application" && env("CREDIT_TO") ? list(env("CREDIT_TO")) : enquiryTo;
-  const { subject, html, text } = renderEmail(p, ref);
+  const mail = renderEmail(p, ref, files);
+  const { html, text } = mail;
+  const subject = delayed ? `[DELAYED] ${mail.subject}` : mail.subject;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: fromHeader(p.contact.name),
+      to, reply_to: `${safeName(p.contact.name)} <${p.contact.email}>`,
+      subject, html, text,
+      ...(files.length ? { attachments: files.map((f) => ({ filename: f.name, content: f.b64 })) } : {}),
+      // Website enquiries and credit applications are flagged as urgent / high
+      // importance (Outlook, Apple Mail and most other mail programs show this).
+      headers: { "X-Priority": "1 (Highest)", "X-MSMail-Priority": "High", "Importance": "high", "Priority": "urgent" },
+    }),
+  });
+  return res.ok ? null : `Resend ${res.status}: ${(await res.text()).slice(0, 500)}`;
+}
+
+// ---------- daily check (G5, 18 Dec 2026) ----------
+// The database calls this once a day (pg_cron, 07:41 UTC, POST with an x-check-token header holding the
+// token kept in private.settings; migration daily_unsent_enquiry_check). It finds
+// enquiries and credit applications from the last 7 days that were saved but never emailed,
+// sends them again (subject marked [DELAYED], attachments from storage), and warns WARN_TO
+// about any that still fail. GET ?status=unsent returns only how many are still unsent after a
+// warning; a GitHub Actions job reads it each morning and turns red (GitHub emails a warning)
+// if any are, so there is a second route when the mail service itself is down.
+const toB64 = (b: Uint8Array) => {
+  let s = "";
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+
+// deno-lint-ignore no-explicit-any
+async function dailyCheck(db: any) {
+  const since = new Date(Date.now() - 7 * 86400_000).toISOString();
+  const settled = new Date(Date.now() - 10 * 60_000).toISOString();     // leave ones still being sent alone
+  const { data: rows, error } = await db.from("website_submissions")
+    .select("id, reference, kind, created_at, form, context, attachments, email_error, email_retries")
+    .is("email_sent_at", null).gte("created_at", since).lte("created_at", settled).order("created_at");
+  if (error) throw new Error(error.message);
+  const resent: string[] = [];
+  const failed: { ref: string; when: string; name: string; email: string; err: string }[] = [];
+  for (const r of rows ?? []) {
+    const p: Payload = { kind: r.kind, sections: r.form?.sections ?? [], contact: r.form?.contact ?? { name: "", email: "" }, context: r.context ?? {} };
+    const files: Upload[] = [];
+    for (const a of (r.attachments ?? []) as { name: string; type: string; path: string | null }[]) {
+      if (!a.path) continue;
+      const { data } = await db.storage.from(BUCKET).download(a.path);
+      if (data) { const bytes = new Uint8Array(await data.arrayBuffer()); files.push({ name: a.name, type: a.type, bytes, b64: toB64(bytes) }); }
+    }
+    let err: string | null;
+    try { err = await sendEmail(p, r.reference, files, true); } catch (e) { err = String(e).slice(0, 500); }
+    const tries = (r.email_retries ?? 0) + 1;
+    await db.from("website_submissions")
+      .update(err ? { email_error: err, email_retries: tries } : { email_sent_at: new Date().toISOString(), email_retries: tries })
+      .eq("id", r.id);
+    if (err) failed.push({ ref: r.reference, when: fmtWhen(r.created_at), name: p.contact.name, email: p.contact.email, err });
+    else resent.push(r.reference);
+  }
+  let warned: string | null = null;
+  if (failed.length) {
+    warned = await sendWarning(failed);
+    if (!warned) await db.from("website_submissions").update({ email_warned_at: new Date().toISOString() }).in("reference", failed.map((f) => f.ref));
+  }
+  return { checked: rows?.length ?? 0, resent, failed: failed.map((f) => f.ref), warning: failed.length ? (warned ?? "sent") : null };
+}
+
+async function sendWarning(failed: { ref: string; when: string; name: string; email: string; err: string }[]) {
+  const key = env("RESEND_API_KEY");
+  if (!key) return "RESEND_API_KEY not set";
+  const n = failed.length;
+  const subject = `WEBSITE WARNING: ${n} ${n === 1 ? "enquiry" : "enquiries"} could not be emailed`;
+  const text = `The website saved ${n === 1 ? "this form" : "these forms"} but could not email ${n === 1 ? "it" : "them"} to the desk, `
+    + `even after trying again today. The customer was told it had arrived, so please contact them.\n\n`
+    + failed.map((f) => `${f.ref}  (${f.when})\n  ${f.name} <${f.email}>\n  Error: ${f.err}`).join("\n\n")
+    + `\n\nThe full answers are kept in the website database (Supabase project "Revolution Fuel Website", table website_submissions).`;
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:720px;color:#181721"><pre style="white-space:pre-wrap;font:14px/1.5 Arial,Helvetica,sans-serif">${esc(text)}</pre></div>`;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: env("MAIL_FROM", "Revolution Fuel website <website@revolutionfuel.com>"),
-      to, reply_to: `${p.contact.name.replace(/[<>"]/g, "")} <${p.contact.email}>`,
-      subject, html, text,
+      to: list(env("WARN_TO", "fuel@revolutionfuel.com")), subject, text, html,
+      headers: { "X-Priority": "1 (Highest)", "Importance": "high" },
     }),
   });
-  return res.ok ? null : `Resend ${res.status}: ${(await res.text()).slice(0, 500)}`;
+  return res.ok ? null : `Resend ${res.status}: ${(await res.text()).slice(0, 300)}`;
 }
 
 // ---------- handler ----------
@@ -206,14 +335,33 @@ Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
   const headers = cors(origin);
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers });
+  // the daily check (G5): only with the database's token, which never reaches a browser
+  const token = req.headers.get("x-check-token");
+  if ((req.method === "POST" && token) || (req.method === "GET" && new URL(req.url).searchParams.get("status") === "unsent")) {
+    const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
+    if (req.method === "GET") {        // a number only: forms warned about and still unsent, last 7 days
+      const { count, error } = await db.from("website_submissions").select("id", { count: "exact", head: true })
+        .is("email_sent_at", null).not("email_warned_at", "is", null).gte("created_at", new Date(Date.now() - 7 * 86400_000).toISOString());
+      return error ? json({ error: "unavailable" }, 500, {}) : json({ unsent: count ?? 0 }, 200, {});
+    }
+    const { data: ok } = await db.rpc("submissions_check_token_ok", { t: token });
+    if (ok !== true) return json({ error: "Forbidden" }, 403, {});
+    try { return json(await dailyCheck(db), 200, {}); } catch (e) { return json({ error: String(e).slice(0, 500) }, 500, {}); }
+  }
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405, headers);
   if (!origin || !ORIGINS.includes(origin)) return json({ error: "Origin not allowed" }, 403, headers);
 
   const raw = await req.text();
-  if (raw.length > MAX_BODY) return json({ error: "Too large" }, 413, headers);
+  if (raw.length > MAX_BODY_FILES) return json({ error: "The attachments are too large. Please keep them under 8 MB." }, 413, headers);
   let body: Payload;
   try { body = JSON.parse(raw); } catch { return json({ error: "Bad request" }, 400, headers); }
   if (body.kind !== "enquiry" && body.kind !== "credit_application") return json({ error: "Bad request" }, 400, headers);
+  if (body.kind === "enquiry" && raw.length > MAX_BODY) return json({ error: "Too large" }, 413, headers);
+  const files = body.kind === "credit_application" ? readFiles(body.attachments) : [];
+  if (typeof files === "string") return json({ error: files }, 422, headers);
+  if (body.kind === "credit_application" && raw.length - files.reduce((n, f) => n + f.b64.length, 0) > MAX_BODY) {
+    return json({ error: "Too large" }, 413, headers);
+  }
 
   // Bots: pretend success so they don't retry, but store nothing.
   if (clean(body.website) || (Number(body.elapsedMs) || 0) < MIN_FILL_MS) {
@@ -252,8 +400,18 @@ Deno.serve(async (req) => {
     return json({ error: "We could not save your form. Please email fuel@revolutionfuel.com." }, 500, headers);
   }
 
+  // Keep a copy of each attachment in private storage, in case the email fails.
+  const stored: { name: string; type: string; size: number; path: string | null }[] = [];
+  for (const [i, f] of files.entries()) {
+    const path = `${ref}/${i + 1}-${f.name}`;
+    const { error: upErr } = await db.storage.from(BUCKET).upload(path, f.bytes, { contentType: f.type, upsert: false });
+    if (upErr) console.error(ref, "upload", upErr);
+    stored.push({ name: f.name, type: f.type, size: f.bytes.length, path: upErr ? null : path });
+  }
+  if (stored.length) await db.from("website_submissions").update({ attachments: stored }).eq("id", id);
+
   let mailError: string | null;
-  try { mailError = await sendEmail(p, ref); } catch (e) { mailError = String(e).slice(0, 500); }
+  try { mailError = await sendEmail(p, ref, files); } catch (e) { mailError = String(e).slice(0, 500); }
   await db.from("website_submissions")
     .update(mailError ? { email_error: mailError } : { email_sent_at: new Date().toISOString() })
     .eq("id", id);
@@ -261,3 +419,4 @@ Deno.serve(async (req) => {
 
   return json({ ok: true, reference: ref }, 200, headers);
 });
+

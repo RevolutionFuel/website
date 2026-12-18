@@ -1,0 +1,31 @@
+# G5 (18 Dec 2026): a second warning when website enquiries can't be emailed.
+#
+# Every morning at 07:41 UTC the database (pg_cron) asks the submit-enquiry function to resend
+# any enquiry or credit application from the last 7 days whose email failed, and to warn
+# fuel@revolutionfuel.com about any that still fail. That warning goes through the same mail
+# service, so if the service itself is down it may not arrive. This job reads how many are
+# still unsent (a number only) and fails if any are: GitHub then emails its own warning.
+name: Enquiry email check
+
+on:
+  schedule:
+    - cron: "23 8 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Count enquiries that could not be emailed
+        run: |
+          body=$(curl -sS --max-time 60 "https://rcmnlpnahbqfczudrftl.supabase.co/functions/v1/submit-enquiry?status=unsent")
+          echo "$body"
+          n=$(echo "$body" | jq -r '.unsent // "error"')
+          if [ "$n" = "error" ]; then
+            echo "::error::Could not read the count of unsent enquiries: $body"; exit 1
+          fi
+          if [ "$n" -gt 0 ]; then
+            echo "::error::$n website enquiries could not be emailed to the desk. They are saved in the website database (Supabase, table website_submissions); please contact the customers."
+            exit 1
+          fi
+          echo "All website enquiries from the last 7 days reached the desk."
