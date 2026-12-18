@@ -1628,3 +1628,16 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
   /* the key bottom left, just above the card and level with the zoom buttons; the weather keeps the top right */
   .loc-hero.loc-hero-card > .map-key { top: calc(300px - var(--overlap) - 0.6rem); transform: translateY(-100%); max-width: calc(100% - 4.5rem); }   /* 300px: the phone map height above */
 }
+
+/* The map's buttons (zoom, show my location) in the same style as the white panels:
+   no grey frame, a soft shadow, brand purple icons, the location target centred (John, 18 Dec 2026) */
+.leaflet-container .leaflet-bar, .leaflet-touch .leaflet-container .leaflet-bar, .leaflet-touch.leaflet-container .leaflet-bar {
+  border: 0; border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 2px 8px rgb(31 6 79 / 0.18);
+}
+.leaflet-container .leaflet-bar a { color: var(--rf-purple-900); border-bottom-color: var(--rf-purple-100); }
+.leaflet-container .leaflet-bar a:first-child, .leaflet-container .leaflet-bar a:last-child { border-radius: 0; }
+.leaflet-container .leaflet-bar a.leaflet-disabled { color: var(--rf-neutral-400); }
+.leaflet-container .rf-locate { overflow: visible; }
+.leaflet-container .rf-locate a { display: flex; align-items: center; justify-content: center; padding: 0; line-height: 0; color: var(--rf-purple-900); border-radius: 8px; }
+.leaflet-container .rf-locate a svg { width: 18px; height: 18px; }
+.leaflet-bottom.leaflet-right .rf-locate { margin-bottom: 8px; }
