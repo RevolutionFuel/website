@@ -152,7 +152,6 @@ CREDIT_BODY = f"""  <main class="form-page">
 {step("Credit", "Credit requested", "",
     row(text("limit", "Credit limit requested", kind="number", req=True, attrs='min="0" step="any" inputmode="decimal" data-unit="limitCurrency"'),
         select("limitCurrency", "Currency", ["EUR", "USD", "GBP"], placeholder=None, attrs="data-nosend")),
-    choices("terms", "Payment terms requested", ["7 days", "14 days", "30 days"], req=True, cols=3),
     select("currency", "Preferred currency for invoices", ["No preference", "EUR", "USD", "GBP"], placeholder=None),
     row(text("annualSpend", "Estimated annual fuel spend", hint="Approximate, in the same currency."),
         text("typicalOrder", "Typical delivery size", hint="For example: 40,000 litres.")),
