@@ -1,0 +1,9 @@
+{
+  "name": "rf-critical-css",
+  "private": true,
+  "type": "module",
+  "description": "Puts the styles each page needs for its first view inside the page, and loads the full stylesheet without holding up the text (E6).",
+  "dependencies": {
+    "beasties": "^0.5.7"
+  }
+}

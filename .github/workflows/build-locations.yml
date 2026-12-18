@@ -21,6 +21,7 @@ on:
       - content/yacht-fuel-guide.md
       - scripts/site_chrome.py
       - scripts/responsive_images.py
+      - tools/critical-css/inline.mjs
       - .github/workflows/build-locations.yml
       # the pages carry version stamps of these files, so rebuild when they change
       - assets/css/site.css
@@ -64,6 +65,16 @@ jobs:
         run: |
           pip install --quiet pillow
           python3 scripts/responsive_images.py
+      # After the photos, so it sees the final pages: each page carries the styles for its first view
+      # and loads the full stylesheet without holding up the text (E6). Leaves the front page alone.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Put first-view styles in each page
+        run: |
+          cd tools/critical-css
+          npm ci --silent
+          node inline.mjs
       - name: Commit if anything changed
         run: |
           git config user.name "Revolution Fuel location builder"
