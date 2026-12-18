@@ -230,7 +230,9 @@ def header(prefix, current):
         groups.append(f'        <div class="nav-group">\n          <span class="nav-heading">{heading}</span>\n{links}\n        </div>')
     nav = "\n".join(groups)
     tel, tel_text = CONTACT_PHONE
-    return f"""  <header class="site">
+    # F1: a "skip to content" link, out of sight until it has keyboard focus; it jumps to #main
+    return f"""  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site">
     <a class="brand" href="{prefix or './'}" title="Home"{' aria-current="page"' if current == "Home" else ""}>
       <img src="{prefix}{LOGO_DIR}RevolutionFuel_lockup-horizontal_white_gold-propeller.svg" alt="Revolution Fuel home" width="147" height="40">
       <span class="tagline">{TAGLINE}</span>

@@ -520,7 +520,7 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""
 </head>
 <body>
 {header(prefix, NAV_CURRENT)}
-{hero.replace("{CRUMBS}", crumb_html).replace("{P}", prefix) if hero else ""}  <main class="loc{' with-hero' if hero else ''}">
+{hero.replace("{CRUMBS}", crumb_html).replace("{P}", prefix) if hero else ""}  <main class="loc{' with-hero' if hero else ''}"{'' if hero else ' id="main" tabindex="-1"'}>
 {"" if hero else f'    <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>'}
 {body.replace("{P}", prefix)}
   </main>
@@ -1007,7 +1007,7 @@ def hero_block(focus, key, label, kind, title, facts, key_items, data_version, n
     facts_html = f'<dl class="loc-facts-list">{rows}</dl>' if rows else ""
     pin_html = f'<img class="loc-h1-pin" src="{PIN_DIR}{pin}" alt="" width="30" height="39">' if pin else ""
     # the card comes before the map's (empty) box in the code, so search engines read the heading first; CSS shows the map first
-    return (f'  <section class="loc-hero loc-hero-card" aria-label="{esc(label, quote=True)}">\n'
+    return (f'  <section id="main" tabindex="-1" class="loc-hero loc-hero-card" aria-label="{esc(label, quote=True)}">\n'
             f'    <div class="loc-hero-inner">\n'
             f'      <div class="loc-card">\n'
             f'        <nav class="crumbs" aria-label="Breadcrumb">{{CRUMBS}}</nav>\n'
@@ -1392,7 +1392,7 @@ def build(site):
     loc_claim = _below(n_ports, 50)
     key_items = [map_key_item("pin-hub-port.svg", "Transit hubs", "k-hub-pin"),
                  map_key_item("pin-port.svg", "Fuelling locations", "k-pin")]
-    hero = f"""  <section class="loc-hero ports-hero" aria-label="Map of every yacht fuelling location">
+    hero = f"""  <section id="main" tabindex="-1" class="loc-hero ports-hero" aria-label="Map of every yacht fuelling location">
     <div class="loc-hero-inner">
       <div class="loc-hero-top">
         <p class="loc-kind">{n_ports:,} locations in {n_countries} countries</p>

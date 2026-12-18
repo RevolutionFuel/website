@@ -262,7 +262,7 @@ def comparison_page():
             f'<td data-label="{GRADES[g]["short"]}">{_cell(g, *compare_cell(g, key), order, special)}</td>' for g in ORDER) + "</tr>"
         for key, label in PROPS)
     links = " &middot; ".join(f'<a href="{GRADES[g]["file"]}">{GRADES[g]["name"]} specifications</a>' for g in ORDER)
-    body = f"""  <main>
+    body = f"""  <main id="main" tabindex="-1">
     <p class="crumbs"><a href="../products.html">Products and specifications</a></p>
     <h1>Marine fuel specifications compared: AGO, MGO and ULSD</h1>
     <p>The main specification limits for the three diesel grades a superyacht is most likely to be offered: automotive gas oil to EN&nbsp;590, marine gas oil to ISO&nbsp;8217 grade DMA, and ultra-low sulphur diesel to ASTM&nbsp;D975 grade No.&nbsp;2-D&nbsp;S15. Select a grade for its own page.</p>
@@ -315,7 +315,7 @@ def grade_page(g):
         for r in SHEETS[g])
     others = " &middot; ".join(
         f'<a href="{GRADES[o]["file"]}">{GRADES[o]["name"]} specifications</a>' for o in ORDER if o != g)
-    body = f"""  <main>
+    body = f"""  <main id="main" tabindex="-1">
     <p class="crumbs"><a href="../products.html">Products and specifications</a> &rsaquo; <a href="fuel-specifications.html">Fuel specifications</a></p>
     <h1>{info["h1"]}</h1>
     {info["intro"]}

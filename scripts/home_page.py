@@ -86,7 +86,7 @@ def _chapters():
 
 HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ document.body.classList.add('intro'); if (matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)').matches) document.documentElement.classList.add('free-scroll'); else document.documentElement.classList.add('has-rail'); }}</script>
   <div class="home-intro" aria-hidden="true"></div>
-  <main class="home">
+  <main id="main" tabindex="-1" class="home">
 
     <section class="home-hero" aria-labelledby="home-h1">
       <div class="hh-shade" aria-hidden="true"></div>

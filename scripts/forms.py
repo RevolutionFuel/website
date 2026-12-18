@@ -66,7 +66,7 @@ REVIEW = """      <fieldset class="step" data-title="Check and send" data-review
 
 UNITS = ["Litres", "Cubic metres (m³)", "US gallons", "Imperial gallons", "Metric tonnes"]
 
-ENQUIRY_BODY = f"""  <main class="form-page">
+ENQUIRY_BODY = f"""  <main id="main" tabindex="-1" class="form-page">
     <section class="form-head">
       <figure class="photo-band band-show"><img src="assets/img/site/boat-show-night.webp" alt="Superyachts lit up along a marina pontoon at night, seen from above" width="1920" height="600" fetchpriority="high"></figure>
       <h1>Yacht fuel enquiry and bunker quote</h1>
@@ -115,7 +115,7 @@ ENQUIRY_BODY = f"""  <main class="form-page">
   </main>"""
 
 
-CREDIT_BODY = f"""  <main class="form-page">
+CREDIT_BODY = f"""  <main id="main" tabindex="-1" class="form-page">
     <section class="form-head">
       <h1>Yacht fuel credit account application</h1>
       <p>A credit account lets the yacht take fuel without prepaying for each delivery. Tell us about the company and the yachts it covers, and our accounts team will review the application and come back to you, usually within a few working days.</p>

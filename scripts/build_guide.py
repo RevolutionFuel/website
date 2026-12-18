@@ -110,7 +110,7 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 {header}
-  <main class="guide-layout">
+  <main id="main" tabindex="-1" class="guide-layout">
     <aside class="guide-toc" id="chapters">
       <a class="guide-toc-title" href="./">Yacht Fuel Guide</a>
       <ol>

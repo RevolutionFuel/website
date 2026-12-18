@@ -41,7 +41,7 @@ PAGES = {
         current="About us",
         title="About Revolution Fuel | Independent Superyacht Fuel Supplier",
         desc="Revolution Fuel is an independent, London-based superyacht fuel company, founded in 2016, arranging yacht fuel and bunkering in more than {COUNTRIES_CLAIM} countries.",
-        body="""  <main>
+        body="""  <main id="main" tabindex="-1">
     <section class="hero hero-photo hero-helicopter">
       <h1>About Revolution Fuel: independent superyacht fuel supplier</h1>
       <p>Revolution Fuel is an independent superyacht fuel company, headquartered in London. Because we are not tied to any supplier, we find the best fuel and price for each delivery, then look after every detail before, during and after it, at <span class="stat">more than {LOCATIONS_CLAIM} ports and marinas worldwide</span>.</p>
@@ -167,7 +167,7 @@ PAGES = {
         current="Products and specs",
         title="Superyacht Fuel and Lubricants: MGO, AGO, ULSD, HVO | Revolution Fuel",
         desc="Marine gas oil, EN 590 diesel, ULSD, HVO, petrol, Jet A-1, lubricants and AdBlue for superyachts, delivered worldwide by Revolution Fuel.",
-        body="""  <main>
+        body="""  <main id="main" tabindex="-1">
     <figure class="photo-band band-drop"><img src="assets/img/site/fuel-drop-dark.webp" alt="A drop of golden fuel falling into a pool of fuel" width="1920" height="600" fetchpriority="high"></figure>
     <h1>Superyacht fuel products and specifications</h1>
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than {LOCATIONS_CLAIM} ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
@@ -237,7 +237,7 @@ PAGES = {
         current="Glossary",
         title="Yacht Fuel and Bunkering Glossary | Revolution Fuel",
         desc="Plain-English definitions of marine fuel, bunkering and lubricant terms for superyacht captains, engineers and managers.",
-        body="""  <main>
+        body="""  <main id="main" tabindex="-1">
     <p class="crumbs"><a href="guide/">Yacht Fuel Guide</a></p>
     <figure class="photo-band band-molecule"><img src="assets/img/site/molecule.webp" alt="A ball-and-stick model of a hydrocarbon molecule" width="1920" height="600" fetchpriority="high"></figure>
     <h1>Yacht fuel and bunkering glossary</h1>
@@ -254,7 +254,7 @@ PAGES = {
         current="Fuel converter",
         title="Fuel Converter: Litres, Gallons, Tonnes and Prices | Revolution Fuel",
         desc="Convert superyacht fuel quantities between litres, gallons, cubic metres and tonnes, and fuel prices per litre, gallon and tonne in seven currencies.",
-        body="""  <main>
+        body="""  <main id="main" tabindex="-1">
     <h1>Yacht fuel converter: litres, gallons and tonnes</h1>
     <p>Convert superyacht fuel quantities and prices between the units and currencies used around the world: litres, US and imperial gallons, cubic metres and tonnes, per-litre, per-gallon and per-tonne prices in seven currencies.</p>
     <p class="hint">Planning a passage? The <a href="fuel-calculator.html">voyage planner</a> works out the distance, fuel and cost.</p>
@@ -357,7 +357,7 @@ PAGES = {
         head_extra="""
   <link rel="stylesheet" href="../assets/vendor/leaflet-1.9.4/leaflet.css">
   <script src="../assets/vendor/leaflet-1.9.4/leaflet.js"></script>""",
-        body="""  <main class="calc-page">
+        body="""  <main id="main" tabindex="-1" class="calc-page">
     <figure class="photo-band band-anchor"><img src="../assets/img/site/yachts-at-anchor.webp" alt="Superyachts at anchor off the Mediterranean coast, seen from above" width="1920" height="600" fetchpriority="high"></figure>
     <h1>Yacht fuel voyage planner and range calculator</h1>
     <p>Plan the yacht fuel for a superyacht passage between ports, islands or countries. This yacht fuel calculator works out a sea route around land, the distance and time underway, the fuel burned by the main engines and generators, a reserve, how much fuel to order and what it will cost. If the passage is beyond the yacht&rsquo;s range, it suggests refuelling stops from our worldwide network of superyacht fuel delivery ports.</p>
@@ -464,7 +464,7 @@ PAGES = {
         current="Market prices",
         title="Market Report and Yacht Fuel Prices | Revolution Fuel",
         desc="The oil market today and what it means for yacht fuel prices: which way superyacht diesel and marine gas oil prices are heading, from Revolution Fuel.",
-        body="""  <main>
+        body="""  <main id="main" tabindex="-1">
     <figure class="photo-band band-terminal"><img src="../assets/img/site/fuel-terminal.webp" alt="Fuel storage tanks on a harbour mole, with tankers in the bay beyond" width="1920" height="600" fetchpriority="high"></figure>
     <h1>Market report and yacht fuel prices</h1>
     <p class="lead">Yacht fuel prices follow the oil market. Brent crude is the benchmark that marine gasoil, and so superyacht diesel, moves with. Follow it here to see which way fuel prices are heading before you plan a fill.</p>
@@ -552,7 +552,7 @@ PAGES = {
         current="Company details",
         title="Company Details and Invoicing Instructions | Revolution Fuel",
         desc="Registered details of Revolution Fuel (Marine) Limited, and how suppliers should address their invoices to Revolution Fuel.",
-        body="""  <main>
+        body="""  <main id="main" tabindex="-1">
     <section class="hero">
       <h1>Company details</h1>
       <p>Revolution Fuel is a trading name of Revolution Fuel (Marine) Limited, a company registered in England and Wales.</p>
@@ -590,7 +590,7 @@ PAGES = {
 }
 
 
-NOT_FOUND_BODY = """  <main>
+NOT_FOUND_BODY = """  <main id="main" tabindex="-1">
     <section class="hero not-found">
       <p class="nf-kicker">Error 404</p>
       <h1>Page not found</h1>

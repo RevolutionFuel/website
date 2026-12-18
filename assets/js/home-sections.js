@@ -172,6 +172,7 @@ function show(i, animate = true) {
   hero?.style.setProperty('--cover', at > 0 ? '1' : '0');
   setDock(at > 0, animate);
   railPlace(animate);
+  navPlace();
   intro?.globe?.(true);                          // drawn while the hero is (or is becoming) visible
   clearTimeout(show.t);
   if (animate) {
@@ -185,6 +186,24 @@ function show(i, animate = true) {
     if (at > 0) intro?.globe?.(false);
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('deck-instant')));
   }
+}
+
+// Computers: up and down buttons beside the scroll rail move one slide at a time (John, 18 Dec 2026).
+let navUp = null, navDown = null;
+function navStart() {
+  const nav = document.createElement('div');
+  nav.className = 'deck-nav';
+  nav.innerHTML = '<button type="button" class="deck-up" aria-label="Previous section" title="Previous section"></button>'
+    + '<button type="button" class="deck-down" aria-label="Next section" title="Next section"></button>';
+  [navUp, navDown] = nav.querySelectorAll('button');
+  navUp.addEventListener('click', () => go(-1));
+  navDown.addEventListener('click', () => go(1));
+  document.body.append(nav);
+}
+function navPlace() {
+  if (!navUp) return;
+  navUp.disabled = at <= 0;
+  navDown.disabled = at >= stops.length - 1;
 }
 
 function go(dir) {
@@ -353,6 +372,7 @@ function start() {
   }
   fit(innerHeight - (header?.offsetHeight || 0));
   if (root.classList.contains('has-rail')) railStart();
+  navStart();
   // the market strip fills in after the first scroll: fit the hero text again straight away, so it
   // doesn't shrink just after the opening move lands (home-intro.js re-aims the tagline at it)
   const strip = hero?.querySelector('.hh-market');
