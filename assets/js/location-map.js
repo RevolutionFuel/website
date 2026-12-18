@@ -176,11 +176,25 @@ function start(el) {
   });
 }
 
+// The map waits until the rest of the page (heading, text, photo) has loaded and the browser is
+// idle, so it doesn't hold up the first view (E3, 18 Dec 2026). Touching, clicking, scrolling over or
+// tabbing into the map starts it straight away; it never waits more than 4 seconds.
+function whenSettled(el) {
+  return new Promise(resolve => {
+    let done = false;
+    const go = () => { if (!done) { done = true; resolve(); } };
+    for (const t of ['pointerdown', 'touchstart', 'wheel', 'focusin']) el.addEventListener(t, go, { once: true, passive: true });
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+    setTimeout(go, 4000);
+  });
+}
+
 // A page that may open with the map hidden (the Ports page's list view) marks it
 // data-defer and fires 'rfmap:start' on it once the map is showing.
 for (const el of document.querySelectorAll('.loc-map[data-map]')) {
   if ('defer' in el.dataset) el.addEventListener('rfmap:start', () => start(el), { once: true });
-  else start(el);
+  else whenSettled(el).then(() => start(el));
 }
 
 // The all-locations map opens on the visitor's part of the world: about 1,000 statute miles
