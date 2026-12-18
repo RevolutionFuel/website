@@ -20,6 +20,7 @@ on:
       - scripts/specs.py
       - content/yacht-fuel-guide.md
       - scripts/site_chrome.py
+      - scripts/responsive_images.py
       - .github/workflows/build-locations.yml
       # the pages carry version stamps of these files, so rebuild when they change
       - assets/css/site.css
