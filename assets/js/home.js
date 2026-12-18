@@ -101,7 +101,8 @@ if (mapEl) {
 
 // ---------- Mini fuel converter (weight in air, no temperature correction)
 
-const fmt = (n, d = 0) => n.toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+const NF = {};   // one formatter per precision: toLocaleString builds a new one on every call (slow at start-up on phones)
+const fmt = (n, d = 0) => (NF[d] ??= new Intl.NumberFormat('en-GB', { maximumFractionDigits: d, minimumFractionDigits: 0 })).format(n);
 function convert() {
   const qty = parseFloat($('mcQty').value);
   const unit = $('mcUnit').value;

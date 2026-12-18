@@ -145,15 +145,34 @@ function buildBlades(){
     outlineG.appendChild(outline); rimG.appendChild(rim);
     const tails = TAIL.map(() => { const p = mk('path', { d: b.d }); tailsG.appendChild(p); return p; });
     const tip = mk('circle', { r: SPARK_R, fill: 'url(#liSparkGrad)' }); tipsG.appendChild(tip);
-    const N = 320, pts = new Float32Array(2 * N);
-    let total = b.len;
-    try {
-      total = outline.getTotalLength();
-      for (let i = 0; i < N; i++){ const p = outline.getPointAtLength(total * i / (N - 1)); pts[2 * i] = p.x; pts[2 * i + 1] = p.y; }
-    } catch (e) { /* not measurable yet: the tip glow simply stays at the hub */ }
+    const N = 320, pts = samplePath(b.d, N);
     outline.setAttribute('display', 'none');
     return { len: b.len, els: [outline, rim], tails, tip, pts, N };
   });
+}
+// Even points along a blade outline (M then cubic C segments only), worked out in plain arithmetic.
+// It used getPointAtLength, which made the browser lay out the SVG 1,600 times: about 0.2 s on a laptop
+// and a full second on a phone, just as the logo started drawing (18 Dec 2026).
+function samplePath(d, N){
+  const v = d.match(/-?[\d.]+/g).map(Number), poly = [v[0], v[1]], acc = [0];
+  for (let i = 2; i + 5 < v.length; i += 6){
+    const x0 = poly[poly.length - 2], y0 = poly[poly.length - 1];
+    for (let k = 1; k <= 32; k++){
+      const t = k / 32, u = 1 - t, a = u * u * u, b2 = 3 * u * u * t, c = 3 * u * t * t, e = t * t * t;
+      const x = a * x0 + b2 * v[i] + c * v[i + 2] + e * v[i + 4], y = a * y0 + b2 * v[i + 1] + c * v[i + 3] + e * v[i + 5];
+      acc.push(acc[acc.length - 1] + Math.hypot(x - poly[poly.length - 2], y - poly[poly.length - 1]));
+      poly.push(x, y);
+    }
+  }
+  const total = acc[acc.length - 1], pts = new Float32Array(2 * N);
+  for (let n = 0, j = 1; n < N; n++){
+    const L = total * n / (N - 1);
+    while (j < acc.length - 1 && acc[j] < L) j++;
+    const f = acc[j] > acc[j - 1] ? (L - acc[j - 1]) / (acc[j] - acc[j - 1]) : 0;
+    pts[2 * n] = poly[2 * j - 2] + (poly[2 * j] - poly[2 * j - 2]) * f;
+    pts[2 * n + 1] = poly[2 * j - 1] + (poly[2 * j + 1] - poly[2 * j - 1]) * f;
+  }
+  return pts;
 }
 function pointAt(b, L){
   const f = clamp(L / b.len, 0, 1) * (b.N - 1);

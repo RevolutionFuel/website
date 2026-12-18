@@ -21,7 +21,7 @@
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
-import * as logo from './logo-intro.js?v=9ccfe8e5';
+import * as logo from './logo-intro.js?v=8e435a92';
 import { PATH } from './globe-path.js?v=5a8b362c';
 import { fxMap, fxTick } from './globe-fx.js?v=11304537';
 
@@ -442,7 +442,18 @@ function cameraTime(now, g) {
   return camT;
 }
 let lastPose = null;
+// The logo waits for the page's start-up work (modules, layout, fonts, first images) to finish, so its
+// first strokes don't stutter: the page's load event and three smooth frames, or 1.2 s at most (18 Dec 2026).
+let gateOpen = still || !intro, pageLoaded = document.readyState === 'complete', gateT0 = null, gateLast = 0, calm = 0;
+if (!pageLoaded) addEventListener('load', () => { pageLoaded = true; }, { once: true });
 function frame(now) {
+  if (!gateOpen) {
+    if (gateT0 === null) gateT0 = now;
+    calm = pageLoaded && now - gateLast < 34 ? calm + 1 : 0;
+    gateLast = now;
+    if (calm >= 3 || now - gateT0 > 1200) { gateOpen = true; performance.mark?.('rf-logo-start'); }
+    else { raf = requestAnimationFrame(frame); return; }
+  }
   if (!still) {
     const t = logo.tick(now);
     if (t >= TEMPO.load) startGlobe();
