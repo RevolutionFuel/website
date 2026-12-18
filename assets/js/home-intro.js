@@ -431,11 +431,15 @@ function shotTools() {
   const v = shotView(), roll = rad(ROLL);
   const bar = document.createElement('div');
   bar.className = 'globeshot-save';
-  bar.innerHTML = '<b></b> <button type="button">Save picture</button> <a href="?globeshot=winter">Winter</a> <a href="?globeshot=summer">Summer</a>';
+  bar.innerHTML = '<b></b> <span class="gs-turn"><button type="button" data-b="-3" aria-label="Turn left">&#8634;</button>'
+    + '<button type="button" data-b="3" aria-label="Turn right">&#8635;</button>'
+    + '<button type="button" data-p="-3">Tilt &minus;</button><button type="button" data-p="3">Tilt +</button></span>'
+    + ' <button type="button" class="gs-save">Save picture</button> <a href="?globeshot=winter">Winter</a> <a href="?globeshot=summer">Summer</a>';
   const label = bar.querySelector('b');
   const show = () => {
-    label.textContent = `${SHOT}: lat ${v.lat.toFixed(1)}, lon ${v.lon.toFixed(1)} · drag to move`;
+    label.textContent = `${SHOT}: lat ${v.lat.toFixed(1)}, lon ${v.lon.toFixed(1)}, turn ${v.bearing.toFixed(0)}°, tilt ${v.pitch.toFixed(0)}° · drag to move`;
     const q = new URLSearchParams(location.search); q.set('lat', v.lat.toFixed(2)); q.set('lon', v.lon.toFixed(2));
+    q.set('bearing', v.bearing.toFixed(1)); q.set('pitch', v.pitch.toFixed(1));
     history.replaceState(null, '', '?' + q);
   };
   const apply = () => { map.jumpTo({ center: [v.lon, v.lat], pitch: v.pitch, bearing: v.bearing, zoom: zoomFor(v.dist, v.lat) - ZOOM_OUT }); show(); };
@@ -448,19 +452,33 @@ function shotTools() {
     if (!drag) return;
     let dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY };
     if (Math.abs(dx) + Math.abs(dy) > 0) { moved = true; bar.classList.add('hidden'); }
-    // undo the on-screen roll, then move the centre against the drag (about 0.05 degrees a pixel at this distance)
-    const mx = dx * Math.cos(roll) + dy * Math.sin(roll), my = -dx * Math.sin(roll) + dy * Math.cos(roll);
-    v.lon = ((v.lon - mx * 0.05 / Math.cos(rad(v.lat)) + 540) % 360) - 180;
-    v.lat = clamp(v.lat + my * 0.05, -70, 70);
+    // undo the canvas's CSS roll and enlargement, then put under the centre the point that was dragged there
+    const mx = (dx * Math.cos(roll) + dy * Math.sin(roll)) / VIEW_SCALE, my = (-dx * Math.sin(roll) + dy * Math.cos(roll)) / VIEW_SCALE;
+    const c = map.project([v.lon, v.lat]), ll = map.unproject([c.x - mx, c.y - my]);
+    if (!isFinite(ll.lat) || !isFinite(ll.lng)) return;
+    v.lon = ((ll.lng + 540) % 360) - 180; v.lat = clamp(ll.lat, -70, 70);
     apply();
   });
+  // turn (bearing: the globe spins about the centre of the screen) and tilt (pitch: towards or away from the horizon);
+  // held down, the buttons repeat. Keys: Q/E turn, W/S tilt.
+  const nudge = (b, p) => { v.bearing = ((v.bearing + b + 540) % 360) - 180; v.pitch = clamp(v.pitch + p, 0, 70); apply(); };
+  let rep = 0;
+  bar.querySelectorAll('[data-b], [data-p]').forEach(btn => {
+    const go = () => nudge(+(btn.dataset.b || 0), +(btn.dataset.p || 0));
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); go(); clearInterval(rep); rep = setInterval(go, 120); });
+    for (const t of ['pointerup', 'pointerleave', 'pointercancel']) btn.addEventListener(t, () => clearInterval(rep));
+  });
+  addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (k === 'q') nudge(-1, 0); else if (k === 'e') nudge(1, 0); else if (k === 'w') nudge(0, 1); else if (k === 's') nudge(0, -1);
+  });
   window.__globeShot = () => new Promise(res => { map.once('idle', () => res(map.getCanvas())); map.triggerRepaint(); });
-  bar.querySelector('button').onclick = async () => {
+  bar.querySelector('.gs-save').onclick = async () => {
     const c = await window.__globeShot(), pr = map.getPixelRatio();
     c.toBlob(b => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(b);
-      a.download = `globe-${SHOT}_vh${Math.round(L.vh)}_pr${pr}_lat${v.lat.toFixed(2)}_lon${v.lon.toFixed(2)}.png`;
+      a.download = `globe-${SHOT}_vh${Math.round(L.vh)}_pr${pr}_lat${v.lat.toFixed(2)}_lon${v.lon.toFixed(2)}_turn${v.bearing.toFixed(0)}_tilt${v.pitch.toFixed(0)}.png`;
       a.click();
     }, 'image/png');
   };
