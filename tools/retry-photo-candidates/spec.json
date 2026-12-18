@@ -107,7 +107,9 @@
    "Uliga",
    "Marshall Islands"
   ],
-  "not": [],
+  "not": [
+   "tallinn"
+  ],
   "must": [
    "Majuro",
    "Delap",
@@ -162,7 +164,10 @@
    "Shoreham Port",
    "River Adur"
   ],
-  "not": []
+  "not": [
+   "chicago",
+   "lake shore"
+  ]
  },
  "stabia": {
   "kind": "port",
@@ -197,7 +202,11 @@
    "Culebra Bay",
    "Guanacaste"
   ],
-  "not": []
+  "not": [
+   "papagaio",
+   "playa blanca",
+   "lanzarote"
+  ]
  },
  "rio-haina": {
   "kind": "port",
@@ -324,6 +333,7 @@
    "Indonesia"
   ],
   "not": [
+   "agios nikolaos",
    "singapore"
   ]
  },
@@ -397,11 +407,12 @@
    "canada"
   ],
   "must": [
-   "Galle",
+   "Sri Lanka",
    "Mirissa",
    "Trincomalee",
-   "Colombo",
-   "Sri Lanka"
+   "Galle Fort",
+   "Unawatuna",
+   "Galle Face"
   ]
  },
  "g--tonga": {
@@ -441,6 +452,7 @@
   ],
   "not": [
    "maarten",
+   "1956",
    "martin"
   ]
  },
@@ -665,7 +677,10 @@
    "Azores",
    "Mindelo"
   ],
-  "not": []
+  "not": [
+   "madeira beach",
+   "florida"
+  ]
  },
  "g--areas--eastern-italy": {
   "kind": "Cruising area",
@@ -681,7 +696,14 @@
    "Rimini",
    "Puglia"
   ],
-  "not": []
+  "not": [
+   "santa marina",
+   "california",
+   "palazzo",
+   "venice beach",
+   "marina del rey",
+   "campo santa"
+  ]
  },
  "g--areas--strait-of-gibraltar": {
   "kind": "Cruising area",
@@ -719,7 +741,19 @@
    "Tigre",
    "Argentina"
   ],
-  "not": []
+  "not": [
+   "ibm",
+   "ypf",
+   "mariasch"
+  ],
+  "must": [
+   "Argentina",
+   "Puerto Madero",
+   "Buenos Aires",
+   "Ushuaia",
+   "Mar del Plata",
+   "Tigre"
+  ]
  },
  "g--aruba": {
   "kind": "Country",
@@ -748,7 +782,10 @@
    "New Providence",
    "Albany"
   ],
-  "not": []
+  "not": [
+   "new york",
+   "freeport, ny"
+  ]
  },
  "g--bahrain": {
   "kind": "Country",
@@ -760,7 +797,9 @@
    "Amwaj",
    "Bahrain Bay"
   ],
-  "not": []
+  "not": [
+   "bina"
+  ]
  },
  "g--cambodia": {
   "kind": "Country",
@@ -787,7 +826,11 @@
    "Cabo Verde",
    "Cape Verde"
   ],
-  "not": []
+  "not": [
+   "peru",
+   "tropea",
+   "lima"
+  ]
  },
  "g--chile": {
   "kind": "Country",
@@ -801,7 +844,10 @@
    "Patagonia",
    "Chile"
   ],
-  "not": []
+  "not": [
+   "valenzuela llanos",
+   "arrate"
+  ]
  },
  "g--costa-rica": {
   "kind": "Country",
@@ -815,7 +861,11 @@
    "Guanacaste",
    "Costa Rica"
   ],
-  "not": []
+  "not": [
+   "papagaio",
+   "playa blanca",
+   "lanzarote"
+  ]
  },
  "g--dominican-republic": {
   "kind": "Country",
@@ -1022,6 +1072,9 @@
    "Marshall Islands"
   ],
   "not": [
+   "tallinn",
+   "casablanca",
+   "cape town",
    "kwajalein"
   ],
   "must": [
@@ -1088,7 +1141,11 @@
    "palau (italy)"
   ],
   "must": [
-   "Palau"
+   "Republic of Palau",
+   "Koror",
+   "Rock Islands",
+   "Malakal",
+   "Palau Islands"
   ]
  },
  "g--philippines": {
@@ -1103,7 +1160,10 @@
    "Subic",
    "Philippines"
   ],
-  "not": []
+  "not": [
+   "san jose city",
+   "nueva ecija"
+  ]
  },
  "g--philippines--luzon": {
   "kind": "Island",
@@ -1188,7 +1248,9 @@
    "Visby",
    "Sweden"
   ],
-  "not": []
+  "not": [
+   "society"
+  ]
  },
  "g--taiwan": {
   "kind": "Country",
@@ -1201,7 +1263,9 @@
    "Penghu",
    "Taiwan"
   ],
-  "not": []
+  "not": [
+   "vips aboard"
+  ]
  },
  "g--united-states": {
   "kind": "Country",
@@ -1242,7 +1306,9 @@
    "Burnham Harbor",
    "Lake Michigan"
   ],
-  "not": [],
+  "not": [
+   "marina city"
+  ],
   "must": [
    "Chicago",
    "Monroe Harbor",
@@ -1344,7 +1410,9 @@
    "Admiralty Bay",
    "Port Elizabeth"
   ],
-  "not": []
+  "not": [
+   "algoa"
+  ]
  },
  "g--seychelles--mahe": {
   "kind": "Island",

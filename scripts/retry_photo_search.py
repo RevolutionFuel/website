@@ -37,11 +37,16 @@ NO_ANIMALS = re.compile(r"\bbirds?\b|gull|pelican|heron|egret|cormorant|frigateb
                         r"crocodile|alligator|insect|butterfly|dragonfly|\bbee\b|spider|coral|shark|\bray\b|octopus|"
                         r"starfish|urchin|jellyfish|monkey|\bdog\b|\bcat\b|\bgoat\b|\bcow\b|\bhorse\b|donkey|"
                         r"rhinella|toad|\bsapo\b|serpiente|stilt|flower|orchid|blossom|\bleaf\b|mushroom|fungus|close-?up|macro|specimen", re.I)
-NO_OLD = re.compile(r"\b(18\d\d|19[0-4]\d)\b|post ?card|photochrom|album|lithograph|painting|oil on canvas|"
-                    r"\bcarta\b|\bmapa\b|^File:No-nb|\bISS\d|astronaut|satellite|NASA|restaurant|volleyball|"
+NO_OLD = re.compile(r"\b(18\d\d|19[0-7]\d)\b|post ?card|photochrom|album|lithograph|painting|oil on canvas|"
+                    r"\bcarta\b|\bmapa\b|^File:No-nb|\bISS[-\d]|astronaut|satellite|NASA|restaurant|volleyball|"
                     r"triathlon|\bvs\b|tournament|stazione|railcar|railway|cemetery|monument", re.I)
 FLAG_CAT = re.compile(r"registered|flag|ships? (of|by|built)|built (in|by)|\bIMO\b|yachts by|ships by", re.I)
-NO_DISASTER = re.compile(r"hurricane|flood|damage|destroy|wreck|debris|tsunami|earthquake|oil spill|fire\b|smoke", re.I)
+FLAG_DESC = re.compile(r"flag|regist|owner|owned|built|home ?port|shipyard", re.I)
+NOT_HERE = re.compile(r"sidewalk|parking|\bcalle\b|avenida|outcrop|geolog|building|tower|\bmall\b|troupes|draught|"
+                      r"narrative|expedition|engraving|pennant|retratos|portrait|fossil|f[oó]siles|conchilla|graffiti|ajuntament|"
+                      r"funnel|lettering|torre de|kaljurand|glezer|masked|figure|assistito|paesaggio con|noaa photo|"
+                      r"blechnum|avicenn?ia|\(forsk|cinema|colegio|balcones|bugwarp|hemithea", re.I)
+NO_DISASTER = re.compile(r"hurricane|flood|damage|destroy|wreck|debris|tsunami|earthquake|oil spill|fire\b|smoke|erupt|errupt", re.I)
 SEA = re.compile(r"beach|coast|bay\b|cove|harbou?r|marina|sea\b|seafront|waterfront|lagoon|island|cliff|shore|"
                  r"anchorage|port\b|sunset|sunrise|aerial|panorama|view", re.I)
 GLAM = re.compile(r"aerial|panorama|sunset|sunrise|turquoise|crystal|paradise|luxury", re.I)
@@ -55,6 +60,9 @@ def words_re(words):
     return re.compile(r"(?<![a-z])(" + "|".join(re.escape(fold(w)) for w in words if w) + r")(?![a-z])")
 
 
+RAW = None
+
+
 def main():
     spec = json.loads((OUT / "spec.json").read_text(encoding="utf-8"))
     result = []
@@ -63,7 +71,9 @@ def main():
         must = words_re(s.get("must") or (s["spots"] + [s["name"]]))
         bar = words_re(s.get("not") or []) if s.get("not") else None
         found = {}
-        for spot in s["spots"][:7]:
+        if RAW is not None:                       # --raw=FILE: re-run the filters on an earlier search
+            found = {pg["title"]: pg for pg in RAW.get(key, [])}
+        for spot in ([] if RAW is not None else s["spots"][:7]):
             for extra in ("yacht", "marina", "beach", "coast"):
                 d = api({"action": "query", "generator": "search", "gsrnamespace": "6", "gsrlimit": "25",
                          "gsrsearch": f"{spot} {extra} filetype:bitmap", **INFO})
@@ -84,7 +94,8 @@ def main():
             cats = "; ".join(c for c in strip((meta.get("Categories") or {}).get("value")).split("|")
                              if not FLAG_CAT.search(c))
             text = f"{title} {desc}"
-            full = fold(f"{title} {desc} {cats}")
+            own = " ".join(x for x in re.split(r"(?<=[.;])\s+", desc) if not FLAG_DESC.search(x))
+            full = fold(f"{title} {own} {cats}")
             if BAD.search(title) or NOT_SCENIC.search(title) or title.removeprefix("File:") in REJECTED:
                 continue
             if NO_MILITARY.search(f"{text} {cats}") or NO_ANIMALS.search(f"{title} {cats}") or NO_DISASTER.search(text) \
@@ -92,7 +103,7 @@ def main():
                 continue
             if not must.search(full) or (bar and bar.search(full)):
                 continue
-            if not (YACHT.search(text) or SEA.search(f"{text} {cats}")):
+            if not (YACHT.search(text) or SEA.search(text)) or NOT_HERE.search(text):
                 continue
             score = (8 if SUPERYACHT.search(text) else 0) + (5 if YACHT.search(f"{text} {cats}") else 0) \
                 + (3 if SEA.search(text) else 0) + (2 if GLAM.search(text) else 0) \
@@ -117,6 +128,11 @@ def main():
 
 
 if __name__ == "__main__":
+    _r = next((a[6:] for a in sys.argv if a.startswith("--raw=")), None)
+    if _r:
+        import gzip
+        with gzip.open(_r, "rt", encoding="utf-8") as _f:
+            RAW = json.load(_f)
     if "--sprites-only" not in sys.argv:
         main()
     W.OUT = OUT                                   # reuse the Wikipedia finder's contact-sheet builder
