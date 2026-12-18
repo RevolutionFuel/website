@@ -1,0 +1,1321 @@
+{
+ "road-town-tortola": {
+  "kind": "port",
+  "slug": "road-town-tortola",
+  "name": "Road Town, Tortola",
+  "spots": [
+   "Road Town",
+   "Road Harbour",
+   "Village Cay",
+   "Nanny Cay",
+   "Tortola"
+  ],
+  "not": []
+ },
+ "royal-van-lent-shipyard": {
+  "kind": "port",
+  "slug": "royal-van-lent-shipyard",
+  "name": "Royal Van Lent Shipyard",
+  "spots": [
+   "Royal Van Lent",
+   "Feadship",
+   "Kaag",
+   "Kagerplassen"
+  ],
+  "not": []
+ },
+ "galisbay": {
+  "kind": "port",
+  "slug": "galisbay",
+  "name": "Galisbay",
+  "spots": [
+   "Galisbay",
+   "Marigot",
+   "Fort Louis",
+   "Saint-Martin"
+  ],
+  "not": [
+   "lucia"
+  ]
+ },
+ "bandos-island": {
+  "kind": "port",
+  "slug": "bandos-island",
+  "name": "Bandos Island",
+  "spots": [
+   "Bandos",
+   "Kuda Bandos",
+   "North Malé Atoll"
+  ],
+  "not": []
+ },
+ "club-de-mar": {
+  "kind": "port",
+  "slug": "club-de-mar",
+  "name": "Club de Mar",
+  "spots": [
+   "Club de Mar",
+   "Porto Pi",
+   "Palma de Mallorca",
+   "Palma"
+  ],
+  "not": []
+ },
+ "dania-cut-superyacht-repair": {
+  "kind": "port",
+  "slug": "dania-cut-superyacht-repair",
+  "name": "Dania Cut Superyacht Repair",
+  "spots": [
+   "Dania Cut",
+   "Dania Beach",
+   "Port Everglades",
+   "Fort Lauderdale"
+  ],
+  "not": []
+ },
+ "kepez": {
+  "kind": "port",
+  "slug": "kepez",
+  "name": "Kepez",
+  "spots": [
+   "Kepez",
+   "Çanakkale",
+   "Canakkale",
+   "Dardanelles"
+  ],
+  "not": []
+ },
+ "majuro": {
+  "kind": "port",
+  "slug": "majuro",
+  "name": "Majuro",
+  "spots": [
+   "Majuro",
+   "Delap",
+   "Uliga",
+   "Marshall Islands"
+  ],
+  "not": []
+ },
+ "marina-taina": {
+  "kind": "port",
+  "slug": "marina-taina",
+  "name": "Marina Taina",
+  "spots": [
+   "Marina Taina",
+   "Punaauia",
+   "Papeete",
+   "Tahiti"
+  ],
+  "not": []
+ },
+ "nieuw-nickerie": {
+  "kind": "port",
+  "slug": "nieuw-nickerie",
+  "name": "Nieuw Nickerie",
+  "spots": [
+   "Nieuw Nickerie",
+   "Nickerie"
+  ],
+  "not": []
+ },
+ "saint-laurent-du-maroni": {
+  "kind": "port",
+  "slug": "saint-laurent-du-maroni",
+  "name": "Saint-Laurent-du-Maroni",
+  "spots": [
+   "Saint-Laurent-du-Maroni",
+   "Maroni"
+  ],
+  "not": []
+ },
+ "shoreham": {
+  "kind": "port",
+  "slug": "shoreham",
+  "name": "Shoreham",
+  "spots": [
+   "Shoreham",
+   "Shoreham-by-Sea",
+   "Shoreham Port",
+   "River Adur"
+  ],
+  "not": []
+ },
+ "stabia": {
+  "kind": "port",
+  "slug": "stabia",
+  "name": "Stabia",
+  "spots": [
+   "Marina di Stabia",
+   "Castellammare di Stabia",
+   "Stabia"
+  ],
+  "not": []
+ },
+ "suez": {
+  "kind": "port",
+  "slug": "suez",
+  "name": "Suez",
+  "spots": [
+   "Port Tewfik",
+   "Suez",
+   "Gulf of Suez",
+   "Suez Canal"
+  ],
+  "not": []
+ },
+ "marina-papagayo": {
+  "kind": "port",
+  "slug": "marina-papagayo",
+  "name": "Marina Papagayo",
+  "spots": [
+   "Marina Papagayo",
+   "Papagayo",
+   "Culebra Bay",
+   "Guanacaste"
+  ],
+  "not": []
+ },
+ "rio-haina": {
+  "kind": "port",
+  "slug": "rio-haina",
+  "name": "Río Haina",
+  "spots": [
+   "Haina",
+   "Bajos de Haina",
+   "Santo Domingo"
+  ],
+  "not": []
+ },
+ "safe-harbor-st-kitts": {
+  "kind": "port",
+  "slug": "safe-harbor-st-kitts",
+  "name": "Safe Harbor St Kitts",
+  "spots": [
+   "Christophe Harbour",
+   "Salt Pans",
+   "Port Zante",
+   "Basseterre",
+   "St Kitts",
+   "Saint Kitts"
+  ],
+  "not": []
+ },
+ "limetree-bay": {
+  "kind": "port",
+  "slug": "limetree-bay",
+  "name": "Limetree Bay",
+  "spots": [
+   "Limetree",
+   "Christiansted",
+   "Frederiksted",
+   "St. Croix",
+   "Saint Croix"
+  ],
+  "not": []
+ },
+ "g--cayman-islands": {
+  "kind": "Country",
+  "path": "cayman-islands/",
+  "name": "Cayman Islands",
+  "spots": [
+   "Grand Cayman",
+   "George Town",
+   "Seven Mile Beach",
+   "Camana Bay",
+   "Cayman"
+  ],
+  "not": []
+ },
+ "g--china": {
+  "kind": "Country",
+  "path": "china/",
+  "name": "China",
+  "spots": [
+   "Sanya",
+   "Hainan",
+   "Xiamen",
+   "Qingdao",
+   "Shenzhen",
+   "China"
+  ],
+  "not": [
+   "singapore"
+  ]
+ },
+ "g--germany": {
+  "kind": "Country",
+  "path": "germany/",
+  "name": "Germany",
+  "spots": [
+   "Kühlungsborn",
+   "Kiel",
+   "Travemünde",
+   "Warnemünde",
+   "Sylt",
+   "Rügen",
+   "Fehmarn",
+   "Germany"
+  ],
+  "not": [
+   "singapore"
+  ]
+ },
+ "g--guyana": {
+  "kind": "Country",
+  "path": "guyana/",
+  "name": "Guyana",
+  "spots": [
+   "Georgetown",
+   "Demerara",
+   "Essequibo",
+   "Guyana"
+  ],
+  "not": [
+   "french guiana"
+  ]
+ },
+ "g--indonesia": {
+  "kind": "Country",
+  "path": "indonesia/",
+  "name": "Indonesia",
+  "spots": [
+   "Benoa",
+   "Bali",
+   "Lombok",
+   "Komodo",
+   "Raja Ampat",
+   "Labuan Bajo",
+   "Indonesia"
+  ],
+  "not": [
+   "singapore"
+  ]
+ },
+ "g--jamaica": {
+  "kind": "Country",
+  "path": "jamaica/",
+  "name": "Jamaica",
+  "spots": [
+   "Montego Bay",
+   "Ocho Rios",
+   "Port Antonio",
+   "Negril",
+   "Jamaica"
+  ],
+  "not": [
+   "jamaica bay",
+   "new york",
+   "queens",
+   "brooklyn"
+  ]
+ },
+ "g--namibia": {
+  "kind": "Country",
+  "path": "namibia/",
+  "name": "Namibia",
+  "spots": [
+   "Walvis Bay",
+   "Lüderitz",
+   "Swakopmund",
+   "Skeleton Coast",
+   "Namibia"
+  ],
+  "not": [
+   "new zealand",
+   "kaikoura"
+  ]
+ },
+ "g--spain": {
+  "kind": "Country",
+  "path": "spain/",
+  "name": "Spain",
+  "spots": [
+   "Puerto Banús",
+   "Marbella",
+   "Port Adriano",
+   "Port d'Andratx",
+   "Port Vell",
+   "Ibiza",
+   "Palma",
+   "Spain"
+  ],
+  "not": [
+   "singapore",
+   "singapur"
+  ]
+ },
+ "g--sri-lanka": {
+  "kind": "Country",
+  "path": "sri-lanka/",
+  "name": "Sri Lanka",
+  "spots": [
+   "Galle",
+   "Mirissa",
+   "Trincomalee",
+   "Colombo",
+   "Sri Lanka"
+  ],
+  "not": [
+   "victoria, bc",
+   "canada"
+  ]
+ },
+ "g--tonga": {
+  "kind": "Country",
+  "path": "tonga/",
+  "name": "Tonga",
+  "spots": [
+   "Vava'u",
+   "Neiafu",
+   "Nuku'alofa",
+   "Tongatapu",
+   "Tonga"
+  ],
+  "not": []
+ },
+ "g--areas--leeward-antilles": {
+  "kind": "Cruising area",
+  "path": "areas/leeward-antilles/",
+  "name": "Leeward Antilles",
+  "spots": [
+   "Aruba",
+   "Curaçao",
+   "Curacao",
+   "Bonaire",
+   "Willemstad",
+   "Kralendijk"
+  ],
+  "not": [
+   "maarten",
+   "martin"
+  ]
+ },
+ "g--areas--north-africa": {
+  "kind": "Cruising area",
+  "path": "areas/north-africa/",
+  "name": "North Africa",
+  "spots": [
+   "Monastir",
+   "Hammamet",
+   "Port El Kantaoui",
+   "Sidi Bou Said",
+   "Tangier",
+   "Marina Smir",
+   "Tunisia",
+   "Morocco"
+  ],
+  "not": [
+   "south africa",
+   "cape town"
+  ]
+ },
+ "g--areas--west-africa": {
+  "kind": "Cruising area",
+  "path": "areas/west-africa/",
+  "name": "West Africa",
+  "spots": [
+   "Dakar",
+   "Senegal",
+   "Gambia",
+   "Abidjan",
+   "Ghana",
+   "Freetown",
+   "Gorée"
+  ],
+  "not": [
+   "south africa"
+  ]
+ },
+ "g--areas--west-atlantic": {
+  "kind": "Cruising area",
+  "path": "areas/west-atlantic/",
+  "name": "West Atlantic",
+  "spots": [
+   "Bermuda",
+   "Nassau",
+   "Bahamas",
+   "Exumas",
+   "Atlantic Ocean"
+  ],
+  "not": [
+   "sweden",
+   "swedish"
+  ]
+ },
+ "g--areas--windward-islands": {
+  "kind": "Cruising area",
+  "path": "areas/windward-islands/",
+  "name": "Windward Islands",
+  "spots": [
+   "Grenada",
+   "Saint Lucia",
+   "St. Lucia",
+   "Grenadines",
+   "Martinique",
+   "Bequia",
+   "Rodney Bay",
+   "Tobago Cays"
+  ],
+  "not": [
+   "kaneohe",
+   "hawaii",
+   "oahu"
+  ]
+ },
+ "g--united-states--louisiana": {
+  "kind": "State",
+  "path": "united-states/louisiana/",
+  "name": "Louisiana",
+  "spots": [
+   "New Orleans",
+   "Lake Pontchartrain",
+   "Grand Isle",
+   "Louisiana"
+  ],
+  "not": [
+   "katrina",
+   "flood",
+   "hurricane"
+  ]
+ },
+ "g--guadeloupe--basse-terre": {
+  "kind": "Island",
+  "path": "guadeloupe/basse-terre/",
+  "name": "Basse-Terre",
+  "spots": [
+   "Deshaies",
+   "Bouillante",
+   "Malendure",
+   "Pointe-Noire",
+   "Basse-Terre",
+   "Guadeloupe"
+  ],
+  "not": [
+   "arcachon",
+   "pilat",
+   "pyla"
+  ]
+ },
+ "g--united-kingdom--great-britain": {
+  "kind": "Island",
+  "path": "united-kingdom/great-britain/",
+  "name": "Great Britain",
+  "spots": [
+   "Cowes",
+   "Solent",
+   "Dartmouth",
+   "Lymington",
+   "Salcombe",
+   "Falmouth",
+   "Poole",
+   "Cornwall"
+  ],
+  "not": [
+   "virgin islands",
+   "antigua",
+   "massachusetts",
+   "maine"
+  ]
+ },
+ "g--united-states--kodiak": {
+  "kind": "Island",
+  "path": "united-states/kodiak/",
+  "name": "Kodiak",
+  "spots": [
+   "Kodiak",
+   "St. Paul Harbor"
+  ],
+  "not": [
+   "victoria"
+  ]
+ },
+ "g--papua-new-guinea--new-britain": {
+  "kind": "Island",
+  "path": "papua-new-guinea/new-britain/",
+  "name": "New Britain",
+  "spots": [
+   "Rabaul",
+   "Kokopo",
+   "Kimbe",
+   "New Britain"
+  ],
+  "not": [
+   "buckler",
+   "new britain, connecticut",
+   "connecticut"
+  ]
+ },
+ "g--cape-verde--sao-vicente": {
+  "kind": "Island",
+  "path": "cape-verde/sao-vicente/",
+  "name": "São Vicente",
+  "spots": [
+   "Mindelo",
+   "Porto Grande",
+   "São Vicente",
+   "Cape Verde",
+   "Cabo Verde"
+  ],
+  "not": [
+   "madeira"
+  ]
+ },
+ "g--antigua-and-barbuda": {
+  "kind": "Country",
+  "path": "antigua-and-barbuda/",
+  "name": "Antigua and Barbuda",
+  "spots": [
+   "English Harbour",
+   "Falmouth Harbour",
+   "Nelson's Dockyard",
+   "Jolly Harbour",
+   "Antigua"
+  ],
+  "not": []
+ },
+ "g--areas--east-africa": {
+  "kind": "Cruising area",
+  "path": "areas/east-africa/",
+  "name": "East Africa",
+  "spots": [
+   "Zanzibar",
+   "Mombasa",
+   "Lamu",
+   "Dar es Salaam",
+   "Kilifi",
+   "Watamu"
+  ],
+  "not": []
+ },
+ "g--areas--east-atlantic": {
+  "kind": "Cruising area",
+  "path": "areas/east-atlantic/",
+  "name": "East Atlantic",
+  "spots": [
+   "Funchal",
+   "Madeira",
+   "Las Palmas",
+   "Canary Islands",
+   "Azores",
+   "Mindelo"
+  ],
+  "not": []
+ },
+ "g--areas--eastern-italy": {
+  "kind": "Cruising area",
+  "path": "areas/eastern-italy/",
+  "name": "Eastern Italy",
+  "spots": [
+   "Venice",
+   "Ancona",
+   "Trieste",
+   "Polignano",
+   "Bari",
+   "Brindisi",
+   "Rimini",
+   "Puglia"
+  ],
+  "not": []
+ },
+ "g--areas--strait-of-gibraltar": {
+  "kind": "Cruising area",
+  "path": "areas/strait-of-gibraltar/",
+  "name": "Strait of Gibraltar",
+  "spots": [
+   "Strait of Gibraltar",
+   "Gibraltar",
+   "Tarifa",
+   "Tangier",
+   "Ceuta",
+   "Sotogrande"
+  ],
+  "not": [
+   "singapore"
+  ]
+ },
+ "g--argentina": {
+  "kind": "Country",
+  "path": "argentina/",
+  "name": "Argentina",
+  "spots": [
+   "Puerto Madero",
+   "Buenos Aires",
+   "Ushuaia",
+   "Mar del Plata",
+   "Tigre",
+   "Argentina"
+  ],
+  "not": []
+ },
+ "g--aruba": {
+  "kind": "Country",
+  "path": "aruba/",
+  "name": "Aruba",
+  "spots": [
+   "Aruba",
+   "Oranjestad",
+   "Renaissance Marina",
+   "Eagle Beach",
+   "Palm Beach"
+  ],
+  "not": []
+ },
+ "g--bahamas--new-providence": {
+  "kind": "Island",
+  "path": "bahamas/new-providence/",
+  "name": "New Providence",
+  "spots": [
+   "Nassau",
+   "Paradise Island",
+   "Atlantis",
+   "New Providence",
+   "Albany"
+  ],
+  "not": []
+ },
+ "g--bahrain": {
+  "kind": "Country",
+  "path": "bahrain/",
+  "name": "Bahrain",
+  "spots": [
+   "Bahrain",
+   "Manama",
+   "Amwaj",
+   "Bahrain Bay"
+  ],
+  "not": []
+ },
+ "g--cambodia": {
+  "kind": "Country",
+  "path": "cambodia/",
+  "name": "Cambodia",
+  "spots": [
+   "Sihanoukville",
+   "Koh Rong",
+   "Kep",
+   "Kampot",
+   "Cambodia"
+  ],
+  "not": []
+ },
+ "g--cape-verde": {
+  "kind": "Country",
+  "path": "cape-verde/",
+  "name": "Cape Verde",
+  "spots": [
+   "Mindelo",
+   "Santa Maria",
+   "Sal",
+   "Boa Vista",
+   "Cabo Verde",
+   "Cape Verde"
+  ],
+  "not": []
+ },
+ "g--chile": {
+  "kind": "Country",
+  "path": "chile/",
+  "name": "Chile",
+  "spots": [
+   "Valparaíso",
+   "Viña del Mar",
+   "Puerto Montt",
+   "Chiloé",
+   "Patagonia",
+   "Chile"
+  ],
+  "not": []
+ },
+ "g--costa-rica": {
+  "kind": "Country",
+  "path": "costa-rica/",
+  "name": "Costa Rica",
+  "spots": [
+   "Papagayo",
+   "Los Sueños",
+   "Quepos",
+   "Tamarindo",
+   "Guanacaste",
+   "Costa Rica"
+  ],
+  "not": []
+ },
+ "g--dominican-republic": {
+  "kind": "Country",
+  "path": "dominican-republic/",
+  "name": "Dominican Republic",
+  "spots": [
+   "Cap Cana",
+   "Casa de Campo",
+   "Punta Cana",
+   "Samaná",
+   "Dominican Republic"
+  ],
+  "not": []
+ },
+ "g--ecuador": {
+  "kind": "Country",
+  "path": "ecuador/",
+  "name": "Ecuador",
+  "spots": [
+   "Galápagos",
+   "Galapagos",
+   "Puerto Ayora",
+   "Salinas",
+   "Manta",
+   "Ecuador"
+  ],
+  "not": []
+ },
+ "g--ecuador--baltra": {
+  "kind": "Island",
+  "path": "ecuador/baltra/",
+  "name": "Baltra",
+  "spots": [
+   "Baltra",
+   "Itabaca",
+   "Puerto Ayora",
+   "Santa Cruz Island"
+  ],
+  "not": []
+ },
+ "g--fiji": {
+  "kind": "Country",
+  "path": "fiji/",
+  "name": "Fiji",
+  "spots": [
+   "Port Denarau",
+   "Denarau",
+   "Musket Cove",
+   "Mamanuca",
+   "Yasawa",
+   "Savusavu",
+   "Fiji"
+  ],
+  "not": []
+ },
+ "g--french-guiana": {
+  "kind": "Country",
+  "path": "french-guiana/",
+  "name": "French Guiana",
+  "spots": [
+   "Îles du Salut",
+   "Iles du Salut",
+   "Cayenne",
+   "Kourou",
+   "Guyane",
+   "French Guiana"
+  ],
+  "not": []
+ },
+ "g--french-polynesia--tahiti": {
+  "kind": "Island",
+  "path": "french-polynesia/tahiti/",
+  "name": "Tahiti",
+  "spots": [
+   "Papeete",
+   "Marina Taina",
+   "Tahiti"
+  ],
+  "not": [
+   "moorea"
+  ]
+ },
+ "g--gibraltar": {
+  "kind": "Country",
+  "path": "gibraltar/",
+  "name": "Gibraltar",
+  "spots": [
+   "Ocean Village",
+   "Queensway Quay",
+   "Marina Bay Gibraltar",
+   "Gibraltar"
+  ],
+  "not": [
+   "singapore"
+  ]
+ },
+ "g--greece": {
+  "kind": "Country",
+  "path": "greece/",
+  "name": "Greece",
+  "spots": [
+   "Mykonos",
+   "Hydra",
+   "Santorini",
+   "Navagio",
+   "Symi",
+   "Paxos",
+   "Lefkada",
+   "Greece"
+  ],
+  "not": []
+ },
+ "g--iceland": {
+  "kind": "Country",
+  "path": "iceland/",
+  "name": "Iceland",
+  "spots": [
+   "Reykjavík",
+   "Reykjavik",
+   "Húsavík",
+   "Siglufjörður",
+   "Iceland"
+  ],
+  "not": []
+ },
+ "g--india": {
+  "kind": "Country",
+  "path": "india/",
+  "name": "India",
+  "spots": [
+   "Goa",
+   "Gateway of India",
+   "Kochi",
+   "Kerala",
+   "Andaman",
+   "India"
+  ],
+  "not": []
+ },
+ "g--islands--borneo": {
+  "kind": "Island",
+  "path": "islands/borneo/",
+  "name": "Borneo",
+  "spots": [
+   "Sutera Harbour",
+   "Kota Kinabalu",
+   "Sabah",
+   "Labuan",
+   "Borneo",
+   "Brunei"
+  ],
+  "not": []
+ },
+ "g--italy--sardinia": {
+  "kind": "Island",
+  "path": "italy/sardinia/",
+  "name": "Sardinia",
+  "spots": [
+   "Porto Cervo",
+   "Costa Smeralda",
+   "Porto Rotondo",
+   "La Maddalena",
+   "Sardinia",
+   "Sardegna"
+  ],
+  "not": []
+ },
+ "g--japan": {
+  "kind": "Country",
+  "path": "japan/",
+  "name": "Japan",
+  "spots": [
+   "Yokohama",
+   "Hayama",
+   "Enoshima",
+   "Okinawa",
+   "Kobe",
+   "Japan"
+  ],
+  "not": []
+ },
+ "g--kenya": {
+  "kind": "Country",
+  "path": "kenya/",
+  "name": "Kenya",
+  "spots": [
+   "Lamu",
+   "Mombasa",
+   "Diani",
+   "Kilifi",
+   "Watamu",
+   "Malindi",
+   "Kenya"
+  ],
+  "not": []
+ },
+ "g--marshall-islands": {
+  "kind": "Country",
+  "path": "marshall-islands/",
+  "name": "Marshall Islands",
+  "spots": [
+   "Majuro",
+   "Arno",
+   "Marshall Islands"
+  ],
+  "not": [
+   "kwajalein"
+  ]
+ },
+ "g--mexico": {
+  "kind": "Country",
+  "path": "mexico/",
+  "name": "Mexico",
+  "spots": [
+   "Cabo San Lucas",
+   "Puerto Vallarta",
+   "Isla Mujeres",
+   "Cancún",
+   "La Paz",
+   "Mexico"
+  ],
+  "not": []
+ },
+ "g--netherlands": {
+  "kind": "Country",
+  "path": "netherlands/",
+  "name": "Netherlands",
+  "spots": [
+   "Amsterdam",
+   "Hoorn",
+   "IJsselmeer",
+   "Harlingen",
+   "Scheveningen",
+   "Netherlands"
+  ],
+  "not": []
+ },
+ "g--norway--spitsbergen": {
+  "kind": "Island",
+  "path": "norway/spitsbergen/",
+  "name": "Spitsbergen",
+  "spots": [
+   "Longyearbyen",
+   "Ny-Ålesund",
+   "Spitsbergen",
+   "Svalbard"
+  ],
+  "not": []
+ },
+ "g--palau": {
+  "kind": "Country",
+  "path": "palau/",
+  "name": "Palau",
+  "spots": [
+   "Rock Islands",
+   "Koror",
+   "Malakal",
+   "Palau"
+  ],
+  "not": []
+ },
+ "g--philippines": {
+  "kind": "Country",
+  "path": "philippines/",
+  "name": "Philippines",
+  "spots": [
+   "El Nido",
+   "Palawan",
+   "Boracay",
+   "Coron",
+   "Subic",
+   "Philippines"
+  ],
+  "not": []
+ },
+ "g--philippines--luzon": {
+  "kind": "Island",
+  "path": "philippines/luzon/",
+  "name": "Luzon",
+  "spots": [
+   "Subic Bay",
+   "Manila Bay",
+   "Batangas",
+   "Anilao",
+   "Pagudpud",
+   "Luzon"
+  ],
+  "not": []
+ },
+ "g--philippines--mindanao": {
+  "kind": "Island",
+  "path": "philippines/mindanao/",
+  "name": "Mindanao",
+  "spots": [
+   "Siargao",
+   "Samal",
+   "Davao",
+   "Mindanao"
+  ],
+  "not": []
+ },
+ "g--saint-vincent-and-the-grenadines": {
+  "kind": "Country",
+  "path": "saint-vincent-and-the-grenadines/",
+  "name": "Saint Vincent and the Grenadines",
+  "spots": [
+   "Tobago Cays",
+   "Bequia",
+   "Mustique",
+   "Union Island",
+   "Canouan",
+   "Grenadines"
+  ],
+  "not": []
+ },
+ "g--saudi-arabia": {
+  "kind": "Country",
+  "path": "saudi-arabia/",
+  "name": "Saudi Arabia",
+  "spots": [
+   "Jeddah",
+   "Red Sea",
+   "Yanbu",
+   "Saudi Arabia"
+  ],
+  "not": []
+ },
+ "g--suriname": {
+  "kind": "Country",
+  "path": "suriname/",
+  "name": "Suriname",
+  "spots": [
+   "Paramaribo",
+   "Suriname River",
+   "Commewijne",
+   "Suriname"
+  ],
+  "not": []
+ },
+ "g--sweden": {
+  "kind": "Country",
+  "path": "sweden/",
+  "name": "Sweden",
+  "spots": [
+   "Sandhamn",
+   "Marstrand",
+   "Smögen",
+   "Stockholm archipelago",
+   "Visby",
+   "Sweden"
+  ],
+  "not": []
+ },
+ "g--taiwan": {
+  "kind": "Country",
+  "path": "taiwan/",
+  "name": "Taiwan",
+  "spots": [
+   "Kaohsiung",
+   "Keelung",
+   "Kenting",
+   "Penghu",
+   "Taiwan"
+  ],
+  "not": []
+ },
+ "g--united-states": {
+  "kind": "Country",
+  "path": "united-states/",
+  "name": "United States",
+  "spots": [
+   "Fort Lauderdale",
+   "Newport",
+   "Nantucket",
+   "Palm Beach",
+   "Florida Keys",
+   "San Diego",
+   "Sag Harbor"
+  ],
+  "not": []
+ },
+ "g--united-states--hawaii": {
+  "kind": "State",
+  "path": "united-states/hawaii/",
+  "name": "Hawaii",
+  "spots": [
+   "Honolulu",
+   "Ala Wai",
+   "Waikiki",
+   "Lahaina",
+   "Kona",
+   "Hawaii"
+  ],
+  "not": []
+ },
+ "g--united-states--illinois": {
+  "kind": "State",
+  "path": "united-states/illinois/",
+  "name": "Illinois",
+  "spots": [
+   "Chicago",
+   "Monroe Harbor",
+   "Burnham Harbor",
+   "Lake Michigan"
+  ],
+  "not": []
+ },
+ "g--saint-martin": {
+  "kind": "Country",
+  "path": "saint-martin/",
+  "name": "Saint Martin",
+  "spots": [
+   "Marigot",
+   "Grand Case",
+   "Orient Bay",
+   "Anse Marcel",
+   "Saint-Martin"
+  ],
+  "not": [
+   "lucia"
+  ]
+ },
+ "g--islands--saint-martin": {
+  "kind": "Island",
+  "path": "islands/saint-martin/",
+  "name": "Saint Martin",
+  "spots": [
+   "Simpson Bay",
+   "Sint Maarten",
+   "St. Maarten",
+   "Philipsburg",
+   "Marigot",
+   "Saint Martin"
+  ],
+  "not": [
+   "lucia"
+  ]
+ },
+ "g--ireland": {
+  "kind": "Country",
+  "path": "ireland/",
+  "name": "Ireland",
+  "spots": [
+   "Kinsale",
+   "Dún Laoghaire",
+   "Dun Laoghaire",
+   "Howth",
+   "Dingle",
+   "Cork Harbour",
+   "Ireland"
+  ],
+  "not": []
+ },
+ "g--djibouti": {
+  "kind": "Country",
+  "path": "djibouti/",
+  "name": "Djibouti",
+  "spots": [
+   "Tadjoura",
+   "Djibouti"
+  ],
+  "not": [
+   "base",
+   "camp lemonnier"
+  ]
+ },
+ "g--portugal--faial": {
+  "kind": "Island",
+  "path": "portugal/faial/",
+  "name": "Faial",
+  "spots": [
+   "Horta",
+   "Faial"
+  ],
+  "not": []
+ },
+ "g--japan--honshu": {
+  "kind": "Island",
+  "path": "japan/honshu/",
+  "name": "Honshu",
+  "spots": [
+   "Yokohama",
+   "Hayama",
+   "Enoshima",
+   "Kamakura",
+   "Kobe",
+   "Tokyo Bay"
+  ],
+  "not": []
+ },
+ "g--saint-vincent-and-the-grenadines--bequia": {
+  "kind": "Island",
+  "path": "saint-vincent-and-the-grenadines/bequia/",
+  "name": "Bequia",
+  "spots": [
+   "Bequia",
+   "Admiralty Bay",
+   "Port Elizabeth"
+  ],
+  "not": []
+ },
+ "g--seychelles--mahe": {
+  "kind": "Island",
+  "path": "seychelles/mahe/",
+  "name": "Mahé",
+  "spots": [
+   "Mahé",
+   "Mahe",
+   "Eden Island",
+   "Beau Vallon",
+   "Victoria, Seychelles"
+  ],
+  "not": []
+ },
+ "g--saint-vincent-and-the-grenadines--canouan": {
+  "kind": "Island",
+  "path": "saint-vincent-and-the-grenadines/canouan/",
+  "name": "Canouan",
+  "spots": [
+   "Canouan",
+   "Glossy Bay",
+   "Charlestown"
+  ],
+  "not": []
+ },
+ "g--united-states--dania-beach": {
+  "kind": "City",
+  "path": "united-states/dania-beach/",
+  "name": "Dania Beach",
+  "spots": [
+   "Dania Beach",
+   "Dania",
+   "Port Everglades"
+  ],
+  "not": []
+ },
+ "g--suriname--paramaribo": {
+  "kind": "City",
+  "path": "suriname/paramaribo/",
+  "name": "Paramaribo",
+  "spots": [
+   "Paramaribo",
+   "Suriname River",
+   "Waterkant"
+  ],
+  "not": []
+ },
+ "g--areas--southern-italy": {
+  "kind": "Cruising area",
+  "path": "areas/southern-italy/",
+  "name": "Southern Italy",
+  "spots": [
+   "Amalfi",
+   "Positano",
+   "Capri",
+   "Sorrento",
+   "Taormina",
+   "Tropea",
+   "Polignano"
+  ],
+  "not": []
+ },
+ "g--areas--costa-blanca-and-costa-calida": {
+  "kind": "Cruising area",
+  "path": "areas/costa-blanca-and-costa-calida/",
+  "name": "Costa Blanca and Costa Cálida",
+  "spots": [
+   "Dénia",
+   "Jávea",
+   "Altea",
+   "Calpe",
+   "Alicante",
+   "Torrevieja",
+   "Mar Menor",
+   "Costa Blanca"
+  ],
+  "not": []
+ }
+}

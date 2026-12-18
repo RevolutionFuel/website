@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Second-round photo search for the locations and area pages whose first candidates were wrong or weak.
+
+Reads tools/retry-photo-candidates/spec.json ({key: {kind, slug or path, name, spots, not}}). For each
+spot it searches Wikimedia Commons for yacht, marina and beach shots, then keeps only photos that:
+  - are free-licence landscape JPEGs at least 1600 px wide;
+  - name the place (one of the spots, in the title, description or categories), and none of "not";
+  - show no military, coastguard or police subjects and are not close-ups of animals or plants.
+Yacht and marina shots rank first, then touristic sea and coast views (John, 18 Dec 2026).
+Writes tools/retry-photo-candidates/candidates.json; --sprites=DIR builds contact sheets.
+Runs in GitHub Actions ("Retry photo search").
+"""
+import json
+import re
+import sys
+import time
+import unicodedata
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from photo_candidates import ALLOWED, BAD, REJECTED, SHIPPING, SUPERYACHT, YACHT, api, pages, strip  # noqa: E402
+from site_chrome import ROOT  # noqa: E402
+import wiki_photo_candidates as W  # noqa: E402
+from group_photo_candidates import NOT_SCENIC  # noqa: E402
+
+OUT = ROOT / "tools" / "retry-photo-candidates"
+INFO = {"prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "480",
+        "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl|ImageDescription|Categories"}
+
+NO_MILITARY = re.compile(r"\bnavy\b|naval|military|army|\bmarines?\b(?! *(bay|park|drive))|marine corps|coast ?guard|uscg|"
+                         r"\busn[sc]?\b|\buss\b|\bhms\b|\bhmas\b|\bins\b|\bjs\b|police|soldier|sailors|airmen|troops|"
+                         r"warship|frigate|destroyer|corvette|patrol|submarine|aircraft carrier|amphibious|exercise|"
+                         r"deployment|landing craft|\bdvids\b|seabee|\bnato\b|defen[cs]e force|guardsm|"
+                         r"\d{6}-[a-z]-[a-z0-9]{5}", re.I)
+NO_ANIMALS = re.compile(r"\bbirds?\b|gull|pelican|heron|egret|cormorant|frigatebird|booby|tern\b|penguin|flamingo|"
+                        r"\bfish\b|crab|turtle|tortoise|dolphin|whale|\bseals?\b|sea lion|iguana|lizard|gecko|snake|"
+                        r"crocodile|alligator|insect|butterfly|dragonfly|\bbee\b|spider|coral|shark|\bray\b|octopus|"
+                        r"starfish|urchin|jellyfish|monkey|\bdog\b|\bcat\b|\bgoat\b|\bcow\b|\bhorse\b|donkey|"
+                        r"flower|orchid|blossom|\bleaf\b|mushroom|fungus|close-?up|macro|specimen", re.I)
+NO_DISASTER = re.compile(r"hurricane|flood|damage|destroy|wreck|debris|tsunami|earthquake|oil spill|fire\b|smoke", re.I)
+SEA = re.compile(r"beach|coast|bay\b|cove|harbou?r|marina|sea\b|seafront|waterfront|lagoon|island|cliff|shore|"
+                 r"anchorage|port\b|sunset|sunrise|aerial|panorama|view", re.I)
+GLAM = re.compile(r"aerial|panorama|sunset|sunrise|turquoise|crystal|paradise|luxury", re.I)
+
+
+def fold(s):
+    return unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+
+
+def words_re(words):
+    return re.compile(r"(?<![a-z])(" + "|".join(re.escape(fold(w)) for w in words if w) + r")(?![a-z])")
+
+
+def main():
+    spec = json.loads((OUT / "spec.json").read_text(encoding="utf-8"))
+    result = []
+    for key, s in spec.items():
+        must = words_re(s["spots"] + [s["name"]])
+        bar = words_re(s.get("not") or []) if s.get("not") else None
+        found = {}
+        for spot in s["spots"][:7]:
+            for extra in ("yacht", "marina", "beach", "coast"):
+                d = api({"action": "query", "generator": "search", "gsrnamespace": "6", "gsrlimit": "25",
+                         "gsrsearch": f"{spot} {extra} filetype:bitmap", **INFO})
+                for pg in pages(d):
+                    found.setdefault(pg["title"], pg)
+                time.sleep(0.2)
+        out = []
+        for title, pg in found.items():
+            ii = (pg.get("imageinfo") or [{}])[0]
+            meta = ii.get("extmetadata") or {}
+            lic = strip((meta.get("LicenseShortName") or {}).get("value"))
+            if ii.get("mime") != "image/jpeg" or (ii.get("width") or 0) < 1600 or ii["width"] < ii.get("height", 0) * 1.2:
+                continue
+            if not ALLOWED.match(lic) or re.search(r"\b(nc|nd)\b", lic, re.I):
+                continue
+            desc = strip((meta.get("ImageDescription") or {}).get("value"))[:300]
+            cats = strip((meta.get("Categories") or {}).get("value")).replace("|", "; ")
+            text = f"{title} {desc}"
+            full = fold(f"{title} {desc} {cats}")
+            if BAD.search(title) or NOT_SCENIC.search(title) or title.removeprefix("File:") in REJECTED:
+                continue
+            if NO_MILITARY.search(f"{text} {cats}") or NO_ANIMALS.search(f"{title} {cats}") or NO_DISASTER.search(text):
+                continue
+            if not must.search(full) or (bar and bar.search(full)):
+                continue
+            if not (YACHT.search(text) or SEA.search(f"{text} {cats}")):
+                continue
+            score = (8 if SUPERYACHT.search(text) else 0) + (5 if YACHT.search(f"{text} {cats}") else 0) \
+                + (3 if SEA.search(text) else 0) + (2 if GLAM.search(text) else 0) \
+                + min(ii["width"] // 2000, 2) - (3 if SHIPPING.search(text) else 0)
+            out.append({"title": title, "article": None, "score": score, "width": ii["width"], "height": ii["height"],
+                        "thumb": ii.get("thumburl"), "page_url": ii.get("descriptionurl"),
+                        "credit": strip((meta.get("Artist") or {}).get("value"))[:200] or "Unknown author",
+                        "licence": lic, "licence_url": strip((meta.get("LicenseUrl") or {}).get("value")) or None,
+                        "description": desc})
+        out.sort(key=lambda c: -c["score"])
+        result.append({"slug": key, "kind": s["kind"], "target": s.get("slug") or s.get("path"), "name": s["name"],
+                       "current": None, "candidates": out[:8]})
+        print(f"{s['name']}: {len(found)} found, {len(out)} usable", flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "candidates.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    if "--sprites-only" not in sys.argv:
+        main()
+    W.OUT = OUT                                   # reuse the Wikipedia finder's contact-sheet builder
+    d = next((a[10:] for a in sys.argv if a.startswith("--sprites=")), None)
+    if d:
+        W.sprites(Path(d))
