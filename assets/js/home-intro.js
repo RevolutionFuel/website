@@ -44,6 +44,22 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const saveData = !!navigator.connection?.saveData
   || (navigator.deviceMemory && navigator.deviceMemory <= 2)
   || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+// No globe either where 3D graphics would be drawn by the processor instead of a graphics chip
+// (old or very cheap phones, remote desktops, Google's PageSpeed test machines): the globe is
+// redrawn every frame, and in software that keeps the page too busy to respond to taps.
+function fastWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    const opts = { failIfMajorPerformanceCaveat: true };
+    const gl = c.getContext('webgl2', opts) || c.getContext('webgl', opts);
+    if (!gl) return false;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render driver/i.test(renderer);
+  } catch { return false; }
+}
+const noGlobe = saveData || /[?&]noglobe\b/.test(location.search) || !fastWebGL();
 // The globe is redrawn every frame, so its pixel density is capped: a phone at 3x would otherwise
 // draw about 14 times the pixels of a 1x laptop screen. 1.5x on phones and 2x elsewhere still look sharp.
 const GLOBE_DPR = Math.min(devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1.5 : 2);
@@ -366,7 +382,7 @@ async function addPins() {
 
 let globeStarted = false;
 async function startGlobe() {
-  if (globeStarted || saveData) return;
+  if (globeStarted || noGlobe) return;
   globeStarted = true;
   try { await loadMapbox(); } catch (e) { return; }      // no globe: the black backdrop stays
   mapboxgl.accessToken = MAPBOX_TOKEN;
@@ -528,7 +544,7 @@ new ResizeObserver(() => { measure(); place(); }).observe(hero);   // e.g. once 
 addEventListener('scroll', place, { passive: true });
 if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); place(); });
 function openingDone() { window.rfOpeningDone = true; document.dispatchEvent(new Event('rf:opening-done')); }
-if (!saveData) { preloadMapbox(); loadPins(); }
+if (!noGlobe) { preloadMapbox(); loadPins(); }
 if (!intro) { startGlobe(); openingDone(); }   // no opening: everything starts now
 // (with the opening, the Brent charts and glossary wait for the first scroll: openingDone in place())
 raf = requestAnimationFrame(frame);
