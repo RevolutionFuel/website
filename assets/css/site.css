@@ -1641,3 +1641,14 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
 .leaflet-container .rf-locate a { display: flex; align-items: center; justify-content: center; padding: 0; line-height: 0; color: var(--rf-purple-900); border-radius: 8px; }
 .leaflet-container .rf-locate a svg { width: 18px; height: 18px; }
 .leaflet-bottom.leaflet-right .rf-locate { margin-bottom: 8px; }
+
+/* About page contact cards on phones: a small photo beside the name and role, then the text and
+   the contact details across the card's full width, so the email address fits (pre-launch list D5) */
+@media (max-width: 600px) {
+  .person { grid-template-columns: 84px 1fr; column-gap: 0.9rem; row-gap: 0; align-items: center; }
+  .person > div { display: contents; }
+  .person img { width: 84px; height: 105px; grid-row: 1 / span 2; align-self: start; }
+  .person h3 { align-self: end; }
+  .person .role { align-self: start; margin-bottom: 0; }
+  .person > div > p:not(.role) { grid-column: 1 / -1; margin: 0.9rem 0 0; }
+}
