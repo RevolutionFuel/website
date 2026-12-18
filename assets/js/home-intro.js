@@ -21,9 +21,10 @@
 //
 // With reduced motion there is no opening: the finished logo is in the header and the
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
-import * as logo from './logo-intro.js?v=8e435a92';
+import * as logo from './logo-intro.js?v=c8309431';
 import { PATH } from './globe-path.js?v=5a8b362c';
 import { fxMap, fxTick } from './globe-fx.js?v=11304537';
+import { createLogoVideo } from './logo-video.js?v=467b1a8c';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
 const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
@@ -446,16 +447,49 @@ let lastPose = null;
 // first strokes don't stutter: the page's load event and three smooth frames, or 1.2 s at most (18 Dec 2026).
 let gateOpen = still || !intro, pageLoaded = document.readyState === 'complete', gateT0 = null, gateLast = 0, calm = 0;
 if (!pageLoaded) addEventListener('load', () => { pageLoaded = true; }, { once: true });
+
+// The logo as a pre-made video (logo-video.js; John, 18 Dec 2026: drawn live, it stuttered on phones). Used unless
+// the logo's settings have been changed on the dev site (the video shows the standard ones), on data saver, or
+// with ?live in the address. If the video is not ready within 2.5 s, or won't play, the live logo is used instead.
+const LOGO_LAYERS = [logoSvg, document.querySelector('.hi-prop')];
+let lv = null, videoOn = false;
+if (intro && !still && !saveData && !/[?&]live\b/.test(location.search)
+    && JSON.stringify(logo.cfg) === JSON.stringify(logo.DEFAULTS)) {
+  try { lv = createLogoVideo(document.querySelector('.intro-logo-box')); } catch (e) { lv = null; }
+}
+function dropVideo() { if (lv) { lv.stop(); lv = null; } }
+function startVideo() {
+  videoOn = true;
+  for (const el of LOGO_LAYERS) el.style.visibility = 'hidden';
+  lv.start().then(ok => { if (!ok) endVideo(0); });
+}
+// hand over to the live logo at time t (the video's end, or wherever it was stopped)
+function endVideo(t) {
+  if (!videoOn) return;
+  videoOn = false;
+  logo.seek(Math.min(t, logo.totalDuration()));
+  logo.follow(logo.time());
+  for (const el of LOGO_LAYERS) el.style.visibility = '';
+  dropVideo();
+}
+logo.onManual(() => { if (videoOn) endVideo(lv ? lv.time() : 0); else dropVideo(); });
+
 function frame(now) {
   if (!gateOpen) {
     if (gateT0 === null) gateT0 = now;
     calm = pageLoaded && now - gateLast < 34 ? calm + 1 : 0;
     gateLast = now;
-    if (calm >= 3 || now - gateT0 > 1200) { gateOpen = true; performance.mark?.('rf-logo-start'); }
-    else { raf = requestAnimationFrame(frame); return; }
+    if (lv && (lv.failed || now - gateT0 > 2500)) dropVideo();          // too slow to arrive: draw it live
+    const settled = calm >= 3 || now - gateT0 > 1200;
+    if (settled && (!lv || lv.ready)) {
+      gateOpen = true; performance.mark?.('rf-logo-start');
+      if (lv) startVideo();
+    } else { raf = requestAnimationFrame(frame); return; }
   }
   if (!still) {
-    const t = logo.tick(now);
+    if (videoOn && lv && (lv.ended() || lv.time() >= logo.totalDuration() - 0.001)) endVideo(logo.totalDuration());
+    const t = videoOn ? logo.follow(lv.time()) : logo.tick(now);
+    if (videoOn) logo.hazeAt(t);
     if (t >= TEMPO.load) startGlobe();
     // the tagline counts from the globe's bar line (or two bars after it was due, if there is no globe)
     if (tagBase === null && t >= TEMPO.at + 2 * TEMPO.bar) tagBase = TEMPO.at + 2 * TEMPO.bar;
@@ -463,7 +497,7 @@ function frame(now) {
       introDone = true; place();
       if (hint) hint.style.setProperty('--hint-delay', (-(logo.poseClock() % TEMPO.bar)).toFixed(3) + 's');
     }
-    if (logoLayer.style.visibility !== 'hidden') logo.draw();
+    if (logoLayer.style.visibility !== 'hidden') { if (videoOn) lv.sync(); else logo.draw(); }
     // the globe enters on the first bar line from TEMPO.at once Mapbox is ready (or at once if the visitor scrolls)
     const pose = logo.poseClock();
     if (ready && !globeOn) {

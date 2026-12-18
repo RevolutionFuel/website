@@ -65,6 +65,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 export const cfg = clone(DEFAULTS);
 // replace every setting at once (the tuner's Reset, or saved adjustments)
 export function setCfg(src){
+  manual();
   for (const k of Object.keys(cfg)) delete cfg[k];
   Object.assign(cfg, clone(src));
   buildBlades();
@@ -600,9 +601,19 @@ export const time = () => tNow;
 export const isPlaying = () => playing;
 export const steady = () => !!spinAnim;
 export function play(){ if (playing) return; playing = true; lastNow = null; }
-export function pause(){ takeBack(); playing = false; render(tNow); }
-export function seek(t){ takeBack(); tNow = Math.max(0, t); lastDrawn = -1; render(tNow); }
-export function replay(){ takeBack(); angleOffset = 0; perf.iv.length = 0; perf.rt.length = 0; tNow = 0; lastDrawn = -1; playing = true; lastNow = null; render(0); }
+export function pause(){ manual(); takeBack(); playing = false; render(tNow); }
+export function seek(t){ manual(); takeBack(); tNow = Math.max(0, t); lastDrawn = -1; render(tNow); }
+// While the pre-made logo video plays (logo-video.js), the clock follows it and nothing is drawn here except the
+// haze (a CSS layer); a manual control (the dev-site tuner) first hands back to the live logo.
+let manualHook = null;
+export function onManual(f){ manualHook = f; }
+const manual = () => { if (manualHook) manualHook(); };
+export function follow(t){ tNow = t; lastNow = null; return tNow; }
+export function hazeAt(t){
+  const hz = hazeOn() ? cfg.haze.strength * (still ? 1 : smooth(phase(t, hazePh()))) : 0;
+  if (hazeEl) ss(hazeEl, 'opacity', Math.min(1, hz).toFixed(3));
+}
+export function replay(){ manual(); takeBack(); angleOffset = 0; perf.iv.length = 0; perf.rt.length = 0; tNow = 0; lastDrawn = -1; playing = true; lastNow = null; render(0); }
 export function setSpeed(s){ takeBack(); speed = s; }
 // after a change of settings: redraw now, and let the spin be handed over again with the new speed
 export function refresh(){ takeBack(); lastDrawn = -1; render(tNow); }

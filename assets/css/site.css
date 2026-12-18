@@ -1320,7 +1320,7 @@ body.home { background: var(--bg); }
    logo-intro.js spins it up from rest, then hands the spin to a Web Animation, so it stays perfectly
    smooth however busy the page is. Its viewBox is padded by 6 units so the outline strokes are never
    clipped; the transform origin (the hub) is kept up to date by the script. */
-.intro-logo-box { position: relative; }
+.intro-logo-box { position: relative; z-index: 0; }   /* its own stacking context: the haze sits behind the logo, not over it */
 .hi-prop { position: absolute; left: calc(-6 / 636 * 100%); top: calc(-6 / 173 * 100%); width: calc(179 / 636 * 100%);
   transform-origin: calc(91.45 / 179 * 100%) calc(91.14 / 185 * 100%); will-change: transform; }
 .intro .hi-logo .hi-prop svg { width: 100%; }
@@ -1331,9 +1331,15 @@ body.home { background: var(--bg); }
 .hi-tag { display: none; }
 .intro .hi-tag { display: block; position: fixed; left: 0; top: 0; z-index: 1149; pointer-events: none; white-space: nowrap; color: var(--rf-gold-300); }
 .hi-tag span { display: inline-block; transform-origin: 0 0; will-change: transform, opacity; opacity: 0; }
-.hi-haze { position: absolute; left: -14.47%; top: -59.83%; width: 128.93%; height: 219.65%; pointer-events: none; opacity: 0; will-change: opacity;
+.hi-haze { position: absolute; z-index: -1; left: -14.47%; top: -59.83%; width: 128.93%; height: 219.65%; pointer-events: none; opacity: 0; will-change: opacity;
   background: radial-gradient(closest-side, rgb(126 100 215 / .55), rgb(98 74 178 / .32) 35%, rgb(52 29 109 / .12) 70%, rgb(31 6 79 / 0)); }
 .intro .hi-logo .glow { mix-blend-mode: screen; }
+/* the logo's opening as a pre-made video on black (assets/js/logo-video.js): screen blending drops the black, so the
+   logo sits over the haze and the globe. Just above the logo's own layer (whose live drawing is hidden meanwhile). */
+.hi-logo-video { display: none; }
+.intro .hi-logo-video { display: block; position: fixed; left: 0; top: 0; z-index: 1151; transform-origin: 0 0; pointer-events: none;
+  mix-blend-mode: screen; visibility: hidden; object-fit: fill; background: #000; }
+.intro .hi-logo-video.on { visibility: visible; }
 .intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 2rem; transform: translateX(-50%); cursor: pointer;
   color: rgb(255 255 255 / 0.75); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 2.1rem; }
 .hi-hint::after { content: ""; position: absolute; left: 50%; bottom: 0.5rem; width: 10px; height: 10px; margin-left: -6px;

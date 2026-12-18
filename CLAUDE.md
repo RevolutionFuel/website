@@ -35,6 +35,7 @@
 - Revolution Purple is `#1F064F` everywhere (decided 28 Nov 2026). The logo files were recoloured from the EPS value `#1B004F`; don't reintroduce it.
 - Map pins (`brand/03_Brand_pack/map-pins/`) map one-to-one to `ports.location_type`: Port, Marina, Anchorage, Shipyard, Fuel Dock; anchor point is the pin tip.
 - Animated logo: build the live hero from `brand/04_Animated_logo/revolution-fuel-hero.html` + `hero.mp4`. The Tune panel is development-only. Never deploy a base64 single-file preview. The front page must still have real HTML text for SEO.
+- Front-page logo animation as video (18 Dec 2026): visitors see `assets/video/logo-intro.mp4`, recorded frame by frame from the live animation in `assets/js/logo-intro.js` by `tools/logo-video/record.js`, and played by `assets/js/logo-video.js` (screen-blended over the globe; the live logo takes over when it ends). After any change to the logo animation's settings or markup, re-record the video. The live drawing is still used with changed dev-tuner settings, on data saver, or with `?live` in the address.
 - Original designer EPS files are not in the repo yet (`brand/01_Original_logo_files/README.md` lists them).
 
 ## Hosting
