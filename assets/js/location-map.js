@@ -42,8 +42,12 @@ function fitOptions(el) {
   if (hero.classList.contains('loc-hero-card')) {
     const key = hero.querySelector('.map-key');
     const card = hero.querySelector('.loc-card');
-    if (key) padTop = key.getBoundingClientRect().bottom - box.top + 48;
     if (card) padBottom = Math.max(0, box.bottom - card.getBoundingClientRect().top) + 24;
+    if (key) {
+      const k = key.getBoundingClientRect();
+      if (k.top - box.top < box.height / 2) padTop = k.bottom - box.top + 48;     // key top left (wide screens)
+      else padBottom = Math.max(padBottom, box.bottom - k.top + 12);              // key bottom left (phones)
+    }
   } else {
     const over = getComputedStyle(el).position === 'absolute';      // text sits over the map (wide screens)
     const top = hero.querySelector('.loc-hero-top');

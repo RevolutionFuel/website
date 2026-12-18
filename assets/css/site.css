@@ -1624,3 +1624,7 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
   .rf-weather .wx-wind strong { font-size: 0.8rem; }
   .rf-weather .wx-arrow { width: 13px; height: 13px; }
 }
+@media (max-width: 760px) {
+  /* the key bottom left, just above the card and level with the zoom buttons; the weather keeps the top right */
+  .loc-hero.loc-hero-card > .map-key { top: calc(300px - var(--overlap) - 0.6rem); transform: translateY(-100%); max-width: calc(100% - 4.5rem); }   /* 300px: the phone map height above */
+}
