@@ -36,7 +36,11 @@ NO_ANIMALS = re.compile(r"\bbirds?\b|gull|pelican|heron|egret|cormorant|frigateb
                         r"\bfish\b|crab|turtle|tortoise|dolphin|whale|\bseals?\b|sea lion|iguana|lizard|gecko|snake|"
                         r"crocodile|alligator|insect|butterfly|dragonfly|\bbee\b|spider|coral|shark|\bray\b|octopus|"
                         r"starfish|urchin|jellyfish|monkey|\bdog\b|\bcat\b|\bgoat\b|\bcow\b|\bhorse\b|donkey|"
-                        r"flower|orchid|blossom|\bleaf\b|mushroom|fungus|close-?up|macro|specimen", re.I)
+                        r"rhinella|toad|\bsapo\b|serpiente|stilt|flower|orchid|blossom|\bleaf\b|mushroom|fungus|close-?up|macro|specimen", re.I)
+NO_OLD = re.compile(r"\b(18\d\d|19[0-4]\d)\b|post ?card|photochrom|album|lithograph|painting|oil on canvas|"
+                    r"\bcarta\b|\bmapa\b|^File:No-nb|\bISS\d|astronaut|satellite|NASA|restaurant|volleyball|"
+                    r"triathlon|\bvs\b|tournament|stazione|railcar|railway|cemetery|monument", re.I)
+FLAG_CAT = re.compile(r"registered|flag|ships? (of|by|built)|built (in|by)|\bIMO\b|yachts by|ships by", re.I)
 NO_DISASTER = re.compile(r"hurricane|flood|damage|destroy|wreck|debris|tsunami|earthquake|oil spill|fire\b|smoke", re.I)
 SEA = re.compile(r"beach|coast|bay\b|cove|harbou?r|marina|sea\b|seafront|waterfront|lagoon|island|cliff|shore|"
                  r"anchorage|port\b|sunset|sunrise|aerial|panorama|view", re.I)
@@ -54,8 +58,9 @@ def words_re(words):
 def main():
     spec = json.loads((OUT / "spec.json").read_text(encoding="utf-8"))
     result = []
+    raw = {}
     for key, s in spec.items():
-        must = words_re(s["spots"] + [s["name"]])
+        must = words_re(s.get("must") or (s["spots"] + [s["name"]]))
         bar = words_re(s.get("not") or []) if s.get("not") else None
         found = {}
         for spot in s["spots"][:7]:
@@ -65,6 +70,7 @@ def main():
                 for pg in pages(d):
                     found.setdefault(pg["title"], pg)
                 time.sleep(0.2)
+        raw[key] = list(found.values())
         out = []
         for title, pg in found.items():
             ii = (pg.get("imageinfo") or [{}])[0]
@@ -75,12 +81,14 @@ def main():
             if not ALLOWED.match(lic) or re.search(r"\b(nc|nd)\b", lic, re.I):
                 continue
             desc = strip((meta.get("ImageDescription") or {}).get("value"))[:300]
-            cats = strip((meta.get("Categories") or {}).get("value")).replace("|", "; ")
+            cats = "; ".join(c for c in strip((meta.get("Categories") or {}).get("value")).split("|")
+                             if not FLAG_CAT.search(c))
             text = f"{title} {desc}"
             full = fold(f"{title} {desc} {cats}")
             if BAD.search(title) or NOT_SCENIC.search(title) or title.removeprefix("File:") in REJECTED:
                 continue
-            if NO_MILITARY.search(f"{text} {cats}") or NO_ANIMALS.search(f"{title} {cats}") or NO_DISASTER.search(text):
+            if NO_MILITARY.search(f"{text} {cats}") or NO_ANIMALS.search(f"{title} {cats}") or NO_DISASTER.search(text) \
+                    or NO_OLD.search(text):
                 continue
             if not must.search(full) or (bar and bar.search(full)):
                 continue
@@ -100,6 +108,12 @@ def main():
         print(f"{s['name']}: {len(found)} found, {len(out)} usable", flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "candidates.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    d = next((a[10:] for a in sys.argv if a.startswith("--sprites=")), None)
+    if d:                                         # everything found, so the filters can be re-run offline
+        import gzip
+        Path(d).mkdir(parents=True, exist_ok=True)
+        with gzip.open(Path(d) / "raw.json.gz", "wt", encoding="utf-8") as f:
+            json.dump(raw, f, ensure_ascii=False)
 
 
 if __name__ == "__main__":

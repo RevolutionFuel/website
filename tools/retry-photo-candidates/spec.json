@@ -6,11 +6,17 @@
   "spots": [
    "Road Town",
    "Road Harbour",
-   "Village Cay",
+   "Tortola",
    "Nanny Cay",
-   "Tortola"
+   "Village Cay",
+   "Soper's Hole"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Road Town",
+   "Road Harbour",
+   "Tortola"
+  ]
  },
  "royal-van-lent-shipyard": {
   "kind": "port",
@@ -71,7 +77,13 @@
    "Port Everglades",
    "Fort Lauderdale"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Dania Beach",
+   "Dania Cut",
+   "Port Everglades",
+   "Fort Lauderdale"
+  ]
  },
  "kepez": {
   "kind": "port",
@@ -95,7 +107,12 @@
    "Uliga",
    "Marshall Islands"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Majuro",
+   "Delap",
+   "Uliga"
+  ]
  },
  "marina-taina": {
   "kind": "port",
@@ -115,9 +132,15 @@
   "name": "Nieuw Nickerie",
   "spots": [
    "Nieuw Nickerie",
-   "Nickerie"
+   "Nickerie",
+   "Suriname coast",
+   "Coronie"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Nickerie",
+   "Suriname"
+  ]
  },
  "saint-laurent-du-maroni": {
   "kind": "port",
@@ -225,7 +248,14 @@
    "Camana Bay",
    "Cayman"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Grand Cayman",
+   "George Town, Cayman",
+   "Seven Mile Beach",
+   "Camana Bay",
+   "Cayman Islands"
+  ]
  },
  "g--china": {
   "kind": "Country",
@@ -266,13 +296,18 @@
   "path": "guyana/",
   "name": "Guyana",
   "spots": [
-   "Georgetown",
+   "Georgetown Guyana",
    "Demerara",
    "Essequibo",
    "Guyana"
   ],
   "not": [
    "french guiana"
+  ],
+  "must": [
+   "Guyana",
+   "Demerara",
+   "Essequibo"
   ]
  },
  "g--indonesia": {
@@ -357,8 +392,16 @@
    "Sri Lanka"
   ],
   "not": [
+   "jardin",
    "victoria, bc",
    "canada"
+  ],
+  "must": [
+   "Galle",
+   "Mirissa",
+   "Trincomalee",
+   "Colombo",
+   "Sri Lanka"
   ]
  },
  "g--tonga": {
@@ -372,7 +415,17 @@
    "Tongatapu",
    "Tonga"
   ],
-  "not": []
+  "not": [
+   "walchum"
+  ],
+  "must": [
+   "Vava'u",
+   "Vavau",
+   "Neiafu",
+   "Nuku'alofa",
+   "Tongatapu",
+   "Tonga"
+  ]
  },
  "g--areas--leeward-antilles": {
   "kind": "Cruising area",
@@ -433,14 +486,20 @@
   "name": "West Atlantic",
   "spots": [
    "Bermuda",
+   "Hamilton Bermuda",
    "Nassau",
    "Bahamas",
-   "Exumas",
-   "Atlantic Ocean"
+   "Exumas"
   ],
   "not": [
    "sweden",
    "swedish"
+  ],
+  "must": [
+   "Bermuda",
+   "Nassau",
+   "Bahamas",
+   "Exuma"
   ]
  },
  "g--areas--windward-islands": {
@@ -559,6 +618,12 @@
   ],
   "not": [
    "madeira"
+  ],
+  "must": [
+   "Mindelo",
+   "Porto Grande",
+   "Cape Verde",
+   "Cabo Verde"
   ]
  },
  "g--antigua-and-barbuda": {
@@ -632,6 +697,14 @@
   ],
   "not": [
    "singapore"
+  ],
+  "must": [
+   "Strait of Gibraltar",
+   "Gibraltar",
+   "Tarifa",
+   "Tangier",
+   "Ceuta",
+   "Sotogrande"
   ]
  },
  "g--argentina": {
@@ -656,10 +729,13 @@
    "Aruba",
    "Oranjestad",
    "Renaissance Marina",
-   "Eagle Beach",
-   "Palm Beach"
+   "Eagle Beach"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Aruba",
+   "Oranjestad"
+  ]
  },
  "g--bahamas--new-providence": {
   "kind": "Island",
@@ -947,6 +1023,11 @@
   ],
   "not": [
    "kwajalein"
+  ],
+  "must": [
+   "Majuro",
+   "Arno",
+   "Marshall Islands"
   ]
  },
  "g--mexico": {
@@ -999,7 +1080,16 @@
    "Malakal",
    "Palau"
   ],
-  "not": []
+  "not": [
+   "sardegna",
+   "sardinia",
+   "sardinien",
+   "stazione",
+   "palau (italy)"
+  ],
+  "must": [
+   "Palau"
+  ]
  },
  "g--philippines": {
   "kind": "Country",
@@ -1061,11 +1151,15 @@
   "name": "Saudi Arabia",
   "spots": [
    "Jeddah",
-   "Red Sea",
    "Yanbu",
+   "Al Lith",
+   "King Abdullah Economic City",
    "Saudi Arabia"
   ],
-  "not": []
+  "not": [
+   "hurghada",
+   "egypt"
+  ]
  },
  "g--suriname": {
   "kind": "Country",
@@ -1077,7 +1171,10 @@
    "Commewijne",
    "Suriname"
   ],
-  "not": []
+  "not": [
+   "volleyball",
+   "argentina"
+  ]
  },
  "g--sweden": {
   "kind": "Country",
@@ -1145,7 +1242,13 @@
    "Burnham Harbor",
    "Lake Michigan"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Chicago",
+   "Monroe Harbor",
+   "Burnham Harbor",
+   "Illinois"
+  ]
  },
  "g--saint-martin": {
   "kind": "Country",
@@ -1191,7 +1294,9 @@
    "Cork Harbour",
    "Ireland"
   ],
-  "not": []
+  "not": [
+   "restaurant"
+  ]
  },
  "g--djibouti": {
   "kind": "Country",
@@ -1263,7 +1368,10 @@
    "Glossy Bay",
    "Charlestown"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Canouan"
+  ]
  },
  "g--united-states--dania-beach": {
   "kind": "City",
@@ -1274,7 +1382,11 @@
    "Dania",
    "Port Everglades"
   ],
-  "not": []
+  "not": [],
+  "must": [
+   "Dania Beach",
+   "Dania Cut"
+  ]
  },
  "g--suriname--paramaribo": {
   "kind": "City",
