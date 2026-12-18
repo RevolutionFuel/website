@@ -1259,7 +1259,7 @@ def build(site):
         title_name = sname(p) if p["name"].strip().lower() != pname.strip().lower() else f'{sname(p)} {p["location_type"].lower()}'
         # Heading: what people search for (John, 17 Dec 2026): "Yacht fuel in Messina" when the name is a place,
         # "Yacht fuel at Grand Harbour Marina" / "at Port of Naxos" / "at Lefkada port" when it names a facility.
-        facility = re.search(r"\b(marina|port|puerto deportivo|porto turistico|darsena|harbou?r|haven|havn|hamn|hafen|dock|docks|quay|quai|wharf|pier|jetty|shipyard|yard|yacht club|basin|"
+        facility = re.search(r"\b(marina|port|puerto deportivo|porto turistico|darsena|harbou?r|yacht haven|boat haven|dock|docks|quay|quai|wharf|pier|jetty|shipyard|yard|yacht club|basin|"
                              r"terminal|anchorage|island|marine)\b", title_name, re.I)
         h1_text = f"Yacht fuel {'at' if facility else 'in'} {title_name}"
 
