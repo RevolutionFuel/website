@@ -111,13 +111,14 @@ PAGE = """<!DOCTYPE html>
 <body>
 {header}
   <main class="guide-layout">
-    <aside class="guide-toc">
+    <aside class="guide-toc" id="chapters">
       <a class="guide-toc-title" href="./">Yacht Fuel Guide</a>
       <ol>
 {toc}
       </ol>
     </aside>
     <article class="guide-body">
+      <a class="guide-jump" href="#chapters">All chapters</a>
 {body}
 {cta}
 {pager}

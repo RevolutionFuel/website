@@ -1652,3 +1652,17 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
   .person .role { align-self: start; margin-bottom: 0; }
   .person > div > p:not(.role) { grid-column: 1 / -1; margin: 0.9rem 0 0; }
 }
+
+/* Guide on phones: the chapter first, the list of chapters after it, with a link at the top
+   that jumps down to the list (pre-launch list D6) */
+.guide-jump { display: none; }
+@media (max-width: 860px) {
+  .guide-toc { order: 2; padding-top: 0.5rem; scroll-margin-top: calc(var(--hdr-shown, 0px) + 1rem); }
+  .guide-body { order: 1; }
+  .guide-jump {
+    display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.75rem; padding: 0.3rem 0.75rem;
+    border: 1px solid var(--rf-purple-200); border-radius: 999px; background: var(--rf-purple-50);
+    color: var(--rf-purple-900); font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  }
+  .guide-jump::after { content: "\2193"; }
+}
