@@ -1666,3 +1666,16 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
   }
   .guide-jump::after { content: "\2193"; }
 }
+
+/* Phones: no text smaller than 12 px (pre-launch list D8). Labels set in capitals stay small
+   but readable; the one-line map key keeps fitting beside the zoom buttons. */
+@media (max-width: 760px) {
+  .mk-label, .mk-day .mk-label, .mk-week .mk-label, .mk-gauge .mk-label { font-size: 0.75rem; }
+  .mk-key { font-size: 0.75rem; }
+  .kicker, .home-sec .kicker { font-size: 0.75rem; }
+  .plan-points b, .hs-plan .plan-points b { font-size: 0.75rem; }
+  .close-label { font-size: 0.75rem; }
+  dl.loc-facts-list dt, dl.hero-facts dt { font-size: 0.75rem; }
+  .footer-links h2 { font-size: 0.75rem; }
+  .loc-hero.loc-hero-card > .map-key { font-size: 0.75rem; gap: 0 0.5rem; }
+}
