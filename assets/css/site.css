@@ -796,6 +796,8 @@ a.chip-link:hover, a.chip-link:focus-visible { background: var(--rf-purple-100);
 .copy-pos:hover { background: var(--rf-purple-100); }
 .copy-pos.copied { color: var(--rf-purple-900); }
 .copy-pos.copied::after { content: "Copied"; margin-left: 0.3rem; font-size: 0.75rem; font-weight: 700; vertical-align: 0.25rem; line-height: 1; }
+.pos-dec { display: block; font-size: 0.8em; color: var(--muted); font-variant-numeric: tabular-nums; }   /* decimal degrees under the chart form (H2) */
+.pos { font-variant-numeric: tabular-nums; }
 .loc-facts-narrow { display: none; }
 @media (max-width: 760px) {
   .loc-hero.loc-hero-card { --overlap: 2.5rem; }

@@ -60,6 +60,16 @@ esc = html.escape
 # ---------------------------------------------------------------- data
 
 
+
+def dm(v, hemis, width):
+    """Degrees and decimal minutes, as on a chart: 38° 11.36′ N, 015° 33.44′ E (H2, 18 Dec 2026)."""
+    a = abs(v)
+    d = int(a)
+    m = round((a - d) * 60, 2)
+    if m >= 60:
+        d, m = d + 1, 0.0
+    return f"{d:0{width}d}\u00b0 {m:05.2f}\u2032 {hemis[0] if v >= 0 else hemis[1]}"
+
 def publishable_key():
     src = (ROOT / "assets" / "js" / "supabase.js").read_text()
     m = re.search(r"sb_publishable_[A-Za-z0-9_-]+", src)
@@ -1262,13 +1272,15 @@ def build(site):
         former = site.old_ports.get(p.get("previous_name_id"))
         # (city and island are in the breadcrumb, so they aren't repeated here)
         if p.get("latitude") is not None:
-            pos = (f'{abs(p["latitude"]):.4f}&deg;{"N" if p["latitude"] >= 0 else "S"}, '
-                   f'{abs(p["longitude"]):.4f}&deg;{"E" if p["longitude"] >= 0 else "W"}')
-            facts.append(("Position", f'<span class="pos">{pos}</span><button type="button" class="copy-pos" '
-                          f'data-copy="{float(p["latitude"]):.4f}, {float(p["longitude"]):.4f}" '
+            lat, lon = float(p["latitude"]), float(p["longitude"])
+            dm_text = f"{dm(lat, 'NS', 2)}, {dm(lon, 'EW', 3)}"            # as a bridge team writes it (H2)
+            dec = f'{abs(lat):.4f}&deg;{"N" if lat >= 0 else "S"}, {abs(lon):.4f}&deg;{"E" if lon >= 0 else "W"}'
+            facts.append(("Position", f'<span class="pos">{esc(dm_text)}</span><button type="button" class="copy-pos" '
+                          f'data-copy="{esc(dm_text.replace(chr(0x2032), chr(39)), quote=True)}" '
                           f'aria-label="Copy position" title="Copy position">'
                           f'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/>'
-                          f'<path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>'))
+                          f'<path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>'
+                          f'<span class="pos-dec">{dec}</span>'))
         if aid in site.area_path:
             facts.append(("State" if aid in site.state_areas else "Cruising area",
                           link(site.area_path[aid], site.areas[aid]["name"])))
