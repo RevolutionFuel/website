@@ -141,6 +141,7 @@ async function build(el) {
     else map.fitBounds(b, { ...FIT, maxZoom: GROUP_MAX_ZOOM });
     // the whole world fits at the lowest zoom; start one step closer, still centred on the locations
     if (all) map.setZoom(map.getZoom() + 1, { animate: false });
+    if (all) startNearVisitor(map, FIT);
   } else if (self && !isGroup) {
     const near = places.filter(p => p !== self).map(p => [distNm(self, p), p])
       .sort((a, b) => a[0] - b[0]).slice(0, NEAR_COUNT).filter(([d]) => d <= NEAR_MAX_NM).map(([, p]) => p);
@@ -180,4 +181,27 @@ function start(el) {
 for (const el of document.querySelectorAll('.loc-map[data-map]')) {
   if ('defer' in el.dataset) el.addEventListener('rfmap:start', () => start(el), { once: true });
   else start(el);
+}
+
+// The all-locations map opens on the visitor's part of the world: about 1,000 statute miles
+// each way around the main city of the browser's time zone (Europe/London -> London). Nothing
+// is asked or sent: the time zone is a setting the browser already shares with every page.
+// The "Show my location" button (rf-map.js) is still there for an exact position, with permission.
+const REGION_RADIUS_M = 1609344;        // 1,000 statute miles
+async function startNearVisitor(map, fit) {
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return; }
+  if (!tz || /^(Etc|UTC|GMT)/.test(tz)) return;
+  try {
+    const { default: centres } = await import(new URL('./tz-centres.js?v=eaabd877', import.meta.url).href);
+    const c = centres[tz];
+    if (!c) return;
+    // zoom so the region fills the map, then centre the city in the part not covered by the heading
+    // (padding the fit for the heading as well would zoom out far beyond 1,000 miles on a laptop screen)
+    const here = L.latLng(c[0], c[1]);
+    const zoom = Math.max(map.getMinZoom(), Math.min(6, map.getBoundsZoom(here.toBounds(2 * REGION_RADIUS_M), false)));
+    map.setView(here, zoom, { animate: false });
+    const shift = ((fit.paddingTopLeft?.[1] || 0) - (fit.paddingBottomRight?.[1] || 0)) / 2;
+    if (shift) map.panBy([0, -shift], { animate: false });
+  } catch { /* keep the world view */ }
 }
