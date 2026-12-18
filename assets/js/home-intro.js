@@ -204,7 +204,7 @@ let p = intro ? 0 : 1, scrolled = !intro, headerKept = false, collapsed = false;
 
 function place() {
   if (!L.vw) return;                            // not measured yet (first frame)
-  p = intro && !collapsed ? clamp((scrollY - L.start) / Math.max(1, L.end - L.start), 0, 1) : 1;
+  p = SHOT ? 0 : intro && !collapsed ? clamp((scrollY - L.start) / Math.max(1, L.end - L.start), 0, 1) : 1;   // ?globeshot: stays on the opening
   const e = p;                                  // the move itself is eased in time (animateTo)
 
   globeEl.style.opacity = L.phone ? lerp(1, 0.5, e).toFixed(3) : '';
@@ -241,6 +241,7 @@ function place() {
 // still works directly; the move then simply follows it.)
 let anim = null, settle = false, lastWheel = 0, touchY = null, locked = false;
 function animateTo(y) {
+  if (SHOT) return;                             // ?globeshot: a drag frames the globe, it doesn't move the page
   if (anim) return;
   const from = scrollY, dist = Math.abs(y - from);
   if (dist < 2) return;
