@@ -493,7 +493,9 @@ function showStill() {
   const img = new Image();
   img.onload = () => {
     const el = document.createElement('div');
-    el.className = 'hi-still';
+    // the tall winter picture was framed on a phone (John, 18 Dec): shown its whole width, standing on the bottom of
+    // the screen (above it is space); the others fill the screen
+    el.className = 'hi-still' + (/winter-tall/.test(STILL_URL) ? ' hi-still-fit' : '');
     el.style.backgroundImage = `url("${STILL_URL}")`;
     backdrop.querySelector('.hi-mask').prepend(el);
     backdrop.classList.add('has-still');

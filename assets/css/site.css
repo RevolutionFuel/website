@@ -1340,6 +1340,7 @@ body.home { background: var(--bg); }
 /* The globe's still picture, where the globe can't run (home-intro.js showStill): a screenshot of the opening,
    which already has the dimming and the flare */
 .hi-still { position: absolute; inset: 0; background: #000 center / cover no-repeat; }
+.hi-still-fit { background-size: 100% auto; background-position: center bottom; }
 .hi-backdrop.has-still .hi-mask::after, .hi-backdrop.has-still .hi-fx { display: none; }
 /* ?globeshot (dev): only the globe, and a button to save it */
 body.globeshot > :not(.hi-backdrop):not(.globeshot-save), body.globeshot .hi-credits { visibility: hidden !important; }

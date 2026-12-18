@@ -8069,13 +8069,14 @@
 "w": 1905
 },
 "site/globe-winter-tall.webp": {
-"bytes": 21096,
+"bytes": 59456,
 "copies": [
-480
+480,
+960
 ],
-"h": 925,
-"sha": "12f4fa7b37ea",
-"w": 811
+"h": 2139,
+"sha": "ce99005a6485",
+"w": 1189
 },
 "site/globe-winter-wide.webp": {
 "bytes": 36248,
