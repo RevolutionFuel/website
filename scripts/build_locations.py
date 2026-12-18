@@ -34,6 +34,8 @@ import re
 import shutil
 import sys
 import urllib.parse
+import time
+import urllib.error
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -788,6 +790,28 @@ COMMONS_UA = "RevolutionFuelWebsite/1.0 (https://revolutionfuel.github.io/websit
 USED_PHOTOS = set()
 
 
+_last_commons = [0.0]
+
+
+def commons_get(src):
+    """Download from Wikimedia Commons politely: at most one request a second, and wait and retry when
+    Commons says we are going too fast (HTTP 429), as it does when many new photos arrive at once."""
+    for attempt in range(5):
+        wait = _last_commons[0] + 1.0 - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _last_commons[0] = time.time()
+        try:
+            req = urllib.request.Request(src, headers={"User-Agent": COMMONS_UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == 4:
+                raise
+            delay = e.headers.get("Retry-After")
+            time.sleep(min(int(delay) if delay and delay.isdigit() else 10 * (attempt + 1), 60))
+
+
 def local_photo(p):
     """The location's photo as a file in assets/img/locations/, downloaded once (1600 px wide) from
     Wikimedia Commons. Returns the path relative to the site root, or None."""
@@ -802,9 +826,7 @@ def local_photo(p):
     if not dest.exists():
         src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(name) + "?width=1600"
         try:
-            req = urllib.request.Request(src, headers={"User-Agent": COMMONS_UA})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                data = r.read()
+            data = commons_get(src)
             if len(data) < 10000:
                 return None
             PHOTO_DIR.mkdir(parents=True, exist_ok=True)
