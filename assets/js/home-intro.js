@@ -72,7 +72,7 @@ const SEASON = [10, 11, 0, 1, 2, 3].includes(new Date().getMonth()) ? 'winter' :
 const STILL_URL = new URL(`../img/site/globe-${SEASON}`, import.meta.url).href;   // + '-1600.webp' / '-2800.webp'
 const STILL_SIZE = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) > 1300 ? 2800 : 1600;
 const stillGlobe = noGlobe && !navigator.connection?.saveData && !/[?&]noglobe=black\b/.test(location.search);
-if (SHOT) { body.classList.remove('intro'); body.classList.add('globeshot'); }
+if (SHOT) body.classList.add('globeshot');   // the opening runs as usual (hidden), so the globe sits where it does in the opening
 // The globe is redrawn every frame, so its pixel density is capped: a phone at 3x would otherwise
 // draw about 14 times the pixels of a 1x laptop screen. 1.5x on phones and 2x elsewhere still look sharp.
 const GLOBE_DPR = SHOT ? 2 : Math.min(devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1.5 : 2);
@@ -348,13 +348,14 @@ function zoomFor(distR, lat) {
   }
   return z;
 }
+let shotStarted = false;
 function shotView() {
   const q = new URLSearchParams(location.search), num = (k, d) => (q.has(k) && isFinite(+q.get(k)) ? +q.get(k) : d);
   const v = SHOT_VIEWS[SHOT];
   return { lat: num('lat', v.lat), lon: num('lon', v.lon), pitch: num('pitch', 44.4), bearing: num('bearing', -1.5), dist: num('dist', 1.93) };
 }
 function camera(t) {
-  if (SHOT) { const v = shotView(); map.jumpTo({ center: [v.lon, v.lat], pitch: v.pitch, bearing: v.bearing, zoom: zoomFor(v.dist, v.lat) - ZOOM_OUT }); return; }
+  if (SHOT) { if (shotStarted) return; const v = shotView(); map.jumpTo({ center: [v.lon, v.lat], pitch: v.pitch, bearing: v.bearing, zoom: zoomFor(v.dist, v.lat) - ZOOM_OUT }); return; }
   const s = ((t % LOOP_SECONDS) / LOOP_SECONDS) * N, lat = sample('lat', s);
   map.jumpTo({ center: [((sample('lon', s) + 540) % 360) - 180, lat], pitch: sample('pitch', s), bearing: sample('bearing', s), zoom: zoomFor(sample('dist', s), lat) - ZOOM_OUT });
 }
@@ -422,18 +423,47 @@ async function startGlobe() {
     // the cinematic finish (grade, space and rim, hub glow): globe-fx.js
     addPins().catch(() => {}).then(() => fxMap(map));
   });
-  map.on('load', () => warmUp().then(() => { camera(0); ready = true; if (SHOT) shotTools(); }));
+  map.on('load', () => warmUp().then(() => { camera(0); ready = true; if (SHOT) { shotStarted = true; shotTools(); } }));
 }
 
-// ?globeshot: once every tile is in, offer the picture for download (and to tools/globe-still/)
+// ?globeshot: drag to frame the globe (the zoom stays the live globe's), then save the map canvas as a picture.
+// The file name records the view and the window height it was made at, so the still can be scaled to match.
 function shotTools() {
-  window.__globeShot = () => new Promise(res => map.once('idle', () => res(map.getCanvas().toDataURL('image/png'))));
-  const b = document.createElement('button');
-  b.className = 'globeshot-save'; b.textContent = 'Save picture';
-  b.onclick = async () => {
-    const a = document.createElement('a'); a.href = await window.__globeShot(); a.download = `globe-${SHOT}.png`; a.click();
+  const v = shotView(), roll = rad(ROLL);
+  const bar = document.createElement('div');
+  bar.className = 'globeshot-save';
+  bar.innerHTML = '<b></b> <button type="button">Save picture</button> <a href="?globeshot=winter">Winter</a> <a href="?globeshot=summer">Summer</a>';
+  const label = bar.querySelector('b');
+  const show = () => {
+    label.textContent = `${SHOT}: lat ${v.lat.toFixed(1)}, lon ${v.lon.toFixed(1)} · drag to move`;
+    const q = new URLSearchParams(location.search); q.set('lat', v.lat.toFixed(2)); q.set('lon', v.lon.toFixed(2));
+    history.replaceState(null, '', '?' + q);
   };
-  document.body.append(b);
+  const apply = () => { map.jumpTo({ center: [v.lon, v.lat], pitch: v.pitch, bearing: v.bearing, zoom: zoomFor(v.dist, v.lat) - ZOOM_OUT }); show(); };
+  let drag = null;
+  addEventListener('pointerdown', e => { if (!e.target.closest('.globeshot-save')) drag = { x: e.clientX, y: e.clientY }; });
+  addEventListener('pointerup', () => { drag = null; });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    let dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY };
+    // undo the on-screen roll, then move the centre against the drag (about 0.05 degrees a pixel at this distance)
+    const mx = dx * Math.cos(roll) + dy * Math.sin(roll), my = -dx * Math.sin(roll) + dy * Math.cos(roll);
+    v.lon = ((v.lon - mx * 0.05 / Math.cos(rad(v.lat)) + 540) % 360) - 180;
+    v.lat = clamp(v.lat + my * 0.05, -70, 70);
+    apply();
+  });
+  window.__globeShot = () => new Promise(res => { map.once('idle', () => res(map.getCanvas())); map.triggerRepaint(); });
+  bar.querySelector('button').onclick = async () => {
+    const c = await window.__globeShot(), pr = map.getPixelRatio();
+    c.toBlob(b => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = `globe-${SHOT}_vh${Math.round(L.vh)}_pr${pr}_lat${v.lat.toFixed(2)}_lon${v.lon.toFixed(2)}.png`;
+      a.click();
+    }, 'image/png');
+  };
+  document.body.append(bar);
+  apply();
 }
 
 // No globe (no graphics chip, low-end device): the season's still picture of it, in the globe's place.
