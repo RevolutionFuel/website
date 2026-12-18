@@ -66,15 +66,23 @@ function hits() {
     .sort((a, b) => (RANK[a.t] ?? 3) - (RANK[b.t] ?? 3) || (fold(a.n).startsWith(q) ? 0 : 1) - (fold(b.n).startsWith(q) ? 0 : 1) || a.n.localeCompare(b.n));
 }
 
+// F2: screen readers hear how many results there are as the visitor types
+const status = document.createElement('p');
+status.className = 'visually-hidden'; status.setAttribute('role', 'status');
+input.closest('.ports-search')?.after(status);
+let statusT = 0;
+function announce(text) { clearTimeout(statusT); statusT = setTimeout(() => { status.textContent = text; }, 400); }
+
 function render() {
   const found = hits();
   lists.hidden = view === 'list' && !!found;
-  if (!found) { results.hidden = true; results.innerHTML = ''; return; }
+  if (!found) { results.hidden = true; results.innerHTML = ''; announce(''); return; }
   const shown = found.slice(0, view === 'map' ? 8 : 40);
   results.innerHTML = shown.length
     ? shown.map(x => `<li><a href="${esc(x.p)}" data-path="${esc(x.p)}">${esc(x.n)}</a> <span class="loc-type">${esc(x.t)}</span>${x.c ? `<span class="loc-where">${esc(x.c)}</span>` : ''}</li>`).join('')
     : '<li class="none">No matching locations. We may still be able to supply there: make a fuel enquiry.</li>';
   results.hidden = false;
+  announce(shown.length ? `${found.length} ${found.length === 1 ? 'result' : 'results'}${found.length > shown.length ? `, ${shown.length} shown` : ''}. Use the down arrow to reach them.` : 'No matching locations.');
 }
 input.addEventListener('input', render);
 
@@ -85,11 +93,22 @@ results.addEventListener('click', e => {
   if (mapApi.show(a.dataset.path)) {
     e.preventDefault();
     results.hidden = true;
+    // the list has gone: keyboard focus moves to the location's pop-up (its page link), or back to the search
+    setTimeout(() => (document.querySelector('.leaflet-popup .mp-go, .leaflet-popup a') || input).focus(), 60);
   }
 });
 input.addEventListener('keydown', e => {
   if (e.key === 'Enter') { const first = results.querySelector('a'); if (first) { e.preventDefault(); first.click(); } }
   if (e.key === 'Escape') { input.value = ''; render(); }
+  if (e.key === 'ArrowDown') { const first = results.querySelector('a'); if (first && !results.hidden) { e.preventDefault(); first.focus(); } }
+});
+// up and down move through the results; Escape (or up from the first) goes back to the search box
+results.addEventListener('keydown', e => {
+  const links = [...results.querySelectorAll('a')], i = links.indexOf(document.activeElement);
+  if (i < 0) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); links[Math.min(i + 1, links.length - 1)].focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); (i ? links[i - 1] : input).focus(); }
+  if (e.key === 'Escape') { e.preventDefault(); input.focus(); }
 });
 input.addEventListener('focus', render);
 document.addEventListener('click', e => { if (view === 'map' && !e.target.closest('.ports-search, #loc-results')) results.hidden = true; });

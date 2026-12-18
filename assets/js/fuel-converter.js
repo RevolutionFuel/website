@@ -92,7 +92,7 @@ function calculate() {
     `<tr><th scope="row">${m.label}</th><td colspan="2">${fmt(kg / m.kg, m.kg >= 900 ? 3 : 0)}</td></tr>`).join('');
 
   const volTable = `<thead><tr><th>Volume</th><th>At ${tLabel}</th><th>At 15 °C (standard)</th></tr></thead><tbody>${volRows}</tbody>`;
-  const massTable = `<thead><tr><th>Weight ${els.air.checked ? '(in air)' : '(in vacuum)'}</th><th colspan="2"></th></tr></thead><tbody>${massRows}</tbody>`;
+  const massTable = `<thead><tr><th>Weight ${els.air.checked ? '(in air)' : '(in vacuum)'}</th><th colspan="2"><span class="visually-hidden">Amount</span></th></tr></thead><tbody>${massRows}</tbody>`;
   // Show the converted quantity first.
   els.out.innerHTML = `<table class="results">${VOLUME_UNITS[u] ? massTable + volTable : volTable + massTable}</table>`;
 

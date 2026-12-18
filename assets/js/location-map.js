@@ -125,7 +125,8 @@ async function build(el) {
     if (p === self) kind = 'ownPin';
     else if (all || (isGroup && p.groups.includes(cfg.key))) kind = p.hub ? 'hubPin' : 'pin';
     else kind = p.hub ? 'hubRound' : 'other';
-    const m = L.marker([p.lat, p.lon], { icon: markerIcon(kind, p.type, all ? ALL_SCALE : 1), title: p.name, alt: p.name, zIndexOffset: markerZ(kind) * 10, riseOnHover: true })
+    const m = L.marker([p.lat, p.lon], { icon: markerIcon(kind, p.type, all ? ALL_SCALE : 1), title: p.name, alt: p.name, zIndexOffset: markerZ(kind) * 10, riseOnHover: true,
+      keyboard: false })   // F2: not Tab stops (hundreds of pins); the page's own location lists and the Ports list view serve keyboards
       .bindPopup(popupHtml(p, base, p === self), { closeButton: false, autoPanPadding: [20, 20] });
     m.addTo(cluster && !p.hub ? cluster : map);        // hubs are never grouped
     markers.set(p.path, m);

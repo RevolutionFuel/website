@@ -103,8 +103,8 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
           <a class="mk-title" href="tools/market-prices.html"><span class="mk-name">Brent Crude Market Movements</span><span class="mk-more">Market prices &rsaquo;</span></a>
           <div class="mk-tile mk-day"><span class="mk-label">24 hours</span><div data-mini="1D"></div></div>
           <div class="mk-tile mk-week"><span class="mk-label">Week</span><div data-mini="5D"></div></div>
-          <a class="mk-tile mk-gauge" href="tools/market-prices.html" aria-label="Brent crude: market outlook">
-            <span class="mk-label"><span class="sm-hide">Market </span>outlook</span><div id="miniGauge"></div>
+          <a class="mk-tile mk-gauge" href="tools/market-prices.html">
+            <span class="mk-label"><span class="visually-hidden">Brent crude: </span><span class="sm-hide">Market </span>outlook</span><div id="miniGauge" aria-hidden="true"></div>
             <span class="mk-key"><span class="k-down">Falling</span> <span class="k-up">Rising</span></span>
           </a>
         </div>

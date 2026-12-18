@@ -31,7 +31,7 @@ const END = '<!--/rf-critical-->';
 const ALWAYS = [/^\.site-header/, /^\.site-menu/, /^html/, /^body/, /^:root/,
   /\.(intro|free-scroll|has-rail|hdr-live|globe-on)\b/, /\.progress\b/,
   // the fuel converter fills in its results table as the page opens
-  /\.results\b/, /\.answer\b/, /^(table|thead|tbody|tr|th|td)\b/];
+  /\.results\b/, /\.answer\b/, /\.visually-hidden\b/, /^(table|thead|tbody|tr|th|td)\b/];
 
 const cssCache = new Map();
 function readCss(file) {
