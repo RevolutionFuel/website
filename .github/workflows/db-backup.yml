@@ -1,0 +1,95 @@
+# Off-site backup of the website database (I3, 18 Dec 2026): tools/backup/.
+# Nightly: export, and store an encrypted copy in the private Cloudflare R2 bucket only if something changed.
+# Monthly (and on request): restore the newest copy into a throwaway database and check every table's row count.
+# A failure emails whoever GitHub notifies for this repository's scheduled runs.
+# This repository is public, so its run logs are public: the scripts never print any data or secret.
+name: Database backup
+
+on:
+  schedule:
+    - cron: '23 2 * * *'     # nightly backup, 02:23 UTC
+    - cron: '47 3 2 * *'     # restore test, the 2nd of each month
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Store a copy even if nothing changed'
+        type: boolean
+        default: false
+      restore_test:
+        description: 'Also run the restore test'
+        type: boolean
+        default: false
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+  R2_BUCKET: ${{ vars.R2_BUCKET }}
+  R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+
+jobs:
+  backup:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '23 2 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check it is set up
+        id: ready
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ] || [ -z "$R2_ACCESS_KEY_ID" ] || [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_BUCKET" ]; then
+            echo "::warning::The backup is not set up yet (secrets or variables missing): nothing backed up."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install the Postgres 17 tools
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          sudo apt-get install -y -qq postgresql-common > /dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+          sudo apt-get install -y -qq postgresql-client-17 > /dev/null
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Back up (only if something changed)
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          FORCE: ${{ inputs.force }}
+        run: bash tools/backup/backup.sh
+
+  restore-test:
+    needs: [backup]
+    if: >-
+      always() && (needs.backup.result == 'success' || needs.backup.result == 'skipped') &&
+      (github.event.schedule == '47 3 2 * *' || inputs.restore_test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: scratch
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Postgres 17 tools
+        run: |
+          sudo apt-get install -y -qq postgresql-common > /dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y > /dev/null
+          sudo apt-get install -y -qq postgresql-client-17 > /dev/null
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Restore the newest copy into a throwaway database and check it
+        env:
+          TEST_DB_URL: postgresql://postgres:scratch@localhost:5432/postgres
+        run: bash tools/backup/restore-test.sh

@@ -43,3 +43,16 @@ alter table public.website_submissions
   add column if not exists copy_error text;
 -- G6 (18 Dec 2026): forms are kept 6 years; the daily check deletes older ones and their attachments
 comment on table public.website_submissions is 'Website enquiries and credit applications, written only by the submit-enquiry Edge Function. Kept 6 years (G6, decided 18 Dec 2026): the daily check deletes older ones and their attachments.';
+
+-- I3 (18 Dec 2026), migration backup_reader_role: read-only login for the nightly off-site backup.
+create role backup_reader nologin bypassrls noinherit connection limit 2;
+alter role backup_reader set default_transaction_read_only = on;
+alter role backup_reader set statement_timeout = '5min';
+grant usage on schema public, private, supabase_migrations to backup_reader;
+grant select on all tables in schema public, private, supabase_migrations to backup_reader;
+grant select on all sequences in schema public, private, supabase_migrations to backup_reader;
+alter default privileges for role postgres in schema public grant select on tables to backup_reader;
+alter default privileges for role postgres in schema public grant select on sequences to backup_reader;
+alter default privileges for role postgres in schema private grant select on tables to backup_reader;
+grant usage on schema cron to backup_reader;
+grant select on cron.job to backup_reader;

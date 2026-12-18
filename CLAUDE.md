@@ -9,6 +9,7 @@
 - RLS is on for every table, with a single "Public read" SELECT policy. Any new public table needs RLS and a read policy. Any user input (e.g. enquiry form) goes in a new insert-only table; never loosen existing policies. Enquiries and credit applications go in `website_submissions`, written only by the `submit-enquiry` Edge Function; the public key has no access to it at all. Never give it a public read policy.
 - `id` columns have no default: supply `gen_random_uuid()` on insert. There is no `updated_at` trigger; set it manually on edits.
 - Schema changes go through migrations.
+- Backups (I3, 18 Dec 2026): `.github/workflows/db-backup.yml` + `tools/backup/` export nightly through the read-only `backup_reader` role and store an encrypted copy in a private Cloudflare R2 bucket only when something changed. New tables in `public` get read access for it automatically; tables in a new schema need a grant to `backup_reader` and the schema added to `backup.sh` and `row-counts.sql`. Scripts must never print data or secrets (public repository, public logs).
 
 ## Display rules
 - Hide countries where `public_hidden = true`.
