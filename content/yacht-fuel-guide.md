@@ -12,7 +12,7 @@ For captains, chief engineers, yacht managers and owners, planning a fuel delive
 
 This guide explains the main types of yacht fuel, the specifications that distinguish them, and the considerations involved in purchasing, receiving and managing fuel on board a yacht.
 
-*This guide provides general information for yacht owners, managers and crew. It is not legal, tax or engineering advice. Regulations, tax rates and exemptions change and vary by jurisdiction, so confirm requirements with the relevant authority, the engine manufacturer or your fuel broker before relying on them. Information is correct to the best of our knowledge as at the review date above.*
+*This guide provides general information for yacht owners, managers and crew. It is not legal, tax or engineering advice. Regulations, tax rates and exemptions change and vary by jurisdiction, so confirm requirements with the relevant authority, the engine manufacturer or Revolution Fuel before relying on them. Information is correct to the best of our knowledge as at the review date above.*
 
 ## 1.1 What fuels do luxury yachts use?
 
@@ -56,7 +56,7 @@ ISO 8217 separates conventional distillate grades (DM grades such as DMA) from b
 
 In Europe, AGO EN590 refers to automotive gas oil supplied to EN590, the European automotive diesel specification. Many yachts operating in Europe favour AGO EN590 for its tight limits on properties such as sulphur content and cetane number. At some EU ports, it may also be the only diesel grade available to a yacht taking duty-paid fuel. EN590 permits up to 7% FAME by volume, so diesel supplied to that standard may already be a biodiesel blend.
 
-When ordering AGO EN590 for a yacht, confirm the product meets EN590 and ask the supplier to document its flash point and FAME biodiesel content. These details matter when checking the fuel against the yacht’s marine requirements and the engine manufacturer’s limits. EN590 requires a flash point above 55 °C, so where the SOLAS minimum of 60 °C applies, obtain written confirmation before bunkering that the fuel meets that higher minimum. See [<u>DieselNet: EU automotive diesel fuel specifications (EN590)</u>](https://dieselnet.com/standards/eu/fuel_automotive.php).
+When ordering AGO EN590 for a yacht, confirm the product meets EN590 and ask us to document its flash point and FAME biodiesel content. These details matter when checking the fuel against the yacht’s marine requirements and the engine manufacturer’s limits. EN590 requires a flash point above 55 °C, so where the SOLAS minimum of 60 °C applies, obtain written confirmation before bunkering that the fuel meets that higher minimum. See [<u>DieselNet: EU automotive diesel fuel specifications (EN590)</u>](https://dieselnet.com/standards/eu/fuel_automotive.php).
 
 ### 2.1.3 Ultra-low sulphur diesel (ULSD)
 
@@ -262,7 +262,7 @@ Elsewhere, the price may include a modest local fuel tax or the full duty and VA
 
 ### Rest of the world
 
-Fuel tax rules vary significantly by jurisdiction. When planning a delivery, ask your fuel broker which taxes apply to the yacht at the intended bunkering port.
+Fuel tax rules vary significantly by jurisdiction. When planning a delivery, ask us which taxes apply to the yacht at the intended bunkering port.
 
 ## 6.3 Popular duty-free and lower-tax bunkering locations
 
@@ -288,7 +288,7 @@ Eligibility conditions apply at most of these locations and can change. They may
 
 # 7. Worldwide Yacht Bunkering
 
-> **In brief.** Plan fuel stops around the itinerary, the fuel already on board and the reserve needed. Fuel can be delivered at a fuel dock, by road tanker or by barge, and not every berth can take every method. Give the broker the yacht’s dimensions, berth, connection type and maximum receiving rate before delivery is arranged.
+> **In brief.** Plan fuel stops around the itinerary, the fuel already on board and the reserve needed. Fuel can be delivered at a fuel dock, by road tanker or by barge, and not every berth can take every method. Give us the yacht’s dimensions, berth, connection type and maximum receiving rate before delivery is arranged.
 
 A fuel stop has to fit the yacht’s programme as well as its budget. A port may have the right grade available, yet the yacht’s allocated berth may be beyond the reach of the fuel station’s pipeline or inaccessible by truck. Knowing how and where the fuel can be delivered helps the buyer decide whether to bunker during a planned call or make a separate stop.
 
@@ -324,15 +324,15 @@ Most deliveries are measured using a calibrated meter. For some road tanker deli
 
 ## 7.3 Confirming a port can meet the yacht’s requirements
 
-A fuel broker can arrange a fuel berth as part of the bunkering operation. Give the broker the yacht’s length and draught, the fuel grade and quantity required, any additional specification limits and the intended delivery window. With those details, the broker can arrange a suitable berth and coordinate the fuel delivery with the yacht’s arrival.
+Revolution Fuel can arrange a fuel berth as part of the bunkering operation. Give us the yacht’s length and draught, the fuel grade and quantity required, any additional specification limits and the intended delivery window. With those details, we can arrange a suitable berth and coordinate the fuel delivery with the yacht’s arrival.
 
-A yacht may already have booked its own berth and then ask the broker to arrange delivery by road tanker. In that case, give the broker the marina or terminal name, the allocated berth and the time available alongside. The broker can then confirm with the berth operator whether a tanker is permitted on the quay and can reach the yacht’s bunkering manifold.
+A yacht may already have booked its own berth and then ask us to arrange delivery by road tanker. In that case, give us the marina or terminal name, the allocated berth and the time available alongside. We can then confirm with the berth operator whether a tanker is permitted on the quay and can reach the yacht’s bunkering manifold.
 
 # 8. Yacht Bunkering Procedures and Best Practices
 
 > **In brief.** Agree the grade, quantity, measurement method and any additional limits in writing before the delivery. Check tank capacity, valve line-up, communications and spill precautions before pumping, and monitor the transfer throughout. Take sealed samples and reconcile the paperwork before the truck or barge leaves.
 
-Before commencing the delivery, the buyer, the delivery operator and the crew should have a common understanding of what has been ordered and how the yacht will receive it. The buyer may be ashore when the delivery takes place, so the person supervising the transfer on board needs the final order confirmation and any conditions agreed with the fuel broker. The crew should follow the yacht’s bunkering procedure and the requirements of the port.
+Before commencing the delivery, the buyer, the delivery operator and the crew should have a common understanding of what has been ordered and how the yacht will receive it. The buyer may be ashore when the delivery takes place, so the person supervising the transfer on board needs the final order confirmation and any conditions agreed with Revolution Fuel. The crew should follow the yacht’s bunkering procedure and the requirements of the port.
 
 ## 8.1 Ordering and agreeing specifications
 
@@ -430,7 +430,7 @@ If contamination is suspected, keeping the affected fuel separate and switching 
 
 ## 9.7 Making a formal claim
 
-Raise the issue promptly with the delivery operator and fuel broker. The buyer should also give written notice to the contractual seller in the manner and within the time specified in the supply terms. Quality and quantity claims may have different deadlines. If figures are disputed at the berth, record the reservation in writing, usually in a Letter of Protest (LoP), and retain evidence that it was delivered. Do not wait for a final laboratory result or repair invoice if notice is due sooner.
+Raise the issue promptly with the delivery operator and with Revolution Fuel. The buyer should also give written notice to the contractual seller in the manner and within the time specified in the supply terms. Quality and quantity claims may have different deadlines. If figures are disputed at the berth, record the reservation in writing, usually in a Letter of Protest (LoP), and retain evidence that it was delivered. Do not wait for a final laboratory result or repair invoice if notice is due sooner.
 
 Identify the yacht, port, delivery date and order reference. Set out the agreed requirement, the discrepancy observed and the evidence available. Mark estimates as provisional and explain what is still being investigated. If damage or significant costs are involved, involve the yacht manager and relevant insurer promptly so they can advise on a survey or inspection.
 
@@ -544,7 +544,7 @@ It varies with the port, the delivery method and the quantity, so the notice req
 
 ### Can fuel be delivered to a berth the yacht has already booked?
 
-Often it can. Give the fuel broker the port, berth and time available alongside. The broker can establish whether the terminal permits truck or barge access and whether the connection can reach the yacht’s manifold. [<u>See Section 7.</u>](#worldwide-yacht-bunkering)
+Often it can. Give us the port, berth and time available alongside, and we can establish whether the terminal permits truck or barge access and whether the connection can reach the yacht’s manifold. [<u>See Section 7.</u>](#worldwide-yacht-bunkering)
 
 ### How does the crew check the quantity delivered?
 
