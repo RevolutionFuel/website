@@ -156,21 +156,25 @@ const fmtWhen = (iso?: string) => {
 const safeUrl = (u?: string) => (u && /^https?:\/\//.test(u) ? u : "");
 
 // ---------- email ----------
-function renderEmail(p: Payload, ref: string, files: Upload[] = []) {
-  const c = p.contact, ctx = p.context ?? {};
-  const isEnq = p.kind === "enquiry";
-  // Subjects in the desk's format: "ENQUIRY: [VESSEL NAME] [PORT] [ETA]" and
-  // "CREDIT APPLICATION: [VESSEL NAME]". The port is the first part of the location
-  // ("Antibes, France" -> "Antibes"); the ETA is the earliest delivery date.
-  // A credit application lists its yachts one per line ("name, IMO, flag"): the
-  // subject names the first, and how many more.
-  const port = (c.location || "").split(",")[0].trim();
-  const eta = (c.date || "").replace(/^[A-Za-z]{3}, /, "");
+// One subject for the desk's email and the visitor's copy (John, 18 Dec 2026):
+// "[Vessel] [Port] Enquiry - Revolution Fuel" and "[Vessel] Credit Application - Revolution Fuel".
+// The port is the first part of the location ("Antibes, France" -> "Antibes"). A credit application
+// lists its yachts one per line ("name, IMO, flag"): the subject names the first, and how many more.
+function subjectLine(p: Payload) {
+  const c = p.contact;
   const yachts = (c.yacht || "").split(/\n+/).map((l) => l.split(",")[0].trim()).filter(Boolean);
   const vessel = yachts.length > 1 ? `${yachts[0]} (+${yachts.length - 1} more)` : yachts[0] || "";
-  const subject = isEnq
-    ? `ENQUIRY: ${[vessel, port, eta || "ETA TBC"].filter(Boolean).join(" ")}`
-    : `CREDIT APPLICATION: ${vessel || c.company || c.name}`;
+  if (p.kind === "enquiry") {
+    const port = (c.location || "").split(",")[0].trim();
+    return `${[vessel, port, "Enquiry"].filter(Boolean).join(" ")} - Revolution Fuel`;
+  }
+  return `${[vessel || c.company || "", "Credit Application"].filter(Boolean).join(" ")} - Revolution Fuel`;
+}
+
+function renderEmail(p: Payload, ref: string, files: Upload[] = []) {
+  const ctx = p.context ?? {};
+  const isEnq = p.kind === "enquiry";
+  const subject = subjectLine(p);
 
   const th = 'style="text-align:left;vertical-align:top;padding:4px 12px 4px 0;color:#474652;font-weight:600;width:38%"';
   const td = 'style="padding:4px 0;color:#181721;white-space:pre-wrap"';
@@ -265,7 +269,7 @@ async function sendEmail(p: Payload, ref: string, files: Upload[] = [], delayed 
 function renderCopy(p: Payload, ref: string, files: Upload[] = []) {
   const isEnq = p.kind === "enquiry";
   const first = (p.contact.name || "").split(/\s+/)[0];
-  const subject = `${isEnq ? "Your fuel enquiry" : "Your credit account application"} to Revolution Fuel (${ref})`;
+  const subject = subjectLine(p);
   const intro = isEnq
     ? "Thank you for your enquiry. It is with our fuel desk, and we will reply with prices and delivery options."
     : "Thank you for your credit account application. Our accounts team will review it and reply, and may ask for supporting documents.";
@@ -286,8 +290,18 @@ function renderCopy(p: Payload, ref: string, files: Upload[] = []) {
     html += `<h2 ${h2}>${esc(s.title)}</h2>${table(s.fields)}`;
     text += `\n== ${s.title} ==\n${s.fields.map((f) => `${f.label}: ${f.value}`).join("\n")}\n`;
   }
-  html += `<p style="margin-top:24px">Revolution Fuel<br><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> · +44 20 7383 7072</p></div>`;
-  text += `\nRevolution Fuel\nfuel@revolutionfuel.com · +44 20 7383 7072\n`;
+  // the company's usual email signature, without a person's name or mobile (John, 18 Dec 2026)
+  html += `<div style="margin-top:28px;font-size:14px;line-height:1.5;color:#181721">
+<p style="margin:0;font-size:20px;font-weight:700;color:#1F064F">Revolution Fuel</p>
+<p style="margin:2px 0 14px">45 Fitzroy Street, London, W1T 6EB</p>
+<p style="margin:0">London Office: <a href="tel:+442073837072" style="color:#1F064F">+44 20 7383 7072</a><br>
+Email: <a href="mailto:fuel@revolutionfuel.com" style="color:#1F064F">fuel@revolutionfuel.com</a><br>
+Web: <a href="https://www.revolutionfuel.com" style="color:#1F064F">www.revolutionfuel.com</a></p>
+<p style="margin:16px 0 0;font-size:12px;color:#62626E">Revolution Fuel (Marine) Limited: "Revolution Fuel" - Registered England and Wales, No: 10142387<br>
+This message and attachments are intended for the recipient only and contains confidential information. Disclosure or distribution is not permitted and communications received in error should be deleted.</p></div></div>`;
+  text += `\nRevolution Fuel\n45 Fitzroy Street, London, W1T 6EB\n\nLondon Office: +44 20 7383 7072\nEmail: fuel@revolutionfuel.com\nWeb: www.revolutionfuel.com\n\n`
+    + `Revolution Fuel (Marine) Limited: "Revolution Fuel" - Registered England and Wales, No: 10142387\n`
+    + `This message and attachments are intended for the recipient only and contains confidential information. Disclosure or distribution is not permitted and communications received in error should be deleted.\n`;
   return { subject, html, text };
 }
 
