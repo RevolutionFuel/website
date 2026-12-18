@@ -1,6 +1,7 @@
 /* Revolution Fuel website styles.
    Colours come only from the brand tokens (--rf-*); see brand/03_Brand_pack. */
-@import url("../../brand/03_Brand_pack/colour-tokens/revolution-fuel-colours.css");
+/* The colour tokens (--rf-*) come from brand/03_Brand_pack/colour-tokens/revolution-fuel-colours.css,
+   linked in each page head just before this file (scripts/site_chrome.py). */
 
 /* The company typeface, Inter (SIL Open Font License, assets/fonts/Inter-OFL.txt): one variable font
    file, weights 400 to 800, Latin, Latin Extended and Vietnamese letters (how it was made: assets/fonts/README.md) */

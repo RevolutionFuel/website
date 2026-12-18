@@ -95,6 +95,9 @@ def v(path):
     f = ROOT / path
     return "?v=" + hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else ""
 LOGO_DIR = "brand/02_Vector_logo_set_rebuilt/"
+# The brand colour tokens (--rf-*), linked beside site.css rather than @imported from it, so both
+# download at once and the page can show text one round trip sooner (E6, 18 Dec 2026).
+TOKENS_CSS = "brand/03_Brand_pack/colour-tokens/revolution-fuel-colours.css"
 
 
 # How many fuelling locations and countries the site covers, for the claims in the page text.
@@ -175,6 +178,7 @@ def head(prefix, title, description, canonical=None, image=None):
   <link rel="icon" type="image/png" sizes="32x32" href="{prefix}{LOGO_DIR}png/favicon-32.png">
   <link rel="apple-touch-icon" href="{prefix}{LOGO_DIR}png/favicon-180.png">
   <link rel="preload" href="{prefix}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{prefix}{TOKENS_CSS}{v(TOKENS_CSS)}">
   <link rel="stylesheet" href="{prefix}assets/css/site.css{v('assets/css/site.css')}">"""
 
 
