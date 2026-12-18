@@ -1260,7 +1260,8 @@ def build(site):
         # Heading: what people search for (John, 17 Dec 2026): "Yacht fuel in Messina" when the name is a place,
         # "Yacht fuel at Grand Harbour Marina" / "at Port of Naxos" / "at Lefkada port" when it names a facility.
         facility = re.search(r"\b(marina|port|puerto deportivo|porto turistico|darsena|harbou?r|yacht haven|boat haven|dock|docks|quay|quai|wharf|pier|jetty|shipyard|yard|yacht club|basin|"
-                             r"terminal|anchorage|island|marine)\b", title_name, re.I)
+                             r"terminal|anchorage|island|marine)\b", title_name, re.I) \
+            or p["location_type"] in ("Shipyard", "Fuel Dock")   # "at Pendennis Vilanova", "at MB92, La Ciotat"
         h1_text = f"Yacht fuel {'at' if facility else 'in'} {title_name}"
 
         # Links up: the page above, and the island or country page as well when the page above is a city.
