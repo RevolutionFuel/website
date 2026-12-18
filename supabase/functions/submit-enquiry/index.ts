@@ -259,6 +259,71 @@ async function sendEmail(p: Payload, ref: string, files: Upload[] = [], delayed 
   return res.ok ? null : `Resend ${res.status}: ${(await res.text()).slice(0, 500)}`;
 }
 
+// ---------- the visitor's copy (G8, 18 Dec 2026) ----------
+// Only what they typed into the form (John: not the pages they looked at, nor the passage plan),
+// with the reference; attachments are named, not attached. Replies go to the fuel desk.
+function renderCopy(p: Payload, ref: string, files: Upload[] = []) {
+  const isEnq = p.kind === "enquiry";
+  const first = (p.contact.name || "").split(/\s+/)[0];
+  const subject = `${isEnq ? "Your fuel enquiry" : "Your credit account application"} to Revolution Fuel (${ref})`;
+  const intro = isEnq
+    ? "Thank you for your enquiry. It is with our fuel desk, and we will reply with prices and delivery options."
+    : "Thank you for your credit account application. Our accounts team will review it and reply, and may ask for supporting documents.";
+  const th = 'style="text-align:left;vertical-align:top;padding:4px 12px 4px 0;color:#474652;font-weight:600;width:38%"';
+  const td = 'style="padding:4px 0;color:#181721;white-space:pre-wrap"';
+  const h2 = 'style="font-size:16px;margin:22px 0 6px;color:#1F064F;border-bottom:2px solid #F7BF4A;padding-bottom:4px"';
+  const table = (fs: Field[]) =>
+    `<table style="border-collapse:collapse;width:100%;font-size:14px">${fs.map((f) =>
+      `<tr><th ${th}>${esc(f.label)}</th><td ${td}>${esc(f.value)}</td></tr>`).join("")}</table>`;
+  const sections = [...p.sections];
+  if (files.length) sections.push({ title: "Attachments", fields: files.map((f) => ({ label: "Certificate of Registration", value: f.name })) });
+  let html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:720px;color:#181721;font-size:15px;line-height:1.5">
+<p>${first ? `Dear ${esc(first)},` : "Hello,"}</p><p>${intro}</p>
+<p>Your reference is <strong>${esc(ref)}</strong>. If the delivery is urgent, call us on +44 20 7383 7072 and quote it. To change anything, just reply to this email.</p>
+<p style="color:#62626E;font-size:13px">A copy of what you sent us:</p>`;
+  let text = `${first ? `Dear ${first},` : "Hello,"}\n\n${intro}\n\nYour reference is ${ref}. If the delivery is urgent, call us on +44 20 7383 7072 and quote it. To change anything, just reply to this email.\n\nA copy of what you sent us:\n`;
+  for (const s of sections) {
+    html += `<h2 ${h2}>${esc(s.title)}</h2>${table(s.fields)}`;
+    text += `\n== ${s.title} ==\n${s.fields.map((f) => `${f.label}: ${f.value}`).join("\n")}\n`;
+  }
+  html += `<p style="margin-top:24px">Revolution Fuel<br><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> · +44 20 7383 7072</p></div>`;
+  text += `\nRevolution Fuel\nfuel@revolutionfuel.com · +44 20 7383 7072\n`;
+  return { subject, html, text };
+}
+
+async function sendCopy(p: Payload, ref: string, files: Upload[] = []) {
+  const key = env("RESEND_API_KEY");
+  if (!key) return "RESEND_API_KEY not set";
+  const { subject, html, text } = renderCopy(p, ref, files);
+  const configured = env("MAIL_FROM", "Revolution Fuel website <website@revolutionfuel.com>");
+  const address = configured.match(/<([^>]+)>/)?.[1] ?? configured.trim();
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: `"Revolution Fuel" <${address}>`,
+      to: [p.contact.email],
+      reply_to: list(env("ENQUIRY_TO", "fuel@revolutionfuel.com"))[0],
+      subject, html, text,
+    }),
+  });
+  return res.ok ? null : `Resend ${res.status}: ${(await res.text()).slice(0, 300)}`;
+}
+
+// ---------- keeping forms for 6 years (G6, John 18 Dec 2026) ----------
+// Run with the daily check: forms (and their stored attachments) older than 6 years are deleted.
+const KEEP_YEARS = 6;
+// deno-lint-ignore no-explicit-any
+async function purgeOld(db: any) {
+  const cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear() - KEEP_YEARS);
+  const { data: old, error } = await db.from("website_submissions").select("id, attachments").lt("created_at", cutoff.toISOString()).limit(500);
+  if (error || !old?.length) return 0;
+  const paths = old.flatMap((r: { attachments: { path: string | null }[] }) => (r.attachments ?? []).map((a) => a.path).filter(Boolean));
+  if (paths.length) await db.storage.from(BUCKET).remove(paths);
+  await db.from("website_submissions").delete().in("id", old.map((r: { id: string }) => r.id));
+  return old.length;
+}
+
 // ---------- daily check (G5, 18 Dec 2026) ----------
 // The database calls this once a day (pg_cron, 07:41 UTC, POST with an x-check-token header holding the
 // token kept in private.settings; migration daily_unsent_enquiry_check). It finds
@@ -305,7 +370,8 @@ async function dailyCheck(db: any) {
     warned = await sendWarning(failed);
     if (!warned) await db.from("website_submissions").update({ email_warned_at: new Date().toISOString() }).in("reference", failed.map((f) => f.ref));
   }
-  return { checked: rows?.length ?? 0, resent, failed: failed.map((f) => f.ref), warning: failed.length ? (warned ?? "sent") : null };
+  const deleted = await purgeOld(db);
+  return { checked: rows?.length ?? 0, resent, failed: failed.map((f) => f.ref), warning: failed.length ? (warned ?? "sent") : null, deleted };
 }
 
 async function sendWarning(failed: { ref: string; when: string; name: string; email: string; err: string }[]) {
@@ -416,6 +482,12 @@ Deno.serve(async (req) => {
     .update(mailError ? { email_error: mailError } : { email_sent_at: new Date().toISOString() })
     .eq("id", id);
   if (mailError) console.error(ref, mailError);
+
+  // the visitor's own copy (G8): sent whatever happened to the desk's email, which the daily check retries
+  let copyError: string | null;
+  try { copyError = await sendCopy(p, ref, files); } catch (e) { copyError = String(e).slice(0, 300); }
+  await db.from("website_submissions").update(copyError ? { copy_error: copyError } : { copy_sent_at: new Date().toISOString() }).eq("id", id);
+  if (copyError) console.error(ref, "copy", copyError);
 
   return json({ ok: true, reference: ref }, 200, headers);
 });

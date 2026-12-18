@@ -339,7 +339,7 @@ function done(ref, contact) {
   box.innerHTML = isEnquiry ? `
     <h2>Thank you${contact.name ? `, ${esc(contact.name.split(' ')[0])}` : ''}</h2>
     <p>Your enquiry is with our fuel desk. Your reference is <strong>${esc(ref)}</strong>.</p>
-    <p>We will reply to <strong>${esc(contact.email)}</strong> with prices and delivery options. If the delivery is urgent, call us on <a href="tel:+442073837072">+44 20 7383 7072</a> and quote the reference.</p>
+    <p>We have emailed a copy of your enquiry to <strong>${esc(contact.email)}</strong>, and will reply there with prices and delivery options. If the delivery is urgent, call us on <a href="tel:+442073837072">+44 20 7383 7072</a> and quote the reference.</p>
     ${hasAccount ? '' : `<div class="credit-offer">
       <h3>Optional: apply for a credit account</h3>
       <p>With a credit account the yacht can take fuel without prepaying for each delivery. You don&rsquo;t need one to receive a quote: you can apply now, or later once you have accepted a quote.</p>
@@ -349,7 +349,7 @@ function done(ref, contact) {
     <p class="hint"><a href="${new URL('enquiry/', ROOT).href}">Make another enquiry</a> &middot; <a href="${new URL('voyage-planner/', ROOT).href}">Plan a passage</a></p>` : `
     <h2>Thank you</h2>
     <p>Your credit account application has been sent. Your reference is <strong>${esc(ref)}</strong>.</p>
-    <p>Our accounts team will review it and reply to <strong>${esc(contact.email)}</strong>, and may ask for supporting documents. Meanwhile you can still <a href="${new URL('enquiry/', ROOT).href}">make a fuel enquiry</a>; we will arrange payment for it with you.</p>`;
+    <p>We have emailed a copy to <strong>${esc(contact.email)}</strong>. Our accounts team will review it and reply there, and may ask for supporting documents. Meanwhile you can still <a href="${new URL('enquiry/', ROOT).href}">make a fuel enquiry</a>; we will arrange payment for it with you.</p>`;
   form.hidden = true;
   $('contextBanner')?.setAttribute('hidden', '');
   box.hidden = false;
