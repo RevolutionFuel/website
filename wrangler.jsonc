@@ -1,0 +1,16 @@
+// Cloudflare settings for the public website (decided 18 Dec 2026, I2).
+// The site is served as static files by a Worker: tools/cloudflare/assemble.sh gathers ONLY the public files
+// into dist/ (never scripts/, tools/, supabase/, content/ or the rest of brand/), and wrangler publishes dist/.
+// This Worker has no code, no secrets and no bindings, and must never be given access to the trade system.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "revolution-fuel-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}

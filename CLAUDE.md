@@ -40,5 +40,6 @@
 - Original designer EPS files are not in the repo yet (`brand/01_Original_logo_files/README.md` lists them).
 
 ## Hosting
+- Live host (decided 18 Dec 2026, I2): Cloudflare, as a static-files Worker (`wrangler.jsonc`, `tools/cloudflare/`). Only what `tools/cloudflare/assemble.sh` gathers into `dist/` is published; add new top-level page folders there. The same Cloudflare account will hold the trade system on a subdomain behind Cloudflare Access: never give the website Worker a route, binding, secret or link to it. DNS moves from IONOS to Cloudflare; Microsoft 365 mail and Resend records must be copied across exactly.
 - GitHub Pages from the repository root (public repo). The dev site must stay out of search engines: keep `robots.txt` and `noindex` meta tags until launch.
 - Links and asset paths must be relative (the site is served from a `/website/` sub-path).

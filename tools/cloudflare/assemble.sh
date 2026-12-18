@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Gathers the public website into dist/ for Cloudflare. Only what visitors need is published:
+# the pages, assets/, search-extra.json, robots.txt and the few brand files the pages use.
+# Never published: scripts/, tools/, supabase/, content/, .github/, the rest of brand/, notes (*.md).
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+rm -rf dist && mkdir dist
+
+# top-level files
+cp ./*.html robots.txt search-extra.json dist/
+[ -f tools/cloudflare/_headers ] && cp tools/cloudflare/_headers dist/
+[ -f tools/cloudflare/_redirects ] && cp tools/cloudflare/_redirects dist/
+
+# page folders and assets
+for d in about company-details credit-application enquiry fuel-converter glossary guide \
+         market-prices products voyage-planner yacht-fuel assets; do
+  cp -R "$d" dist/
+done
+
+# the brand files the pages load (logo, favicon, colour tokens, map pins)
+for d in brand/02_Vector_logo_set_rebuilt brand/03_Brand_pack/colour-tokens brand/03_Brand_pack/map-pins; do
+  mkdir -p "dist/$(dirname "$d")" && cp -R "$d" "dist/$d"
+done
+
+# working files that sit beside published ones
+rm -rf dist/assets/video/earth-flyover
+find dist \( -name '*.md' -o -name '*.jsx' -o -name '*.py' -o -name '*.pyc' -o -name '.DS_Store' \
+          -o -name '__pycache__' -o -name '*.eps' -o -name '*.ai' \) -prune -exec rm -rf {} +
+
+# the 404 page is served at any depth, so it links by full address; on Cloudflare the site is at the
+# top of the domain, so those become root links (/assets/...) and never reach back to GitHub
+sed -i -E 's#https://revolutionfuel\.github\.io/website/#/#g' dist/404.html
+
+echo "dist: $(find dist -type f | wc -l) files, $(du -sh dist | cut -f1)"
