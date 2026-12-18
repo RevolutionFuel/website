@@ -487,3 +487,26 @@ if (!saveData) { preloadMapbox(); loadPins(); }
 if (!intro) { startGlobe(); openingDone(); }   // no opening: everything starts now
 // (with the opening, the Brent charts and glossary wait for the first scroll: openingDone in place())
 raf = requestAnimationFrame(frame);
+
+// Dev check (add ?tiles to the address): counts the globe's satellite tile requests per turn of the loop,
+// so we can see the tile cache holding (after the first turn, a turn should fetch nothing new).
+if (/[?&]tiles\b/.test(location.search) && 'PerformanceObserver' in window) {
+  performance.setResourceTimingBufferSize?.(10000);
+  const box = document.createElement('pre');
+  box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;background:#000c;color:#0f0;font:12px/1.4 monospace;padding:6px 8px;margin:0;pointer-events:none';
+  document.body.appendChild(box);
+  const laps = {};
+  new PerformanceObserver(list => {
+    for (const e of list.getEntries()) {
+      if (!/api\.mapbox\.com\/v4\//.test(e.name)) continue;
+      const lap = globeOn ? Math.floor((performance.now() - globeT0) / 1000 / LOOP_SECONDS) + 1 : 0;
+      const l = laps[lap] ??= { req: 0, net: 0 };
+      l.req++; if (e.transferSize > 0) l.net++;
+    }
+  }).observe({ type: 'resource', buffered: true });
+  setInterval(() => {
+    const lap = globeOn ? Math.floor((performance.now() - globeT0) / 1000 / LOOP_SECONDS) + 1 : 0;
+    box.textContent = `turn ${lap} (${LOOP_SECONDS.toFixed(0)} s each)\n` +
+      Object.entries(laps).map(([k, v]) => `${k === '0' ? 'warm-up' : 'turn ' + k}: ${v.req} tile requests, ${v.net} from the network`).join('\n');
+  }, 1000);
+}
