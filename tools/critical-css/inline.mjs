@@ -29,7 +29,9 @@ const END = '<!--/rf-critical-->';
 // The front page's opening sets classes on <html> and <body> before anything shows (intro,
 // free-scroll, has-rail; later hdr-live, globe-on), and the forms build their step bar (.progress).
 const ALWAYS = [/^\.site-header/, /^\.site-menu/, /^html/, /^body/, /^:root/,
-  /\.(intro|free-scroll|has-rail|hdr-live|globe-on)\b/, /\.progress\b/];
+  /\.(intro|free-scroll|has-rail|hdr-live|globe-on)\b/, /\.progress\b/,
+  // the fuel converter fills in its results table as the page opens
+  /\.results\b/, /\.answer\b/, /^(table|thead|tbody|tr|th|td)\b/];
 
 const cssCache = new Map();
 function readCss(file) {
@@ -40,7 +42,7 @@ function readCss(file) {
 class PageBeasties extends Beasties {
   constructor(page) {
     super({
-      path: ROOT, publicPath: '', preload: 'media', noscriptFallback: true, inlineFonts: false,
+      path: ROOT, publicPath: '', preload: 'media', noscriptFallback: true, inlineFonts: true,
       preloadFonts: false, pruneSource: false, mergeStylesheets: true, compress: true,
       keyframes: 'critical', reduceInlineStyles: false, logLevel: 'silent', allowRules: ALWAYS,
     });
