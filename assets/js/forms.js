@@ -8,7 +8,7 @@
 // all of it, and the visitor can leave the pages and the plan out.
 
 import { SUPABASE_URL, supabase, esc } from './supabase.js?v=80eb2d99';
-import { getVisits, getLaunch, getPlan } from './cta.js?v=fa8ead98';
+import { getVisits, getLaunch, getPlan } from './cta.js?v=50467bb0';
 
 const ROOT = new URL('../../', import.meta.url);   // the site root, for links written below
 

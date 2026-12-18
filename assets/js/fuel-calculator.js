@@ -9,7 +9,7 @@
 
 import { supabase } from './supabase.js?v=80eb2d99';
 import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
-import { savePlan } from './cta.js?v=fa8ead98';
+import { savePlan } from './cta.js?v=50467bb0';
 import { markerIcon, createMap } from './rf-map.js?v=25f077a9';
 
 const NM_KM = 1.852;
