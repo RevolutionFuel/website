@@ -64,6 +64,7 @@ PAGES = {
       <h2 id="h-deliveries">From one barge to a convoy of tankers</h2>
       <div class="delivery-photos">
         <figure><img src="assets/img/own/barge-alongside-panama.webp" width="1600" height="900" alt="A bunker barge alongside an expedition superyacht in Panama, delivering fuel" loading="lazy"><figcaption>By bunker barge, Panama</figcaption></figure>
+        <figure><img src="assets/img/own/barge-sunset.webp" width="738" height="553" alt="A red bunker barge moored alongside an expedition superyacht at anchor, at sunset" loading="lazy"><figcaption>At anchor, at sunset</figcaption></figure>
         <figure><img src="assets/img/own/tankers-la-ciotat.webp" width="1600" height="900" alt="Three road tankers lined up beside a superyacht at La Ciotat shipyard for a single delivery" loading="lazy"><figcaption>Three road tankers for one delivery, La Ciotat shipyard</figcaption></figure>
       </div>
     </section>
@@ -172,7 +173,7 @@ PAGES = {
     <p>Revolution Fuel supplies superyacht fuel, lubricants and fluids at more than {LOCATIONS_CLAIM} ports and marinas worldwide, delivered by fuel dock, road tanker, pipeline or bunker barge. Availability varies by port, so we confirm the grades and delivery options for each enquiry.</p>
     <div class="product-photos">
       <figure><img src="assets/img/site/engine-room.webp" width="1200" height="803" alt="Twin diesel main engines in a superyacht engine room" loading="lazy"><figcaption>For main engines and generators</figcaption></figure>
-      <figure><img src="assets/img/own/tanker-alongside.webp" width="1600" height="900" alt="A road tanker parked alongside a superyacht on the quay" loading="lazy"><figcaption>By road tanker</figcaption></figure>
+      <figure><img src="assets/img/own/tanker-toulon-dusk.webp" width="1600" height="1200" alt="A road tanker on the quay beside a superyacht at dusk, ready to deliver fuel" loading="lazy"><figcaption>By road tanker, Toulon</figcaption></figure>
       <figure><img src="assets/img/own/barge-deck.webp" width="900" height="1600" alt="The deck of a bunker barge moored alongside a superyacht, hoses ready" loading="lazy"><figcaption>By bunker barge</figcaption></figure>
     </div>
     <div id="catalogue" class="catalogue">

@@ -1711,12 +1711,13 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
 .hero.hero-helicopter { background: linear-gradient(90deg, rgb(31 6 79 / 0.96) 0, rgb(31 6 79 / 0.86) 50%, rgb(31 6 79 / 0.5) 100%), url(../img/site/helicopter-deck.webp) right 40% / cover var(--rf-purple-900); }
 @media (max-width: 700px) { .hero.hero-helicopter { background: linear-gradient(rgb(31 6 79 / 0.88), rgb(31 6 79 / 0.92)), url(../img/site/helicopter-deck.webp) 70% 40% / cover var(--rf-purple-900); } }
 .about-deliveries { margin: 0 0 2.5rem; }
-.delivery-photos, .product-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.delivery-photos, .product-photos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.8rem; }
 .product-photos { grid-template-columns: 1.4fr 1.4fr 0.8fr; margin: 1.2rem 0 2rem; }
 .delivery-photos figure, .product-photos figure { margin: 0; position: relative; border-radius: 12px; overflow: hidden; background: var(--rf-purple-900); }
-.delivery-photos img, .product-photos img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.delivery-photos img, .product-photos img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .product-photos img { aspect-ratio: auto; height: 220px; }
 .product-photos figure:last-child img { object-position: 50% 70%; }
+.product-photos figure:nth-child(2) img { object-position: 22% 60%; }
 .delivery-photos figcaption, .product-photos figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.9rem 0.6rem;
   background: linear-gradient(rgb(18 3 47 / 0), rgb(18 3 47 / 0.82)); color: #fff; font-size: 0.85rem; font-weight: 600; }
 @media (max-width: 700px) {
