@@ -24,7 +24,7 @@
 import * as logo from './logo-intro.js?v=c8309431';
 import { PATH } from './globe-path.js?v=5a8b362c';
 import { fxMap, fxTick } from './globe-fx.js?v=11304537';
-import { createLogoVideo } from './logo-video.js?v=467b1a8c';
+import { createLogoVideo } from './logo-video.js?v=8a212654';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
 const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';

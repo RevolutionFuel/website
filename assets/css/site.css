@@ -1334,12 +1334,8 @@ body.home { background: var(--bg); }
 .hi-haze { position: absolute; z-index: -1; left: -14.47%; top: -59.83%; width: 128.93%; height: 219.65%; pointer-events: none; opacity: 0; will-change: opacity;
   background: radial-gradient(closest-side, rgb(126 100 215 / .55), rgb(98 74 178 / .32) 35%, rgb(52 29 109 / .12) 70%, rgb(31 6 79 / 0)); }
 .intro .hi-logo .glow { mix-blend-mode: screen; }
-/* the logo's opening as a pre-made video on black (assets/js/logo-video.js): screen blending drops the black, so the
-   logo sits over the haze and the globe. Just above the logo's own layer (whose live drawing is hidden meanwhile). */
-.hi-logo-video { display: none; }
-.intro .hi-logo-video { display: block; position: fixed; left: 0; top: 0; z-index: 1151; transform-origin: 0 0; pointer-events: none;
-  mix-blend-mode: screen; visibility: hidden; object-fit: fill; background: #000; }
-.intro .hi-logo-video.on { visibility: visible; }
+/* the logo's opening as a pre-made transparent video (assets/js/logo-video.js) sits over the logo box, above the haze */
+.hi-logo-video { display: block; }
 .intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 2rem; transform: translateX(-50%); cursor: pointer;
   color: rgb(255 255 255 / 0.75); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 2.1rem; }
 .hi-hint::after { content: ""; position: absolute; left: 50%; bottom: 0.5rem; width: 10px; height: 10px; margin-left: -6px;
