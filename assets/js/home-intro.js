@@ -63,14 +63,14 @@ function fastWebGL() {
 // The pictures stand in for the globe where it can't run (below). lat, lon, pitch, bearing and dist in the address adjust the view.
 const SHOT = (location.search.match(/[?&]globeshot=(winter|summer)\b/) || [])[1] || null;
 const SHOT_VIEWS = {
-  winter: { lat: 22.5, lon: -74.5 },   // November to April: the Americas, with the Bahamas and the Caribbean in view (John, 18 Dec)
-  summer: { lat: 44.4, lon: 10 },      // May to October: the Mediterranean and Europe
+  winter: { lat: 23.62, lon: -73.97 },  // November to April: the Americas, the Bahamas and the Caribbean (John, 18 Dec)
+  summer: { lat: 40.51, lon: 9.92 },    // May to October: the Mediterranean and Europe (John, 18 Dec)
 };
 const noGlobe = !SHOT && (saveData || /[?&]noglobe\b/.test(location.search) || !fastWebGL());
 // Where there is no globe, a still picture of it takes its place, for the season (not on data saver)
 const SEASON = [10, 11, 0, 1, 2, 3].includes(new Date().getMonth()) ? 'winter' : 'summer';
-const STILL_URL = new URL(`../img/site/globe-${SEASON}`, import.meta.url).href;   // + '-1600.webp' / '-2800.webp'
-const STILL_SIZE = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 2) > 1300 ? 2800 : 1600;
+// John's screenshots of the opening at those two views: wide for landscape screens, tall for phones (18 Dec 2026)
+const STILL_URL = new URL(`../img/site/globe-${SEASON}-${innerWidth / innerHeight < 0.9 ? 'tall' : 'wide'}.webp`, import.meta.url).href;
 const stillGlobe = noGlobe && !navigator.connection?.saveData && !/[?&]noglobe=black\b/.test(location.search);
 if (SHOT) body.classList.add('globeshot');   // the opening runs as usual (hidden), so the globe sits where it does in the opening
 // The globe is redrawn every frame, so its pixel density is capped: a phone at 3x would otherwise
@@ -120,7 +120,6 @@ function measure() {
   hero.style.setProperty('--hero-top', stick + 'px');
   globeEl.style.width = vw + 'px'; globeEl.style.height = vh + 'px';
   if (map) { sizeMap(); map.resize(); applyFov(); }
-  else if (mapEl.classList.contains('globe-still')) sizeMap();
   measureTag();
 }
 
@@ -440,12 +439,15 @@ function shotTools() {
     history.replaceState(null, '', '?' + q);
   };
   const apply = () => { map.jumpTo({ center: [v.lon, v.lat], pitch: v.pitch, bearing: v.bearing, zoom: zoomFor(v.dist, v.lat) - ZOOM_OUT }); show(); };
-  let drag = null;
-  addEventListener('pointerdown', e => { if (!e.target.closest('.globeshot-save')) drag = { x: e.clientX, y: e.clientY }; });
-  addEventListener('pointerup', () => { drag = null; });
+  // the bar hides 2 s after the globe is let go (for a clean screenshot on a phone); a tap without dragging brings it back
+  let drag = null, moved = false, hideT = 0;
+  const hideSoon = () => { clearTimeout(hideT); hideT = setTimeout(() => bar.classList.add('hidden'), 2000); };
+  addEventListener('pointerdown', e => { if (!e.target.closest('.globeshot-save')) { drag = { x: e.clientX, y: e.clientY }; moved = false; } });
+  addEventListener('pointerup', () => { if (!drag) return; drag = null; if (moved) hideSoon(); else { bar.classList.toggle('hidden'); clearTimeout(hideT); } });
   addEventListener('pointermove', e => {
     if (!drag) return;
     let dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY };
+    if (Math.abs(dx) + Math.abs(dy) > 0) { moved = true; bar.classList.add('hidden'); }
     // undo the on-screen roll, then move the centre against the drag (about 0.05 degrees a pixel at this distance)
     const mx = dx * Math.cos(roll) + dy * Math.sin(roll), my = -dx * Math.sin(roll) + dy * Math.cos(roll);
     v.lon = ((v.lon - mx * 0.05 / Math.cos(rad(v.lat)) + 540) % 360) - 180;
@@ -466,19 +468,19 @@ function shotTools() {
   apply();
 }
 
-// No globe (no graphics chip, low-end device): the season's still picture of it, in the globe's place.
-// It is the map canvas as ?globeshot saved it, so the globe's CSS (roll, enlargement, slide into the hero) applies as usual.
+// No globe (no graphics chip, low-end device): the season's still picture of the opening, full screen in the
+// globe's place. It fades in with the globe; it doesn't slide with the scroll, and carries its own dimming and flare.
 function showStill() {
-  if (!L.vw) measure();
-  sizeMap();
-  const url = `${STILL_URL}-${STILL_SIZE}.webp`;
   const img = new Image();
   img.onload = () => {
-    mapEl.style.backgroundImage = `url("${url}")`;
-    mapEl.classList.add('globe-still');
+    const el = document.createElement('div');
+    el.className = 'hi-still';
+    el.style.backgroundImage = `url("${STILL_URL}")`;
+    backdrop.querySelector('.hi-mask').prepend(el);
+    backdrop.classList.add('has-still');
     ready = true;
   };
-  img.src = url;
+  img.src = STILL_URL;
 }
 
 // Before the globe is shown, run the camera quickly through the whole rotation so the
@@ -623,7 +625,7 @@ addEventListener('scroll', place, { passive: true });
 if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); place(); });
 function openingDone() { window.rfOpeningDone = true; document.dispatchEvent(new Event('rf:opening-done')); }
 if (!noGlobe) { preloadMapbox(); loadPins(); }
-else if (stillGlobe) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = `${STILL_URL}-${STILL_SIZE}.webp`; document.head.appendChild(l); }
+else if (stillGlobe) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = STILL_URL; document.head.appendChild(l); }
 if (!intro) { startGlobe(); openingDone(); }   // no opening: everything starts now
 // (with the opening, the Brent charts and glossary wait for the first scroll: openingDone in place())
 raf = requestAnimationFrame(frame);

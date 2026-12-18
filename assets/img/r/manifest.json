@@ -8048,6 +8048,46 @@
 "sha": "988e93c586de",
 "w": 1920
 },
+"site/globe-summer-tall.webp": {
+"bytes": 29748,
+"copies": [
+480
+],
+"h": 936,
+"sha": "7a59d4c5c6c0",
+"w": 609
+},
+"site/globe-summer-wide.webp": {
+"bytes": 53648,
+"copies": [
+480,
+960,
+1280
+],
+"h": 867,
+"sha": "422ee3e2fbc3",
+"w": 1905
+},
+"site/globe-winter-tall.webp": {
+"bytes": 21096,
+"copies": [
+480
+],
+"h": 925,
+"sha": "12f4fa7b37ea",
+"w": 811
+},
+"site/globe-winter-wide.webp": {
+"bytes": 36248,
+"copies": [
+480,
+960,
+1280
+],
+"h": 880,
+"sha": "af7f89aa79f8",
+"w": 1915
+},
 "site/helicopter-deck.webp": {
 "bytes": 57166,
 "copies": [
