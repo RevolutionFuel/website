@@ -104,7 +104,8 @@ def products_html(products, group_name, gid):
     for p in items:
         spec = SPEC_PAGES.get(p["name"])
         link = f' <a class="spec-link" href="{spec}">Specifications</a>' if spec else ""
-        lis.append(f"<li><span>{esc(label(p))}</span>{link}</li>")
+        also = ", also called auto gas oil" if label(p).startswith("Automotive gas oil") else ""   # the term buyers search for (C6)
+        lis.append(f"<li><span>{esc(label(p))}{also}</span>{link}</li>")
     return f'<ul class="product-list">{"".join(lis)}</ul>'
 
 

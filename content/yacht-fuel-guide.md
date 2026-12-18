@@ -16,7 +16,7 @@ This guide explains the main types of yacht fuel, the specifications that distin
 
 ## 1.1 What fuels do luxury yachts use?
 
-Most large luxury yachts use diesel fuel for their main engines and onboard generators. Alongside marine gas oil (MGO) and marine diesel oil (MDO), crews will encounter regional names for automotive diesel. In Europe, suppliers commonly offer automotive gas oil to the European diesel specification EN590, often referred to as AGO EN590. In the Americas and the Caribbean, crews will often find the comparable product sold as ultra-low sulphur diesel (ULSD), usually supplied to an S15 grade of ASTM D975. AGO EN590 and ULSD serve similar purposes, but their specifications differ. When ordering either fuel, the crew should confirm the grade offered by the supplier and check it against the yacht’s machinery requirements.
+Most large luxury yachts use diesel fuel for their main engines and onboard generators. Alongside marine gas oil (MGO) and marine diesel oil (MDO), crews will encounter regional names for automotive diesel. In Europe, suppliers commonly offer automotive gas oil to the European diesel specification EN 590, often referred to as AGO EN 590. In the Americas and the Caribbean, crews will often find the comparable product sold as ultra-low sulphur diesel (ULSD), usually supplied to an S15 grade of ASTM D975. AGO EN 590 and ULSD serve similar purposes, but their specifications differ. When ordering either fuel, the crew should confirm the grade offered by the supplier and check it against the yacht’s machinery requirements.
 
 A yacht may also carry fuel for equipment beyond its main propulsion system. Tenders, personal watercraft and other auxiliary equipment may require petrol or a different diesel specification. Yachts equipped to refuel helicopters may also carry aviation fuel. Each requirement should be identified separately when arranging a delivery.
 
@@ -36,7 +36,7 @@ Some alternative fuels may be suitable for particular existing diesel installati
 
 # 2. Types of Yacht Fuel — Conventional, Alternative and Emerging Fuels
 
-> **In brief.** MGO, AGO EN590 and ULSD are the main diesel grades, and many engines are approved for more than one. Their standards differ on flash point, lubricity and biodiesel content, so check the grade actually offered. Some alternative fuels, such as HVO and GTL, may suit existing engines with the manufacturer’s approval, while methanol, hydrogen and ammonia need machinery designed for them.
+> **In brief.** MGO, AGO EN 590 and ULSD are the main diesel grades, and many engines are approved for more than one. Their standards differ on flash point, lubricity and biodiesel content, so check the grade actually offered. Some alternative fuels, such as HVO and GTL, may suit existing engines with the manufacturer’s approval, while methanol, hydrogen and ammonia need machinery designed for them.
 
 Fuel names and availability vary around the world. Engine manufacturers often approve several diesel grades for the same yacht engine. This gives the crew some flexibility when planning a delivery, provided the fuel meets one of the specifications approved for that engine.
 
@@ -48,23 +48,23 @@ For the main engines and generators, compare the grades approved for each engine
 
 ### 2.1.1 Marine gas oil (MGO)
 
-Marine gas oil is a distillate fuel sold for marine diesel engines. A supplier offering MGO may quote an ISO 8217 grade such as DMA. When ordering MGO, specify the required grade and maximum sulphur content. MGO with a maximum sulphur content of 0.10% is often quoted as LSMGO (low-sulphur marine gas oil). ISO 8217 grades such as DMA specify a minimum flash point of 60 °C, in line with the SOLAS minimum. Automotive standards do not, which is why flash point needs separate confirmation when EN590 or ULSD is supplied.
+Marine gas oil is a distillate fuel sold for marine diesel engines. A supplier offering MGO may quote an ISO 8217 grade such as DMA. When ordering MGO, specify the required grade and maximum sulphur content. MGO with a maximum sulphur content of 0.10% is often quoted as LSMGO (low-sulphur marine gas oil). ISO 8217 grades such as DMA specify a minimum flash point of 60 °C, in line with the SOLAS minimum. Automotive standards do not, which is why flash point needs separate confirmation when EN 590 or ULSD is supplied.
 
 ISO 8217 separates conventional distillate grades (DM grades such as DMA) from bio-distillate grades (DF grades such as DFA). Editions from 2010 onward limit DM grades to trace amounts of FAME. Under the 2024 edition, DF grades may contain any proportion of FAME, up to 100%, with the FAME content reported. The 2005 edition does not address FAME, so fuel supplied to it may contain some. Confirm both the grade and the edition quoted, and ask for the FAME content where it matters to the yacht. See [<u>ISO 8217:2024</u>](https://www.iso.org/standard/80579.html).
 
-### 2.1.2 Automotive gas oil (AGO EN590)
+### 2.1.2 Automotive gas oil (AGO EN 590)
 
-In Europe, AGO EN590 refers to automotive gas oil supplied to EN590, the European automotive diesel specification. Many yachts operating in Europe favour AGO EN590 for its tight limits on properties such as sulphur content and cetane number. At some EU ports, it may also be the only diesel grade available to a yacht taking duty-paid fuel. EN590 permits up to 7% FAME by volume, so diesel supplied to that standard may already be a biodiesel blend.
+In Europe, AGO EN 590 refers to automotive gas oil supplied to EN 590, the European automotive diesel specification. Many yachts operating in Europe favour AGO EN 590 for its tight limits on properties such as sulphur content and cetane number. At some EU ports, it may also be the only diesel grade available to a yacht taking duty-paid fuel. EN 590 permits up to 7% FAME by volume, so diesel supplied to that standard may already be a biodiesel blend.
 
-When ordering AGO EN590 for a yacht, confirm the product meets EN590 and ask us to document its flash point and FAME biodiesel content. These details matter when checking the fuel against the yacht’s marine requirements and the engine manufacturer’s limits. EN590 requires a flash point above 55 °C, so where the SOLAS minimum of 60 °C applies, obtain written confirmation before bunkering that the fuel meets that higher minimum. See [<u>DieselNet: EU automotive diesel fuel specifications (EN590)</u>](https://dieselnet.com/standards/eu/fuel_automotive.php).
+When ordering AGO EN 590 for a yacht, confirm the product meets EN 590 and ask us to document its flash point and FAME biodiesel content. These details matter when checking the fuel against the yacht’s marine requirements and the engine manufacturer’s limits. EN 590 requires a flash point above 55 °C, so where the SOLAS minimum of 60 °C applies, obtain written confirmation before bunkering that the fuel meets that higher minimum. See [<u>DieselNet: EU automotive diesel fuel specifications (EN 590)</u>](https://dieselnet.com/standards/eu/fuel_automotive.php).
 
 ### 2.1.3 Ultra-low sulphur diesel (ULSD)
 
 In the Americas and the Caribbean, crews will often see ultra-low sulphur diesel quoted as ULSD. It is commonly supplied to an S15 grade of ASTM D975. For example, No. 2-D S15 is a general-purpose diesel grade with a maximum sulphur content of 15 parts per million. ASTM D975 allows up to 5% biodiesel by volume without separate labelling, so ULSD can also contain FAME. See [<u>ASTM D975</u>](https://store.astm.org/standards/d975) and [<u>US Department of Energy: Biodiesel Blends</u>](https://afdc.energy.gov/fuels/biodiesel-blends).
 
-A crew familiar with European AGO EN590 may seek ULSD for a similar purpose. EN590 and ASTM D975 set different requirements, so an order for ULSD should identify the ASTM grade offered and confirm the properties the yacht needs, including flash point. A previous delivery of AGO EN590 is a useful reference when reviewing the offer, but suitability depends on the actual product at the next port.
+A crew familiar with European AGO EN 590 may seek ULSD for a similar purpose. EN 590 and ASTM D975 set different requirements, so an order for ULSD should identify the ASTM grade offered and confirm the properties the yacht needs, including flash point. A previous delivery of AGO EN 590 is a useful reference when reviewing the offer, but suitability depends on the actual product at the next port.
 
-ASTM D975 sets a lower minimum flash point than the SOLAS 60 °C requirement and permits a lubricity wear scar of up to 520 microns, against 460 microns under EN590. Where the yacht needs the higher flash point or the tighter lubricity limit, specify it when ordering and obtain written confirmation before bunkering. Section 3.2 explains both properties.
+ASTM D975 sets a lower minimum flash point than the SOLAS 60 °C requirement and permits a lubricity wear scar of up to 520 microns, against 460 microns under EN 590. Where the yacht needs the higher flash point or the tighter lubricity limit, specify it when ordering and obtain written confirmation before bunkering. Section 3.2 explains both properties.
 
 ### 2.1.4 Marine diesel oil (MDO) and automotive diesel oil (ADO)
 
@@ -124,11 +124,11 @@ A fuel specification sets out what a supplier undertakes to deliver. It gives th
 
 ISO 8217 is the international standard for marine fuels. The 2024 edition defines grades for fuel as supplied, before it undergoes storage, filtration or other treatment on board. When ordering marine gas oil (MGO), specifying a grade such as ISO 8217:2024 DMA gives a clearer description than the trade name alone. If the yacht’s machinery documentation refers to a particular edition, check that edition when reviewing the offer. See [<u>ISO 8217:2024</u>](https://www.iso.org/standard/80579.html).
 
-AGO EN590 and ULSD are usually described under different standards. EN590 specifies automotive diesel in Europe. ASTM D975 covers several diesel grades, including No. 2-D S15, a grade commonly encountered as ULSD in the Americas and the Caribbean. An engine may be approved for more than one of these grades. The remaining question is whether the fuel offered carries all the guarantees the yacht needs. See [<u>DieselNet: EU automotive diesel fuel specifications (EN590)</u>](https://dieselnet.com/standards/eu/fuel_automotive.php) and [<u>ASTM D975</u>](https://store.astm.org/standards/d975).
+AGO EN 590 and ULSD are usually described under different standards. EN 590 specifies automotive diesel in Europe. ASTM D975 covers several diesel grades, including No. 2-D S15, a grade commonly encountered as ULSD in the Americas and the Caribbean. An engine may be approved for more than one of these grades. The remaining question is whether the fuel offered carries all the guarantees the yacht needs. See [<u>DieselNet: EU automotive diesel fuel specifications (EN 590)</u>](https://dieselnet.com/standards/eu/fuel_automotive.php) and [<u>ASTM D975</u>](https://store.astm.org/standards/d975).
 
 The table compares the main limits in the three standards. A supplier’s guaranteed values may differ, so check the product data sheet for each delivery.
 
-|                              | **MGO (ISO 8217 DMA)**    | **AGO EN590** | **ULSD (ASTM D975 No. 2-D S15)** |
+|                              | **MGO (ISO 8217 DMA)**    | **AGO EN 590** | **ULSD (ASTM D975 No. 2-D S15)** |
 |------------------------------|---------------------------|---------------|----------------------------------|
 | **Sulphur, max**             | As ordered, usually 0.10% | 10 ppm        | 15 ppm                           |
 | **Flash point, min**         | 60 °C                     | Above 55 °C   | 52 °C                            |
@@ -152,7 +152,7 @@ On a product data sheet, look for the words ‘minimum’, ‘maximum’ and ‘
 
 An engine manufacturer may specify a narrower **density** range than the fuel grade guarantees. Where this applies, check that the density guaranteed for the delivery falls within the engine’s limits at the same reference temperature. Density is also used when converting a delivery volume into mass. The volume and density must refer to the same temperature.
 
-**FAME content** matters when an engine manufacturer limits the biodiesel blend or when fuel will remain in the tanks for an extended period. Record any maximum FAME content the yacht requires. For a voyage into colder waters, also check the fuel’s **cold-flow properties** against the temperatures expected on board. EN590 is supplied in seasonal grades, so summer-grade fuel taken in the Mediterranean may not suit a winter passage in northern Europe. Wax crystals can restrict a filter even while the fuel in the tank still flows. See [<u>DieselNet: EU automotive diesel fuel specifications (EN590)</u>](https://dieselnet.com/standards/eu/fuel_automotive.php).
+**FAME content** matters when an engine manufacturer limits the biodiesel blend or when fuel will remain in the tanks for an extended period. Record any maximum FAME content the yacht requires. For a voyage into colder waters, also check the fuel’s **cold-flow properties** against the temperatures expected on board. EN 590 is supplied in seasonal grades, so summer-grade fuel taken in the Mediterranean may not suit a winter passage in northern Europe. Wax crystals can restrict a filter even while the fuel in the tank still flows. See [<u>DieselNet: EU automotive diesel fuel specifications (EN 590)</u>](https://dieselnet.com/standards/eu/fuel_automotive.php).
 
 ## 3.3 Regulations and fuel documentation
 
@@ -178,7 +178,7 @@ Two questions matter when assessing fuel quality and compatibility for a yacht. 
 
 Start with the fuel requirements for the particular engine model. A manufacturer may approve several grades and set additional limits for each. Check the guidance for the main engines and generator sets, including any conditions for the exhaust treatment systems fitted on board.
 
-Consider a yacht changing from AGO EN590 to ULSD. If the engine permits a maximum lubricity wear scar of 460 microns and the ULSD offer guarantees only 520 microns, the crew needs confirmation that the delivery will meet the tighter limit. Apply the same check to density and permitted FAME content where the manufacturer sets separate limits. If the proposed grade or blend falls outside the published approval, obtain written guidance from the engine manufacturer on suitability and any warranty implications before ordering.
+Consider a yacht changing from AGO EN 590 to ULSD. If the engine permits a maximum lubricity wear scar of 460 microns and the ULSD offer guarantees only 520 microns, the crew needs confirmation that the delivery will meet the tighter limit. Apply the same check to density and permitted FAME content where the manufacturer sets separate limits. If the proposed grade or blend falls outside the published approval, obtain written guidance from the engine manufacturer on suitability and any warranty implications before ordering.
 
 ## 4.2 Contamination and fuel deterioration
 
@@ -498,11 +498,11 @@ If testing confirms growth, keep the affected fuel separate where practicable. R
 
 Most large yachts use diesel for their main engines and generators. A single engine may be approved for several grades. The choice depends on the manufacturer’s limits, the yacht’s operating area and the product available for delivery. [<u>See Section 2.</u>](#types-of-yacht-fuel-conventional-alternative-and-emerging-fuels)
 
-### What is the difference between MGO and AGO EN590?
+### What is the difference between MGO and AGO EN 590?
 
-MGO is a marine distillate, usually supplied to an ISO 8217 grade such as DMA with a minimum flash point of 60 °C. AGO EN590 is European road diesel with a 10 ppm sulphur limit, a higher cetane requirement and up to 7% FAME, but its flash point need only be above 55 °C. Many yacht engines are approved for both. [<u>See Section 2.</u>](#types-of-yacht-fuel-conventional-alternative-and-emerging-fuels)
+MGO is a marine distillate, usually supplied to an ISO 8217 grade such as DMA with a minimum flash point of 60 °C. AGO EN 590 is European road diesel with a 10 ppm sulphur limit, a higher cetane requirement and up to 7% FAME, but its flash point need only be above 55 °C. Many yacht engines are approved for both. [<u>See Section 2.</u>](#types-of-yacht-fuel-conventional-alternative-and-emerging-fuels)
 
-### Can a yacht that normally uses AGO EN590 take ULSD?
+### Can a yacht that normally uses AGO EN 590 take ULSD?
 
 It may be able to. Check the grade offered against the approvals for the engines that will use it. Pay particular attention to the guaranteed flash point and lubricity. If the engine requires a maximum wear scar of 460 microns, a guarantee of 520 microns leaves that requirement unresolved. [<u>See Section 3.</u>](#yacht-fuel-specifications-and-standards)
 
@@ -516,7 +516,7 @@ Both are made from fats and oils. HVO is treated with hydrogen to give a paraffi
 
 ### What sulphur limit applies to yachts in the Mediterranean?
 
-Since 1 May 2025 the Mediterranean has been a sulphur emission control area, so fuel burned there must contain no more than 0.10% sulphur, whatever the yacht’s size. AGO EN590 and MGO ordered with a 0.10% maximum both comply. [<u>See Section 3.</u>](#yacht-fuel-specifications-and-standards)
+Since 1 May 2025 the Mediterranean has been a sulphur emission control area, so fuel burned there must contain no more than 0.10% sulphur, whatever the yacht’s size. AGO EN 590 and MGO ordered with a 0.10% maximum both comply. [<u>See Section 3.</u>](#yacht-fuel-specifications-and-standards)
 
 ## 11.2 Pricing and tax questions
 

@@ -14,13 +14,13 @@ GRADES = {
         title="AGO EN 590 Diesel Specifications for Yachts | Revolution Fuel",
         desc="EN 590 diesel (AGO) specification limits for superyachts: sulphur, density, cetane, flash point, lubricity and FAME, and what to check before bunkering.",
         h1="AGO EN&nbsp;590 diesel specifications for yachts",
-        intro="""<p><strong>AGO EN&nbsp;590</strong> is automotive gas oil, or road diesel, supplied to EN&nbsp;590, the European standard for diesel fuel. Many superyachts in Europe take EN&nbsp;590 for its 10&nbsp;mg/kg (10&nbsp;ppm) sulphur limit and high cetane number, and at some EU ports it is the only duty-paid diesel available. The current edition is EN&nbsp;590:2025.</p>
+        intro="""<p><strong>AGO EN&nbsp;590</strong> is automotive gas oil (also called auto gas oil, or road diesel), supplied to EN&nbsp;590, the European standard for diesel fuel. Many superyachts in Europe take EN&nbsp;590 for its 10&nbsp;mg/kg (10&nbsp;ppm) sulphur limit and high cetane number, and at some EU ports it is the only duty-paid diesel available. The current edition is EN&nbsp;590:2025.</p>
     <p>The table below summarises the main EN&nbsp;590 diesel specification limits, followed by the points a captain or chief engineer should check when EN&nbsp;590 is supplied to a yacht.</p>""",
         checks="""<li><strong>Flash point:</strong> EN&nbsp;590 only requires a flash point above 55&nbsp;&deg;C. Where the 60&nbsp;&deg;C SOLAS minimum applies, get the supplier&rsquo;s written confirmation before bunkering that the delivery meets it.</li>
       <li><strong>FAME (biodiesel):</strong> EN&nbsp;590 allows up to 7% FAME, so the diesel may already be a biodiesel blend. Ask for the FAME content if the engine manufacturer limits it or the fuel will stand in the tanks for a long time.</li>
       <li><strong>Cold flow:</strong> EN&nbsp;590 is supplied in seasonal grades. Summer-grade fuel taken in the Mediterranean may not suit a winter passage in northern Europe, so check the grade against the temperatures expected on board.</li>
       <li><strong>Marine use:</strong> EN&nbsp;590 is an automotive standard. Check it against the engine manufacturer&rsquo;s approved fuels, alongside MGO and ULSD.</li>""",
-        guide="02-types-of-yacht-fuel-conventional-alternative-and-emerging-fuels.html#212-automotive-gas-oil-ago-en590",
+        guide="02-types-of-yacht-fuel-conventional-alternative-and-emerging-fuels.html#212-automotive-gas-oil-ago-en-590",
     ),
     "mgo": dict(
         short="MGO", name="MGO (ISO 8217 DMA)", standard="ISO&nbsp;8217:2024 DMA",

@@ -36,7 +36,7 @@ On wide screens every location page has two columns: the opening text, superyach
 
 The delivery methods and tax status in the database, and in the text, describe the **main engine fuel**: marine gas oil (MGO), auto gas oil (AGO), ultra-low sulphur diesel (ULSD) and the like. Other products follow their own rules, and the text should not suggest otherwise:
 
-- **Jet A1** (for a yacht's helicopter): delivery and tax can differ from the main fuel.
+- **Jet A-1** (for a yacht's helicopter): delivery and tax can differ from the main fuel.
 - **Shell Oils** (lubricants): usually supplied in pails, drums and IBCs. In France they can also be delivered in bulk by tank truck. Tax can differ from the main fuel.
 
 Mention these products where they are listed for the place, briefly, and say that delivery and tax for them may differ.
@@ -79,7 +79,7 @@ The opening must read naturally, as if written for that one place. The earlier p
   - the yacht's business there (refit, guest change, start of a charter).
 - **"Revolution Fuel" can appear anywhere,** not always as the first words. Use "arranges … deliveries" (plural) when it does.
 - **Weave in the main engine fuel, how it is delivered and the tax.** There is no fixed slot. The tax still goes in **bold**, once, in plain words, as a fact about this place. Mention paperwork only where there is real paperwork (customs approval in Greece, a customs warrant in Antigua, a VAT attestation in France). Use `tax_guidance` as source material; it is not trade-desk text and is not shown as-is.
-- **Other products** (Jet A1, Shell Oils) get a short mention where they are listed, noting that delivery and tax may differ (see above).
+- **Other products** (Jet A-1, Shell Oils) get a short mention where they are listed, noting that delivery and tax may differ (see above).
 - **Two or three paragraphs of varied length.** A small place can have two short ones.
 - **No fixed closing line.** End on something real: the busy season, the next fuel stop, the event that fills the berths. The call-to-action button sits under the text, so the text doesn't need one.
 - **Phrases to avoid** (overused on the first pages): "with every offer" / "with each offer", "depending on the yacht and its customs status", "a useful / sensible / natural refuelling stop", "makes all the difference", "Tell us … and we will …", "Booking early is the best way to secure your preferred delivery slot".
