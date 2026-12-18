@@ -384,12 +384,22 @@ function loadPins() {
     features: d.p.map(([name, lat, lon, ti, hub]) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] },
       properties: { icon: (hub ? 'hub-' : 'loc-') + SLUG[d.t[ti]], hub: hub ? 1 : 0, lat, name } }))
   }));
-  pinImages = Promise.all(Object.values(SLUG).flatMap(s => [['loc-' + s, `round-${s}@2x.png`], ['hub-' + s, `round-hub-${s}@2x.png`]])
-    .map(([k, f]) => fetch(PIN_DIR + f).then(r => r.blob()).then(createImageBitmap).then(img => [k, img])));
+  // one image that fails to load (a dropped connection on a phone) only costs its own look: that kind of pin
+  // falls back to a plain gold dot, and every other pin still shows
+  pinImages = Promise.all(Object.values(SLUG).flatMap(s => [['loc-' + s, `round-${s}@2x.png`, 64], ['hub-' + s, `round-hub-${s}@2x.png`, 59]])
+    .map(([k, f, px]) => fetch(PIN_DIR + f).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(createImageBitmap).catch(() => plainPin(px)).then(img => [k, img])));
+}
+function plainPin(px) {                    // gold dot with a purple ring, the size of the pin it stands in for
+  const c = document.createElement('canvas'); c.width = c.height = px;
+  const g = c.getContext('2d'), r = px / 2;
+  g.beginPath(); g.arc(r, r, r * 0.62, 0, Math.PI * 2);
+  g.fillStyle = '#F7BF4A'; g.fill(); g.lineWidth = px * 0.09; g.strokeStyle = '#1F064F'; g.stroke();
+  return g.getImageData(0, 0, px, px);
 }
 async function addPins() {
   const [data, imgs] = await Promise.all([pinData, pinImages]);
-  for (const [k, img] of imgs) if (!map.hasImage(k)) map.addImage(k, img, { pixelRatio: 2 });
+  for (const [k, img] of imgs) try { if (!map.hasImage(k)) map.addImage(k, img, { pixelRatio: 2 }); } catch (e) {}
   if (!map.getSource('rf-locations')) map.addSource('rf-locations', { type: 'geojson', data });
   const layout = size => ({
     'icon-image': ['get', 'icon'], 'icon-size': size,
