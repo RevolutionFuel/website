@@ -1602,3 +1602,25 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
   body[data-ports-view="map"] .ports-hero .loc-hero-top .loc-kind, body[data-ports-view="map"] .ports-hero h1 { -webkit-text-stroke: 0; }
   .rf-weather { padding: 0.35rem 0.55rem 0.4rem; }
 }
+
+/* Phones: a quieter map. The key goes on one short line, and the weather shrinks to one line
+   (icon, temperature and wind); the sky, gusts and force show on larger screens (John, 18 Dec 2026). */
+@media (max-width: 760px) {
+  .loc-hero.loc-hero-card > .map-key {
+    flex-wrap: nowrap; white-space: nowrap; max-width: calc(100% - 1.2rem);
+    gap: 0 0.6rem; padding: 0.25rem 0.55rem; font-size: 0.72rem; border-radius: 8px;
+  }
+  .loc-hero-card .map-key li { gap: 0.25rem; }
+  .loc-hero-card .map-key .k-own, .loc-hero-card .map-key .k-hub-pin { height: 18px; }
+  .loc-hero-card .map-key .k-pin { height: 16px; }
+  .loc-hero-card .map-key .k-hub-round { height: 14px; }
+  .loc-hero-card .map-key .k-other { height: 11px; }
+  .rf-weather { display: flex; align-items: center; gap: 0.45rem; padding: 0.25rem 0.55rem; border-radius: 8px; }
+  .rf-weather .wx-main { gap: 0.3rem; }
+  .rf-weather .wx-main svg { width: 24px; height: 24px; }
+  .rf-weather .wx-temp { font-size: 1rem; }
+  .rf-weather .wx-cond, .rf-weather .wx-force, .rf-weather .wx-wind span { display: none; }
+  .rf-weather .wx-wind { margin: 0; gap: 0.2rem; }
+  .rf-weather .wx-wind strong { font-size: 0.8rem; }
+  .rf-weather .wx-arrow { width: 13px; height: 13px; }
+}

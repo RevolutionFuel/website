@@ -1018,11 +1018,11 @@ def aka(entity):
 def group_hero(site, key, kind, title, phrase, ports, sup, data_version, note=""):
     """Country, island and cruising area pages. phrase: where the page is about, as it reads in a
     sentence ('in Greece', 'on the French Riviera')."""
-    items = [map_key_item("pin-port.svg", f"Fuelling locations {esc(phrase)}", "k-pin")]
+    items = [map_key_item("pin-port.svg", f"Fuelling locations {esc(phrase)}", "k-pin", "Locations")]
     if any(p.get("transit_hub") for p in ports):
-        items.append(map_key_item("pin-hub-port.svg", f"Transit hubs {esc(phrase)}", "k-hub-pin"))
-    items += [map_key_item("round-hub-other-port.svg", "Other transit hubs", "k-hub-round"),
-              map_key_item("round-other-port.svg", "Other fuelling locations", "k-other")]
+        items.append(map_key_item("pin-hub-port.svg", f"Transit hubs {esc(phrase)}", "k-hub-pin", "Hubs"))
+    items += [map_key_item("round-hub-other-port.svg", "Other transit hubs", "k-hub-round", "Other hubs"),
+              map_key_item("round-other-port.svg", "Other fuelling locations", "k-other", "Others")]
     kind = re.split(r" (?:in|on|shared by) ", kind)[0]
     return hero_block("group", key, f"Map of yacht fuelling locations {phrase}", kind, title,
                       supply_facts(site, sup), items, data_version, note)
@@ -1032,7 +1032,7 @@ def port_hero(site, p, kind, title, facts, note, data_version):
     own = PIN.get(p["location_type"], PIN["Port"])
     items = [map_key_item(own, esc(p["name"]), "k-own"),
              map_key_item("round-hub-other-port.svg", "Transit hubs", "k-hub-round", "Hubs"),
-             map_key_item("round-other-port.svg", "Other fuelling locations", "k-other", "Other locations")]
+             map_key_item("round-other-port.svg", "Other fuelling locations", "k-other", "Others")]
     has_map = p.get("latitude") is not None
     return hero_block("port" if has_map else "none", site.port_path[p["id"]],
                       f"Map of {p['name']} and nearby yacht fuelling locations", kind, title, facts, items if has_map else [],
