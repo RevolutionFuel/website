@@ -12,12 +12,11 @@ Thumbs.db
 .idea/
 
 # Dependencies / builds
+__pycache__/
+*.pyc
 node_modules/
 dist/
 scripts/briefs/
-
-# Live-site copy (scripts/build_live.py)
-_live/
 
 # Map pictures: tiles kept during a run, shards' results before merging (tools/map-shots)
 .cache/

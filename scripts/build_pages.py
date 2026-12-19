@@ -925,12 +925,10 @@ NOT_FOUND_BODY = """  <main id="main" tabindex="-1">
 
 
 # Retired URLs that forward to their new home.
-REDIRECTS = {
-    "tools/index.html": "../",
-    "tools/price-converter.html": "../fuel-converter/#price",
-    "ports.html": "yacht-fuel/",
-}
-REDIRECT_TO = {"tools/index.html": "", "tools/price-converter.html": "fuel-converter/", "ports.html": "yacht-fuel/"}   # from the site root
+# (The development-era addresses tools/index.html, tools/price-converter.html and ports.html were
+# retired on 19 Dec 2026, I7; they were never on the old public site.)
+REDIRECTS = {}
+REDIRECT_TO = {}
 
 
 def experience(since_years, step=5):
