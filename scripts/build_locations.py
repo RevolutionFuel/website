@@ -178,10 +178,12 @@ CASCADE_PRODUCTS = ("Shell Oils",)
 
 
 def area_phrase(name):
-    """'in Florida', 'on the French Riviera', 'in the Balearic Islands'."""
+    """'in Florida', 'on the French Riviera', 'in the Balearic Islands', 'in the Strait of Gibraltar', 'in the Azores'."""
     if re.search(r"riviera", name, re.I):
         return f"on the {name}"
-    if re.search(r"(islands|isles|antilles|sea|atlantic|arctic|canal|peninsula)$", name, re.I):
+    if re.search(r"(islands|isles|antilles|sea|atlantic|arctic|canal|peninsula)$", name, re.I) \
+            or re.match(r"(strait|straits|gulf|bay|sea) of\b", name, re.I) \
+            or re.search(r"\b(azores|grenadines|cyclades|dodecanese|sporades|whitsundays|exumas|abacos|hebrides|keys)$", name, re.I):
         return f"in the {name}"
     return f"in {name}"
 
