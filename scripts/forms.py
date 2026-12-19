@@ -109,7 +109,7 @@ ENQUIRY_BODY = f"""  <main id="main" tabindex="-1" class="form-page">
         <button type="button" class="btn" id="nextBtn">Next</button>
         <button type="submit" class="btn btn-gold" id="sendBtn">Send enquiry</button>
       </div>
-      <p class="hint autosave">Your answers are kept in this browser tab until you send them, so you can leave the page and come back.</p>
+      <p class="hint autosave">Your answers are kept in this browser tab until you send them, so you can leave the page and come back. How we use the details you send is explained in our <a href="../privacy/">privacy notice</a>.</p>
     </form>
     <section id="done" class="form-done" hidden tabindex="-1"></section>
   </main>"""
@@ -189,7 +189,7 @@ CREDIT_BODY = f"""  <main id="main" tabindex="-1" class="form-page">
         <button type="button" class="btn" id="nextBtn">Next</button>
         <button type="submit" class="btn btn-gold" id="sendBtn">Send application</button>
       </div>
-      <p class="hint autosave">Your answers are kept in this browser tab until you send them, so you can leave the page and come back.</p>
+      <p class="hint autosave">Your answers are kept in this browser tab until you send them, so you can leave the page and come back. How we use the details you send is explained in our <a href="../privacy/">privacy notice</a>.</p>
     </form>
     <section id="done" class="form-done" hidden tabindex="-1"></section>
   </main>"""

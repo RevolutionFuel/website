@@ -586,6 +586,87 @@ PAGES = {
     </section>
   </main>""",
     ),
+    # Privacy notice (UK GDPR), approved by John 19 Dec 2026. Clause 24 of the terms of sale points here.
+    "privacy.html": dict(
+        current="Privacy notice",
+        title="Privacy Notice | Revolution Fuel",
+        desc="How Revolution Fuel (Marine) Limited collects, uses, shares and keeps personal data, and your rights under UK data protection law.",
+        body="""  <main id="main" tabindex="-1">
+    <section class="hero">
+      <h1>Privacy notice</h1>
+      <p>How Revolution Fuel collects, uses and protects personal data.</p>
+    </section>
+
+    <section class="prose legal">
+      <p class="updated">Last updated: 19 December 2026</p>
+
+      <h2>1. Who we are</h2>
+      <p>Revolution Fuel (Marine) Limited (&ldquo;Revolution Fuel&rdquo;, &ldquo;we&rdquo;) supplies marine fuels and lubricants to yachts. We are the controller of the personal data described in this notice. We are registered in England and Wales (company number 10142387), with our registered office at Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, and we are registered with the Information Commissioner&rsquo;s Office under number ZA894562.</p>
+      <p>Questions about this notice or your data: <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> or <a href="tel:+442073837072">+44 20 7383 7072</a>.</p>
+
+      <h2>2. What we collect</h2>
+      <ul>
+        <li><strong>Enquiries:</strong> your name, role, email, phone, how you prefer to be contacted, and the vessel and delivery details you give us. Unless you choose to leave them out, an enquiry also tells us which location pages on this website you looked at and the page you started it from.</li>
+        <li><strong>Credit applications:</strong> contact details, company details, directors and beneficial owners, vessel details, the names and contact details of trade referees, and the applicant&rsquo;s bank name.</li>
+        <li><strong>Orders and deliveries:</strong> names, roles and contact details of the buyer&rsquo;s representatives and of the master, crew, managers and agents involved, vessel details, and invoicing and payment records.</li>
+        <li><strong>Compliance checks:</strong> information about a vessel&rsquo;s owners, managers and payers that we need for sanctions, anti-money laundering and fraud checks. This can include information from public sources and screening services.</li>
+        <li><strong>Correspondence:</strong> emails, calls and messages, including WhatsApp.</li>
+        <li><strong>Use of this website:</strong> we do not use analytics or advertising cookies. Our hosting provider processes IP addresses and technical data to deliver the website and protect it from attack; we do not use this to identify you.</li>
+      </ul>
+
+      <h2>3. Why we use it, and on what basis</h2>
+      <table class="kv-table">
+        <thead><tr><th scope="col">Purpose</th><th scope="col">Lawful basis</th></tr></thead>
+        <tbody>
+          <tr><td>Replying to enquiries and preparing quotes</td><td>Taking steps at your request before a contract, or our legitimate interest in responding to business enquiries</td></tr>
+          <tr><td>Arranging deliveries, invoicing and collecting payment</td><td>Performing our contract, or our legitimate interest where you act for a customer</td></tr>
+          <tr><td>Assessing credit applications, including contacting referees and, where we choose to, credit reference agencies</td><td>Our legitimate interest in making sure we are paid</td></tr>
+          <tr><td>Sanctions, anti-money laundering, anti-bribery and tax checks</td><td>Legal obligation and our legitimate interests</td></tr>
+          <tr><td>Keeping tax, accounting and company records</td><td>Legal obligation</td></tr>
+          <tr><td>Protecting our rights and bringing or defending legal claims</td><td>Our legitimate interests</td></tr>
+          <tr><td>Running and securing this website</td><td>Our legitimate interests</td></tr>
+          <tr><td>Sending occasional news and offers to business contacts</td><td>Our legitimate interests; you can opt out at any time</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4. Who we share it with</h2>
+      <ul>
+        <li>Fuel suppliers and delivery operators, port agents, and port, customs and tax authorities, as needed to make a delivery.</li>
+        <li>Banks and payment providers, trade referees, credit reference agencies, insurers, professional advisers and debt collection agencies.</li>
+        <li>Regulators and law enforcement agencies, where the law requires it.</li>
+        <li>Service providers acting on our behalf: Microsoft (email), Resend (sending this website&rsquo;s form emails), Cloudflare (website hosting and security) and Supabase (storing form submissions on servers in the United Kingdom).</li>
+      </ul>
+      <p>We do not sell personal data.</p>
+
+      <h2>5. Transfers outside the United Kingdom</h2>
+      <p>We deliver fuel worldwide, so we share delivery details with suppliers, agents and authorities in the country of delivery. Some of our service providers also process data outside the United Kingdom. Where data goes to a country without UK adequacy status, we use safeguards approved under UK law, such as the International Data Transfer Agreement or Addendum, or, where the law allows, rely on the transfer being necessary for the contract.</p>
+
+      <h2>6. How long we keep it</h2>
+      <ul>
+        <li><strong>Enquiries and credit applications sent through this website:</strong> deleted automatically 6 years after they are sent.</li>
+        <li><strong>Customer, order, compliance and accounting records:</strong> 10 years after the end of the business relationship, so that we can deal with claims, audits and official enquiries, or longer while a claim or legal requirement continues.</li>
+      </ul>
+
+      <h2>7. Storage in your browser, and content from other providers</h2>
+      <p>This website saves some information in your own browser so that its tools work as you left them. It stays on your device unless you send a form:</p>
+      <ul>
+        <li>the location pages you have visited, for up to 90 days, so an enquiry can tell us where you are looking for fuel (you can leave this out when you send the enquiry);</li>
+        <li>your details from an enquiry, for up to 180 days, so a credit application can be filled in for you;</li>
+        <li>the yacht and passage settings you use in the voyage planner, and whether you prefer the map or list of locations;</li>
+        <li>a draft of a form you have started, until you send it or close the browser tab.</li>
+      </ul>
+      <p>This storage is used only to provide features you ask for, so it does not need your consent. You can clear it at any time in your browser settings.</p>
+      <p>Some pages load content from other providers, which receive your IP address when they do: maps from Mapbox and from services based on OpenStreetMap, exchange rates from Frankfurter, and market charts from TradingView. These providers handle that data under their own privacy policies.</p>
+
+      <h2>8. Your rights</h2>
+      <p>You can ask us for a copy of your personal data, and to correct it, delete it, restrict how we use it or transfer it. You can object to our using it on the basis of legitimate interests, and you can always tell us to stop sending you news and offers. We reply within one month.</p>
+      <p>If you are unhappy with how we have handled your data, please tell us first at <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a> and we will look into it. You can also complain to the Information Commissioner&rsquo;s Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a> or on 0303 123 1113.</p>
+
+      <h2>9. Changes to this notice</h2>
+      <p>We update this notice when the way we handle personal data changes. The date at the top shows the current version.</p>
+    </section>
+  </main>""",
+    ),
 }
 
 

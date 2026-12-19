@@ -26,6 +26,7 @@ MOVES = {
     "enquiry.html": "enquiry/",
     "credit-application.html": "credit-application/",
     "company-details.html": "company-details/",
+    "privacy.html": "privacy/",
     "glossary.html": "glossary/",
     "tools/fuel-calculator.html": "voyage-planner/",
     "tools/fuel-converter.html": "fuel-converter/",
@@ -310,14 +311,15 @@ def footer(prefix):
         <div><h2>Company</h2>
           <a href="{prefix or './'}">Home</a>
           <a href="{prefix}about.html">About us</a>
-          <a href="{prefix}company-details.html">Company details</a></div>
+          <a href="{prefix}company-details.html">Company details</a>
+          <a href="{prefix}privacy.html">Privacy notice</a></div>
       </nav>
       <div>
         <p><a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a></p>
         <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
         <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</p>
       </div>
-      <p class="footer-legal">{COMPANY_LINE} <a href="{prefix}company-details.html">Company details</a></p>
+      <p class="footer-legal">{COMPANY_LINE} <a href="{prefix}company-details.html">Company details</a> &middot; <a href="{prefix}privacy.html">Privacy notice</a></p>
     </div>
   </footer>
   <script type="module" src="{prefix}assets/js/cta.js{v('assets/js/cta.js')}"></script>"""

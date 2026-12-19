@@ -1783,3 +1783,16 @@ body.nav-open .deck-nav { visibility: hidden; }
 #glossary dt { scroll-margin-top: 6rem; }
 #glossary dt:target, #glossary dt:target + dd { background: var(--rf-gold-50); animation: gloss-hit 2.5s ease-out 0.4s both; }
 @keyframes gloss-hit { to { background: transparent; } }
+
+/* Legal pages (privacy notice, terms) */
+.legal .updated { color: var(--rf-neutral-600); font-size: 0.92rem; }
+.legal h2 { margin-top: 2rem; }
+.legal .kv-table thead th { text-align: left; }
+.legal .kv-table td { vertical-align: top; }
+.legal .kv-table thead th { width: auto; }
+.legal .kv-table td:first-child { width: 45%; }
+@media (max-width: 640px) {
+  .legal .kv-table thead { display: none; }
+  .legal .kv-table td:first-child { width: auto; font-weight: 600; padding-top: 0.6rem; }
+  .legal .kv-table td + td { border-top: 0; padding-bottom: 0.7rem; }
+}
