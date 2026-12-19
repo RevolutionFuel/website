@@ -13,7 +13,7 @@ cp tools/cloudflare/_headers dist/_headers
 
 # page folders and assets
 for d in about company-details credit-application enquiry fuel-converter glossary guide \
-         market-prices privacy products voyage-planner yacht-fuel assets; do
+         market-prices privacy products terms voyage-planner yacht-fuel assets; do
   cp -R "$d" dist/
 done
 

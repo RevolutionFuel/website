@@ -260,7 +260,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
           <a href="yacht-fuel/">Ports</a><a href="tools/market-prices.html">Market prices</a><a href="tools/fuel-calculator.html">Calculator and converter</a><a href="products.html">Products and specs</a><a href="guide/">Yacht Fuel Guide</a><a href="glossary.html">Glossary</a><a href="about.html">About us</a><a href="credit-application.html">Credit account</a>
         </nav>
         <p class="close-tag">Worldwide Superyacht Fuel and Bunkering</p>
-        <p class="close-legal">{COMPANY_LINE} <a href="company-details.html">Company details</a> &middot; <a href="privacy.html">Privacy notice</a></p>
+        <p class="close-legal">{COMPANY_LINE} <a href="company-details.html">Company details</a> &middot; <a href="terms.html">Terms and conditions</a> &middot; <a href="privacy.html">Privacy notice</a></p>
       </div>
     </section>
     </div>
