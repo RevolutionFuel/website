@@ -200,7 +200,11 @@ ORGANIZATION = {
     "address": {"@type": "PostalAddress", "streetAddress": "Silverstream House, 45 Fitzroy Street", "addressLocality": "London",
                 "postalCode": "W1T 6EB", "addressCountry": "GB"},
     "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": "+44 20 7383 7072", "email": CONTACT_EMAIL,
-                      "availableLanguage": "English", "hoursAvailable": "Mo-Su 00:00-23:59"}],
+                      "availableLanguage": "English",
+                      # schema.org wants an OpeningHoursSpecification here; "Mo-Su 00:00-23:59" is the openingHours text form
+                      "hoursAvailable": {"@type": "OpeningHoursSpecification",
+                                         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                                         "opens": "00:00", "closes": "23:59"}}],
     "identifier": [{"@type": "PropertyValue", "propertyID": "UK company number", "value": "10142387"}],
     "vatID": "GB243763792",
     "sameAs": ["https://uk.linkedin.com/company/revolution-fuel", "https://maps.google.com/?cid=7595443574803995428"],
