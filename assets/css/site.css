@@ -1383,12 +1383,12 @@ body.globeshot > :not(.hi-backdrop):not(.globeshot-save), body.globeshot .hi-cre
 .globeshot-save.hidden { opacity: 0; pointer-events: none; }
 body.globeshot { cursor: grab; touch-action: none; }
 .intro .hi-hint { display: block; position: fixed; z-index: 1150; left: 50%; bottom: 1.75rem; transform: translateX(-50%); cursor: pointer;
-  color: #fff; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 3.6rem;
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6); }
+  color: #fff; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; padding: 0.5rem 0.5rem 3.6rem calc(0.5rem + 0.16em);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6); }   /* the extra 0.16em on the left balances the letter-spacing after the last letter, so the word sits over the ring's centre */
 /* a gold ring with the arrow bobbing inside it, and a slow pulse round it, one per propeller turn (more visible, John 18 Dec) */
 .hi-hint::before { content: ""; position: absolute; left: 50%; bottom: 0.4rem; width: 2.75rem; height: 2.75rem; margin-left: -1.375rem; border-radius: 50%;
   border: 2px solid var(--rf-gold-300); background: rgb(31 6 79 / 0.55); animation: hi-ring var(--turn, 2.4s) ease-out var(--hint-delay, 0s) infinite; }
-.hi-hint::after { content: ""; position: absolute; left: 50%; bottom: calc(0.4rem + 1.375rem - 4px); width: 11px; height: 11px; margin-left: -6.5px;
+.hi-hint::after { content: ""; position: absolute; left: 50%; bottom: calc(0.4rem + 1.375rem - 4px); width: 11px; height: 11px; margin-left: -5.5px;
   border-right: 2.5px solid var(--rf-gold-300); border-bottom: 2.5px solid var(--rf-gold-300); transform: rotate(45deg); animation: hi-bob var(--turn, 2.4s) ease-in-out var(--hint-delay, 0s) infinite; }   /* one bob per propeller turn */
 @keyframes hi-ring { 0% { box-shadow: 0 0 0 0 rgb(246 190 74 / 0.55); } 70%, 100% { box-shadow: 0 0 0 14px rgb(246 190 74 / 0); } }
 @keyframes hi-bob { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }

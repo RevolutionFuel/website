@@ -9,7 +9,7 @@
 //    Studio comp, see globe-path.js; its loop is a whole number of turns, so the globe, its
 //    glows and the propeller never drift apart).
 //    One bar after the globe enters, the tagline (a copy of the hero's h1) comes in under the
-//    logo, one word per beat; the Scroll hint follows once it is complete.
+//    logo, one word per beat; the Scroll hint arrives with its first word.
 // 3. The hero text is ordinary, visible page content waiting just below the first screen
 //    (so search engines see it). The first scroll, swipe or key press plays one smooth
 //    1.6 s move: the page scrolls itself down to the hero, which rises over the globe with
@@ -563,8 +563,10 @@ let introDone = still || !intro, raf = 0;
 // The logo's own clock (it starts on the first frame drawn, and the dev-site adjuster can pause it).
 // The globe's cues are on the propeller's beat: it starts loading after the light pass, and enters
 // on a bar line, so its clock (camera loop, glows) starts exactly when the propeller is in its logo position.
-// the Scroll hint: on the beat the tagline is complete (or the bar line after the logo's last effect, without one)
-const hintAt = () => TAG.length ? Math.ceil(tagEnd() / BEAT - 1e-6) * BEAT : Math.ceil((logo.animEnd() - 0.01) / TEMPO.bar) * TEMPO.bar;
+// the Scroll hint: on the beat the tagline starts coming in (John, 19 Dec 2026; it used to wait for the whole
+// tagline), or the bar line after the logo's last effect when there is no tagline
+const tagStart = () => tagBase === null ? Infinity : tagBase + logo.sec(tagCfg().delay);
+const hintAt = () => TAG.length ? Math.ceil(tagStart() / BEAT - 1e-6) * BEAT : Math.ceil((logo.animEnd() - 0.01) / TEMPO.bar) * TEMPO.bar;
 const root = document.documentElement.style;
 root.setProperty('--turn', TEMPO.bar + 's');             // CSS rhythms (Scroll arrow, lens flare drift)
 root.setProperty('--globe-fade', TEMPO.fade + 's');
@@ -636,7 +638,7 @@ function frame(now) {
     if (t >= TEMPO.load) startGlobe();
     // the tagline counts from the globe's bar line (or two bars after it was due, if there is no globe)
     if (tagBase === null && t >= TEMPO.at + 2 * TEMPO.bar) tagBase = TEMPO.at + 2 * TEMPO.bar;
-    if (!introDone && t >= hintAt()) {                    // the Scroll hint arrives once the tagline is complete
+    if (!introDone && t >= hintAt()) {                    // the Scroll hint arrives as the tagline starts
       introDone = true; place();
       if (hint) hint.style.setProperty('--hint-delay', (-(logo.poseClock() % TEMPO.bar)).toFixed(3) + 's');
     }
