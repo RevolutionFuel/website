@@ -7,7 +7,10 @@ cd "$(dirname "$0")/../.."
 rm -rf dist && mkdir dist
 
 # top-level files
-cp ./*.html robots.txt search-extra.json dist/
+# only the real top-level pages: about.html, glossary.html and the other top-level .html files are "moved" notes for
+# addresses used during development on GitHub Pages; on Cloudflare they would answer /about, /products etc.
+# with a refresh page instead of the folder's own page (sweep, 19 Dec 2026)
+cp index.html 404.html robots.txt search-extra.json dist/
 cp tools/cloudflare/_headers dist/_headers
 # browsers and some crawlers ask for /favicon.ico whatever the page says; serve the real icon, not the 404 page
 cp brand/02_Vector_logo_set_rebuilt/favicon.ico dist/favicon.ico

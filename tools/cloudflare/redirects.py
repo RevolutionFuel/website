@@ -10,6 +10,7 @@ the claude.ai project; after changing the Sheet, copy its first two columns here
 Cloudflare allows 2,000 static redirects.
 """
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -40,6 +41,21 @@ def main():
                 if src and src not in seen:
                     seen.add(src)
                     lines.append(f"{src} {new} 301")
+    # Pages renamed on the new site (old names in yacht-fuel/ forward to the new page with a refresh note):
+    # answer them with a proper 301 as well
+    for f in sorted(DIST.rglob("*.html")):
+        t = f.read_text(encoding="utf-8", errors="ignore")
+        if 'http-equiv="refresh"' not in t:
+            continue
+        m = re.search(r'<link rel="canonical" href="https://www\.revolutionfuel\.com(/[^"]*)"', t)
+        if not m:
+            continue
+        rel = "/" + f.relative_to(DIST).as_posix()
+        src = rel[: -len("index.html")] if rel.endswith("/index.html") else rel
+        for x in (src, src.rstrip("/")) if src.endswith("/") else (src,):
+            if x and x not in seen and x != m.group(1):
+                seen.add(x)
+                lines.append(f"{x} {m.group(1)} 301")
     if len(lines) > 2000:
         sys.exit(f"redirects: {len(lines)} lines, over Cloudflare's limit of 2,000")
     (DIST / "_redirects").write_text("# Old site addresses (built by tools/cloudflare/redirects.py)\n" + "\n".join(lines) + "\n", encoding="utf-8")
