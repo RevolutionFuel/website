@@ -18,6 +18,7 @@ const ORIGINS = [
   "https://revolutionfuel.github.io",
   "https://www.revolutionfuel.com",
   "https://revolutionfuel.com",
+  "https://website.revolutionfuel.com",   // Cloudflare test address (19 Dec 2026)
   "http://localhost:8000",
 ];
 const MS_TO_KN = 1.943844;
