@@ -924,17 +924,19 @@ def columns(cta, lead, side, body, end):
             '    <div class="loc-body">', *body, '    </div>', '    </div>', end]
 
 
-def end_actions(entity):
+def end_actions(entity, where):
     """Second call to action at the foot of the page, only when the page is long enough to need it."""
     long = any((entity.get(k) or "").strip() for k in ("guide_text", "visitor_text"))
-    return actions(entity["name"], True) if long else ""
+    return actions(where, True) if long else ""
 
 
 def actions(where, end=False):
-    """Call-to-action panel (site-wide module: the enquiry form records which page it was opened from)."""
+    """Call-to-action panel (site-wide module: the enquiry form records which page it was opened from).
+    where: the place as it reads in a sentence, with its preposition: 'in the Bahamas', 'on the French Riviera',
+    'at Genova Marina' (19 Dec 2026: it read 'Need fuel in French Riviera?')."""
     if end:
         return f"""    <section class="cta-panel cta-end">
-      <p class="cta-title">Arranging fuel in {esc(where)}?</p>
+      <p class="cta-title">Arranging fuel {esc(where)}?</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="{ENQUIRY}">Make a fuel enquiry</a>
         <a class="btn btn-outline" href="{{P}}tools/fuel-calculator.html">Plan a passage</a>
@@ -942,7 +944,7 @@ def actions(where, end=False):
     </section>"""
     return f"""    <section class="cta-panel">
       <div>
-        <p class="cta-title">Need fuel in {esc(where)}?</p>
+        <p class="cta-title">Need fuel {esc(where)}?</p>
         <p>Tell us the yacht, the dates and roughly how much, and we will come back with prices and delivery options.</p>
       </div>
       <div class="btn-row">
@@ -1126,7 +1128,7 @@ def build(site):
             for p in mainland:
                 aid = p.get("local_region_id")
                 groups[site.areas[aid]["name"] if aid in site.areas else ""].append(p)
-            label = (f"Yacht fuelling locations in {esc(c['name'])}" if not islands
+            label = (f"Yacht fuelling locations in {esc(the_name(c['name']))}" if not islands
                      else ("Mainland" if len(groups) == 1 else "Mainland and coast"))
             parts = [f'    <section class="loc-section"><h2>{label}</h2>']
             for gname in sorted(groups, key=lambda g: (g == "", g)):
@@ -1141,7 +1143,8 @@ def build(site):
             side.append("\n".join(parts))
         side.append(hubs_block(site, ports))
         side.insert(0, photo_block(c, c["name"]))           # the page's own photo, when one is chosen (18 Dec 2026)
-        body = columns(actions(c["name"]), lead, side, [guide_block(c), visitor_block(c)], end_actions(c))
+        where = "in " + the_name(c["name"])
+        body = columns(actions(where), lead, side, [guide_block(c), visitor_block(c)], end_actions(c, where))
         tname = f"{sname(c)} ({c['name']})" if cid in site.alias_merged else sname(c)
         page(path, seo_title(tname, csup), seo_desc(site, csup, sname(c), len(ports)),
              "\n".join(b for b in body if b), [("Yacht fuel worldwide", ""), (c["name"], None)], hero=hero,
@@ -1166,7 +1169,7 @@ def build(site):
         h1 = f"Yacht fuel on the island of {sname(i)}" if same_as_country else f"Yacht fuel in {the_name(sname(i))}"
         hero = group_hero(site, path, f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}",
                           h1, f"on {i['name']}", ports, isup, dv, aka(i))
-        side = [f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(i["name"])}</h2><ul class="loc-list">'
+        side = [f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(the_name(i["name"]))}</h2><ul class="loc-list">'
                 + "".join(port_row(site, p) for p in ports) + "</ul></section>", hubs_block(site, ports)]
         if shared:
             side.append('    <p class="loc-more">' + "Also see: " + ", ".join(
@@ -1179,8 +1182,9 @@ def build(site):
             more = f' Other islands: {", ".join(link(site.island_path[x], site.islands[x]["name"]) for x in others)}.' if others else ""
             side.append(f'    <p class="loc-more">More in {link(site.country_path[c["id"]], "yacht fuel in " + c["name"])}.{more}</p>')
         side.insert(0, photo_block(i, i["name"]))
-        body = columns(actions(i["name"]), [intro_block(i, f'    <p class="lead">{intro}</p>')], side,
-                       [guide_block(i), visitor_block(i)], end_actions(i))
+        where = f"on the island of {i['name']}" if same_as_country else "in " + the_name(i["name"])
+        body = columns(actions(where), [intro_block(i, f'    <p class="lead">{intro}</p>')], side,
+                       [guide_block(i), visitor_block(i)], end_actions(i, where))
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
@@ -1213,7 +1217,7 @@ def build(site):
         up = [link(site.island_path[iid], "yacht fuel on " + isl["name"])] if isl else []
         up.append(link(site.country_path[c["id"]], "yacht fuel in " + the_name(sname(c))))
         body = columns(
-            actions(city["name"]),
+            actions("in " + city["name"]),
             [intro_block(city, f'    <p class="lead">{lead}</p>'), links_block(site, town) if town else ""],
             [photo_block(city, f"{city['name']}, {c['name']}") or (photo_block(town, f"{city['name']}, {c['name']}") if town else ""),
              f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(city["name"])}</h2><ul class="loc-list">'
@@ -1221,7 +1225,7 @@ def build(site):
              hubs_block(site, allp),
              f'    <p class="loc-more">More nearby: {" and ".join(up)}.</p>'],
             [guide_block(city), visitor_block(city)],
-            end_actions(city))
+            end_actions(city, "in " + city["name"]))
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
         if (town or {}).get("local_region_id") in site.state_areas:
             st = site.areas[town["local_region_id"]]
@@ -1254,14 +1258,14 @@ def build(site):
                           f" in {site.countries[countries[0]]['name']}" if len(countries) == 1 else ""),
                           f"Yacht fuel {phrase}", area_phrase(a["name"]), ports, asup, dv)
         body = columns(
-            actions(a["name"]),
+            actions(phrase),
             [intro_block(a, "") or f'    <p class="lead">Revolution Fuel arranges superyacht fuel deliveries at {plural(len(ports), "location")} '
              f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>'],
             [photo_block(a, a["name"]),
-             f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(a["name"])}</h2>{lists}</section>',
+             f'    <section class="loc-section"><h2>Yacht fuelling locations {esc(phrase)}</h2>{lists}</section>',
              hubs_block(site, ports)],
             [guide_block(a), visitor_block(a)],
-            end_actions(a))
+            end_actions(a, phrase))
         page(path, seo_title(sname(a), asup), seo_desc(site, asup, sname(a), len(ports), phrase),
              "\n".join(b for b in body if b),
              [("Yacht fuel worldwide", ""), (site.countries[countries[0]]["name"], site.country_path[countries[0]]), (sname(a), None)]
@@ -1333,7 +1337,7 @@ def build(site):
         hero = port_hero(site, p, kind_line,
                          h1_text, facts, note, dv)
         body = columns(
-            actions(p["name"]),
+            actions(f"{'at' if facility else 'in'} {title_name}"),
             [intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
                 f'{"a " + type_word if type_word != "anchorage" else "an anchorage"} in {esc(place)}. '
                 f'For the full picture, including other fuelling locations nearby, see '
@@ -1344,7 +1348,7 @@ def build(site):
              (f'    <p class="loc-more">More fuelling locations: {" and ".join(link(h, "yacht fuel in " + n) for h, n in ups)}.</p>'
               if (p.get("intro_text") or "").strip() else "")],
             [guide_block(p), visitor_block(p)],
-            end_actions(p))
+            end_actions(p, f"{'at' if facility else 'in'} {title_name}"))
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
         if p.get("local_region_id") in site.state_areas:
             st = site.areas[p["local_region_id"]]
