@@ -1336,10 +1336,11 @@ def build(site):
         title_name = sname(p) if p["name"].strip().lower() != pname.strip().lower() else f'{sname(p)} {p["location_type"].lower()}'
         # Heading: what people search for (John, 17 Dec 2026): "Yacht fuel in Messina" when the name is a place,
         # "Yacht fuel at Grand Harbour Marina" / "at Port of Naxos" / "at Lefkada port" when it names a facility.
-        facility = re.search(r"\b(marina|port|puerto deportivo|porto turistico|darsena|dique|muelle|molo|banchina|pontile|harbou?r|yacht haven|boat haven|dock|docks|quay|quai|wharf|pier|jetty|shipyard|yard|yacht club|basin|"
+        facility = re.search(r"\b(marina|port|puerto deportivo|porto turistico|darsena|dique|muelle|molo|banchina|pontile|harbou?r|yacht haven|boat haven|dock|docks|quay|quai|wharf|pier|jetty|shipyard|yard|yacht club|club de mar|club n[aà]utic|club nautico|club náutico|basin|"
                              r"terminal|anchorage|island|marine)\b", title_name, re.I) \
             or p["location_type"] in ("Shipyard", "Fuel Dock")   # "at Pendennis Vilanova", "at MB92, La Ciotat"
-        h1_text = f"Yacht fuel {'at' if facility else 'in'} {title_name}"
+        prep = "on the" if re.match(r"river\b", title_name, re.I) else "at" if facility else "in"   # "on the River Thames, Tower Bridge"
+        h1_text = f"Yacht fuel {prep} {title_name}"
 
         # Links up: the page above, and the island or country page as well when the page above is a city.
         if kind == "country":
@@ -1354,7 +1355,7 @@ def build(site):
         hero = port_hero(site, p, kind_line,
                          h1_text, facts, note, dv)
         body = columns(
-            actions(f"{'at' if facility else 'in'} {title_name}"),
+            actions(f"{prep} {title_name}"),
             [intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
                 f'{"a " + type_word if type_word != "anchorage" else "an anchorage"} in {esc(place)}. '
                 f'For the full picture, including other fuelling locations nearby, see '
@@ -1365,7 +1366,7 @@ def build(site):
              (f'    <p class="loc-more">More fuelling locations: {" and ".join(link(h, "yacht fuel in " + n) for h, n in ups)}.</p>'
               if (p.get("intro_text") or "").strip() else "")],
             [guide_block(p), visitor_block(p)],
-            end_actions(p, f"{'at' if facility else 'in'} {title_name}"))
+            end_actions(p, f"{prep} {title_name}"))
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
         if p.get("local_region_id") in site.state_areas:
             st = site.areas[p["local_region_id"]]
@@ -1407,7 +1408,7 @@ def build(site):
                 f"Yacht Fuel {title_name}, {short_country} | Revolution Fuel",
                 f"Yacht Fuel {title_name}, {short_country}"]])
         page(path, ptitle,
-             seo_desc(site, psup, f"{title_name}, {place}", None, f"{'at' if facility else 'in'} {title_name}, {place}"),
+             seo_desc(site, psup, f"{title_name}, {place}", None, f"{prep} {title_name}, {place}"),
              "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld, hero=hero,
              kind=p["location_type"])
         search_index.append({"n": p["name"], "p": path, "t": p["location_type"], "c": place,
