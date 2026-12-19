@@ -655,6 +655,20 @@ DESC_FIT = 160     # Google cuts descriptions at about 155-160 characters (pre-l
 AVIATION = re.compile(r"^(Jet|Avgas)", re.I)   # delivered and taxed differently from the main engine fuel
 
 
+def tidy_list(text):
+    """Drop a repeated part from a comma-separated place: 'Galway, Ireland, Ireland' -> 'Galway, Ireland',
+    'Road Town, Tortola, Tortola, British Virgin Islands (BVI)' -> one Tortola (sweep, 19 Dec 2026)."""
+    if " | " in text:                         # a title: tidy each part between the bars
+        return " | ".join(tidy_list(t) for t in text.split(" | "))
+    seen, out = set(), []
+    for part in text.split(", "):
+        k = part.strip().lower()
+        if k and k not in seen:
+            seen.add(k)
+            out.append(part)
+    return ", ".join(out)
+
+
 def seo_desc(site, sup, name, n_ports=None, in_phrase=None):
     """Meta description that works in the main search phrasings: yacht fuel, superyacht fuel,
     yacht bunkers / bunkering, marine diesel, and duty-free or tax-free fuel where it applies.
@@ -666,7 +680,7 @@ def seo_desc(site, sup, name, n_ports=None, in_phrase=None):
     methods = [DELIVERY_LABEL.get(m, m).lower() for m in (sup.get("delivery_methods") or [])]
     tax = tax_phrase(sup)
     what = join_words(main) if main else "marine gas oil and diesel"
-    first = f"Yacht fuel and superyacht bunkers {in_phrase or 'in ' + the_name(name)}"
+    first = f"Yacht fuel and superyacht bunkers {tidy_list(in_phrase or 'in ' + the_name(name))}"
     first += f": {tax} {what}" if tax else f": {what}"
     if methods:
         first += " by " + join_words(methods)
@@ -860,6 +874,7 @@ def photo_block(p, alt):
     rel = local_photo(p)
     if not rel:
         return ""
+    alt = tidy_list(alt)                      # "Cruise Pier, Bodrum, Bodrum, Turkey" -> one Bodrum
     if (p.get("photo_file_url") or "").startswith("own:"):
         return (f'    <figure class="loc-photo"><img src="{{P}}{rel}" alt="{esc(alt, quote=True)}" loading="lazy" width="1600">'
                 f'<figcaption>Photo: {esc(p.get("photo_credit") or "Revolution Fuel")}</figcaption></figure>')
@@ -1376,21 +1391,21 @@ def build(site):
         country = place.split(", ")[-1]
         short_country = re.sub(r"\s*\([^)]*\)$", "", country)
         if name_first:
-            ptitle = fit_title([
+            ptitle = fit_title([tidy_list(t) for t in [
                 f"{title_name}: Yacht Fuel and Superyacht Bunkers | {place} | Revolution Fuel",
                 f"{title_name}: Yacht Fuel and Superyacht Bunkers | {country} | Revolution Fuel",
                 f"{title_name}: Yacht Fuel | {country} | Revolution Fuel",
                 f"{title_name}: Yacht Fuel | {short_country} | Revolution Fuel",
-                f"{title_name}: Yacht Fuel | {short_country}"])
+                f"{title_name}: Yacht Fuel | {short_country}"]])
         else:
-            ptitle = fit_title([
+            ptitle = fit_title([tidy_list(t) for t in [
                 f"Yacht Fuel {title_name}, {place} | Superyacht Bunkers | Revolution Fuel",
                 f"Yacht Fuel {title_name}, {country} | Superyacht Bunkers | Revolution Fuel",
                 f"Yacht Fuel {title_name}, {country} | Revolution Fuel",
                 f"Yacht Fuel {title_name}, {short_country} | Revolution Fuel",
-                f"Yacht Fuel {title_name}, {short_country}"])
+                f"Yacht Fuel {title_name}, {short_country}"]])
         page(path, ptitle,
-             seo_desc(site, psup, f"{title_name}, {place}"),
+             seo_desc(site, psup, f"{title_name}, {place}", None, f"{'at' if facility else 'in'} {title_name}, {place}"),
              "\n".join(b for b in body if b), crumbs, canonical=site.canonical_for_port(p), extra_ld=place_ld, hero=hero,
              kind=p["location_type"])
         search_index.append({"n": p["name"], "p": path, "t": p["location_type"], "c": place,
