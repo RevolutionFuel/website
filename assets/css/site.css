@@ -1553,7 +1553,7 @@ main.home ~ footer.site { display: none; }
 @keyframes fx-grain { 0% { translate: 0 0; } 20% { translate: -37px 21px; } 40% { translate: 23px -41px; } 60% { translate: -19px -13px; } 80% { translate: 41px 29px; } 100% { translate: 7px -33px; } }
 @media (prefers-reduced-motion: reduce) { .fx-grain, .fx-flare, .fx-ghosts { animation: none !important; } }
 
-/* TRIAL (5 Dec 2026): the "Tune globe" panel. Development only: remove before launch (TUNE_PANEL in globe-fx.js). */
+/* TRIAL (5 Dec 2026): the "Tune globe" panel. Development only: shown with ?dev in the address (TUNE_PANEL in globe-fx.js). */
 .fx-panel { position: fixed; left: 12px; bottom: 12px; z-index: 2000; font: 12px/1.35 system-ui, sans-serif; color: #fff; }
 .fx-bar { display: flex; gap: 6px; }
 .fx-toggle { background: rgb(31 6 79 / 0.92); color: var(--rf-gold-300); border: 1px solid var(--rf-gold-300); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }

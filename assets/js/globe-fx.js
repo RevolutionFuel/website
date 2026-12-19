@@ -10,8 +10,9 @@
 //
 // TRIAL (5 Dec 2026): a "Tune" panel (bottom left of the front page) adjusts all of this
 // live; its settings are kept in this browser and "Copy settings" gives the values to bake
-// into FX below. Remove the panel (TUNE_PANEL = false) before launch.
-export const TUNE_PANEL = true;
+// into FX below. Visitors never see the panel (John, 19 Dec 2026): it, and the "Replay intro" button, show only
+// with ?dev in the address, and saved tuning is only used then too.
+export const TUNE_PANEL = /[?&]dev(=|&|$)/.test(location.search);
 
 // John's settings from the Tune panel, 5 Dec 2026
 export const FX = {

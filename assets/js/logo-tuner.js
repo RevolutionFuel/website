@@ -8,7 +8,8 @@
 // Loaded before home-intro.js, so saved adjustments are in place before the first frame.
 import * as logo from './logo-intro.js?v=c8309431';
 
-const DEV = /\.github\.io$/.test(location.hostname) || ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
+// Only with ?dev in the address, on any host (John, 19 Dec 2026): visitors never see "Adjust intro".
+const DEV = /[?&]dev(=|&|$)/.test(location.search);
 const KEY = 'rf-logo-intro-adjustments';
 
 
