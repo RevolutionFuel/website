@@ -675,9 +675,9 @@ currentUnit = $('unit').value;
 const portsReady = loadPorts();
 portsReady.then(() => {
   calculate();
-  if (!fromLink) return;
-  if ($('from').value) setEnd('from');
-  if ($('to').value) setEnd('to');
+  // a plan from a link, or a place typed (or restored by the browser) before the port list had arrived
+  if ($('from').value && (fromLink || !route.from)) setEnd('from');
+  if ($('to').value && (fromLink || !route.to)) setEnd('to');
 });
 calculate();
 
