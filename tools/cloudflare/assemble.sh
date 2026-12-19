@@ -28,6 +28,8 @@ done
 
 # working files that sit beside published ones
 rm -rf dist/assets/video/earth-flyover
+# build records the pages never load (the map-picture and photo-size steps keep them in the repository)
+rm -f dist/assets/img/maps/manifest.json dist/assets/img/r/manifest.json
 find dist \( -name '*.md' -o -name '*.jsx' -o -name '*.py' -o -name '*.pyc' -o -name '.DS_Store' \
           -o -name '__pycache__' -o -name '*.eps' -o -name '*.ai' \) -prune -exec rm -rf {} +
 
