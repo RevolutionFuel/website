@@ -3,8 +3,8 @@ and where each now lives (A18). The CSV is a copy of the "Redirects" sheet of th
 the claude.ai project; after changing the Sheet, copy its first two columns here again.
 
 - Permanent (301) redirects. Each old address is listed with and without a trailing slash.
-- Rows whose old and new address are the same (the front page) are skipped: on Cloudflare a redirect wins
-  over a file, so they would loop.
+- Rows whose old and new address are the same (the front page) are skipped, and where they differ only by
+  the trailing slash only the address without it is listed: on Cloudflare a redirect wins over a file.
 - Every new address is checked against dist/; a missing one is reported (never fatal: a location page can
   drop out when a place is hidden) and still written, so the visitor at least reaches the 404 page.
 Cloudflare allows 2,000 static redirects.
@@ -29,18 +29,21 @@ def main():
     with open(ROOT / "tools/cloudflare/redirects.csv", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             old, new = row["old"].strip(), row["new"].strip()
-            if not old or not new or old.rstrip("/") == new.split("#")[0].rstrip("/"):
+            if not old or not new or old == new:
                 continue
             if not exists(new):
                 missing.append(f"{old} -> {new}")
-            for src in (old.rstrip("/"), old.rstrip("/") + "/"):
+            # /terms -> /terms/: only the address without the slash (the other would loop); Cloudflare
+            # otherwise serves the folder's page at /terms itself, where its relative links break
+            same = old.rstrip("/") == new.split("#")[0].rstrip("/")
+            for src in ((old.rstrip("/"),) if same else (old.rstrip("/"), old.rstrip("/") + "/")):
                 if src and src not in seen:
                     seen.add(src)
                     lines.append(f"{src} {new} 301")
     if len(lines) > 2000:
         sys.exit(f"redirects: {len(lines)} lines, over Cloudflare's limit of 2,000")
     (DIST / "_redirects").write_text("# Old site addresses (built by tools/cloudflare/redirects.py)\n" + "\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Redirects: {len(lines)} rules from {len(seen) // 2} old addresses")
+    print(f"Redirects: {len(lines)} rules")
     for m in missing:
         print(f"  WARNING: target not in the site: {m}")
 
