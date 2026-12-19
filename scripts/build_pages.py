@@ -12,7 +12,7 @@ from pathlib import Path
 
 from site_chrome import MOVES, SITE_URL, TOKENS_CSS, org_ld, TAGLINE, fill_counts, final_path, relink, cta_panel, footer, head, header, v
 import specs
-from glossary_links import link_terms
+from glossary_links import link_terms, add_guide_links
 import policies
 import forms
 import version_assets
@@ -1022,7 +1022,10 @@ def main():
 """
         out = ROOT / final_path(path)                # page addresses (B3): about.html -> about/index.html
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(keep_data_blocks(relink(html, path), out), encoding="utf-8")
+        page_html = keep_data_blocks(relink(html, path), out)
+        if path == "glossary.html":                # entries with their own section in the guide link to it
+            page_html = add_guide_links(page_html)
+        out.write_text(page_html, encoding="utf-8")
     # "Page not found": GitHub Pages (and Cloudflare Pages) serve 404.html for any missing address,
     # at whatever depth it was asked for, so its links use the full site address (SITE_URL) instead
     # of the relative paths every other page uses.

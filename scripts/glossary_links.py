@@ -38,6 +38,7 @@ EXTRA = {
     "high-frequency-reciprocating-rig-hfrr": ["HFRR"],
     "sulphur-content": ["sulphur content"],
     "fatty-acid-methyl-ester-fame": ["FAME"],
+    "microbial-contamination-diesel-bug": ["microbial growth", "microbial contamination"],
 }
 # Spellings never to use (they belong to a more specific term, or are too short to be safe).
 NOT = {"ISO 8217 grade designation", "Delivered", "all-in price", "Spot", "grab sample", "L", "t", "MT", "US gal", "Imp gal", "DM", "RM", "EP", "VI", "TAN", "TBN",
@@ -138,3 +139,103 @@ def link_terms(html_text, href_prefix, skip_anchors=()):
                     + text[m.end():])
         parts[i] = text
     return "".join(parts)
+
+
+# ---------------------------------------------------------------- glossary -> guide (John, 19 Dec 2026)
+# Terms with a section of their own in the Yacht Fuel Guide link to it from their glossary entry.
+# chapter number, heading id in that chapter, glossary anchors. A link is only added where that section's text
+# actually mentions the term (checked at build time), so a rewritten chapter can't leave a link pointing nowhere useful.
+GUIDE_SECTIONS = [
+    (2, "211-marine-gas-oil-mgo", ["marine-gas-oil-mgo", "low-sulphur-marine-gas-oil-lsmgo", "dmx-dma-dmz-and-dmb-grades"]),
+    (2, "212-automotive-gas-oil-ago-en-590", ["automotive-gas-oil-ago", "en-590-diesel"]),
+    (2, "213-ultra-low-sulphur-diesel-ulsd", ["ultra-low-sulphur-diesel-ulsd"]),
+    (2, "214-marine-diesel-oil-mdo-and-automotive-diesel-oil-ado", ["marine-diesel-oil-mdo"]),
+    (2, "215-petrol-and-other-petroleum-derived-fuels", ["ethanol-free-petrol"]),
+    (2, "221-gas-to-liquids-diesel-gtl", ["gas-to-liquids-fuel-gtl"]),
+    (2, "222-hydrotreated-vegetable-oil-hvo", ["hydrotreated-vegetable-oil-hvo", "renewable-diesel", "renewable-hydrocarbon-diesel"]),
+    (2, "223-fame-biodiesel", ["fatty-acid-methyl-ester-fame", "biodiesel", "fame-blend", "fame-content", "fame-free-diesel", "b100"]),
+    (2, "224-synthetic-e-fuels", ["synthetic-fuel-e-fuel", "e-diesel", "e-methanol", "renewable-fuel-of-non-biological-origin-rfnbo"]),
+    (2, "225-methanol", ["methanol"]),
+    (2, "226-hydrogen", ["hydrogen"]),
+    (2, "227-ammonia", ["ammonia"]),
+    (3, "31-iso-8217-and-relevant-fuel-standards", ["iso-8217", "iso-8217-grade-designation"]),
+    (3, "32-critical-fuel-properties", ["flash-point", "lubricity", "cetane-number", "cetane-index", "sulphur-content", "viscosity",
+                                         "kinematic-viscosity", "density", "cold-flow-properties", "cloud-point",
+                                         "cold-filter-plugging-point-cfpp", "high-frequency-reciprocating-rig-hfrr"]),
+    (3, "33-regulations-and-fuel-documentation", ["marpol-annex-vi", "marpol-regulation-14", "marpol-regulation-18",
+                                                  "emission-control-area-eca", "sulphur-emission-control-area-seca",
+                                                  "global-sulphur-limit", "eca-sulphur-limit"]),
+    (5, "53-delivery-charges-and-quotation-comparisons", ["delivered-all-in-price", "ex-wharf-price"]),
+    (6, "61-vessel-classification-and-duty-free-eligibility", ["duty-free-fuel", "duty-paid-fuel"]),
+    (6, "62-regional-tax-regimes", ["excise-duty-fuel-duty", "value-added-tax-vat", "goods-and-services-tax-gst"]),
+    (6, "united-kingdom", ["red-diesel", "marked-gas-oil", "rebated-fuel"]),
+    (7, "72-how-yacht-fuel-is-delivered", ["pumping-rate", "receiving-rate"]),
+    (7, "connections", ["fuel-connection", "manifold", "hose-length"]),
+    (7, "measurement", ["ullage", "tank-sounding"]),
+    (8, "81-ordering-and-agreeing-specifications", ["bunker-nomination", "bunker-stem"]),
+    (8, "84-sampling-and-documentation", ["marpol-delivered-sample", "representative-sample", "commercial-sample", "sample-seal",
+                                          "seal-number", "bunker-delivery-note-bdn", "certificate-of-quality-coq"]),
+    (9, "93-fuel-quality-claims", ["quality-claim"]),
+    (9, "94-quantity-claims", ["quantity-claim"]),
+    (9, "97-making-a-formal-claim", ["notice-of-claim", "claim-time-bar", "letter-of-protest"]),
+    (10, "104-preventing-and-managing-microbial-growth", ["microbial-contamination-diesel-bug"]),
+]
+
+
+def _section(page, hid):
+    """(heading text, plain text of the section) for the heading with id hid, up to the next heading of its level or above."""
+    m = re.search(rf'<h([23]) id="{re.escape(hid)}">(.*?)</h\1>', page, re.S)
+    if not m:
+        return None, ""
+    level = int(m.group(1))
+    title = htmllib.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+    if not title[:1].isdigit():                                 # a sub-heading: give it its section's number (6.2 United Kingdom)
+        parent = re.findall(r'<h2 id="[^"]*">(\d+(?:\.\d+)*)\s', page[:m.start()])
+        if parent:
+            title = f"{parent[-1]} {title}"
+    rest = page[m.end():]
+    stop = re.search(rf"<h[1-{level}][ >]|</main>", rest)
+    text = re.sub(r"<[^>]+>", " ", rest[:stop.start() if stop else len(rest)])
+    return title, htmllib.unescape(text)
+
+
+def guide_links():
+    """{glossary anchor: (href from the glossary page's folder, label)}"""
+    variants = dict(load_terms())
+    out = {}
+    for chapter, hid, anchors in GUIDE_SECTIONS:
+        files = sorted((ROOT / "guide").glob(f"{chapter:02d}-*.html"))
+        if not files:
+            continue
+        heading, text = _section(files[0].read_text(encoding="utf-8"), hid)
+        if not heading:
+            print(f"glossary -> guide: no heading {hid} in {files[0].name}")
+            continue
+        for a in anchors:
+            spell = variants.get(a)
+            if spell is None:
+                continue                                          # not (or no longer) a glossary term
+            names = spell + [a.replace("-", " ")]
+            hay = heading + " " + text
+            # the term as written, or every main word of its name (e.g. "quality" and "claim" under "Fuel quality claims")
+            words = [w for w in re.findall(r"[a-z0-9]+", re.sub(r"\(.*?\)", "", spell[0] if spell else a).lower()) if len(w) > 3]
+            loose = words and all(re.search(rf"\b{w}", hay, re.I) for w in words)
+            if not loose and not any(_pattern(s).search(hay) for s in names if len(s) >= 3):
+                print(f"glossary -> guide: {a} not mentioned in {heading}; not linked")
+                continue
+            out[a] = (f"../guide/{files[0].name}#{hid}", heading)
+    return out
+
+
+def add_guide_links(page_html):
+    """Add 'In the guide: …' after each linked term's definition on the built glossary page (idempotent)."""
+    page_html = re.sub(r' <a class="gloss-guide"[^>]*>.*?</a>', "", page_html)
+    links = guide_links()
+
+    def add(m):
+        anchor = m.group(1)
+        if anchor not in links:
+            return m.group(0)
+        href, label = links[anchor]
+        return (m.group(0)[:-5] + f' <a class="gloss-guide" href="{href}">In the guide: {htmllib.escape(label)}</a></dd>')
+    return re.sub(r'<dt id="([^"]+)">.*?</dt><dd>.*?</dd>', add, page_html, flags=re.S)
