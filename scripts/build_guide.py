@@ -86,7 +86,8 @@ def index_ld(headline):
     """Structured data for the guide's front page: an Article with a named author (19 Dec 2026)."""
     org = {"@type": "Organization", "@id": ORG_ID, "name": "Revolution Fuel", "url": SITE_URL,
            "logo": {"@type": "ImageObject", "url": ORG_LOGO}}
-    person = {"@type": "Person", "name": AUTHOR["name"], "jobTitle": AUTHOR["role"], "worksFor": {"@id": ORG_ID}}
+    person = {"@type": "Person", "name": AUTHOR["name"], "jobTitle": AUTHOR["role"], "worksFor": {"@id": ORG_ID},
+              "image": SITE_URL + "assets/img/team/john-avatar.webp"}
     data = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
             "description": "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management.",
             "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + "guide/", "dateModified": "2026-12-19",
@@ -235,7 +236,7 @@ def main():
     overview_md = re.sub(r"<!--.*?-->", "", overview_md, flags=re.S)
     overview = fix_links(render(overview_md))
     index_body = f"""      <h1>{html.escape(guide_title)}</h1>
-      <p class="byline">By {AUTHOR["name"]}, {AUTHOR["role"]}, Revolution Fuel, in yacht fuel since {AUTHOR["since"]}. {html.escape(byline.replace("Revolution Fuel | ", "").replace(" | Last", ", last").replace(" | ", ", "))}.</p>
+      <p class="byline byline-author"><img src="../assets/img/team/john-avatar.webp" width="96" height="96" alt="" class="byline-avatar"><span>By {AUTHOR["name"]}, {AUTHOR["role"]} at Revolution Fuel and yacht fuel trader since {AUTHOR["since"]}. {html.escape(byline.replace("Revolution Fuel | ", "").replace(" | Last", ", last").replace(" | ", ", "))}.</span></p>
       <p>A practical reference for captains, chief engineers, yacht managers and owners: fuel grades and specifications, prices and taxes, bunkering procedures, claims, and managing fuel on board.</p>
 {overview}
       <h2 id="all-chapters">All chapters</h2>

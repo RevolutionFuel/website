@@ -302,6 +302,8 @@ td .type img { width: 20px; height: auto; }
 .in-brief { margin: 0 0 1.5rem; padding: 1rem 1.25rem; background: var(--rf-gold-50); border-left: 4px solid var(--rf-gold-300); border-radius: 0 8px 8px 0; }
 .in-brief p { margin: 0; }
 .byline { color: var(--muted); }
+.byline-author { display: flex; align-items: center; gap: 0.85rem; }
+.byline-avatar { width: 48px; height: 48px; border-radius: 50%; flex: none; object-fit: cover; border: 2px solid var(--rf-gold-300); }
 
 .guide-contents { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
 .guide-contents a { display: flex; gap: 0.9rem; align-items: baseline; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); background: #fff; }
