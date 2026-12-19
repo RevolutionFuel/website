@@ -94,3 +94,13 @@ jobs:
             git pull --rebase -X theirs origin main
             git push
           fi
+
+  alert:
+    needs: [build]
+    if: failure()
+    permissions:
+      issues: write
+    uses: ./.github/workflows/alert.yml
+    with:
+      what: Website rebuild (Build location pages)
+      advice: The location, glossary and product pages have stopped updating from the database. The site itself is still up with its last good pages.

@@ -93,3 +93,13 @@ jobs:
         env:
           TEST_DB_URL: postgresql://postgres:scratch@localhost:5432/postgres
         run: bash tools/backup/restore-test.sh
+
+  alert:
+    needs: [backup, restore-test]
+    if: failure()
+    permissions:
+      issues: write
+    uses: ./.github/workflows/alert.yml
+    with:
+      what: Database backup
+      advice: Last night's backup or this month's restore test did not complete, so the newest safe copy of the website database may be older than a day.

@@ -1,0 +1,60 @@
+# I5 (19 Dec 2026): when an automatic job fails, open an issue on this repository so GitHub emails the
+# people watching it (Watch -> Custom -> Issues). One open issue per job: a repeat failure adds a comment
+# instead of a new issue. Close the issue once the job works again. Called by build-locations.yml,
+# db-backup.yml and enquiry-email-check.yml; prints nothing but the issue link.
+name: Failure alert
+
+on:
+  workflow_call:
+    inputs:
+      what:
+        description: The job that failed, as people know it
+        type: string
+        required: true
+      advice:
+        description: One line on what the failure means and what to do
+        type: string
+        required: false
+        default: ""
+  workflow_dispatch:            # "Run workflow" sends a test alert, to check the emails arrive
+    inputs:
+      what:
+        description: Name to show in the test alert
+        type: string
+        default: Test alert (nothing is wrong)
+      advice:
+        description: Text for the test alert
+        type: string
+        default: This is a test of the failure alerts. Close this issue.
+
+permissions:
+  issues: write
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          WHAT: ${{ inputs.what }}
+          ADVICE: ${{ inputs.advice }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Website alert: $WHAT failed"
+          when=$(date -u '+%-d %b %Y, %H:%M UTC')
+          body="**$WHAT** failed on $when.
+
+          $ADVICE
+
+          Details: $RUN_URL"
+          num=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number,title \
+                  --jq "map(select(.title == \"$title\")) | .[0].number // empty")
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$REPO" --body "Failed again on $when. Details: $RUN_URL"
+          else
+            gh issue create --repo "$REPO" --title "$title" --body "$body
+
+          Close this issue once the job works again."
+          fi
