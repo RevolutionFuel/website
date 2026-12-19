@@ -882,7 +882,8 @@ def photo_block(p, alt):
                 f'<figcaption>Photo: {esc(p.get("photo_credit") or "Revolution Fuel")}</figcaption></figure>')
     credit = esc(p.get("photo_credit") or "Unknown author")
     lic = esc(p.get("photo_licence") or "")
-    lic_html = f'<a href="{esc(p["photo_licence_url"], quote=True)}" rel="license noopener">{lic}</a>' if p.get("photo_licence_url") else lic
+    lic_url = re.sub(r"^http://creativecommons\.org/", "https://creativecommons.org/", p.get("photo_licence_url") or "")   # Commons gives some as http://
+    lic_html = f'<a href="{esc(lic_url, quote=True)}" rel="license noopener">{lic}</a>' if lic_url else lic
     page = p.get("photo_page_url")
     via = f'<a href="{esc(page, quote=True)}" rel="noopener">Wikimedia Commons</a>' if page else "Wikimedia Commons"
     return (f'    <figure class="loc-photo"><img src="{{P}}{rel}" alt="{esc(alt, quote=True)}" loading="lazy" width="1600">'
