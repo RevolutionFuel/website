@@ -116,7 +116,7 @@ def desc_for(page):
 def render(md_text):
     # The guide's master copy links to the live site's enquiry address; point it at the form here.
     md_text = md_text.replace("https://www.revolutionfuel.com/enquiry", "../enquiry.html")
-    return markdown.markdown(md_text, extensions=["tables", "toc", "sane_lists"])
+    return markdown.markdown(md_text, extensions=["tables", "toc", "sane_lists", "md_in_html"])
 
 
 PAGE = """<!DOCTYPE html>

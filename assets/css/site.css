@@ -1862,3 +1862,14 @@ body.nav-open .deck-nav { visibility: hidden; }
   .policy-page .print-logo { display: block; margin: 0 0 1.2rem; }
   .policy-page a { color: inherit; }
 }
+
+/* Guide front page: "More on…" sections (19 Dec 2026). Closed by default; the text is in the page for search engines. */
+.guide-more { margin: 0.6rem 0 1.1rem; border: 1px solid var(--rf-neutral-200); border-radius: 10px; background: var(--rf-neutral-50); }
+.guide-more > summary { cursor: pointer; list-style: none; padding: 0.7rem 1rem; font-weight: 600; color: var(--rf-purple-900); display: flex; align-items: center; gap: 0.6rem; }
+.guide-more > summary::-webkit-details-marker { display: none; }
+.guide-more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--rf-gold-300); color: var(--rf-purple-900); font-weight: 700; flex: none; }
+.guide-more[open] > summary::before { content: "\2212"; }
+.guide-more > summary:hover { background: var(--rf-neutral-100); border-radius: 10px; }
+.guide-more > summary:focus-visible { outline: 2px solid var(--rf-blue-600); outline-offset: 2px; border-radius: 10px; }
+.guide-more > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.guide-more > :last-child { margin-bottom: 1rem; }
