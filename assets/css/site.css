@@ -1889,3 +1889,13 @@ body.nav-open .deck-nav { visibility: hidden; }
   .guide-body td:first-child { font-weight: 700; color: var(--rf-purple-900); }
   .guide-body td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 600; color: var(--rf-neutral-600); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.1rem; }
 }
+
+/* Glossary terms linked in the guide and on the specification pages (scripts/glossary_links.py) */
+a.gloss { color: inherit; text-decoration: underline dotted var(--rf-purple-400); text-underline-offset: 0.2em; }
+a.gloss:hover { color: var(--rf-purple-700); text-decoration-style: solid; }
+/* Glossary introduction and section links (19 Dec 2026) */
+.gloss-intro { max-width: 52rem; margin-bottom: 1.5rem; }
+.gloss-intro h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+.gloss-sections ul { list-style: none; padding: 0; margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.gloss-sections a { display: inline-block; padding: 0.3rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.88rem; color: var(--rf-purple-900); text-decoration: none; }
+.gloss-sections a:hover { background: var(--rf-purple-50); }

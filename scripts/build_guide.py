@@ -15,6 +15,7 @@ import markdown
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from glossary_links import link_terms
 from site_chrome import ORG_ID, ORG_LOGO, SITE_URL, head, header, footer, cta_panel, fill_counts, relink, TAGLINE
 import json  # noqa: E402
 
@@ -211,7 +212,7 @@ def main():
         old.unlink()
 
     for i, p in enumerate(pages):
-        body_html = fix_links(render("\n".join(p["body"])))
+        body_html = link_terms(fix_links(render("\n".join(p["body"]))), "../")
         # Mark "In brief" summaries.
         body_html = body_html.replace("<blockquote>", '<blockquote class="in-brief">')
         prev_link = f'<a class="prev" href="{pages[i-1]["file"]}">← {html.escape(strip_number(pages[i-1]["title"]))}</a>' if i > 0 else "<span></span>"
@@ -234,7 +235,7 @@ def main():
     )
     overview_md = (ROOT / "content" / "yacht-fuel-guide-overview.md").read_text(encoding="utf-8")
     overview_md = re.sub(r"<!--.*?-->", "", overview_md, flags=re.S)
-    overview = fix_links(render(overview_md))
+    overview = link_terms(fix_links(render(overview_md)), "../")
     index_body = f"""      <h1>{html.escape(guide_title)}</h1>
       <p class="byline byline-author"><img src="../assets/img/team/john-avatar.webp?v=2" width="96" height="96" alt="" class="byline-avatar"><span>By {AUTHOR["name"]}, {AUTHOR["role"]} at Revolution Fuel and yacht fuel trader since {AUTHOR["since"]}. {html.escape(byline.replace("Revolution Fuel | ", "").replace(" | Last", ", last").replace(" | ", ", "))}.</span></p>
       <p>A practical reference for captains, chief engineers, yacht managers and owners: fuel grades and specifications, prices and taxes, bunkering procedures, claims, and managing fuel on board.</p>

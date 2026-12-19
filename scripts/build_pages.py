@@ -12,6 +12,7 @@ from pathlib import Path
 
 from site_chrome import MOVES, SITE_URL, TOKENS_CSS, org_ld, TAGLINE, fill_counts, final_path, relink, cta_panel, footer, head, header, v
 import specs
+from glossary_links import link_terms
 import policies
 import forms
 import version_assets
@@ -243,12 +244,21 @@ PAGES = {
     ),
     "glossary.html": dict(
         current="Glossary",
-        title="Yacht Fuel and Bunkering Glossary | Revolution Fuel",
-        desc="Plain-English definitions of marine fuel, bunkering and lubricant terms for superyacht captains, engineers and managers.",
+        title="Yacht Fuel Glossary: Bunkering and Marine Fuel Terms Explained | Revolution Fuel",
+        desc="More than 280 yacht fuel, bunkering and lubricant terms in plain English, from MGO, EN 590 and flash point to bunker delivery notes and duty-free fuel.",
         body="""  <main id="main" tabindex="-1">
     <p class="crumbs"><a href="guide/">Yacht Fuel Guide</a></p>
     <figure class="photo-band band-molecule"><img src="assets/img/site/molecule.webp" alt="A ball-and-stick model of a hydrocarbon molecule" width="1920" height="600" fetchpriority="high"></figure>
     <h1>Yacht fuel and bunkering glossary</h1>
+    <div class="gloss-intro">
+      <p class="lead">This glossary explains, in plain English, more than 280 terms used when ordering, delivering and testing yacht fuel. It covers the fuel grades yachts burn, such as marine gas oil (MGO), AGO EN&nbsp;590 and ultra-low sulphur diesel (ULSD); the properties listed on a fuel specification; the paperwork and sampling of a bunker delivery; lubricants; and the taxes and regulations that decide what a yacht can take on board and at what price.</p>
+      <h2>Why the words matter when fuelling a yacht</h2>
+      <p>Yacht fuel is bought by specification, not by name. &ldquo;Diesel&rdquo; can mean marine gas oil to ISO&nbsp;8217, road diesel to EN&nbsp;590 or ULSD to ASTM&nbsp;D975, each with its own limits on flash point, sulphur, lubricity and biodiesel content. The same terms then appear in the quotation, the bunker delivery note, the certificate of quality and, if something goes wrong, in a claim.</p>
+      <p>Knowing exactly what each one means helps captains, chief engineers and yacht managers compare offers on equal terms, check that the fuel delivered is the fuel ordered, and keep the records that MARPOL Annex&nbsp;VI requires. It also makes a quotation easier to read: whether a price is duty-paid or duty-free, delivered or ex-wharf, per litre or per metric tonne.</p>
+      <h2>How to use the glossary</h2>
+      <p>Search for a term, or for a word in its definition, with the box below, or go straight to a section. For the wider picture, the <a href="guide/">Yacht Fuel Guide</a> explains how fuel is specified, priced, taxed and delivered, and the specification pages set out every limit of <a href="tools/mgo-specifications.html">MGO</a>, <a href="tools/ago-en590-specifications.html">AGO EN&nbsp;590</a> and <a href="tools/ulsd-specifications.html">ULSD</a>. Terms in the guide and on those pages link back here.</p>
+{GLOSSARY_SECTIONS}
+    </div>
     <div class="toolbar">
       <input id="search" type="search" placeholder="Search terms and definitions" aria-label="Search glossary">
     </div>
@@ -970,10 +980,27 @@ def keep_data_blocks(html, out):
     return DATA_BLOCK.sub(lambda m: old.get(m.group(1), m.group(0)), html)
 
 
+def glossary_sections():
+    """Links to the glossary's sections (its categories), read from the built page; empty if not built yet."""
+    page = ROOT / "glossary" / "index.html"
+    if not page.exists():
+        return ""
+    secs = re.findall(r'<section class="group" id="([^"]+)">\s*<h2>(.*?)</h2>', page.read_text(encoding="utf-8"))
+    if not secs:
+        return ""
+    links = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in secs)
+    return f'      <nav class="gloss-sections" aria-label="Glossary sections"><h2>Sections</h2><ul>{links}</ul></nav>'
+
+
 def main():
     version_assets.main()   # stamp import hashes first, so page script hashes are final
+    spec_paths = set(specs.pages())
     for path, p in {**PAGES, **specs.pages(), **policies.pages()}.items():
         prefix = "../" * path.count("/")
+        if path == "glossary.html":                # section links, from the glossary as last built from the database
+            p = {**p, "body": p["body"].replace("{GLOSSARY_SECTIONS}", glossary_sections())}
+        if path in spec_paths:                     # glossary terms linked where they first appear (John, 19 Dec 2026)
+            p = {**p, "body": link_terms(p["body"], prefix)}
         srcs = p.get("script") or []
         srcs = [srcs] if isinstance(srcs, str) else srcs
         script = "".join(f'  <script type="module" src="{prefix}{src}{v(src)}"></script>\n' for src in srcs)

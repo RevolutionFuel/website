@@ -1,0 +1,140 @@
+"""Link glossary terms where they first appear on a page (the guide and the specification pages; John, 19 Dec 2026).
+
+The terms and their anchors are read from the built glossary page (glossary/index.html, written from the
+database by build_data_pages.py), so a new term in the database is linked on the next build.
+
+Each term is linked once per page, at its first appearance in running text, table cells or row headings.
+Never inside a link, a heading, a summary line, a table's header row, a caption, code or a script.
+Variants: "Marine gas oil (MGO)" also matches "marine gas oil" and "MGO"; "Catalyst fines/cat fines" matches
+either half. Abbreviations match in capitals only; names match in any case, with an optional plural "s".
+"""
+import html as htmllib
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GLOSSARY = ROOT / "glossary" / "index.html"
+
+# Words that are glossary terms but too ordinary to link in running text (they would point readers at the
+# glossary for "acid", "drum" or "synthetic" used in their everyday sense).
+SKIP = {
+    "acid", "gravity", "synthetic", "polymer", "soap", "appearance", "colour", "friction", "penetration",
+    "inhibitor", "detergent", "additive", "drum", "pail", "silicone", "purchase order", "compatibility",
+    "bunkers", "flammability", "toxicity", "grease", "stabiliser", "bleeding", "pitting", "abrasion",
+    "insolubles", "immiscible", "miscible", "monograde", "multigrade", "hydrogen", "ammonia", "methanol",
+    "hydrocarbons", "refining", "volatility", "acidity", "ash", "fuel blend", "spot purchase", "manifold",
+    "fuel injection", "laboratory report", "pro forma invoice", "fuel connection", "solid lubricant",
+}
+# Extra spellings for terms whose name doesn't appear as such in running text.
+EXTRA = {
+    "en-590-diesel": ["EN 590", "EN&nbsp;590"],
+    "dmx-dma-dmz-and-dmb-grades": ["DMA"],
+    "iso-8217": ["ISO 8217", "ISO&nbsp;8217"],
+    "bunker-delivery-note-bdn": ["bunker delivery note"],
+    "ultra-low-sulphur-diesel-ulsd": ["ultra-low sulphur diesel"],
+    "international-convention-for-the-safety-of-life-at-sea-solas": ["SOLAS"],
+    "emission-control-area-eca": ["emission control area"],
+    "excise-duty-fuel-duty": ["excise duty", "fuel duty"],
+    "high-frequency-reciprocating-rig-hfrr": ["HFRR"],
+    "sulphur-content": ["sulphur content"],
+    "fatty-acid-methyl-ester-fame": ["FAME"],
+}
+# Spellings never to use (they belong to a more specific term, or are too short to be safe).
+NOT = {"ISO 8217 grade designation", "Delivered", "all-in price", "Spot", "grab sample", "L", "t", "MT", "US gal", "Imp gal", "DM", "RM", "EP", "VI", "TAN", "TBN",
+       "CCAI - cross-reference", "Ash (sulphated)", "FAME content"}
+
+NO_LINK = {"a", "h1", "h2", "h3", "h4", "h5", "h6", "summary", "thead", "caption", "code", "pre", "script",
+           "style", "button", "label", "figcaption", "title", "head", "nav", "select", "option", "textarea"}
+VOID = {"br", "img", "input", "meta", "link", "hr", "wbr", "source", "col", "area", "base", "embed", "track"}
+
+
+def _variants(name, anchor):
+    out = [name]
+    m = re.match(r"^(.*?)\s*\(([^)]+)\)$", name)
+    if m:
+        out += [m.group(1), m.group(2)]
+    for part in list(out):
+        if "/" in part and " / " not in part:
+            out += [p.strip() for p in part.split("/")]
+    out += EXTRA.get(anchor, [])
+    seen, good = set(), []
+    for v in out:
+        v = v.strip()
+        if not v or v in NOT or v.lower() in SKIP or v in seen or len(v) < 3 or "," in v:
+            continue
+        seen.add(v)
+        good.append(v)
+    return good
+
+
+def load_terms():
+    """[(anchor, [spellings])] from the built glossary; empty if it hasn't been built."""
+    if not GLOSSARY.exists():
+        return []
+    page = GLOSSARY.read_text(encoding="utf-8")
+    return [(a, _variants(htmllib.unescape(n), a)) for a, n in re.findall(r'<dt id="([^"]+)">(.*?)</dt>', page)]
+
+
+def _pattern(spelling):
+    words = re.escape(spelling).replace(r"\ ", r"(?:\s|&nbsp;)+")
+    if re.fullmatch(r"[A-Z0-9][A-Z0-9 +&;.-]*", spelling):      # an abbreviation: capitals only
+        return re.compile(rf"(?<![\w-]){words}(?![\w-])")
+    return re.compile(rf"(?<![\w-]){words}(?:s|es)?(?![\w-])", re.I)
+
+
+_CACHE = {}
+
+
+def _compiled():
+    if "terms" not in _CACHE:
+        pats = []
+        for anchor, spellings in load_terms():
+            for s in spellings:
+                pats.append((len(s), anchor, _pattern(s)))
+        pats.sort(key=lambda x: -x[0])                           # longest first: "marine gas oil" before "gas oil"
+        _CACHE["terms"] = pats
+    return _CACHE["terms"]
+
+
+def link_terms(html_text, href_prefix, skip_anchors=()):
+    """Link each glossary term's first appearance in html_text. href_prefix: the path to glossary.html from the
+    page as built (e.g. "../"), so links read "../glossary.html#flash-point" and relink() moves them."""
+    pats = _compiled()
+    if not pats:
+        return html_text
+    done = set(skip_anchors)
+    parts = re.split(r"(<[^>]+>)", html_text)
+    stack = []
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            m = re.match(r"<\s*(/)?\s*([a-zA-Z0-9]+)", part)
+            if not m:
+                continue
+            tag = m.group(2).lower()
+            if tag in VOID or part.endswith("/>"):
+                continue
+            if m.group(1):
+                if tag in stack:
+                    while stack and stack.pop() != tag:
+                        pass
+            else:
+                stack.append(tag)
+            continue
+        if not part.strip() or any(t in NO_LINK for t in stack):
+            continue
+        text = part
+        for _, anchor, pat in pats:
+            if anchor in done:
+                continue
+            m = pat.search(text)
+            if not m:
+                continue
+            # don't link inside a link we have just added to this text node
+            before = text[:m.start()]
+            if before.count("<a ") > before.count("</a>"):
+                continue
+            done.add(anchor)
+            text = (text[:m.start()] + f'<a class="gloss" href="{href_prefix}glossary.html#{anchor}">{m.group(0)}</a>'
+                    + text[m.end():])
+        parts[i] = text
+    return "".join(parts)

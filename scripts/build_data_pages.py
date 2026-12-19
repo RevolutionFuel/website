@@ -69,12 +69,12 @@ def glossary_html(terms):
             used.add(anchor)
             rows.append(f'<dt id="{anchor}">{esc(t["term"])}</dt><dd>{esc(t.get("definition"))}</dd>')
             ld.append({"@type": "DefinedTerm", "name": t["term"], "description": t.get("definition") or "",
-                       "url": f"{SITE_URL}glossary.html#{anchor}"})
+                       "url": f"{SITE_URL}glossary/#{anchor}"})
         parts.append(f'\n      <section class="group" id="{slugify(category)}">\n'
                      f'        <h2>{esc(category)}</h2>\n'
                      f'        <dl>{"".join(rows)}</dl>\n      </section>')
     data = {"@context": "https://schema.org", "@type": "DefinedTermSet",
-            "name": "Yacht fuel glossary", "url": f"{SITE_URL}glossary.html", "hasDefinedTerm": ld}
+            "name": "Yacht fuel glossary", "url": f"{SITE_URL}glossary/", "hasDefinedTerm": ld}
     script = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return "".join(parts) + f'\n      <script type="application/ld+json">{script}</script>\n    '
 
