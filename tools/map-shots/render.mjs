@@ -62,10 +62,13 @@ async function pages() {
     const m = html.match(/<div class="loc-map[^"]*"[^>]*\sdata-map="([^"]+)"/);
     if (!m) continue;
     const cfg = JSON.parse(unesc(m[1]));
-    if (cfg.focus !== 'group' && cfg.focus !== 'port') continue;       // the Ports page's map stays live
+    const path = dirname(file).replace(/\\/g, '/') + '/';
+    // location pages, and the Ports page's all-locations map (whose picture shows the whole world; the live map
+    // then moves to the visitor's part of it)
+    if (cfg.focus !== 'group' && cfg.focus !== 'port' && !(cfg.focus === 'all' && path === 'yacht-fuel/')) continue;
     const start = html.indexOf('<section id="main"'), end = html.indexOf('<div class="loc-map', start);
     const layout = sha(html.slice(start, end).replace(/\s+/g, ' '));   // heading card and map key: they set the view
-    out.push({ path: dirname(file).replace(/\\/g, '/') + '/', cfg, layout });
+    out.push({ path, cfg, layout });
   }
   return out.sort((a, b) => a.path.localeCompare(b.path));
 }
@@ -80,7 +83,7 @@ async function places() {
 function pictureKey(page, view, bounds, all) {
   const [s, w, n, e] = bounds, dy = (n - s) * 0.08, dx = (e - w) * 0.08;
   const pins = all.filter(p => p.lat >= s - dy && p.lat <= n + dy && p.lon >= w - dx && p.lon <= e + dx).map(p => {
-    const kind = p.path === page.cfg.key ? 'own' : page.cfg.focus === 'group' && p.groups.includes(page.cfg.key) ? (p.hub ? 'hubPin' : 'pin') : (p.hub ? 'hubRound' : 'other');
+    const kind = page.cfg.focus === 'all' ? (p.hub ? 'hubPin' : 'pin') : p.path === page.cfg.key ? 'own' : page.cfg.focus === 'group' && p.groups.includes(page.cfg.key) ? (p.hub ? 'hubPin' : 'pin') : (p.hub ? 'hubRound' : 'other');
     return `${p.lat.toFixed(5)},${p.lon.toFixed(5)},${p.type},${kind}`;
   }).sort();
   return sha(JSON.stringify([VERSION, view, VIEWS[view].viewport, VIEWS[view].deviceScaleFactor, page.cfg, page.layout, pins])).slice(0, 16);
@@ -89,7 +92,7 @@ function pictureKey(page, view, bounds, all) {
 async function readManifest() {
   try { return JSON.parse(await readFile(MANIFEST, 'utf8')); } catch { return {}; }
 }
-const slug = path => path.replace(/^yacht-fuel\//, '').replace(/\/$/, '').replace(/\//g, '--');
+const slug = path => path.replace(/^yacht-fuel\//, '').replace(/\/$/, '').replace(/\//g, '--') || 'all-locations';
 
 function stale(list, manifest, all) {
   const jobs = [];

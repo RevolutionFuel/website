@@ -26,7 +26,8 @@ H1 = re.compile(r'<h1>.*?<span>(.*?)</span></h1>', re.S)
 
 def picture(prefix, m, name):
     p, d = m["p"], m["d"]
-    alt = html.escape(f"Map of {name} and the yacht fuel locations around it", quote=True)
+    alt = html.escape("Map of every Revolution Fuel yacht fuel location" if name == "the world"
+                      else f"Map of {name} and the yacht fuel locations around it", quote=True)
     return (f'<picture class="map-pic">'
             f'<source media="(max-width: 760px)" srcset="{prefix}{MAPS}{p["file"]}?v={p["v"]}" width="{p["w"]}" height="{p["h"]}">'
             f'<img src="{prefix}{MAPS}{d["file"]}?v={d["v"]}" alt="{alt}" width="{d["w"]}" height="{d["h"]}" fetchpriority="high">'
@@ -47,11 +48,13 @@ def main():
         h1 = H1.search(text)
         title = html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else ""
         name = re.sub(r"^Yacht fuel (?:at|in|on|for) ", "", title) or "this place"     # "Yacht fuel at Gibraltar port" -> "Gibraltar port"
+        if rel == "yacht-fuel/":          # the Ports page: every location
+            name = "the world"
 
         def fix(b):
             before, cfg, after = ATTR.sub("", b.group(1)), b.group(2), ATTR.sub("", b.group(3))
             focus = json.loads(html.unescape(cfg)).get("focus")
-            if not ok or focus not in ("group", "port"):
+            if not ok or focus not in ("group", "port", "all"):
                 return f'<div class="loc-map"{before} data-map="{cfg}"{after}></div>'
             self_pos = m["d"].get("self") or m["p"].get("self")
             wx = f' data-wx="{self_pos[0]:.4f},{self_pos[1]:.4f}"' if focus == "port" and self_pos else ""

@@ -2,15 +2,16 @@
 // engines and generators, reserve, quantity to order, cost, speed comparison
 // and refuelling stops along the route.
 //
-// Distances are great-circle legs between the points the user sets. Leaflet
-// (window.L) is loaded by the page; map tiles are OpenStreetMap for development.
+// Distances are great-circle legs between the points the user sets. The map (Leaflet, loaded by rf-map.js)
+// starts only once half of it is on screen, or someone uses the route boxes or the map, or a plan arrives in a
+// link (19 Dec 2026): the page and its calculator work without it, and it no longer slows the page opening.
 // Every fuelling location shows on the map under the route: transit hubs as the
 // gold round hub marker, the rest as small purple dots.
 
 import { supabase } from './supabase.js?v=80eb2d99';
 import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
 import { savePlan } from './cta.js?v=50467bb0';
-import { markerIcon, createMap } from './rf-map.js?v=0952a165';
+import { markerIcon, createMap, loadLeaflet } from './rf-map.js?v=0952a165';
 
 const NM_KM = 1.852;
 const EARTH_NM = 3440.065;
@@ -265,6 +266,7 @@ function points() {
 }
 
 function drawRoute(fit) {
+  if (!map) return;                 // drawn when the map starts
   markers.forEach(m => m.remove()); markers = [];
   routeLine?.remove();
   const line = points();
@@ -528,7 +530,7 @@ function calculate() {
     if (gap) {
       html += `<p class="warning">No port in our network is within range between ${fmt(gap.from)} and ${fmt(gap.to)} nm along the route. Add waypoints to follow a route with fuel stops, or check the range figures.</p>`;
     }
-    stops.forEach((st, i) => stopMarkers.push(
+    if (map) stops.forEach((st, i) => stopMarkers.push(
       L.marker([st.lat, st.lon], { icon: L.divIcon({ className: 'rf-stop', html: `<span>${i + 1}</span>`, iconSize: [22, 22], iconAnchor: [11, 11] }) })
         .bindTooltip(`Stop ${i + 1}: ${st.name}, ${st.country}`).addTo(map)));
   }
@@ -670,12 +672,32 @@ document.querySelectorAll('.calc-inputs input, .calc-inputs select').forEach(el 
 
 const fromLink = restore();
 currentUnit = $('unit').value;
-initMap();
-loadPorts().then(() => {
-  drawLocations();
+const portsReady = loadPorts();
+portsReady.then(() => {
   calculate();
   if (!fromLink) return;
   if ($('from').value) setEnd('from');
   if ($('to').value) setEnd('to');
 });
 calculate();
+
+// The map: started when half of it is on screen, when someone heads for the route boxes or the map, or at once
+// for a plan from a link. Then it draws every location and whatever route is already set.
+let mapStarting = null;
+function startMap() {
+  mapStarting ??= loadLeaflet().then(() => {
+    initMap();
+    return portsReady.then(() => { drawLocations(); drawRoute(true); calculate(); });
+  }).catch(e => { mapStarting = null; console.error(e); });
+  return mapStarting;
+}
+const mapBox = document.getElementById('map');
+if (fromLink) startMap();
+else {
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.intersectionRatio >= 0.5)) { io.disconnect(); startMap(); } }, { threshold: [0.5] });
+    io.observe(mapBox);
+  } else startMap();
+  for (const t of ['pointerover', 'pointerdown', 'touchstart', 'focusin']) mapBox.addEventListener(t, startMap, { once: true, passive: true });
+  for (const id of ['from', 'to']) $(id).addEventListener('focus', startMap, { once: true });
+}

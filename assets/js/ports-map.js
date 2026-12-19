@@ -111,6 +111,8 @@ results.addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.preventDefault(); input.focus(); }
 });
 input.addEventListener('focus', render);
+// someone heading for the search will want the live map (the page opens with its picture): start it now
+input.addEventListener('focus', () => mapEl.dispatchEvent(new Event('rfmap:wake')), { once: true });
 document.addEventListener('click', e => { if (view === 'map' && !e.target.closest('.ports-search, #loc-results')) results.hidden = true; });
 
 // ---------- Start

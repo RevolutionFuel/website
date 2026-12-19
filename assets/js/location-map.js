@@ -146,7 +146,7 @@ async function build(el) {
     else map.fitBounds(b, { ...FIT, maxZoom: GROUP_MAX_ZOOM });
     // the whole world fits at the lowest zoom; start one step closer, still centred on the locations
     if (all) map.setZoom(map.getZoom() + 1, { animate: false });
-    if (all) startNearVisitor(map, FIT);
+    if (all && !SHOT) startNearVisitor(map, FIT);     // the picture shows the whole world
   } else if (self && !isGroup) {
     const near = places.filter(p => p !== self).map(p => [distNm(self, p), p])
       .sort((a, b) => a[0] - b[0]).slice(0, NEAR_COUNT).filter(([d]) => d <= NEAR_MAX_NM).map(([, p]) => p);
@@ -274,16 +274,22 @@ function pictureFirst(el) {
   const EVENTS = ['pointerover', 'pointerdown', 'touchstart', 'wheel', 'focusin', 'keydown'];
   const onEvent = e => { if (e.type !== 'pointerover' || e.pointerType === 'mouse') live(); };
   for (const t of EVENTS) el.addEventListener(t, onEvent, { passive: true });
+  el.addEventListener('rfmap:wake', live, { once: true });
 }
 
 // A page that may open with the map hidden (the Ports page's list view) marks it
 // data-defer and fires 'rfmap:start' on it once the map is showing.
+// The Ports page's map has a picture too: it shows when the page switches to the map, and the live map
+// starts on interaction (or when ports-map.js sends 'rfmap:wake', e.g. on focusing the search).
 for (const el of document.querySelectorAll('.loc-map[data-map]')) {
-  if ('defer' in el.dataset) el.addEventListener('rfmap:start', () => start(el), { once: true });
-  else if (SHOT) {
+  const deferred = 'defer' in el.dataset;
+  if (SHOT) {
     document.documentElement.classList.add('mapshot');
     el.querySelector('.map-pic')?.remove();
-    start(el);
+    if (deferred) el.addEventListener('rfmap:start', () => start(el), { once: true });
+    else start(el);
+  } else if (deferred) {
+    el.addEventListener('rfmap:start', () => (el.querySelector('.map-pic') ? pictureFirst(el) : start(el)), { once: true });
   } else if (el.querySelector('.map-pic')) pictureFirst(el);
   else whenSettled(el).then(() => start(el));
 }
