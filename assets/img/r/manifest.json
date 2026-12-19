@@ -8112,14 +8112,14 @@
 "w": 1920
 },
 "site/yacht-lit-night.webp": {
-"bytes": 70534,
+"bytes": 60648,
 "copies": [
 480,
 960,
 1280
 ],
-"h": 810,
-"sha": "854839ef456b",
+"h": 1142,
+"sha": "b07d8f54a451",
 "w": 2400
 },
 "site/yacht-lone-navy.webp": {

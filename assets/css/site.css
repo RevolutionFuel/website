@@ -1721,7 +1721,7 @@ body[data-ports-view="map"] .ports-hero h1 { margin-bottom: 0; }
 .hs-plan .plan-card { background: rgb(31 6 79 / 0.8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 /* the yacht sits to the right, under the figures, leaving the text on open water */
 .hs-why { background: linear-gradient(90deg, rgb(18 3 47 / 0.9) 0, rgb(18 3 47 / 0.66) 45%, rgb(18 3 47 / 0.4) 100%), url(../img/site/yacht-lone-navy.webp) 0% 0% / 125% auto no-repeat #0b1a33; }
-.hs-close { background: radial-gradient(90% 70% at 50% 45%, rgb(31 6 79 / 0.82), rgb(31 6 79 / 0.55) 60%, rgb(18 3 47 / 0.35)), url(../img/site/yacht-lit-night.webp) 20% center / cover #12032f; }
+.hs-close { background: radial-gradient(90% 70% at 50% 45%, rgb(31 6 79 / 0.82), rgb(31 6 79 / 0.55) 60%, rgb(18 3 47 / 0.35)), url(../img/site/yacht-lit-night.webp) center center / cover #12032f; }
 @media (max-width: 860px) { .hs-why { background: linear-gradient(rgb(18 3 47 / 0.78), rgb(18 3 47 / 0.88)), url(../img/r/site-yacht-lone-navy-960.webp) 55% 55% / cover #12032f; } }
 
 /* page banners */

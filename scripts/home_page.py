@@ -195,6 +195,29 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
       </div>
     </section>
 
+    <section class="home-sec hs-why" aria-labelledby="h-why">
+      <div class="wrap">
+        <p class="kicker">About Revolution Fuel</p>
+        <h2 id="h-why">Independent, and on the yacht&rsquo;s side</h2>
+        <div class="why-split">
+          <div>
+            <p class="lead">Founded in 2016 by people who had run one of the leading yacht fuel companies, Revolution Fuel is not tied to any supplier, yacht agency or management company. Every recommendation we make is in the client&rsquo;s best interest: the right supplier, product and price for each delivery, with the details looked after before, during and after it.</p>
+            <div class="btn-row"><a class="btn btn-gold" href="about.html">About us</a></div>
+          </div>
+          <ul class="why-stats">
+            <li><b>{COUNTRIES_CLAIM}+</b> countries supplied</li>
+            <li><b>{LOCATIONS_CLAIM}+</b> ports and marinas covered</li>
+            <li><b>200+</b> trusted suppliers</li>
+            <li><b>24/7</b> support, wherever you are</li>
+          </ul>
+        </div>
+        <div class="credit-strip">
+          <p><b>Taking fuel regularly?</b> Open a credit account and skip the prepayment on every delivery.</p>
+          <a class="btn btn-on-dark" href="credit-application.html">Apply for a credit account</a>
+        </div>
+      </div>
+    </section>
+
     <section class="home-sec hs-guide" aria-labelledby="h-guide">
       <div class="wrap guide-split">
         <div>
@@ -216,29 +239,6 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
           </dl>
           <a class="text-link" href="glossary.html">Browse the glossary &rsaquo;</a>
         </aside>
-      </div>
-    </section>
-
-    <section class="home-sec hs-why" aria-labelledby="h-why">
-      <div class="wrap">
-        <p class="kicker">About Revolution Fuel</p>
-        <h2 id="h-why">Independent, and on the yacht&rsquo;s side</h2>
-        <div class="why-split">
-          <div>
-            <p class="lead">Founded in 2016 by people who had run one of the leading yacht fuel companies, Revolution Fuel is not tied to any supplier, yacht agency or management company. Every recommendation we make is in the client&rsquo;s best interest: the right supplier, product and price for each delivery, with the details looked after before, during and after it.</p>
-            <div class="btn-row"><a class="btn btn-gold" href="about.html">About us</a></div>
-          </div>
-          <ul class="why-stats">
-            <li><b>{COUNTRIES_CLAIM}+</b> countries supplied</li>
-            <li><b>{LOCATIONS_CLAIM}+</b> ports and marinas covered</li>
-            <li><b>200+</b> trusted suppliers</li>
-            <li><b>24/7</b> support, wherever you are</li>
-          </ul>
-        </div>
-        <div class="credit-strip">
-          <p><b>Taking fuel regularly?</b> Open a credit account and skip the prepayment on every delivery.</p>
-          <a class="btn btn-on-dark" href="credit-application.html">Apply for a credit account</a>
-        </div>
       </div>
     </section>
 
