@@ -113,10 +113,23 @@ def desc_for(page):
     return f"{strip_number(page['title'])}: part of the Revolution Fuel guide to superyacht fuel."
 
 
+def label_cells(html_text):
+    """Give each table cell its column's heading (data-label), so phones can show a row as a labelled card."""
+    def one(table):
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
+        if not heads:
+            return table
+        def row(m):
+            i = iter(heads)
+            return re.sub(r"<td(?=[ >])", lambda c: f'<td data-label="{html.escape(next(i, ""), quote=True)}"', m.group(0))
+        return re.sub(r"<tr>.*?</tr>", row, table, flags=re.S)
+    return re.sub(r"<table>.*?</table>", lambda m: one(m.group(0)), html_text, flags=re.S)
+
+
 def render(md_text):
     # The guide's master copy links to the live site's enquiry address; point it at the form here.
     md_text = md_text.replace("https://www.revolutionfuel.com/enquiry", "../enquiry.html")
-    return markdown.markdown(md_text, extensions=["tables", "toc", "sane_lists", "md_in_html"])
+    return label_cells(markdown.markdown(md_text, extensions=["tables", "toc", "sane_lists", "md_in_html"]))
 
 
 PAGE = """<!DOCTYPE html>

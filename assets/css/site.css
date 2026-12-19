@@ -312,7 +312,8 @@ td .type img { width: 20px; height: auto; }
 .guide-pager a { text-decoration: none; font-weight: 600; }
 
 @media (max-width: 860px) {
-  .guide-layout { grid-template-columns: 1fr; }
+  .guide-layout { grid-template-columns: minmax(0, 1fr); }   /* never wider than the screen, whatever the content */
+  .guide-body table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }   /* wide tables scroll inside the page */
   .guide-toc { position: static; }
   .guide-body { padding: 1.5rem 1.25rem; }
   header.site .tagline { display: none; }
@@ -1873,3 +1874,16 @@ body.nav-open .deck-nav { visibility: hidden; }
 .guide-more > summary:focus-visible { outline: 2px solid var(--rf-blue-600); outline-offset: 2px; border-radius: 10px; }
 .guide-more > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
 .guide-more > :last-child { margin-bottom: 1rem; }
+
+/* Guide tables on phones: each row becomes a card, each cell labelled with its column's heading (data-label,
+   added by scripts/build_guide.py). 19 Dec 2026. */
+@media (max-width: 640px) {
+  .guide-body table { display: block; overflow: visible; border: 0; }
+  .guide-body thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .guide-body tbody, .guide-body tr, .guide-body td { display: block; width: auto; }
+  .guide-body tr { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 0.8rem; padding: 0.4rem 0.9rem; background: #fff; }
+  .guide-body td { border: 0; border-bottom: 1px solid var(--rf-neutral-100); padding: 0.45rem 0; }
+  .guide-body td:last-child { border-bottom: 0; }
+  .guide-body td:first-child { font-weight: 700; color: var(--rf-purple-900); }
+  .guide-body td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: 0.78rem; font-weight: 600; color: var(--rf-neutral-600); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.1rem; }
+}
