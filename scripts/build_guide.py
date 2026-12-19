@@ -78,6 +78,22 @@ def article_ld(p, headline):
     return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
+# The guide's author, shown on its front page (19 Dec 2026; John to confirm the wording, launch list).
+AUTHOR = {"name": "John Sipson", "role": "Director", "since": 2008}
+
+
+def index_ld(headline):
+    """Structured data for the guide's front page: an Article with a named author (19 Dec 2026)."""
+    org = {"@type": "Organization", "@id": ORG_ID, "name": "Revolution Fuel", "url": SITE_URL,
+           "logo": {"@type": "ImageObject", "url": ORG_LOGO}}
+    person = {"@type": "Person", "name": AUTHOR["name"], "jobTitle": AUTHOR["role"], "worksFor": {"@id": ORG_ID}}
+    data = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
+            "description": "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management.",
+            "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + "guide/", "dateModified": "2026-12-19",
+            "author": person, "publisher": org, "image": SITE_URL + "assets/img/share/revolution-fuel-share.png"}
+    return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
 def seo_for(page):
     """(page title, H1) for a chapter, falling back to its name in the guide."""
     m = re.match(r"^(\d+)\.", page["title"])
@@ -202,16 +218,21 @@ def main():
         f'        <li><a href="{p["file"]}"><span class="num">{i + 1:02d}</span> {html.escape(strip_number(p["title"]))}</a></li>'
         for i, p in enumerate(pages)
     )
+    overview_md = (ROOT / "content" / "yacht-fuel-guide-overview.md").read_text(encoding="utf-8")
+    overview_md = re.sub(r"<!--.*?-->", "", overview_md, flags=re.S)
+    overview = fix_links(render(overview_md))
     index_body = f"""      <h1>{html.escape(guide_title)}</h1>
-      <p class="byline">{html.escape(byline)}</p>
+      <p class="byline">By {AUTHOR["name"]}, {AUTHOR["role"]}, Revolution Fuel, in yacht fuel since {AUTHOR["since"]}. {html.escape(byline.replace("Revolution Fuel | ", "").replace(" | Last", ", last").replace(" | ", ", "))}.</p>
       <p>A practical reference for captains, chief engineers, yacht managers and owners: fuel grades and specifications, prices and taxes, bunkering procedures, claims, and managing fuel on board.</p>
+{overview}
+      <h2 id="all-chapters">All chapters</h2>
       <ol class="guide-contents">
 {cards}
       </ol>
       <p>Looking for a term? The <a href="../glossary.html">yacht fuel glossary</a> gives plain-English definitions of marine fuel, bunkering and lubricant terms.</p>"""
     (OUT / "index.html").write_text(
         PAGE.format(head=head("../", "Yacht Fuel: The Complete Guide to Fuelling Superyachts | Revolution Fuel",
-                             "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management.", "guide/"),
+                             "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management.", "guide/") + index_ld(guide_title),
                         header=header("../", "Guide and glossary"), footer=footer("../"),
                         toc=toc("index.html"), body=index_body, pager="",
                         cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),
