@@ -27,6 +27,7 @@
 ## Content
 - Content should not tell readers to contact local suppliers directly; customers should always come to Revolution Fuel.
 - Do not try to define whether Revolution Fuel acts as trader or broker.
+- Legal pages (19 Dec 2026): `terms/` (terms of sale, December 2026 version, with its PDF made from John's clean Word file) and `privacy/` are built from `scripts/build_pages.py`. Company policies live in `scripts/policies.py` and build to `policies/<slug>/` plus a `policies/` index; after changing one, run `node tools/policy-pdf/make.mjs` (`npm ci` in that folder) and commit the PDF. Policies are approved by John clause by clause before they go up.
 
 ## Brand
 - The brand pack lives in `brand/`. Read `brand/README.md` before any design work; the palette and pins are in `brand/03_Brand_pack/Brand_Colour_Palette_and_Map_Pins.md`, the animated logo notes in `brand/05_Project_notes/Website_Logo_Intro_Animation.md`.

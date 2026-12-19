@@ -12,6 +12,7 @@ from pathlib import Path
 
 from site_chrome import MOVES, SITE_URL, org_ld, TAGLINE, fill_counts, final_path, relink, cta_panel, footer, head, header, v
 import specs
+import policies
 import forms
 import version_assets
 
@@ -959,7 +960,7 @@ def keep_data_blocks(html, out):
 
 def main():
     version_assets.main()   # stamp import hashes first, so page script hashes are final
-    for path, p in {**PAGES, **specs.pages()}.items():
+    for path, p in {**PAGES, **specs.pages(), **policies.pages()}.items():
         prefix = "../" * path.count("/")
         srcs = p.get("script") or []
         srcs = [srcs] if isinstance(srcs, str) else srcs
@@ -1005,7 +1006,7 @@ def main():
 <title>Moved</title><link rel="canonical" href="{SITE_URL}{root}"><meta http-equiv="refresh" content="0; url={target}">
 </head><body><p>This page has moved: <a href="{target}">continue</a>.</p></body></html>
 """, encoding="utf-8")
-    print(f"Built {len(PAGES) + len(specs.pages())} pages, {len(REDIRECTS) + len(MOVES)} redirects")
+    print(f"Built {len(PAGES) + len(specs.pages()) + len(policies.pages())} pages, {len(REDIRECTS) + len(MOVES)} redirects")
 
 
 if __name__ == "__main__":

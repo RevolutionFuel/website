@@ -1,0 +1,9 @@
+{
+  "name": "rf-policy-pdf",
+  "private": true,
+  "type": "module",
+  "description": "Makes the PDF of each company policy page (policies/<slug>/) from the built page's print styles.",
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

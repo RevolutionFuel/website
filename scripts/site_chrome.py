@@ -313,6 +313,7 @@ def footer(prefix):
           <a href="{prefix or './'}">Home</a>
           <a href="{prefix}about.html">About us</a>
           <a href="{prefix}company-details.html">Company details</a>
+          <a href="{prefix}policies/">Company policies</a>
           <a href="{prefix}terms.html">Terms and conditions</a>
           <a href="{prefix}privacy.html">Privacy notice</a></div>
       </nav>

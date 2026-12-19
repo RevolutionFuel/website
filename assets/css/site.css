@@ -1814,3 +1814,21 @@ body.nav-open .deck-nav { visibility: hidden; }
   .terms .cl.d3 { margin-left: 1.5rem; }
   .terms .cl.d4 { margin-left: 2.25rem; }
 }
+
+/* Company policies */
+.hero .kicker { margin: 0 0 0.4rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.hero .kicker a { color: var(--rf-gold-300); text-decoration: none; }
+.hero .kicker a:hover { text-decoration: underline; }
+.policy-list { margin: 1.5rem 0 3rem; }
+.print-logo { display: none; }
+@media print {
+  .policy-page > *:not(main), .policy-page header.site, .policy-page footer.site, .policy-page .pdf-link, .policy-page .hero .kicker, .policy-page .skip-link { display: none !important; }
+  .policy-page .hero { background: none !important; color: var(--rf-purple-900) !important; padding: 0 !important; margin: 0 0 0.5rem !important; box-shadow: none !important; }
+  .policy-page .hero h1, .policy-page .hero p { color: var(--rf-purple-900) !important; }
+  .policy-page .prose { max-width: none; }
+  .policy-page .legal h2 { break-after: avoid; margin-top: 1.2rem; }
+  html:has(.policy-page), .policy-page, .policy-page main { background: #fff !important; }
+  .policy-page main { padding: 0 !important; }
+  .policy-page .print-logo { display: block; margin: 0 0 1.2rem; }
+  .policy-page a { color: inherit; }
+}
