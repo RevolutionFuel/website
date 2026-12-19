@@ -3,7 +3,7 @@
      John to review (launch list). Links: chapter files as they are, other pages with ../ -->
 ## Yacht fuel at a glance
 
-Yacht fuel, for almost every superyacht afloat today, means diesel: a light distillate burned in the main engines and the generators. What matters is which diesel. Marine gas oil, automotive gas oil to EN 590 and ultra-low sulphur diesel are sold under different standards, with different limits on flash point, lubricity, sulphur and biodiesel content, and an engine approved for one is not automatically approved for another. Price is the other half of the picture: the same grade can cost very different amounts in two ports on the same route, mostly because of tax.
+Yacht fuel, for almost every superyacht today, means diesel: a light distillate burned in the main engines and the generators. What matters is which diesel. Marine gas oil, automotive gas oil to EN 590 and ultra-low sulphur diesel are sold under different standards, with different limits on flash point, lubricity, density, sulphur and biodiesel content, and an engine approved for one is not automatically approved for another. Price is the other half of the picture: the same grade can cost very different amounts in two ports on the same route, mostly because of taxes.
 
 This page summarises the essentials. Each section links to the full chapter.
 
