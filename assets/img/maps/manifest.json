@@ -704,8 +704,8 @@
    "file": "areas--azores-p.webp",
    "w": 824,
    "h": 602,
-   "bytes": 11092,
-   "v": "99dee36d",
+   "bytes": 11122,
+   "v": "09d8e334",
    "bounds": [
     36.730079507078415,
     -29.24560546875,
@@ -714,7 +714,7 @@
    ],
    "zoom": 7,
    "self": null,
-   "key": "a9f9d8d1ac757413"
+   "key": "6eb9503d0265e8d2"
   },
   "d": {
    "file": "areas--azores-d.webp",
@@ -730,7 +730,7 @@
    ],
    "zoom": 8.5,
    "self": null,
-   "key": "478d70a2582addc1"
+   "key": "a0adaba7042a1fa7"
   }
  },
  "yacht-fuel/areas/balearic-islands/": {
@@ -1394,7 +1394,7 @@
    ],
    "zoom": 9,
    "self": null,
-   "key": "545fc83f526dee21"
+   "key": "e0bbd6cabcc74788"
   },
   "d": {
    "file": "areas--strait-of-gibraltar-d.webp",
@@ -1410,7 +1410,7 @@
    ],
    "zoom": 10,
    "self": null,
-   "key": "cd23d3a1dec2f03d"
+   "key": "294a30340d2ee999"
   }
  },
  "yacht-fuel/areas/turkish-riviera/": {
