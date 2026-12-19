@@ -489,7 +489,7 @@ def unrepeat_h2(doc):
     return re.sub(r"(<h2[^>]*>)\s*" + re.escape(h1) + r"\s*(</h2>)", lambda g: g.group(1) + new + g.group(2), doc, count=1)
 
 
-def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero="", kind=None):
+def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero="", kind=None, body_attrs=""):
     """hero: the map banner under the site header (see hero_block); it carries the breadcrumbs.
     kind: Country, Island, Cruising area or the port's location type; the page is then tagged
     for the call-to-action module (assets/js/cta.js), which records the visit for enquiries."""
@@ -528,7 +528,7 @@ def page(path, title, desc, body, crumbs, canonical=None, extra_ld=None, hero=""
 {head(prefix, esc(title), esc(desc), "yacht-fuel/" + (canonical if canonical is not None else path), image=photo)}{canon}
   <script type="application/ld+json">{json.dumps(ld if len(ld) > 1 else ld[0], ensure_ascii=False)}</script>
 </head>
-<body>
+<body{body_attrs}>
 {header(prefix, NAV_CURRENT)}
 {hero.replace("{CRUMBS}", crumb_html).replace("{P}", prefix) if hero else ""}  <main class="loc{' with-hero' if hero else ''}"{'' if hero else ' id="main" tabindex="-1"'}>
 {"" if hero else f'    <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>'}
@@ -1441,7 +1441,10 @@ def build(site):
     page("", f"Yacht Fuel Worldwide: {loc_claim}+ Ports and Marinas | Revolution Fuel",
          f"Superyacht fuel delivery at {n_ports:,} ports, marinas, fuel docks and shipyards in {n_countries} countries. "
          f"Find yacht fuel by country, island or cruising area.",
-         hub, [("Yacht fuel worldwide", None)], hero=hero)
+         hub, [("Yacht fuel worldwide", None)], hero=hero,
+         # the map view is written in, so the first frame has the full-window map layout (ports-map.js switches to
+         # the list for visitors who chose it); 19 Dec 2026: set only by the script, the page jumped as it ran
+         body_attrs=' data-ports-view="map"')
     (OUT / "search-index.json").write_text(json.dumps(search_index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # sitemap of every location page (robots.txt keeps the dev site out of search engines until launch)

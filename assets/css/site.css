@@ -834,7 +834,11 @@ a.chip-link:hover, a.chip-link:focus-visible { background: var(--rf-purple-100);
    switch over it; list view swaps the map for the region lists (assets/js/ports-map.js) ---------- */
 /* map view: the map fills the window below the header and the page itself doesn't scroll */
 body[data-ports-view="map"] { height: 100dvh; overflow: hidden; }
-body[data-ports-view="map"] .ports-hero { height: calc(100dvh - var(--chrome-h, 110px)); min-height: 0; border-bottom: 0; }
+/* --chrome-h (the header's height) is measured by ports-map.js; until then the header's usual height, so the
+   first frame already has the right size (19 Dec 2026: 110px here made the page jump once the script ran) */
+.ports-hero { --chrome-h-guess: 72px; }
+@media (max-width: 480px) { .ports-hero { --chrome-h-guess: 64px; } }
+body[data-ports-view="map"] .ports-hero { height: calc(100dvh - var(--chrome-h, var(--chrome-h-guess))); min-height: 0; border-bottom: 0; }
 body[data-ports-view="map"] main.loc, body[data-ports-view="map"] footer.site { display: none; }
 .ports-hero .loc-hero-top { max-width: min(40rem, 100%); }
 .ports-search { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; max-width: 40rem; pointer-events: auto; text-shadow: none; }
