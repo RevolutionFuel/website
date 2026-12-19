@@ -244,7 +244,7 @@ PAGES = {
     ),
     "glossary.html": dict(
         current="Glossary",
-        title="Yacht Fuel Glossary: Bunkering and Marine Fuel Terms Explained | Revolution Fuel",
+        title="Yacht Fuel Glossary: Bunkering and Marine Fuel Terms | Revolution Fuel",
         desc="More than 280 yacht fuel, bunkering and lubricant terms in plain English, from MGO, EN 590 and flash point to bunker delivery notes and duty-free fuel.",
         body="""  <main id="main" tabindex="-1">
     <p class="crumbs"><a href="guide/">Yacht Fuel Guide</a></p>
@@ -697,7 +697,7 @@ PAGES = {
 
     <section class="prose legal terms">
       <p class="updated">Version: December 2026. These terms apply to every Nomination and Delivery from 19 December 2026.</p>
-      <p><a class="btn btn-outline" href="revolution-fuel-terms-and-conditions-december-2026.pdf" download>Download as PDF</a></p>
+      <p><a class="btn btn-outline" href="terms/revolution-fuel-terms-and-conditions-december-2026.pdf" download>Download as PDF</a></p>
       <nav class="terms-toc" aria-label="Clauses">
         <h2>Contents</h2>
         <ol>
