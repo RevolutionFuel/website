@@ -6,7 +6,7 @@ The live site is served by a Cloudflare Worker that only serves static files (no
 - `tools/cloudflare/assemble.sh`: gathers ONLY the public files into `dist/`. Anything not listed there is never
   published (scripts, tools, Supabase functions, content notes, the brand pack apart from the logo, colours and pins).
   When a new top-level page folder is added, add it to the list in this script.
-- `tools/cloudflare/_headers`: response headers for the live site; `_headers-hidden` is added while `live-indexing` is `off`.
+- `tools/cloudflare/_headers`: response headers for the published site: security headers, including the Content-Security-Policy that lists every outside service a page may use (add a new map, chart or data service there, or it is blocked), and cache times per folder (E5, G7; 19 Dec 2026); `_headers-hidden` is added while `live-indexing` is `off`.
 - `tools/cloudflare/_redirects` (at launch): the old Webflow addresses.
 
 ## Connecting it (once, in the Cloudflare dashboard)
