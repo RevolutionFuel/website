@@ -30,7 +30,7 @@ POLICIES = {
       <p>Anything worth more than &pound;250 a person, given or received, is recorded in our gifts and hospitality register and agreed with the other director. Nothing is given to a public official without the agreement of both directors.</p>
 
       <h2>4. Agents, brokers, other traders and suppliers</h2>
-      <p>We may pay commissions or fees to brokers, agents and other traders who help us arrange a delivery. Before working with a new supplier, agent, broker or trader, we check who owns it, its reputation, and any sanctions or corruption concerns, and we expect it to follow our supplier and partner code of conduct.</p>
+      <p>We may pay commissions or fees to brokers, agents and other traders who help us arrange a delivery. Before working with a new supplier, agent, broker or trader, we check who owns it, its reputation, and any sanctions or corruption concerns, and we expect it to follow our <a href="../supplier-code/">supplier and partner code of conduct</a>.</p>
       <p>Commissions and fees are paid only for a genuine service, under an agreement in writing (an email is enough), at a rate in line with the market, against an invoice, and into a bank account in the name of the party providing the service. We never pay a fee to a customer&rsquo;s own employees or representatives without the customer&rsquo;s knowledge.</p>
 
       <h2>5. Conflicts of interest</h2>
@@ -51,6 +51,66 @@ POLICIES = {
       <h2>10. Responsibility and review</h2>
       <p>The director responsible for compliance, currently John Sipson, is responsible for this policy. The directors review it every year, and whenever our business or the law changes.</p>""",
     ),
+    "supplier-code": dict(
+        title="Supplier and partner code of conduct",
+        short="Supplier and partner code of conduct",
+        summary="The standards we require of our suppliers, delivery operators, agents, brokers and other traders: integrity, sanctions, quality, safety, people, confidentiality and insurance.",
+        desc="Revolution Fuel's supplier and partner code of conduct: the standards required of suppliers, delivery operators, agents, brokers and traders who help us deliver fuel.",
+        version="December 2026",
+        approved="Approved by the directors of Revolution Fuel (Marine) Limited, 19 December 2026.",
+        pdf="revolution-fuel-supplier-and-partner-code-of-conduct.pdf",
+        body="""
+      <h2>1. Who this applies to</h2>
+      <p>This code applies to everyone who supplies goods or services to Revolution Fuel (Marine) Limited (&ldquo;Revolution Fuel&rdquo;, &ldquo;we&rdquo;) or helps us arrange deliveries, including physical suppliers, barge and truck operators, terminals, agents, brokers and other traders (&ldquo;partners&rdquo;). Partners must make sure that their own subcontractors follow it too.</p>
+
+      <h2>2. How it applies</h2>
+      <p>Every order or nomination we place, and every service we accept, is subject to this code unless we have agreed otherwise in writing. Where this code and a partner&rsquo;s own terms differ, the stricter standard applies.</p>
+
+      <h2>3. Business integrity</h2>
+      <ul>
+        <li>Partners must not offer, pay, request or accept bribes, facilitation payments or secret commissions, including to a vessel&rsquo;s captain, crew or managers, port or customs officials, or our own directors.</li>
+        <li>Partners must comply with the UK Bribery Act 2010 and local anti-corruption laws.</li>
+        <li>Partners must refuse unofficial payment demands, and tell us if one is made in connection with our business.</li>
+        <li>Partners must keep accurate records and issue truthful invoices and delivery documents.</li>
+      </ul>
+      <p>Our own standards are set out in our <a href="../anti-bribery/">anti-bribery and corruption policy</a>.</p>
+
+      <h2>4. Sanctions, money laundering and tax</h2>
+      <ul>
+        <li>Partners must comply with UK, UN, EU and US sanctions, and tell us at once if they, their owners, or any vessel or party involved in our business becomes the subject of sanctions.</li>
+        <li>Partners must not help anyone evade tax or duty, including by misdescribing duty-free or tax-free fuel or supplying it to a vessel that is not entitled to it.</li>
+        <li>Partners must take and receive payments only through accounts held in their own name.</li>
+      </ul>
+
+      <h2>5. Quality, quantity and documents</h2>
+      <ul>
+        <li>Partners must deliver product that meets the agreed specification (for example ISO 8217 or EN 590) and is free of contamination and adulteration, in the full quantity stated on the delivery note.</li>
+        <li>Partners must take, seal and keep representative samples in line with recognised industry practice, and keep them for at least 90 days.</li>
+        <li>Partners must issue a complete and accurate bunker delivery note or equivalent document.</li>
+        <li>Partners must give us copies of samples, test results, meter or tank readings and documents on request.</li>
+      </ul>
+
+      <h2>6. Safety and the environment</h2>
+      <p>Partners must comply with MARPOL, local port and environmental rules, and recognised safety standards for fuel transfers. They must use trained and competent crews and drivers and equipment in good, certified condition, and have spill prevention and response arrangements in place. Any spill, accident or near miss during one of our deliveries must be reported to us at once.</p>
+
+      <h2>7. People</h2>
+      <p>Partners must comply with the Modern Slavery Act 2015 and, where it applies, the Maritime Labour Convention 2006. They must use no forced, bonded or child labour, and must pay at least legal wages.</p>
+
+      <h2>8. Confidentiality and non-circumvention</h2>
+      <p>Information about our customers, vessels, prices and business is confidential, and partners must not use it except to carry out our order. For 24 months after any delivery that the partner has helped us arrange for a customer or vessel, the partner must not, directly or through others, offer to supply or deal with that customer or vessel without our written agreement. A partner that does so must pay us the profit we would reasonably have made on that business.</p>
+
+      <h2>9. Insurance</h2>
+      <p>Partners must hold insurance with reputable insurers that is enough to meet their liabilities under this code and under local law, and must give us evidence of it on request. For physical suppliers and delivery operators, this must include third-party, product and pollution liability cover enough to pay the full cost of the fuel and the losses a vessel or its owner could realistically suffer from off-specification or contaminated fuel, a short delivery or a spill, such as engine damage, fuel removal and cleaning, loss of use, and pollution clean-up.</p>
+
+      <h2>10. Responsibility for losses</h2>
+      <p>A partner is responsible for, and must indemnify Revolution Fuel against, all losses, claims, costs (including legal costs), fines and penalties arising from product that is off-specification, contaminated or short-delivered; a spill, accident or damage caused during its part of a delivery; or any breach of this code by the partner or its subcontractors. This includes claims made against us by our customers.</p>
+
+      <h2>11. Data protection</h2>
+      <p>Partners must use any personal data we share with them only to carry out our order, keep it secure, and comply with data protection law.</p>
+
+      <h2>12. Checks, reporting and breaches</h2>
+      <p>We may ask partners to confirm that they comply with this code and to provide supporting information. Concerns can be reported to <a href="mailto:fuel@revolutionfuel.com">fuel@revolutionfuel.com</a>, and we will not penalise anyone for raising a concern in good faith. If a partner breaches this code, we may suspend or end the relationship and any open order without liability, withhold payments connected with the breach, and report the matter to the authorities.</p>""",
+    ),
 }
 
 # Shown on the policies index alongside the policies above.
@@ -61,7 +121,7 @@ OTHER = [
 
 
 def pdf_name(slug):
-    return f"revolution-fuel-{slug}-policy.pdf"
+    return POLICIES[slug].get("pdf") or f"revolution-fuel-{slug}-policy.pdf"
 
 
 def page(slug, p):

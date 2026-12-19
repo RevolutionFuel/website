@@ -1,4 +1,4 @@
-// Makes policies/<slug>/revolution-fuel-<slug>-policy.pdf from each built policy page.
+// Makes the PDF each built policy page links to (policies/<slug>/<file>.pdf).
 // Run after build_pages.py whenever a policy changes:  cd tools/policy-pdf && npm ci && node make.mjs
 // Needs Chrome: set CHROME to its path if it isn't /usr/bin/google-chrome. Prints nothing but file names.
 import http from 'node:http';
@@ -27,7 +27,8 @@ for (const slug of slugs) {
   await page.goto(`http://localhost:${port}/policies/${slug}/`, { waitUntil: 'networkidle0' });
   await page.emulateMediaType('print');
   const title = await page.$eval('h1', h => h.textContent.trim());
-  const out = path.join(ROOT, 'policies', slug, `revolution-fuel-${slug}-policy.pdf`);
+  const href = await page.$eval('.pdf-link a', a => a.getAttribute('href'));
+  const out = path.join(ROOT, 'policies', slug, href);
   await page.pdf({ path: out, format: 'A4', printBackground: true, margin: { top: '18mm', bottom: '20mm', left: '18mm', right: '18mm' },
     displayHeaderFooter: true, headerTemplate: '<span></span>',
     footerTemplate: `<div style="font-family:Inter,Arial,sans-serif;font-size:8px;color:#555;width:100%;padding:0 18mm;display:flex;justify-content:space-between"><span>Revolution Fuel (Marine) Limited &middot; ${title}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>` });
