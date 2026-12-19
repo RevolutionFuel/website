@@ -34,8 +34,9 @@ find dist \( -name '*.md' -o -name '*.jsx' -o -name '*.py' -o -name '*.pyc' -o -
           -o -name '__pycache__' -o -name '*.eps' -o -name '*.ai' \) -prune -exec rm -rf {} +
 
 # the 404 page is served at any depth, so it links by full address; on Cloudflare the site is at the
-# top of the domain, so those become root links (/assets/...) and never reach back to GitHub
-sed -i -E 's#https://revolutionfuel\.github\.io/website/#/#g' dist/404.html
+# top of the domain, so those become root links (/assets/...) and never reach back to GitHub. Its share
+# picture (og:image, a content= address) must stay a full address, so that one gets the live address instead.
+sed -i -E 's#content="https://revolutionfuel\.github\.io/website/#content="https://www.revolutionfuel.com/#g; s#https://revolutionfuel\.github\.io/website/#/#g' dist/404.html
 
 # The live address (A12, 19 Dec 2026): the pages' canonical links, structured data and share tags are written
 # for staging (SITE_URL in scripts/site_chrome.py); the published copy names www.revolutionfuel.com instead.
