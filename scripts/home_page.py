@@ -84,7 +84,9 @@ def _chapters():
         for no, title, href in CHAPTERS)
 
 
-HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ document.body.classList.add('intro'); if (matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)').matches) document.documentElement.classList.add('free-scroll'); else document.documentElement.classList.add('has-rail'); }}</script>
+# The opening plays at most once a day (A19, 19 Dec 2026): home-intro.js notes when it played (localStorage
+# rf-opening); within 24 hours the page opens straight on the hero, globe behind it. ?intro or ?dev plays it anyway.
+HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{ var rfSeen = 0; try {{ rfSeen = +localStorage.getItem('rf-opening') || 0; }} catch (e) {{}} if (Date.now() - rfSeen > 864e5 || /[?&](intro|dev)\\b/.test(location.search)) document.body.classList.add('intro'); if (matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)').matches) document.documentElement.classList.add('free-scroll'); else document.documentElement.classList.add('has-rail'); }}</script>
   <div class="home-intro" aria-hidden="true"></div>
   <main id="main" tabindex="-1" class="home">
 

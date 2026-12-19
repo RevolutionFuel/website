@@ -9,7 +9,6 @@ rm -rf dist && mkdir dist
 # top-level files
 cp ./*.html robots.txt search-extra.json dist/
 cp tools/cloudflare/_headers dist/_headers
-[ -f tools/cloudflare/_redirects ] && cp tools/cloudflare/_redirects dist/
 
 # page folders and assets
 for d in about company-details credit-application enquiry fuel-converter glossary guide \
@@ -30,6 +29,15 @@ find dist \( -name '*.md' -o -name '*.jsx' -o -name '*.py' -o -name '*.pyc' -o -
 # the 404 page is served at any depth, so it links by full address; on Cloudflare the site is at the
 # top of the domain, so those become root links (/assets/...) and never reach back to GitHub
 sed -i -E 's#https://revolutionfuel\.github\.io/website/#/#g' dist/404.html
+
+# The live address (A12, 19 Dec 2026): the pages' canonical links, structured data and share tags are written
+# for staging (SITE_URL in scripts/site_chrome.py); the published copy names www.revolutionfuel.com instead.
+grep -rlZ 'revolutionfuel\.github\.io/website' dist --include='*.html' --include='*.xml' --include='*.json' --include='*.txt' \
+  | xargs -0 -r sed -i -E 's#https://revolutionfuel\.github\.io/website/?#https://www.revolutionfuel.com/#g'
+echo "Live address: $(grep -rl 'revolutionfuel\.github\.io' dist | wc -l) files still name staging"
+# One sitemap of every page (A6), and the old site's addresses (A18)
+python3 tools/cloudflare/sitemap.py
+python3 tools/cloudflare/redirects.py
 
 # shrink the published JavaScript and CSS (the repository's files stay readable; 19 Dec 2026)
 (cd tools/minify && npm ci --no-audit --no-fund --loglevel=error)

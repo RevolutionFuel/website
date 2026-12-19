@@ -1,3 +1,5 @@
 # www.revolutionfuel.com
 User-agent: *
 Allow: /
+
+Sitemap: https://www.revolutionfuel.com/sitemap.xml

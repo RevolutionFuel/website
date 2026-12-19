@@ -1,0 +1,49 @@
+"""Writes dist/_redirects (Cloudflare) from tools/cloudflare/redirects.csv: the old Webflow site's addresses
+and where each now lives (A18). The CSV is a copy of the "Redirects" sheet of the redirect map Sheet in
+the claude.ai project; after changing the Sheet, copy its first two columns here again.
+
+- Permanent (301) redirects. Each old address is listed with and without a trailing slash.
+- Rows whose old and new address are the same (the front page) are skipped: on Cloudflare a redirect wins
+  over a file, so they would loop.
+- Every new address is checked against dist/; a missing one is reported (never fatal: a location page can
+  drop out when a place is hidden) and still written, so the visitor at least reaches the 404 page.
+Cloudflare allows 2,000 static redirects.
+"""
+import csv
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DIST = ROOT / "dist"
+
+
+def exists(target):
+    path = target.split("#", 1)[0].split("?", 1)[0].lstrip("/")
+    if path == "" or path.endswith("/"):
+        return (DIST / path / "index.html").is_file()
+    return (DIST / path).is_file() or (DIST / path / "index.html").is_file()
+
+
+def main():
+    lines, missing, seen = [], [], set()
+    with open(ROOT / "tools/cloudflare/redirects.csv", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            old, new = row["old"].strip(), row["new"].strip()
+            if not old or not new or old.rstrip("/") == new.split("#")[0].rstrip("/"):
+                continue
+            if not exists(new):
+                missing.append(f"{old} -> {new}")
+            for src in (old.rstrip("/"), old.rstrip("/") + "/"):
+                if src and src not in seen:
+                    seen.add(src)
+                    lines.append(f"{src} {new} 301")
+    if len(lines) > 2000:
+        sys.exit(f"redirects: {len(lines)} lines, over Cloudflare's limit of 2,000")
+    (DIST / "_redirects").write_text("# Old site addresses (built by tools/cloudflare/redirects.py)\n" + "\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Redirects: {len(lines)} rules from {len(seen) // 2} old addresses")
+    for m in missing:
+        print(f"  WARNING: target not in the site: {m}")
+
+
+if __name__ == "__main__":
+    main()

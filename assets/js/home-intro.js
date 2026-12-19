@@ -82,6 +82,8 @@ if (SHOT) body.classList.add('globeshot');   // the opening runs as usual (hidde
 // draw about 14 times the pixels of a 1x laptop screen. 1.5x on phones and 2x elsewhere still look sharp.
 const GLOBE_DPR = SHOT ? 2 : Math.min(devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1.5 : 2);
 const intro = body.classList.contains('intro');   // class set by the inline script at the top of the page
+// At most once a day (A19): note that it played; the inline script skips it for the next 24 hours
+if (intro) { try { localStorage.setItem('rf-opening', String(Date.now())); } catch (e) { /* private mode: it plays every time */ } }
 
 const header = document.querySelector('header.site');
 const brandImg = header.querySelector('.brand img');
@@ -305,8 +307,7 @@ hint?.addEventListener('click', () => { if (!locked) animateTo(L.end); });
 // globe(false): the hero is covered, so stop drawing the globe.
 // Phones (html.free-scroll: no deck, the page below the hero scrolls normally): once the hero is
 // reached the opening's screen is taken out of the page, so scrolling back up stops at the hero,
-// as the deck does on computers. (At launch: bring the opening back at most once a day; see
-// content/Launch_Migration_and_Redirects.md in the project.)
+// as the deck does on computers. The opening plays at most once a day (A19; see the inline script).
 const freeScroll = document.documentElement.classList.contains('free-scroll');
 function collapse() {
   if (collapsed || !intro || anim || scrollY < L.end - 1) return;
