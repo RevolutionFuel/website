@@ -1,0 +1,127 @@
+# Map pictures for the location pages (19 Dec 2026): each location page opens with a picture of its map, and the
+# live map starts only when someone points at it, taps it or tabs to it (assets/js/location-map.js). This makes the
+# pictures (tools/map-shots/render.mjs) and writes them into the pages (scripts/map_pictures.py).
+#
+# Runs after every successful "Build location pages" run and on demand ("Run workflow"). It only photographs maps
+# whose pictures are missing or out of date (new pins nearby, a changed heading card, a new VERSION in render.mjs),
+# so most runs find nothing to do and finish in under a minute. A big batch is split across shards that run side
+# by side; the last job collects their pictures, writes them into the pages and commits.
+name: Map pictures
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build location pages"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: map-pictures
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      stale: ${{ steps.check.outputs.stale }}
+      shards: ${{ steps.check.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Which maps need new pictures
+        id: check
+        run: node tools/map-shots/render.mjs --check
+
+  shoot:
+    needs: plan
+    if: needs.plan.outputs.stale != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the browser
+        run: |
+          cd tools/map-shots
+          npm ci --silent
+          npx playwright install --with-deps chromium
+      - name: Photograph the maps
+        run: node tools/map-shots/render.mjs --shard ${{ matrix.shard }}
+      - name: Keep this shard's pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: map-shots-${{ strategy.job-index }}
+          path: tools/map-shots/out/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  publish:
+    needs: [plan, shoot]
+    if: always() && needs.plan.outputs.stale != '0' && needs.shoot.result != 'cancelled'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Collect the shards' pictures
+        uses: actions/download-artifact@v4
+        with:
+          pattern: map-shots-*
+          path: tools/map-shots/out/
+          merge-multiple: true
+      - name: Add them to the list and write them into the pages
+        run: |
+          node tools/map-shots/render.mjs --merge
+          python3 scripts/map_pictures.py
+      # the pages' first-view styles must include the picture's (it is the first thing on screen). Only the
+      # location pages: they are the ones changed, and the tool isn't safe to run twice on a page with stylesheet
+      # links of its own (the voyage planner's Leaflet styles), which only the full build should touch.
+      - name: Put first-view styles in the location pages
+        run: |
+          cd tools/critical-css
+          npm ci --silent
+          node inline.mjs yacht-fuel
+      - name: Commit if anything changed
+        run: |
+          git config user.name "Revolution Fuel map pictures"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A assets/img/maps yacht-fuel
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Location pages: map pictures"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
+
+  alert:
+    needs: [plan, shoot, publish]
+    if: failure()
+    permissions:
+      issues: write
+    uses: ./.github/workflows/alert.yml
+    with:
+      what: Map pictures
+      advice: Some location pages may show an older picture of their map, or the live map without a picture. The live map still works on every page.

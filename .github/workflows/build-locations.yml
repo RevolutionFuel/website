@@ -22,6 +22,7 @@ on:
       - scripts/site_chrome.py
       - scripts/responsive_images.py
       - scripts/build_search_extra.py
+      - scripts/map_pictures.py
       - tools/critical-css/inline.mjs
       - .github/workflows/build-locations.yml
       # the pages carry version stamps of these files, so rebuild when they change
@@ -64,6 +65,9 @@ jobs:
       # The menu search's list of glossary terms, guide sections and product pages (H3)
       - name: Build the search list of pages
         run: python3 scripts/build_search_extra.py
+      # Each location page's map opens as a picture (made by the "Map pictures" workflow, which runs after this one)
+      - name: Put the map pictures in the pages
+        run: python3 scripts/map_pictures.py
       # Last, so it sees every page: smaller WebP copies of the photos and srcset on their <img> tags (E1)
       - name: Make smaller copies of the photos
         run: |

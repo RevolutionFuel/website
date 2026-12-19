@@ -1,0 +1,10 @@
+{
+  "name": "rf-map-shots",
+  "private": true,
+  "type": "module",
+  "description": "Photographs each location page's map for the picture it opens with (render.mjs).",
+  "dependencies": {
+    "playwright": "1.66.1",
+    "sharp": "0.35.6"
+  }
+}

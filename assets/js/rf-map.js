@@ -26,7 +26,12 @@ const PINS = new URL('brand/03_Brand_pack/map-pins/', ROOT);
 // The attribution line (OpenFreeMap, OpenMapTiles, OpenStreetMap, OpenSeaMap) is hidden on the dev site
 // for now, at John's request (10 Dec 2026). IT IS REQUIRED ON THE LIVE SITE (OpenFreeMap's terms and the
 // OpenStreetMap / OpenSeaMap licences): set this back to true before launch.
-const SHOW_MAP_CREDITS = false;
+export const SHOW_MAP_CREDITS = false;
+// The same credits as text, for the picture of a map shown before the live map starts (location-map.js).
+export const MAP_CREDITS = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> '
+  + '<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> '
+  + '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>'
+  + ' | Sea marks &copy; <a href="https://www.openseamap.org" target="_blank" rel="noopener">OpenSeaMap</a> contributors';
 
 export const TYPE_KEY = { 'Port': 'port', 'Marina': 'marina', 'Anchorage': 'anchorage', 'Shipyard': 'shipyard', 'Fuel Dock': 'fuel-dock' };
 

@@ -18,3 +18,7 @@ scripts/briefs/
 
 # Live-site copy (scripts/build_live.py)
 _live/
+
+# Map pictures: tiles kept during a run, shards' results before merging (tools/map-shots)
+.cache/
+tools/map-shots/out/

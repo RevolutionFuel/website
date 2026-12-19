@@ -7,7 +7,7 @@
 // that browsers don't call it directly, so the page asks the site's own `weather` Edge Function
 // (supabase/functions/weather), which identifies itself to MET Norway and caches each answer.
 
-import { esc } from './rf-map.js?v=25f077a9';
+import { esc } from './rf-map.js?v=0952a165';
 
 const WEATHER_URL = 'https://rcmnlpnahbqfczudrftl.supabase.co/functions/v1/weather';
 const ATTRIBUTION = 'Weather: data from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> '
@@ -87,20 +87,51 @@ function panelHtml(w) {
 
 // A Leaflet control, top right, with the current weather at lat, lon. Hides itself if
 // the weather can't be fetched.
+// One request per place per page, shared by the panel over the map picture and the live map's panel.
+const asked = new Map();
+const current = (lat, lon) => {
+  const k = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+  if (!asked.has(k)) asked.set(k, fetchCurrent(lat, lon).catch(e => { asked.delete(k); throw e; }));
+  return asked.get(k);
+};
+
+// The panel on its own: fills itself in when the weather arrives, and calls done(ok) either way.
+export function weatherPanel(lat, lon, done = () => {}) {
+  const el = document.createElement('div');
+  el.className = 'rf-weather loading';
+  el.setAttribute('aria-label', 'Current weather');
+  el.innerHTML = '<span class="wx-wait">Weather&hellip;</span>';
+  current(lat, lon).then(w => {
+    el.classList.remove('loading');
+    el.innerHTML = panelHtml(w);
+    el.title = `Current weather, ${condition(w.code).text.toLowerCase()}, wind from ${compass(w.windFrom)}`;
+    done(true);
+  }).catch(() => done(false));
+  return el;
+}
+export const WEATHER_CREDIT = ATTRIBUTION;
+
+// The panel over the picture of the map (location-map.js), before the live map has started: top right,
+// in the same place as on the live map.
+export function addPictureWeather(container, lat, lon, onCredit = () => {}) {
+  const box = document.createElement('div');
+  box.className = 'leaflet-top leaflet-right map-pic-ctl';
+  const el = weatherPanel(lat, lon, ok => { if (!ok) return box.remove(); onCredit(ATTRIBUTION); clearKey(container, el); });
+  box.append(el);
+  container.append(box);
+  return box;
+}
+
 export function addWeather(map, lat, lon) {
   const ctl = L.control({ position: 'topright' });
   ctl.onAdd = () => {
-    const el = L.DomUtil.create('div', 'rf-weather loading');
-    el.setAttribute('aria-label', 'Current weather');
-    el.innerHTML = '<span class="wx-wait">Weather&hellip;</span>';
-    L.DomEvent.disableClickPropagation(el);
-    fetchCurrent(lat, lon).then(w => {
-      el.classList.remove('loading');
-      el.innerHTML = panelHtml(w);
-      el.title = `Current weather, ${condition(w.code).text.toLowerCase()}, wind from ${compass(w.windFrom)}`;
+    const el = weatherPanel(lat, lon, ok => {
+      if (!ok) return ctl.remove();
       map.attributionControl.addAttribution(ATTRIBUTION);
-      clearKey(map, el);
-    }).catch(() => ctl.remove());
+      clearKey(map.getContainer(), el);
+    });
+    el.classList.add('leaflet-control');
+    L.DomEvent.disableClickPropagation(el);
     return el;
   };
   ctl.addTo(map);
@@ -109,8 +140,8 @@ export function addWeather(map, lat, lon) {
 
 // On a narrow phone the map key (top left) can reach under the weather (top right):
 // if they would overlap, the weather moves down below the key (pre-launch list D1).
-function clearKey(map, el) {
-  const key = map.getContainer().closest('.loc-hero')?.querySelector(':scope > .map-key');
+function clearKey(container, el) {
+  const key = container.closest('.loc-hero')?.querySelector(':scope > .map-key');
   if (!key) return;
   const fit = () => {
     el.style.marginTop = '';

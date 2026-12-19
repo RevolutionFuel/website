@@ -21,8 +21,12 @@
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
 // by scripts/build_locations.py).
 
-import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc, pinUrl } from './rf-map.js?v=25f077a9';
-import { addWeather } from './weather.js?v=e27c9d95';
+import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc, pinUrl, SHOW_MAP_CREDITS, MAP_CREDITS } from './rf-map.js?v=0952a165';
+import { addWeather, addPictureWeather } from './weather.js?v=e0ee7e7b';
+
+// ?mapshot: the page is being photographed for its map picture (tools/map-shots): the map starts at once,
+// with no weather, controls or text over it, and reports when every tile has drawn.
+const SHOT = /[?&]mapshot(=|&|$)/.test(location.search);
 
 const NEAR_COUNT = 4;          // port pages: fit the view to the page's location and its nearest neighbours
 const NEAR_MAX_NM = 60;        // ... but only those within this distance
@@ -133,7 +137,7 @@ async function build(el) {
   }
 
   // A location's own page: the current weather there, top right
-  if (self) addWeather(map, self.lat, self.lon);
+  if (self && !SHOT) addWeather(map, self.lat, self.lon);
 
   // The starting view
   if ((isGroup || all) && inside.length) {
@@ -167,11 +171,47 @@ async function build(el) {
     return true;
   };
   el.dispatchEvent(new CustomEvent('rfmap:ready', { detail: { map, markers, show } }));
+  if (SHOT) {
+    const ok = await drawn(map, el, 30000);
+    const b = map.getBounds();
+    const ocean = Object.values(map._layers).some(l => typeof l.getMaplibreMap === 'function');
+    window.__mapshot = { done: true, complete: ok, ocean, zoom: map.getZoom(),
+      bounds: [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()], self: self ? [self.lat, self.lon] : null };
+  }
+  return map;
 }
 
-function start(el) {
-  build(el).catch(err => {
+// Resolves once every tile, the brand map and every pin image in the map has finished drawing and stayed
+// that way for a moment (true), or after `timeout` ms (false).
+function drawn(map, el, timeout) {
+  return new Promise(resolve => {
+    const t0 = performance.now();
+    let calm = 0;
+    const check = () => {
+      let busy = false;
+      for (const l of Object.values(map._layers)) {
+        if (typeof l.isLoading === 'function' && l.isLoading()) busy = true;
+        if (typeof l.getMaplibreMap === 'function') {
+          const gl = l.getMaplibreMap();
+          if (!gl || !gl.loaded() || !gl.areTilesLoaded()) busy = true;
+        }
+      }
+      if (!busy && !Object.values(map._layers).some(l => typeof l.getMaplibreMap === 'function')
+          && performance.now() - t0 < 8000) busy = true;        // the brand map may still be on its way
+      for (const img of el.querySelectorAll('.leaflet-pane img')) if (!img.complete) busy = true;
+      calm = busy ? 0 : calm + 1;
+      if (calm >= 3) return resolve(true);
+      if (performance.now() - t0 > timeout) return resolve(false);
+      setTimeout(check, 250);
+    };
+    setTimeout(check, 400);
+  });
+}
+
+function start(el, { keepPicture = false } = {}) {
+  return build(el).catch(err => {
     console.error(err);
+    if (keepPicture) return null;            // the picture stays: better than an error over the header
     el.classList.add('failed');
     el.innerHTML = '<p class="map-error">The map could not load. Please check your connection and reload the page.</p>';
   });
@@ -191,10 +231,60 @@ function whenSettled(el) {
   });
 }
 
+// The picture of the map (19 Dec 2026). Location pages open with a picture of their map, made by
+// tools/map-shots and written into the page by scripts/map_pictures.py, so the page shows its map at once and
+// the heavy map libraries don't run while it loads. The live map starts the moment someone shows interest:
+// the mouse over it, a touch, a click, the wheel or the keyboard. The picture stays on top until the live
+// map has drawn, then fades away. The weather (port pages) shows over the picture straight away.
+function pictureFirst(el) {
+  const pic = el.querySelector('.map-pic');
+  const ui = [];
+  const settle = fn => {
+    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  };
+  settle(() => {
+    if (SHOW_MAP_CREDITS) {
+      const c = document.createElement('div');
+      c.className = 'map-pic-credit'; c.innerHTML = MAP_CREDITS;
+      el.append(c); ui.push(c);
+    }
+    const wx = el.dataset.wx && el.dataset.wx.split(',').map(Number);
+    if (wx && wx.length === 2 && wx.every(Number.isFinite)) {
+      ui.push(addPictureWeather(el, wx[0], wx[1], credit => {
+        const c = el.querySelector('.map-pic-credit');
+        if (c) c.innerHTML += ' | ' + credit;
+      }));
+    }
+  });
+  let started = false;
+  const live = () => {
+    if (started) return;
+    started = true;
+    for (const t of EVENTS) el.removeEventListener(t, onEvent);
+    pic.classList.add('waiting');           // lets touches and the mouse through to the map underneath
+    el.addEventListener('rfmap:ready', async e => {
+      await drawn(e.detail.map, el, 6000);
+      ui.forEach(n => n.remove());
+      pic.classList.add('out');
+      setTimeout(() => pic.remove(), 400);
+    }, { once: true });
+    start(el, { keepPicture: true }).then(map => { if (!map) pic.classList.remove('waiting'); });
+  };
+  const EVENTS = ['pointerover', 'pointerdown', 'touchstart', 'wheel', 'focusin', 'keydown'];
+  const onEvent = e => { if (e.type !== 'pointerover' || e.pointerType === 'mouse') live(); };
+  for (const t of EVENTS) el.addEventListener(t, onEvent, { passive: true });
+}
+
 // A page that may open with the map hidden (the Ports page's list view) marks it
 // data-defer and fires 'rfmap:start' on it once the map is showing.
 for (const el of document.querySelectorAll('.loc-map[data-map]')) {
   if ('defer' in el.dataset) el.addEventListener('rfmap:start', () => start(el), { once: true });
+  else if (SHOT) {
+    document.documentElement.classList.add('mapshot');
+    el.querySelector('.map-pic')?.remove();
+    start(el);
+  } else if (el.querySelector('.map-pic')) pictureFirst(el);
   else whenSettled(el).then(() => start(el));
 }
 
