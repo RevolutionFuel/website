@@ -46,8 +46,13 @@ jobs:
         env:
           DB_URL: ${{ secrets.DB_URL }}
         run: |
-          if [ -z "$DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ] || [ -z "$R2_ACCESS_KEY_ID" ] || [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_BUCKET" ]; then
-            echo "::warning::The backup is not set up yet (secrets or variables missing): nothing backed up."
+          missing=""
+          for name in DB_URL BACKUP_PASSPHRASE R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_ACCOUNT_ID R2_BUCKET; do
+            [ -z "${!name}" ] && missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            # names only, never values
+            echo "::warning::The backup is not set up yet. Missing secrets or variables:$missing. Nothing backed up."
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
