@@ -35,6 +35,14 @@ sed -i -E 's#https://revolutionfuel\.github\.io/website/#/#g' dist/404.html
 (cd tools/minify && npm ci --no-audit --no-fund --loglevel=error)
 node tools/minify/minify.mjs dist
 
+# Visitor statistics (J1, 19 Dec 2026): Cloudflare Web Analytics, cookie-free, counted on the published copy only
+# (not on GitHub staging). Added to every real page, not to the small "moved" redirect pages. The token is public.
+BEACON="<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"0e1d3698f9a24e189e550a3732bd0480\"}'></script>"
+find dist -name '*.html' -print0 | xargs -0 grep -L 'http-equiv="refresh"' | while IFS= read -r f; do
+  grep -q 'cloudflareinsights' "$f" || sed -i "s#</body>#${BEACON//&/\\&}</body>#" "$f"
+done
+echo "Visitor statistics: $(grep -rl cloudflareinsights dist --include='*.html' | wc -l) pages"
+
 # Search engines (launch switch): tools/cloudflare/live-indexing says "off" until launch day. While it is
 # off, the live copy is hidden exactly like staging. Set it to "on" at launch: then, in the live copy only,
 # the noindex tags come out of every page, robots.txt allows crawling and the X-Robots-Tag header goes.

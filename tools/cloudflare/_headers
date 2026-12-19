@@ -1,5 +1,17 @@
 # Cloudflare response headers for the live site (production branch). Rules for after launch go here.
 
+# Security headers (G7, 19 Dec 2026). Content-Security-Policy lists every outside service a page may load from:
+# a new map, chart, data or statistics service must be added here or the browser blocks it. Checked on
+# website.revolutionfuel.com with nothing blocked (globe, location maps, weather, TradingView, voyage planner,
+# converter, Cloudflare Web Analytics). Keep these when changing the cache rules below.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self)
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://s3.tradingview.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://tiles.openseamap.org https://tiles.openfreemap.org https://api.mapbox.com https://*.tiles.mapbox.com; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://rcmnlpnahbqfczudrftl.supabase.co https://api.frankfurter.dev https://tiles.openfreemap.org https://api.mapbox.com https://*.tiles.mapbox.com https://events.mapbox.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://*.tradingview.com https://*.tradingview-widget.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
 # Long caching (19 Dec 2026). These files are always asked for at an address that changes when the file does:
 # scripts, stylesheets, the colour tokens and the sea-route grid carry a ?v=<hash> stamp (scripts/version_assets.py,
 # site_chrome.v), and the map libraries have their version number in the folder name. So a browser can keep them
