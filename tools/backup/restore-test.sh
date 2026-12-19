@@ -19,18 +19,30 @@ s3 cp "s3://${R2_BUCKET}/db/$newest" copy.gpg --no-progress
 gpg --batch --quiet --decrypt --pinentry-mode loopback --passphrase-fd 3 --output copy.tar.gz copy.gpg 3<<<"$BACKUP_PASSPHRASE"
 tar -xzf copy.tar.gz
 
-# the Supabase roles the website's grants and policies name
-psql "$TEST_DB_URL" -X -q -v ON_ERROR_STOP=1 <<'SQL'
+# Supabase's own roles (anon, authenticated, service_role, supabase_admin, ...) are named in the export's grants,
+# policies and default privileges but don't exist in a plain Postgres: create every role the export names.
+roles=$(python3 - <<'PY'
+import re
+names=set()
+for line in open('database.sql', encoding='utf-8'):
+    if not re.match(r'\s*(GRANT|REVOKE|ALTER DEFAULT PRIVILEGES|CREATE POLICY|ALTER .* OWNER TO|CREATE SCHEMA .* AUTHORIZATION|SET ROLE|SET SESSION AUTHORIZATION)', line):
+        continue
+    for kw, rest in re.findall(r'\b(TO|FROM|FOR ROLE|OWNER TO|AUTHORIZATION|SET ROLE)\s+((?:"?[a-z_][a-z0-9_]*"?\s*,\s*)*"?[a-z_][a-z0-9_]*"?)', line, re.I):
+        for n in rest.split(','):
+            n=n.strip().strip('"')
+            if n and n.upper() not in ('PUBLIC','CURRENT_USER','SESSION_USER','CURRENT_ROLE','DEFAULT','NONE'):
+                names.add(n)
+print(' '.join(sorted(names)))
+PY
+)
+psql "$TEST_DB_URL" -X -q -v ON_ERROR_STOP=1 <<SQL
 set client_min_messages = warning;
 drop schema if exists public, private, supabase_migrations cascade;   -- the export creates them (scratch database only)
-do $$ begin
-  perform 1;
-  if not exists (select 1 from pg_roles where rolname='anon') then create role anon nologin; end if;
-  if not exists (select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin; end if;
-  if not exists (select 1 from pg_roles where rolname='service_role') then create role service_role nologin bypassrls; end if;
-  if not exists (select 1 from pg_roles where rolname='backup_reader') then create role backup_reader nologin; end if;
-end $$;
 SQL
+for r in $roles; do
+  psql "$TEST_DB_URL" -X -q -v ON_ERROR_STOP=1 -c "do \$\$ begin if not exists (select 1 from pg_roles where rolname = '$r') then create role \"$r\" nologin; end if; end \$\$;"
+done
+echo "Roles named in the backup: ${roles:-none}"
 psql "$TEST_DB_URL" -X -q -v ON_ERROR_STOP=1 -f database.sql > restore.log 2>&1 \
   || { echo "Restore failed:"; tail -20 restore.log; exit 1; }
 psql "$TEST_DB_URL" -X -q -v ON_ERROR_STOP=1 -At -f "$here/row-counts.sql" > restored-counts.txt
