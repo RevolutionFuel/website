@@ -30,9 +30,10 @@ PAGES = {
         # Modules the page's scripts import are fetched at once, beside the scripts themselves, rather than
         # only after their importer has downloaded and asked for them (19 Dec 2026: this halves the longest
         # request chain). Each address must match the stamped import exactly; main() fills them in after
-        # stamping. The map's own modules (rf-map, weather) are left to load with the map further down.
+        # stamping. The map's modules (rf-map, weather) too: small, and otherwise the end of the longest chain.
         preload=["assets/js/logo-intro.js", "assets/js/globe-path.js", "assets/js/globe-fx.js", "assets/js/logo-video.js",
-                 "assets/js/site-header.js", "assets/js/site-menu.js", "assets/js/tv.js", "assets/js/units.js"],
+                 "assets/js/site-header.js", "assets/js/site-menu.js", "assets/js/tv.js", "assets/js/units.js",
+                 "assets/js/rf-map.js", "assets/js/weather.js"],
         # The colour tokens are tiny, so the front page carries them in a <style> rather than holding up its
         # first paint for a second stylesheet (19 Dec 2026).
         inline_tokens=True,
