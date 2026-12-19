@@ -20,6 +20,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const DEFAULT_ORIGINS = [
   "https://revolutionfuel.github.io",
+  "https://website.revolutionfuel.com",   // Cloudflare test address until launch (I2)
   "https://www.revolutionfuel.com",
   "https://revolutionfuel.com",
   "http://localhost:8000",
@@ -290,18 +291,30 @@ function renderCopy(p: Payload, ref: string, files: Upload[] = []) {
     html += `<h2 ${h2}>${esc(s.title)}</h2>${table(s.fields)}`;
     text += `\n== ${s.title} ==\n${s.fields.map((f) => `${f.label}: ${f.value}`).join("\n")}\n`;
   }
-  // the company's usual email signature, without a person's name or mobile (John, 18 Dec 2026)
-  html += `<div style="margin-top:28px;font-size:14px;line-height:1.5;color:#181721">
-<p style="margin:0;font-size:20px;font-weight:700;color:#1F064F">Revolution Fuel</p>
-<p style="margin:2px 0 14px">45 Fitzroy Street, London, W1T 6EB</p>
-<p style="margin:0">London Office: <a href="tel:+442073837072" style="color:#1F064F">+44 20 7383 7072</a><br>
-Email: <a href="mailto:fuel@revolutionfuel.com" style="color:#1F064F">fuel@revolutionfuel.com</a><br>
-Web: <a href="https://www.revolutionfuel.com" style="color:#1F064F">www.revolutionfuel.com</a></p>
-<p style="margin:16px 0 0;font-size:12px;color:#62626E">Revolution Fuel (Marine) Limited: "Revolution Fuel" - Registered England and Wales, No: 10142387<br>
-This message and attachments are intended for the recipient only and contains confidential information. Disclosure or distribution is not permitted and communications received in error should be deleted.</p></div></div>`;
-  text += `\nRevolution Fuel\n45 Fitzroy Street, London, W1T 6EB\n\nLondon Office: +44 20 7383 7072\nEmail: fuel@revolutionfuel.com\nWeb: www.revolutionfuel.com\n\n`
-    + `Revolution Fuel (Marine) Limited: "Revolution Fuel" - Registered England and Wales, No: 10142387\n`
-    + `This message and attachments are intended for the recipient only and contains confidential information. Disclosure or distribution is not permitted and communications received in error should be deleted.\n`;
+  // the company signature (John, 19 Dec 2026): the same as the trade system's, one paragraph with line breaks so
+  // webmail cannot add gaps between its lines; plain lines have no colour (Outlook's "Automatic")
+  html += `<p style="margin:0">&nbsp;</p>
+<p class="MsoNormal" style="margin:0;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;font-size:8pt;line-height:normal;"><span style="font-size:13pt;font-family:Calibri,'Calibri Light',Carlito,'Segoe UI',Arial,sans-serif;font-weight:bold;color:#1F064F;">Revolution Fuel</span><br>
+<span style="font-size:9pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">The trading name of Revolution Fuel (Marine) Limited</span><br>
+<span style="font-size:9pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">Silverstream House, 45 Fitzroy Street, London, W1T 6EB</span><br>
+<span style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;"><br></span>
+<span style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">London Office, 24/7: +44 20 7383 7072</span><br>
+<span style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">Email: </span><a href="mailto:fuel@revolutionfuel.com" style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;color:#1F064F;text-decoration:underline;">fuel@revolutionfuel.com</a><br>
+<span style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">Web: </span><a href="https://www.revolutionfuel.com" style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;color:#1F064F;text-decoration:underline;">www.revolutionfuel.com</a><br>
+<span style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;"><br></span>
+<span style="font-size:8pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">Revolution Fuel (Marine) Limited: &quot;Revolution Fuel&quot; - Registered England and Wales, No: 10142387</span><br>
+<span style="font-size:8pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">This message and attachments are intended for the recipient only and contains confidential information. Disclosure or distribution is not permitted and communications received in error should be deleted</span></p></div>`;
+  text += `\nRevolution Fuel
+The trading name of Revolution Fuel (Marine) Limited
+Silverstream House, 45 Fitzroy Street, London, W1T 6EB
+
+London Office, 24/7: +44 20 7383 7072
+Email: fuel@revolutionfuel.com
+Web: www.revolutionfuel.com
+
+Revolution Fuel (Marine) Limited: "Revolution Fuel" - Registered England and Wales, No: 10142387
+This message and attachments are intended for the recipient only and contains confidential information. Disclosure or distribution is not permitted and communications received in error should be deleted
+`;
   return { subject, html, text };
 }
 
