@@ -236,7 +236,7 @@ def main():
     overview_md = re.sub(r"<!--.*?-->", "", overview_md, flags=re.S)
     overview = fix_links(render(overview_md))
     index_body = f"""      <h1>{html.escape(guide_title)}</h1>
-      <p class="byline byline-author"><img src="../assets/img/team/john-avatar.webp" width="96" height="96" alt="" class="byline-avatar"><span>By {AUTHOR["name"]}, {AUTHOR["role"]} at Revolution Fuel and yacht fuel trader since {AUTHOR["since"]}. {html.escape(byline.replace("Revolution Fuel | ", "").replace(" | Last", ", last").replace(" | ", ", "))}.</span></p>
+      <p class="byline byline-author"><img src="../assets/img/team/john-avatar.webp?v=2" width="96" height="96" alt="" class="byline-avatar"><span>By {AUTHOR["name"]}, {AUTHOR["role"]} at Revolution Fuel and yacht fuel trader since {AUTHOR["since"]}. {html.escape(byline.replace("Revolution Fuel | ", "").replace(" | Last", ", last").replace(" | ", ", "))}.</span></p>
       <p>A practical reference for captains, chief engineers, yacht managers and owners: fuel grades and specifications, prices and taxes, bunkering procedures, claims, and managing fuel on board.</p>
 {overview}
       <h2 id="all-chapters">All chapters</h2>
