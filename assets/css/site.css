@@ -61,7 +61,7 @@ header.site .brand { display: flex; align-items: center; gap: 1rem; text-decorat
 header.site .brand img { height: 40px; width: auto; display: block; }
 header.site .tagline {
   color: var(--rf-gold-300); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
-  text-transform: uppercase; border-left: 1px solid var(--rf-purple-600); padding-left: 1rem; max-width: 13rem; line-height: 1.3;
+  text-transform: uppercase; border-left: 1px solid var(--rf-purple-600); padding-left: 1rem; max-width: 15.5rem; line-height: 1.3;
 }
 /* Menu: behind a hamburger button; opens as a panel under the header, right-aligned */
 header.site { position: relative; z-index: 1100; flex-wrap: nowrap; }

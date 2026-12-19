@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TAGLINE = "Worldwide Superyacht Fuel and Bunkering"
+TAGLINE = "Worldwide Yacht Fuel and Superyacht Bunkering"
 # Absolute address of the site, for canonical links, structured data and the sitemap.
 # Change to https://www.revolutionfuel.com/ at launch.
 SITE_URL = "https://revolutionfuel.github.io/website/"

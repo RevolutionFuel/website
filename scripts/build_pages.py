@@ -23,8 +23,8 @@ from home_page import HOME_BODY
 PAGES = {
     "index.html": dict(
         current="Home",
-        title="Superyacht Fuel and Bunkering Worldwide | Revolution Fuel",
-        desc="Superyacht fuel and bunkering at more than {LOCATIONS_CLAIM} ports and marinas worldwide, arranged around your yacht's itinerary by Revolution Fuel.",
+        title="Worldwide Yacht Fuel and Superyacht Bunkering | Revolution Fuel",
+        desc="Yacht and superyacht fuel and bunkering at more than {LOCATIONS_CLAIM} ports and marinas worldwide, arranged around your yacht's itinerary by Revolution Fuel.",
         body=HOME_BODY,
         body_class="home",
         # Modules the page's scripts import are fetched at once, beside the scripts themselves, rather than

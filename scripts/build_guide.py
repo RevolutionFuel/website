@@ -210,7 +210,7 @@ def main():
       </ol>
       <p>Looking for a term? The <a href="../glossary.html">yacht fuel glossary</a> gives plain-English definitions of marine fuel, bunkering and lubricant terms.</p>"""
     (OUT / "index.html").write_text(
-        PAGE.format(head=head("../", "The Yacht Fuel Guide: Fuelling Superyachts | Revolution Fuel",
+        PAGE.format(head=head("../", "Yacht Fuel: The Complete Guide to Fuelling Superyachts | Revolution Fuel",
                              "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management.", "guide/"),
                         header=header("../", "Guide and glossary"), footer=footer("../"),
                         toc=toc("index.html"), body=index_body, pager="",

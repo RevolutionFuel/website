@@ -92,8 +92,8 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
       <div class="hh-shade" aria-hidden="true"></div>
       <div class="wrap hh-inner">
         <div class="hh-text">
-          <h1 id="home-h1">Worldwide superyacht fuel and bunkering</h1>
-          <p>Revolution Fuel helps captains, chief engineers, yacht managers and owners plan where to bunker and arrange superyacht fuel deliveries around the yacht&rsquo;s schedule, at <span class="stat">more than {LOCATIONS_CLAIM} ports and marinas worldwide</span>.</p>
+          <h1 id="home-h1">Worldwide yacht fuel and superyacht bunkering</h1>
+          <p>Revolution Fuel helps captains, chief engineers, yacht managers and owners plan where to bunker and arrange fuel deliveries for yachts, superyachts and megayachts around the yacht&rsquo;s schedule, at <span class="stat">more than {LOCATIONS_CLAIM} ports and marinas worldwide</span>.</p>
           <p>Diesel grades including MGO, AGO EN&nbsp;590 and ULSD, delivered by road tanker, pipeline, fuel dock or bunker barge, with duty-free supply where the yacht qualifies.</p>
           <div class="btn-row"><a class="btn btn-gold" href="enquiry.html">Make a fuel enquiry</a><a class="btn btn-on-dark" href="#plan">Plan a voyage</a></div>
         </div>
@@ -259,7 +259,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
         <nav class="close-links" aria-label="Site">
           <a href="yacht-fuel/">Ports</a><a href="tools/market-prices.html">Market prices</a><a href="tools/fuel-calculator.html">Calculator and converter</a><a href="products.html">Products and specs</a><a href="guide/">Yacht Fuel Guide</a><a href="glossary.html">Glossary</a><a href="about.html">About us</a><a href="credit-application.html">Credit account</a>
         </nav>
-        <p class="close-tag">Worldwide Superyacht Fuel and Bunkering</p>
+        <p class="close-tag">Worldwide Yacht Fuel and Superyacht Bunkering</p>
         <p class="close-legal">{COMPANY_LINE} <a href="company-details.html">Company details</a> &middot; <a href="terms.html">Terms and conditions</a> &middot; <a href="privacy.html">Privacy notice</a></p>
       </div>
     </section>

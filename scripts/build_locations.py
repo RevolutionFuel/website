@@ -913,8 +913,12 @@ def columns(cta, lead, side, body, end):
     (site.css .loc-cols). One column on phones (lead, then the side column, then the rest); then the
     closing call to action."""
     lead, side, body = [x for x in lead if x], [x for x in side if x], [x for x in body if x]
+    # One link to the Yacht Fuel Guide on every location page (19 Dec 2026, John): tells search engines which
+    # page is the site's authority on "yacht fuel".
+    guide = '    <p class="loc-more loc-guide">New to yacht fuel? Read the <a href="{P}guide/">yacht fuel guide</a>.</p>'
     if not side:
-        return [cta, *lead, *body, end]
+        return [cta, *lead, *body, guide, end]
+    side = [*side, guide]
     return [cta, '    <div class="loc-cols">', '    <div class="loc-lead">', *lead, '    </div>',
             '    <aside class="loc-side">', *side, '    </aside>',
             '    <div class="loc-body">', *body, '    </div>', '    </div>', end]
