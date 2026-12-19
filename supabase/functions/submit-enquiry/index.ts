@@ -29,6 +29,9 @@ const DEFAULT_ORIGINS = [
 const env = (k: string, d = "") => Deno.env.get(k) ?? d;
 const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 const ORIGINS = env("ALLOWED_ORIGINS") ? list(env("ALLOWED_ORIGINS")) : DEFAULT_ORIGINS;
+// Forms sent from anywhere but the live site are tests (staging, the pre-launch Cloudflare address, a local
+// copy): their emails say "[TEST from <address>]" at the start of the subject (John, 19 Dec 2026).
+const LIVE_ORIGINS = ["https://www.revolutionfuel.com", "https://revolutionfuel.com"];
 
 const MAX_BODY = 60_000;          // bytes, without attachments
 const MAX_BODY_FILES = 12_000_000; // bytes, credit application with attachments (base64)
@@ -48,6 +51,7 @@ type Payload = {
     launchedFrom?: { title?: string; url?: string; location?: string };
     locations?: { name: string; parents?: string; url?: string; views?: number; lastSeen?: string }[];
     plan?: { title?: string; url?: string; fields: Field[] };
+    testFrom?: string;            // set by the function, never by the form: the address a test was sent from
   };
   attachments?: { name: string; type: string; data: string }[];   // credit application only; data is base64
   website?: string;               // honeypot: must be empty
@@ -162,14 +166,15 @@ const safeUrl = (u?: string) => (u && /^https?:\/\//.test(u) ? u : "");
 // The port is the first part of the location ("Antibes, France" -> "Antibes"). A credit application
 // lists its yachts one per line ("name, IMO, flag"): the subject names the first, and how many more.
 function subjectLine(p: Payload) {
+  const test = p.context?.testFrom ? `[TEST from ${p.context.testFrom}] ` : "";
   const c = p.contact;
   const yachts = (c.yacht || "").split(/\n+/).map((l) => l.split(",")[0].trim()).filter(Boolean);
   const vessel = yachts.length > 1 ? `${yachts[0]} (+${yachts.length - 1} more)` : yachts[0] || "";
   if (p.kind === "enquiry") {
     const port = (c.location || "").split(",")[0].trim();
-    return `${[vessel, port, "Enquiry"].filter(Boolean).join(" ")} - Revolution Fuel`;
+    return `${test}${[vessel, port, "Enquiry"].filter(Boolean).join(" ")} - Revolution Fuel`;
   }
-  return `${[vessel || c.company || "", "Credit Application"].filter(Boolean).join(" ")} - Revolution Fuel`;
+  return `${test}${[vessel || c.company || "", "Credit Application"].filter(Boolean).join(" ")} - Revolution Fuel`;
 }
 
 function renderEmail(p: Payload, ref: string, files: Upload[] = []) {
@@ -462,6 +467,7 @@ Deno.serve(async (req) => {
   }
 
   const p = sanitise(body);
+  if (!LIVE_ORIGINS.includes(origin)) p.context = { ...(p.context ?? {}), testFrom: new URL(origin).host };
   if (!p.contact.name || !EMAIL_RE.test(p.contact.email) || !p.sections.length) {
     return json({ error: "Please give your name and a valid email address." }, 422, headers);
   }

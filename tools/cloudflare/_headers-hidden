@@ -1,0 +1,5 @@
+
+# Added by assemble.sh while tools/cloudflare/live-indexing says "off": keeps every file, images included,
+# out of search engines.
+/*
+  X-Robots-Tag: noindex, nofollow

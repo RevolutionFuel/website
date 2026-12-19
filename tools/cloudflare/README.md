@@ -6,7 +6,7 @@ The live site is served by a Cloudflare Worker that only serves static files (no
 - `tools/cloudflare/assemble.sh`: gathers ONLY the public files into `dist/`. Anything not listed there is never
   published (scripts, tools, Supabase functions, content notes, the brand pack apart from the logo, colours and pins).
   When a new top-level page folder is added, add it to the list in this script.
-- `tools/cloudflare/_headers`: response headers. Until launch it sends `X-Robots-Tag: noindex` for every file.
+- `tools/cloudflare/_headers`: response headers for the live site; `_headers-hidden` is added while `live-indexing` is `off`.
 - `tools/cloudflare/_redirects` (at launch): the old Webflow addresses.
 
 ## Connecting it (once, in the Cloudflare dashboard)
@@ -18,7 +18,14 @@ Workers & Pages → Create → Import a repository → GitHub → `RevolutionFue
 - Deploy command: `npx wrangler deploy`
 - Root directory: `/`
 
-Every push to `main` (including the hourly rebuild) then publishes automatically. No API token is stored anywhere.
+In Settings -> Build -> Branch control, the production branch is `production` and builds for other branches are off.
+`main` is staging (GitHub Pages). The live site changes only when someone runs Actions -> "Publish to live",
+which moves `production` up to `main`; Cloudflare then publishes it in about a minute. No API token is stored anywhere.
+
+## Launch day: let search engines in
+
+Set `tools/cloudflare/live-indexing` to `on` and publish. In the live copy only, the noindex tags are removed,
+`robots-live.txt` becomes robots.txt and the X-Robots-Tag header (`_headers-hidden`) is left out. Staging is unchanged.
 
 ## Separation from the trade system
 

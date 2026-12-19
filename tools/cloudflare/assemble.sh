@@ -8,7 +8,7 @@ rm -rf dist && mkdir dist
 
 # top-level files
 cp ./*.html robots.txt search-extra.json dist/
-[ -f tools/cloudflare/_headers ] && cp tools/cloudflare/_headers dist/
+cp tools/cloudflare/_headers dist/_headers
 [ -f tools/cloudflare/_redirects ] && cp tools/cloudflare/_redirects dist/
 
 # page folders and assets
@@ -30,5 +30,18 @@ find dist \( -name '*.md' -o -name '*.jsx' -o -name '*.py' -o -name '*.pyc' -o -
 # the 404 page is served at any depth, so it links by full address; on Cloudflare the site is at the
 # top of the domain, so those become root links (/assets/...) and never reach back to GitHub
 sed -i -E 's#https://revolutionfuel\.github\.io/website/#/#g' dist/404.html
+
+# Search engines (launch switch): tools/cloudflare/live-indexing says "off" until launch day. While it is
+# off, the live copy is hidden exactly like staging. Set it to "on" at launch: then, in the live copy only,
+# the noindex tags come out of every page, robots.txt allows crawling and the X-Robots-Tag header goes.
+# Staging (GitHub Pages, the main branch) is never changed by this and stays hidden.
+if [ "$(tr -d '[:space:]' < tools/cloudflare/live-indexing)" = "on" ]; then
+  find dist -name '*.html' -print0 | xargs -0 sed -i -E 's#[[:space:]]*<meta name="robots" content="noindex[^"]*">##'
+  cp tools/cloudflare/robots-live.txt dist/robots.txt
+  echo "Search engines: ALLOWED (live-indexing on)"
+else
+  cat tools/cloudflare/_headers-hidden >> dist/_headers
+  echo "Search engines: hidden (live-indexing off)"
+fi
 
 echo "dist: $(find dist -type f | wc -l) files, $(du -sh dist | cut -f1)"

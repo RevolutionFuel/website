@@ -1,5 +1,1 @@
-# Cloudflare response headers for every file on the site.
-# Until launch: keep the whole site, images included, out of search engines (robots.txt is not enough
-# on a test address). REMOVE this block at launch (launch list).
-/*
-  X-Robots-Tag: noindex, nofollow
+# Cloudflare response headers for the live site (production branch). Rules for after launch go here.

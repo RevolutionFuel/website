@@ -1,0 +1,56 @@
+# "Publish to live" (decided 19 Dec 2026): GitHub Pages (main) is staging; Cloudflare builds the live site
+# from the production branch. This moves production up to exactly what is on staging now, so the live
+# site is always a copy of something already seen on staging. Cloudflare publishes it about a minute later.
+# Actions -> Publish to live -> Run workflow. To undo: Cloudflare -> revolution-fuel-website ->
+# Deployments -> an earlier version -> Rollback (or run this again after fixing staging).
+name: Publish to live
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: 'What is being published (optional, shown in the run summary)'
+        required: false
+        default: ''
+
+concurrency:
+  group: publish-live
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+      - name: Move production up to staging
+        env:
+          NOTE: ${{ inputs.note }}
+        run: |
+          git fetch origin production
+          staging=$(git rev-parse origin/main)
+          live=$(git rev-parse origin/production)
+          if [ "$staging" = "$live" ]; then
+            echo "The live site is already the same as staging: nothing to publish." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! git merge-base --is-ancestor "$live" "$staging"; then
+            echo "::error::The production branch has changes that are not on staging. Nothing was published; ask for it to be checked."
+            exit 1
+          fi
+          {
+            echo "## Published to live"
+            [ -n "$NOTE" ] && echo "$NOTE" && echo
+            echo "Changes since the last publish ($(git rev-list --count "$live..$staging") commits):"
+            echo
+            git log --format='- %s (%ad)' --date=format:'%d %b %H:%M' "$live..$staging" | head -60
+          } >> "$GITHUB_STEP_SUMMARY"
+          git push origin "$staging:refs/heads/production"
+          echo "Production is now at ${staging:0:9}. Cloudflare publishes it in about a minute."
