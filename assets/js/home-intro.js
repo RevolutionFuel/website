@@ -640,6 +640,7 @@ function frame(now) {
     if (tagBase === null && t >= TEMPO.at + 2 * TEMPO.bar) tagBase = TEMPO.at + 2 * TEMPO.bar;
     if (!introDone && t >= hintAt()) {                    // the Scroll hint arrives as the tagline starts
       introDone = true; place();
+      hint?.classList.add('arriving');                    // fades in (site.css)
       if (hint) hint.style.setProperty('--hint-delay', (-(logo.poseClock() % TEMPO.bar)).toFixed(3) + 's');
     }
     if (logoLayer.style.visibility !== 'hidden') { if (videoOn) lv.sync(); else logo.draw(); }

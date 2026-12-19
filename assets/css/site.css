@@ -1392,6 +1392,10 @@ body.globeshot { cursor: grab; touch-action: none; }
   border-right: 2.5px solid var(--rf-gold-300); border-bottom: 2.5px solid var(--rf-gold-300); transform: rotate(45deg); animation: hi-bob var(--turn, 2.4s) ease-in-out var(--hint-delay, 0s) infinite; }   /* one bob per propeller turn */
 @keyframes hi-ring { 0% { box-shadow: 0 0 0 0 rgb(246 190 74 / 0.55); } 70%, 100% { box-shadow: 0 0 0 14px rgb(246 190 74 / 0); } }
 @keyframes hi-bob { 0%, 100% { translate: 0 -3px; } 50% { translate: 0 3px; } }
+/* it fades in as it arrives (John, 19 Dec 2026). Only a starting keyframe, so the animation ends on whatever
+   opacity home-intro.js has set (it fades the hint out again on scroll); no fill, so that takes over after. */
+.hi-hint.arriving { animation: hi-hint-in 1.2s ease-out; }
+@keyframes hi-hint-in { from { opacity: 0; } }
 
 /* while the first screen scrolls away: the header fades in, its own logo appears only as
    the moving one lands on it, and the hero text rises into place */
