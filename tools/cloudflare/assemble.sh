@@ -9,6 +9,8 @@ rm -rf dist && mkdir dist
 # top-level files
 cp ./*.html robots.txt search-extra.json dist/
 cp tools/cloudflare/_headers dist/_headers
+# browsers and some crawlers ask for /favicon.ico whatever the page says; serve the real icon, not the 404 page
+cp brand/02_Vector_logo_set_rebuilt/favicon.ico dist/favicon.ico
 
 # page folders and assets
 for d in about company-details credit-application enquiry fuel-converter glossary guide \
