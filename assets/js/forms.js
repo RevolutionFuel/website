@@ -4,8 +4,8 @@
 //
 // On sending, the visitor's answers go first, then what the site adds (enquiry
 // only): the page the form was opened from, the location pages viewed and the
-// latest passage plan from the fuel calculator (see cta.js). The review step shows
-// all of it, and the visitor can leave the pages and the plan out.
+// latest passage plan from the fuel calculator (see cta.js). These are always sent
+// (John, 19 Dec 2026: no opt-out at the review step).
 
 import { SUPABASE_URL, supabase, esc } from './supabase.js?v=80eb2d99';
 import { getVisits, getLaunch, getPlan } from './cta.js?v=50467bb0';
