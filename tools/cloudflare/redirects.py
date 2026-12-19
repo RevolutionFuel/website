@@ -7,6 +7,7 @@ the claude.ai project; after changing the Sheet, copy its first two columns here
   the trailing slash only the address without it is listed: on Cloudflare a redirect wins over a file.
 - Every new address is checked against dist/; a missing one is reported (never fatal: a location page can
   drop out when a place is hidden) and still written, so the visitor at least reaches the 404 page.
+- A new address that is merged into another page (its canonical link names that page) is replaced by it.
 Cloudflare allows 2,000 static redirects.
 """
 import csv
@@ -25,6 +26,20 @@ def exists(target):
     return (DIST / path).is_file() or (DIST / path / "index.html").is_file()
 
 
+def canonical(target):
+    """A target page that is merged into another (its canonical link names another page, e.g. Kodiak's one
+    port into the Kodiak page) is replaced by that page, so the old address leads straight to the page
+    search engines are told to keep, in one step."""
+    path, frag = (target.split("#", 1) + [""])[:2]
+    page = DIST / path.lstrip("/") / "index.html" if path.endswith("/") else None
+    if not page or not page.is_file():
+        return target
+    m = re.search(r'<link rel="canonical" href="https://www\.revolutionfuel\.com(/[^"]*)"', page.read_text(encoding="utf-8", errors="ignore")[:4000])
+    if not m or m.group(1) == path:
+        return target
+    return m.group(1)
+
+
 def main():
     lines, missing, seen = [], [], set()
     with open(ROOT / "tools/cloudflare/redirects.csv", newline="", encoding="utf-8") as f:
@@ -34,6 +49,8 @@ def main():
                 continue
             if not exists(new):
                 missing.append(f"{old} -> {new}")
+            else:
+                new = canonical(new)
             # /terms -> /terms/: only the address without the slash (the other would loop); Cloudflare
             # otherwise serves the folder's page at /terms itself, where its relative links break
             same = old.rstrip("/") == new.split("#")[0].rstrip("/")
