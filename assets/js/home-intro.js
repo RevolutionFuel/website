@@ -23,7 +23,7 @@
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
 import * as logo from './logo-intro.js?v=c8309431';
 import { PATH } from './globe-path.js?v=5a8b362c';
-import { fxMap, fxTick } from './globe-fx.js?v=11304537';
+import { fxMap, fxTick } from './globe-fx.js?v=2bb094f0';
 import { createLogoVideo } from './logo-video.js?v=8a212654';
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
