@@ -29,6 +29,8 @@ Engine size is not what decides the grade. The engine manufacturer's approvals, 
 
 When changing grade, check the whole installation (tanks, seals, pipework and fuel treatment), not only the engines.
 
+Every limit of the three main grades is set out in full on its own page: [MGO (ISO 8217 DMA)](../products/mgo-specifications/), [AGO EN 590](../products/ago-en590-specifications/) and [ULSD (ASTM D975 S15)](../products/ulsd-specifications/), with [all three compared side by side](../products/specifications/).
+
 </details>
 
 Full chapters: [Understanding yacht fuel](01-understanding-yacht-fuel.html) and [Types of yacht fuel](02-types-of-yacht-fuel-conventional-alternative-and-emerging-fuels.html).
@@ -37,12 +39,14 @@ Full chapters: [Understanding yacht fuel](01-understanding-yacht-fuel.html) and 
 
 | Fuel | Standard | Where you find it | Points to check |
 |---|---|---|---|
-| Marine gas oil (MGO / LSMGO) | ISO 8217, e.g. DMA | Ports and barges worldwide | Grade and edition of ISO 8217; sulphur limit; FAME content (DF grades may contain biodiesel) |
-| AGO EN 590 | EN 590 | Europe; often the only duty-paid diesel at EU ports | Flash point (EN 590 allows from 55 °C, SOLAS needs 60 °C); up to 7% FAME |
-| ULSD | ASTM D975, grade S15 | Americas and Caribbean | Flash point; lubricity (looser limit than EN 590); up to 5% FAME unlabelled |
+| [Marine gas oil (MGO / LSMGO)](../products/mgo-specifications/) | ISO 8217, e.g. DMA | Ports and barges worldwide | Grade and edition of ISO 8217; sulphur limit; FAME content (DF grades may contain biodiesel) |
+| [AGO EN 590](../products/ago-en590-specifications/) | EN 590 | Europe; often the only duty-paid diesel at EU ports | Flash point (EN 590 allows from 55 °C, SOLAS needs 60 °C); up to 7% FAME |
+| [ULSD](../products/ulsd-specifications/) | ASTM D975, grade S15 | Americas and Caribbean | Flash point; lubricity (looser limit than EN 590); up to 5% FAME unlabelled |
 | HVO (renewable diesel) | EN 15940 | Growing number of ports | Engine and generator approval; pure or blend; evidence of feedstock |
 | GTL (gas-to-liquids diesel) | Paraffinic diesel specifications | Limited | Engine manufacturer approval |
 | Methanol, hydrogen, ammonia | Various | Very limited for yachts | Need engines, fuel cells and storage designed for them |
+
+The linked grades open their full specifications.
 
 The safe rule: order fuel by an agreed specification, not as "yacht diesel", and check it against the engine manufacturer's approvals.
 
