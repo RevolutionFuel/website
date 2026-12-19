@@ -3,6 +3,12 @@
 import { overview, gauge } from './tv.js?v=1ed8acd6';
 import { VOLUME_UNITS, MASS_UNITS } from './units.js?v=c3e4d58d';
 
+// Runs fn once the page has finished loading and the browser has a quiet moment.
+function whenIdle(fn) {
+  const go = () => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 200));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+}
+
 const $ = id => document.getElementById(id);
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -60,13 +66,22 @@ const input = $('homeSearch');
 const results = $('homeResults');
 const placeList = $('homePlaces');
 
-fetch('yacht-fuel/search-index.json').then(r => r.json()).then(d => {
+// The index (17 KB) is fetched when someone first uses the search or the planner's place boxes, or once
+// the page has loaded and gone quiet, whichever comes first, so it never competes with the opening
+// (19 Dec 2026: it was on the page's critical request chain).
+let indexLoading = null;
+const loadIndex = () => indexLoading ??= fetch('yacht-fuel/search-index.json', { priority: 'low' }).then(r => r.json()).then(d => {
   index = d.map(x => ({ ...x, k: fold(`${x.n} ${x.c || ''}`) }));
   // The planner understands port, island and country names.
   const names = [...new Set(d.filter(x => x.t !== 'Cruising area').map(x => x.n))].sort((a, b) => a.localeCompare(b));
   placeList.innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
   render();
-}).catch(() => {});
+}).catch(() => { indexLoading = null; });
+[input, ...document.querySelectorAll('input[list="homePlaces"]')].forEach(el => {
+  el.addEventListener('focus', loadIndex, { once: true });
+  el.addEventListener('input', loadIndex, { once: true });
+});
+whenIdle(loadIndex);
 
 function render() {
   const q = fold(input.value.trim());
@@ -135,7 +150,7 @@ convert();
 
 // ---------- Glossary: a term of the day
 
-afterOpening(() => import('./supabase.js').then(({ supabase }) => supabase.from('glossary_terms').select('term, definition')).then(({ data, error }) => {
+afterOpening(() => import('./supabase.js?v=80eb2d99').then(({ supabase }) => supabase.from('glossary_terms').select('term, definition')).then(({ data, error }) => {
   if (error || !data?.length) return;
   const day = Math.floor(Date.now() / 86400000);
   const t = data.sort((a, b) => a.term.localeCompare(b.term))[day % data.length];

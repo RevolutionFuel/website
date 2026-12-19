@@ -79,7 +79,7 @@ function distNm(a, b) {
 
 let dataPromise = null;
 function loadData(src) {
-  dataPromise ??= fetch(src).then(r => { if (!r.ok) throw new Error(`map data: ${r.status}`); return r.json(); })
+  dataPromise ??= fetch(src, { priority: 'low' }).then(r => { if (!r.ok) throw new Error(`map data: ${r.status}`); return r.json(); })
     .then(d => d.p.map(([name, lat, lon, t, hub, path, place, groups]) =>
       ({ name, lat, lon, type: d.t[t], hub: !!hub, path, place, groups: groups.map(g => d.k[g]) })));
   return dataPromise;

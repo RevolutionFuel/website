@@ -26,6 +26,11 @@ import { PATH } from './globe-path.js?v=5a8b362c';
 import { fxMap, fxTick } from './globe-fx.js?v=2bb094f0';
 import { createLogoVideo } from './logo-video.js?v=8a212654';
 
+// The "Adjust intro" panel (logo-tuner.js, a development aid) is only downloaded with ?dev in the address
+// (19 Dec 2026: it was costing every visitor 9 KB on the page's critical path). Awaited here, before
+// anything below runs, so saved adjustments are in place for the first frame, as before.
+if (/[?&]dev(=|&|$)/.test(location.search)) await import('./logo-tuner.js?v=03594db8').catch(() => {});
+
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
 const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
 const MAPBOX = new URL('../vendor/mapbox-gl-3.36.0/mapbox-gl', import.meta.url).href;   // served from the site (E4)
@@ -373,13 +378,14 @@ function loadMapbox() {
   });
 }
 
-// pins: every delivery location, ordinary ones first and transit hubs on top. Two symbol
+// pins (fetched at low priority: they first show once the globe fades in, seconds after the first paint):
+// every delivery location, ordinary ones first and transit hubs on top. Two symbol
 // layers draw in a fixed order, so overlapping pins never swap places.
 const SLUG = { 'Port': 'port', 'Marina': 'marina', 'Anchorage': 'anchorage', 'Shipyard': 'shipyard', 'Fuel Dock': 'fuel-dock' };
 const PIN_DIR = 'brand/03_Brand_pack/map-pins/png/';
 let pinData = null, pinImages = null;
 function loadPins() {
-  pinData = fetch('yacht-fuel/map-data.json').then(r => r.json()).then(d => ({
+  pinData = fetch('yacht-fuel/map-data.json', { priority: 'low' }).then(r => r.json()).then(d => ({
     type: 'FeatureCollection',
     features: d.p.map(([name, lat, lon, ti, hub]) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [lon, lat] },
       properties: { icon: (hub ? 'hub-' : 'loc-') + SLUG[d.t[ti]], hub: hub ? 1 : 0, lat, name } }))
@@ -387,7 +393,7 @@ function loadPins() {
   // one image that fails to load (a dropped connection on a phone) only costs its own look: that kind of pin
   // falls back to a plain gold dot, and every other pin still shows
   pinImages = Promise.all(Object.values(SLUG).flatMap(s => [['loc-' + s, `round-${s}@2x.png`, 64], ['hub-' + s, `round-hub-${s}@2x.png`, 59]])
-    .map(([k, f, px]) => fetch(PIN_DIR + f).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .map(([k, f, px]) => fetch(PIN_DIR + f, { priority: 'low' }).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
       .then(createImageBitmap).catch(() => plainPin(px)).then(img => [k, img])));
 }
 function plainPin(px) {                    // gold dot with a purple ring, the size of the pin it stands in for

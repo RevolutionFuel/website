@@ -16,7 +16,7 @@ const country = path => path.split('/')[path.startsWith('areas/') ? 1 : 0];
 
 async function fill() {
   const further = JSON.parse(list.dataset.further);
-  const data = await fetch('yacht-fuel/map-data.json').then(r => r.json());
+  const data = await fetch('yacht-fuel/map-data.json', { priority: 'low' }).then(r => r.json());
   const hubs = data.p.filter(r => r[4]).map(r => [r[0], r[5]]);
   if (!hubs.length) return;
   const used = new Set(), pick = [];
@@ -38,4 +38,10 @@ async function fill() {
     return li;
   }));
 }
-if (list) fill().catch(() => { /* keep the fixed set */ });
+// After the page has loaded and gone quiet (19 Dec 2026: map-data.json fetched straight away was the end of
+// the page's longest critical request chain). The fixed set shows until then.
+function whenIdle(fn) {
+  const go = () => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 3000 }) : setTimeout(fn, 200));
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+}
+if (list) whenIdle(() => fill().catch(() => { /* keep the fixed set */ }));

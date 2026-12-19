@@ -2,10 +2,8 @@
 //
 // It adjusts the animated logo (assets/js/logo-intro.js) live, keeps the adjustments on this browser
 // (dropped automatically if the built-in settings change), and copies them as settings to paste back.
-// It only switches itself on on GitHub Pages (the dev site) and local test servers, never on the live
-// domain. Before launch, remove it from the front page's scripts in scripts/build_pages.py.
-//
-// Loaded before home-intro.js, so saved adjustments are in place before the first frame.
+// home-intro.js downloads it only when the address has ?dev in it (19 Dec 2026), and waits for it
+// before the first frame, so saved adjustments are in place. Visitors never download it.
 import * as logo from './logo-intro.js?v=c8309431';
 
 // Only with ?dev in the address, on any host (John, 19 Dec 2026): visitors never see "Adjust intro".
@@ -225,8 +223,9 @@ function init(){
     const bar = document.querySelector('.fx-bar');
     if (bar) bar.appendChild(btn); else { btn.classList.add('lt-alone'); document.body.appendChild(btn); }
   };
-  document.addEventListener('DOMContentLoaded', place, { once: true });
-  addEventListener('load', place, { once: true });
+  // (it's loaded on demand by home-intro.js, so the page may already have finished loading by now)
+  if (document.readyState === 'complete') setTimeout(place, 0);
+  else { document.addEventListener('DOMContentLoaded', place, { once: true }); addEventListener('load', place, { once: true }); }
   // the front page turns scrolling and arrow keys into its opening move: keep those inside the panel
   for (const ev of ['keydown', 'wheel', 'touchstart', 'touchmove']) panel.addEventListener(ev, e => e.stopPropagation(), { passive: true });
   panel.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });

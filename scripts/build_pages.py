@@ -10,7 +10,7 @@ import posixpath
 import re
 from pathlib import Path
 
-from site_chrome import MOVES, SITE_URL, org_ld, TAGLINE, fill_counts, final_path, relink, cta_panel, footer, head, header, v
+from site_chrome import MOVES, SITE_URL, TOKENS_CSS, org_ld, TAGLINE, fill_counts, final_path, relink, cta_panel, footer, head, header, v
 import specs
 import policies
 import forms
@@ -27,15 +27,17 @@ PAGES = {
         desc="Superyacht fuel and bunkering at more than {LOCATIONS_CLAIM} ports and marinas worldwide, arranged around your yacht's itinerary by Revolution Fuel.",
         body=HOME_BODY,
         body_class="home",
-        # The opening's logo and camera-path modules are fetched at once rather than only
-        # after home-intro.js has loaded and asked for them (they import nothing themselves,
-        # so their stamps here match the ones in home-intro.js's imports).
-        head_extra=f"""
-  <link rel="modulepreload" href="assets/js/logo-intro.js{v('assets/js/logo-intro.js')}">
-  <link rel="modulepreload" href="assets/js/globe-path.js{v('assets/js/globe-path.js')}">""",
-        # logo-tuner.js is the "Adjust intro" button, shown only with ?dev in the address. It runs before home-intro.js so saved adjustments
-        # are in place for the first frame.
-        script=["assets/js/logo-tuner.js", "assets/js/home-intro.js", "assets/js/home.js", "assets/js/home-examples.js", "assets/js/home-sections.js", "assets/js/location-map.js"],
+        # Modules the page's scripts import are fetched at once, beside the scripts themselves, rather than
+        # only after their importer has downloaded and asked for them (19 Dec 2026: this halves the longest
+        # request chain). Each address must match the stamped import exactly; main() fills them in after
+        # stamping. The map's own modules (rf-map, weather) are left to load with the map further down.
+        preload=["assets/js/logo-intro.js", "assets/js/globe-path.js", "assets/js/globe-fx.js", "assets/js/logo-video.js",
+                 "assets/js/site-header.js", "assets/js/site-menu.js", "assets/js/tv.js", "assets/js/units.js"],
+        # The colour tokens are tiny, so the front page carries them in a <style> rather than holding up its
+        # first paint for a second stylesheet (19 Dec 2026).
+        inline_tokens=True,
+        # The "Adjust intro" panel (logo-tuner.js) is no longer listed: home-intro.js loads it only with ?dev.
+        script=["assets/js/home-intro.js", "assets/js/home.js", "assets/js/home-examples.js", "assets/js/home-sections.js", "assets/js/location-map.js"],
     ),
     "about.html": dict(
         current="About us",
@@ -949,6 +951,15 @@ def stamp_images(body, prefix):
 DATA_BLOCK = re.compile(r"<!--data:([a-z-]+)-->.*?<!--/data:\1-->", re.S)
 
 
+def inline_tokens(page_head, prefix):
+    """Swap the colour-token stylesheet link for the same rules in a <style> (front page only)."""
+    link = f'  <link rel="stylesheet" href="{prefix}{TOKENS_CSS}{v(TOKENS_CSS)}">'
+    assert link in page_head, "colour token link not found in head()"
+    css = re.sub(r"/\*.*?\*/", "", (ROOT / TOKENS_CSS).read_text(encoding="utf-8"), flags=re.S)
+    css = re.sub(r"\s*([{};:,])\s*", r"\1", re.sub(r"\s+", " ", css)).strip()
+    return page_head.replace(link, f"  <style>{css}</style>")
+
+
 def keep_data_blocks(html, out):
     """Pages with lists built from the database (glossary, products) carry them between
     <!--data:name--> markers, filled by scripts/build_data_pages.py. Keep what is there."""
@@ -965,10 +976,14 @@ def main():
         srcs = p.get("script") or []
         srcs = [srcs] if isinstance(srcs, str) else srcs
         script = "".join(f'  <script type="module" src="{prefix}{src}{v(src)}"></script>\n' for src in srcs)
+        preload = "".join(f'\n  <link rel="modulepreload" href="{prefix}{src}{v(src)}">' for src in p.get("preload", []))
+        page_head = head(prefix, fill_counts(p["title"]), fill_counts(p["desc"]), "" if path == "index.html" else path)
+        if p.get("inline_tokens"):
+            page_head = inline_tokens(page_head, prefix)
         html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-{head(prefix, fill_counts(p["title"]), fill_counts(p["desc"]), "" if path == "index.html" else path)}{org_ld() if path in ("index.html", "about.html") else ""}{p.get("head_extra", "")}
+{page_head}{org_ld() if path in ("index.html", "about.html") else ""}{preload}{p.get("head_extra", "")}
 </head>
 <body{' class="' + p["body_class"] + '"' if p.get("body_class") else ""}>
 {header(prefix, p["current"])}

@@ -1,0 +1,9 @@
+{
+  "name": "rf-minify",
+  "private": true,
+  "type": "module",
+  "description": "Minifies the published copy's JavaScript and CSS (dist/ only; the source files stay readable).",
+  "dependencies": {
+    "esbuild": "0.25.0"
+  }
+}

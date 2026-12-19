@@ -31,6 +31,10 @@ find dist \( -name '*.md' -o -name '*.jsx' -o -name '*.py' -o -name '*.pyc' -o -
 # top of the domain, so those become root links (/assets/...) and never reach back to GitHub
 sed -i -E 's#https://revolutionfuel\.github\.io/website/#/#g' dist/404.html
 
+# shrink the published JavaScript and CSS (the repository's files stay readable; 19 Dec 2026)
+(cd tools/minify && npm ci --no-audit --no-fund --loglevel=error)
+node tools/minify/minify.mjs dist
+
 # Search engines (launch switch): tools/cloudflare/live-indexing says "off" until launch day. While it is
 # off, the live copy is hidden exactly like staging. Set it to "on" at launch: then, in the live copy only,
 # the noindex tags come out of every page, robots.txt allows crawling and the X-Robots-Tag header goes.
