@@ -74,11 +74,11 @@ export function createLogoVideo(box) {
   video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
   video.setAttribute('tabindex', '-1');
 
-  let shown, stacked = null;
+  let shown, stacked = null, src = null, blobUrl = null;
   if (webkit) {
     stacked = stackedCanvas(box, video);
     if (!stacked) return null;
-    video.src = url(`logo-intro-stacked${small}.mp4`);
+    src = url(`logo-intro-stacked${small}.mp4`);
     shown = stacked.el;
   } else {
     if (!video.canPlayType('video/webm; codecs="vp9"')) return null;
@@ -89,14 +89,26 @@ export function createLogoVideo(box) {
   place(shown);
   box.appendChild(shown);
 
-  let ready = false, failed = false;
+  let ready = false, failed = false, fail = () => {};
   const whenReady = new Promise(res => {
     const ok = () => { if (!ready) { ready = true; res(true); } };
+    fail = () => { failed = true; res(false); };
     video.addEventListener('canplaythrough', ok, { once: true });
-    video.addEventListener('error', () => { failed = true; res(false); }, { once: true });
+    video.addEventListener('error', fail, { once: true });
     if (video.readyState >= 4) ok();
   });
-  video.load();
+  if (src) {
+    // Safari asks for videos in pieces (range requests), which the live host (Cloudflare static files) answers
+    // with the whole file, so Safari won't play them. Fetch the small file whole and play it from memory instead
+    // (19 Dec 2026). Other browsers stream the WebM as before.
+    fetch(src).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => {
+      blobUrl = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'video/mp4' }));
+      video.src = blobUrl;
+      video.load();
+    }).catch(fail);
+  } else {
+    video.load();
+  }
 
   return {
     get ready() { return ready; },
@@ -110,6 +122,9 @@ export function createLogoVideo(box) {
     },
     // called every frame while it plays: the WebGL version draws the new video frame (the WebM needs nothing)
     sync() { if (stacked) stacked.draw(); },
-    stop() { video.pause(); shown.remove(); video.removeAttribute('src'); video.load(); }
+    stop() {
+      video.pause(); shown.remove(); video.removeAttribute('src'); video.load();
+      if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+    }
   };
 }

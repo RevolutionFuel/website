@@ -24,7 +24,7 @@
 import * as logo from './logo-intro.js?v=c8309431';
 import { PATH } from './globe-path.js?v=5a8b362c';
 import { fxMap, fxTick } from './globe-fx.js?v=2bb094f0';
-import { createLogoVideo } from './logo-video.js?v=8a212654';
+import { createLogoVideo } from './logo-video.js?v=f79a825e';
 
 // The "Adjust intro" panel (logo-tuner.js, a development aid) is only downloaded with ?dev in the address
 // (19 Dec 2026: it was costing every visitor 9 KB on the page's critical path). Awaited here, before
