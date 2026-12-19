@@ -280,7 +280,8 @@ td .type img { width: 20px; height: auto; }
   border-radius: 10px; padding: 1.25rem; color: inherit; text-decoration: none;
 }
 .card:hover { border-top-color: var(--rf-gold-300); box-shadow: 0 4px 14px rgb(31 6 79 / 0.08); }
-.card h3 { margin: 0 0 0.4rem; color: var(--rf-purple-900); }
+.card h3, .policy-list .card h2 { margin: 0 0 0.4rem; color: var(--rf-purple-900); }
+.policy-list .card h2 { font-size: 1.17em; border-bottom: 0; padding-bottom: 0; }
 .card p { margin: 0; color: var(--muted); }
 
 /* ---------- Yacht Fuel Guide ---------- */
@@ -511,6 +512,11 @@ td .type img { width: 20px; height: auto; }
 .chart-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; justify-content: space-between; }
 .chart-head .toggle { margin-bottom: 0.6rem; }
 .chart-frame { min-height: 386px; }
+/* the rating gauge: its box is sized by tv.js (400 px widget less the 50 px title row it clips off); reserved
+   here so the page doesn't jump when the widget arrives (19 Dec 2026) */
+#brentGauge { height: 350px; overflow: hidden; }
+/* the change tiles: 185 px widgets less the 40 px title row tv.js clips off (19 Dec 2026, same reason) */
+.tile [data-tile] { height: 145px; overflow: hidden; }
 .prose { max-width: 46rem; }
 @media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .toggle span { padding: 0.4rem 0.6rem; } }
@@ -724,7 +730,7 @@ dl.hero-facts ul.chips li {
   font-size: 0.88rem; font-weight: 700; color: var(--rf-purple-900);
 }
 .map-key li { display: flex; align-items: center; gap: 0.4rem; }
-.map-key img { flex: none; }
+.map-key img { flex: none; width: auto; }
 .map-key .k-own { height: 26px; }
 .map-key .k-pin { height: 22px; }
 .map-key .k-hub-pin { height: 26px; }

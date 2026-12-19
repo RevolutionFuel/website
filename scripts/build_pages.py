@@ -44,6 +44,11 @@ PAGES = {
         current="About us",
         title="About Revolution Fuel | Independent Superyacht Fuel Supplier",
         desc="Revolution Fuel is an independent, London-based superyacht fuel company, founded in 2016, arranging yacht fuel and bunkering in more than {COUNTRIES_CLAIM} countries.",
+        # The heading's photo is a CSS background (site.css .hero-helicopter), which the browser only finds once the
+        # styles have loaded: named here so it starts at once (19 Dec 2026; it was the page's largest paint).
+        head_extra="""
+  <link rel="preload" as="image" href="../assets/img/site/helicopter-deck.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="../assets/img/r/site-helicopter-deck-960.webp" media="(max-width: 700px)" fetchpriority="high">""",
         body="""  <main id="main" tabindex="-1">
     <section class="hero hero-photo hero-helicopter">
       <h1>About Revolution Fuel: independent superyacht fuel supplier</h1>

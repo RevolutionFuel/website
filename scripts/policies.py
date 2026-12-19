@@ -152,7 +152,8 @@ def page(slug, p):
 
 def index_page():
     items = [(f"{s}/", p["short"], p["summary"]) for s, p in POLICIES.items()] + [("../" + h, t, d) for h, t, d in OTHER]
-    cards = "\n".join(f'        <a class="card" href="{h}"><h3>{t}</h3><p>{d}</p></a>' for h, t, d in items)
+    # the card titles are the headings under the page's h1 (h2: an h3 straight after the h1 skips a level)
+    cards = "\n".join(f'        <a class="card" href="{h}"><h2>{t}</h2><p>{d}</p></a>' for h, t, d in items)
     return dict(
         current="Company policies",
         title="Company Policies | Revolution Fuel",

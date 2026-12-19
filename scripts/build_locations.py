@@ -1004,7 +1004,18 @@ def map_data(site):
 def map_key_item(file, label, cls, short=None):
     """short: a shorter label for phones."""
     text = f'<span class="k-long">{label}</span><span class="k-short">{short}</span>' if short else label
-    return f'<li><img class="{cls}" src="{PIN_DIR}{file}" alt="">{text}</li>'
+    # the pin's own size, so the browser keeps its space before it loads (site.css sets the height, width: auto)
+    w, h = _pin_size(file)
+    return f'<li><img class="{cls}" src="{PIN_DIR}{file}" alt="" width="{w}" height="{h}">{text}</li>'
+
+
+_PIN_SIZES = {}
+def _pin_size(file):
+    if file not in _PIN_SIZES:
+        svg = (Path(__file__).resolve().parent.parent / "brand/03_Brand_pack/map-pins" / file).read_text(encoding="utf-8")[:400]
+        m = re.search(r'<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"', svg)
+        _PIN_SIZES[file] = (m.group(1), m.group(2)) if m else ("48", "62")
+    return _PIN_SIZES[file]
 
 
 def hero_block(focus, key, label, kind, title, facts, key_items, data_version, note="", pin=None):
