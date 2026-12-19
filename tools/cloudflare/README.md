@@ -18,7 +18,9 @@ Workers & Pages → Create → Import a repository → GitHub → `RevolutionFue
 - Deploy command: `npx wrangler deploy`
 - Root directory: `/`
 
-In Settings -> Build -> Branch control, the production branch is `production` and builds for other branches are off.
+Until launch, Cloudflare builds from `main` (every push publishes, as John wants for now). On launch day (launch list J10):
+run "Publish to live" once, then in Settings -> Build -> Branch control set the production branch to `production`, with builds
+for other branches off. From then:
 `main` is staging (GitHub Pages). The live site changes only when someone runs Actions -> "Publish to live",
 which moves `production` up to `main`; Cloudflare then publishes it in about a minute. No API token is stored anywhere.
 
