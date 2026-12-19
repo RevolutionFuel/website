@@ -1,36 +1,23 @@
-# Cloudflare response headers for the published site (E5 cache times, G7 security headers; 19 Dec 2026).
-# Cloudflare applies every rule whose path matches. If a page stops loading something from another
-# site, its address is missing from Content-Security-Policy below: add it there (see README.md).
+# Cloudflare response headers for the live site (production branch). Rules for after launch go here.
 
-/*
-  Strict-Transport-Security: max-age=31536000
-  X-Content-Type-Options: nosniff
-  X-Frame-Options: SAMEORIGIN
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), payment=(), usb=(), geolocation=(self)
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://tiles.openseamap.org https://tiles.openfreemap.org https://api.mapbox.com https://*.tiles.mapbox.com; font-src 'self' data:; connect-src 'self' https://rcmnlpnahbqfczudrftl.supabase.co https://api.frankfurter.dev https://tiles.openfreemap.org https://api.mapbox.com https://*.tiles.mapbox.com https://events.mapbox.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://*.tradingview.com https://*.tradingview-widget.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
-
-# Cache times. Rules must not overlap (Cloudflare would join two Cache-Control values), so each folder
-# is listed once. Scripts, styles and photos carry a ?v= stamp that changes with the file, so browsers keep
-# them for a week; anything replaced without a new stamp shows within a week at most. Pages keep
-# Cloudflare's default (always checked with the server; an unchanged page is answered "not modified").
-/assets/css/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+# Long caching (19 Dec 2026). These files are always asked for at an address that changes when the file does:
+# scripts, stylesheets, the colour tokens and the sea-route grid carry a ?v=<hash> stamp (scripts/version_assets.py,
+# site_chrome.v), and the map libraries have their version number in the folder name. So a browser can keep them
+# for a year without asking again; an update is a new address. Anything NOT stamped must not go under these paths.
 /assets/js/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-/assets/img/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-/assets/video/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-/brand/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
-
-# Data the pages read (search lists and similar): refreshed within the hour.
+  Cache-Control: public, max-age=31536000, immutable
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
 /assets/data/*
-  Cache-Control: public, max-age=3600
-
-# Version-numbered libraries and the font never change in place.
+  Cache-Control: public, max-age=31536000, immutable
 /assets/vendor/*
   Cache-Control: public, max-age=31536000, immutable
-/assets/fonts/*
+/brand/03_Brand_pack/colour-tokens/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The font has no stamp but almost never changes: a month, then the browser checks for a new copy.
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
+# Photos, video, map pins, the JSON data and the pages keep Cloudflare's default (browsers re-check them),
+# because their addresses stay the same when they change.

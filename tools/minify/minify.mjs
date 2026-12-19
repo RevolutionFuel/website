@@ -27,6 +27,8 @@ for await (const file of walk(root)) {
   const ext = extname(file);
   if (ext !== '.js' && ext !== '.css') continue;
   if (file.endsWith('.min.js') || file.endsWith('.min.css')) continue;
+  // the map libraries are already minified and must keep their licence comments
+  if (file.split(/[\\/]/).includes('vendor')) continue;
   const src = await readFile(file, 'utf8');
   const out = await transform(src, {
     loader: ext === '.js' ? 'js' : 'css',
