@@ -365,6 +365,13 @@ class Site:
             return path
         return None
 
+    def link_path(self, p, here=None):
+        """Where a link to a port goes: a port merged into its island or country page (canonical_for_port,
+        e.g. Phuket port into Phuket) is linked by that page, so links agree with the canonical (20 Dec 2026),
+        except on that page itself, whose list still leads to the port's own page."""
+        c = self.canonical_for_port(p)
+        return c if c and c != here else self.port_path[p["id"]]
+
     # ---- supply information: products, delivery methods, tax status (and tax guidance text)
     # Precedence: port > island > cruising area > country. A blank value is inherited from the next level.
     @staticmethod
@@ -550,7 +557,7 @@ def link(path, text):
     return f'<a href="{{P}}yacht-fuel/{path}">{esc(text)}</a>'
 
 
-def port_row(site, p, show_place=False, in_city=False):
+def port_row(site, p, show_place=False, in_city=False, here=None):
     pin = PIN.get(p["location_type"], PIN["Port"])
     hub = ' <span class="hub-badge">Transit hub</span>' if p.get("transit_hub") else ""
     place = ""
@@ -566,7 +573,7 @@ def port_row(site, p, show_place=False, in_city=False):
                 f'{link(site.port_path[p["id"]], city["name"])}{hub}'
                 f'<span class="loc-type">City</span><span class="loc-where">{plural(n, "location")}</span></li>')
     return (f'<li><img src="{{P}}brand/03_Brand_pack/map-pins/{pin}" alt="" width="18" height="24">'
-            f'{link(site.port_path[p["id"]], p["name"])}{hub}'
+            f'{link(site.link_path(p, here), p["name"])}{hub}'
             f'<span class="loc-type">{esc(p["location_type"])}</span>{place}</li>')
 
 
@@ -972,11 +979,11 @@ def actions(where, end=False):
     </section>"""
 
 
-def hubs_block(site, places, title="Nearest transit hubs"):
+def hubs_block(site, places, title="Nearest transit hubs", here=None):
     near = site.hubs_near(places)
     if not near:
         return ""
-    items = "".join(f'<li>{link(site.port_path[h["id"]], h["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
+    items = "".join(f'<li>{link(site.link_path(h, here), h["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
                     for d, h in near)
     return f'    <section class="loc-section"><h2>{title}</h2><ul class="loc-list compact">{items}</ul></section>\n'
 
@@ -1156,10 +1163,10 @@ def build(site):
                     parts.append(f"      <h3>{heading}</h3>")
                 elif len(groups) > 1:
                     parts.append("      <h3>Other locations</h3>")
-                parts.append('      <ul class="loc-list">' + "".join(port_row(site, p) for p in groups[gname]) + "</ul>")
+                parts.append('      <ul class="loc-list">' + "".join(port_row(site, p, here=path) for p in groups[gname]) + "</ul>")
             parts.append("    </section>")
             side.append("\n".join(parts))
-        side.append(hubs_block(site, ports))
+        side.append(hubs_block(site, ports, here=path))
         side.insert(0, photo_block(c, c["name"]))           # the page's own photo, when one is chosen (18 Dec 2026)
         where = "in " + the_name(c["name"])
         body = columns(actions(where), lead, side, [guide_block(c), visitor_block(c)], end_actions(c, where))
@@ -1188,7 +1195,7 @@ def build(site):
         hero = group_hero(site, path, f"Island shared by {cnames}" if shared else f"Island in {site.countries[i['country_id']]['name']}",
                           h1, f"on {i['name']}", ports, isup, dv, aka(i))
         side = [f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(the_name(i["name"]))}</h2><ul class="loc-list">'
-                + "".join(port_row(site, p) for p in ports) + "</ul></section>", hubs_block(site, ports)]
+                + "".join(port_row(site, p, here=path) for p in ports) + "</ul></section>", hubs_block(site, ports, here=path)]
         if shared:
             side.append('    <p class="loc-more">' + "Also see: " + ", ".join(
                 link(site.country_path[c], f"Yacht fuel in {site.countries[c]['name']}") for c in countries) + ".</p>")
@@ -1239,8 +1246,8 @@ def build(site):
             [intro_block(city, f'    <p class="lead">{lead}</p>'), links_block(site, town) if town else ""],
             [photo_block(city, f"{city['name']}, {c['name']}") or (photo_block(town, f"{city['name']}, {c['name']}") if town else ""),
              f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(city["name"])}</h2><ul class="loc-list">'
-             + "".join(port_row(site, p, in_city=True) for p in listed) + "</ul></section>",
-             hubs_block(site, allp),
+             + "".join(port_row(site, p, in_city=True, here=path) for p in listed) + "</ul></section>",
+             hubs_block(site, allp, here=path),
              f'    <p class="loc-more">More nearby: {" and ".join(up)}.</p>'],
             [guide_block(city), visitor_block(city)],
             end_actions(city, "in " + city["name"]))
@@ -1267,7 +1274,7 @@ def build(site):
             groups[p["country_id"]].append(p)
         lists = "".join(
             (f'<h3>{link(site.country_path[c], site.countries[c]["name"])}</h3>' if len(countries) > 1 else "")
-            + '<ul class="loc-list">' + "".join(port_row(site, p, True) for p in groups[c]) + "</ul>"
+            + '<ul class="loc-list">' + "".join(port_row(site, p, True, here=path) for p in groups[c]) + "</ul>"
             for c in countries)
         asup = site.supply_for_group(a, site.countries[countries[0]] if len(countries) == 1 else None, ports)
         is_state = aid in site.state_areas
@@ -1281,7 +1288,7 @@ def build(site):
              f'{esc(phrase)}: {type_summary(ports)}{", in " + esc(join_words(site.countries[c]["name"] for c in countries)) if len(countries) > 1 else ""}.</p>'],
             [photo_block(a, a["name"]),
              f'    <section class="loc-section"><h2>Yacht fuelling locations {esc(phrase)}</h2>{lists}</section>',
-             hubs_block(site, ports)],
+             hubs_block(site, ports, here=path)],
             [guide_block(a), visitor_block(a)],
             end_actions(a, phrase))
         page(path, seo_title(sname(a), asup), seo_desc(site, asup, sname(a), len(ports), phrase),
@@ -1326,7 +1333,7 @@ def build(site):
             'A key refuelling stop on long passages.' if p.get("transit_hub") else "",
             f'Formerly {esc(former["name"])}.' if former else "", aka(p)) if x)
         near = site.nearest(p)
-        near_html = "".join(f'<li>{link(site.port_path[q["id"]], q["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
+        near_html = "".join(f'<li>{link(site.link_path(q, path), q["name"])} <span class="loc-dist">{nm_text(d)}</span></li>'
                             for d, q in near)
         type_word = p["location_type"].lower()
         isl_name = site.islands[iid]["name"] if iid and iid not in site.merged_island else None
