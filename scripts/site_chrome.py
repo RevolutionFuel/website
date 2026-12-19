@@ -203,7 +203,7 @@ ORGANIZATION = {
                       "availableLanguage": "English",
                       # schema.org wants an OpeningHoursSpecification here; "Mo-Su 00:00-23:59" is the openingHours text form
                       "hoursAvailable": {"@type": "OpeningHoursSpecification",
-                                         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+                                         "dayOfWeek": ["https://schema.org/" + d for d in ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")],
                                          "opens": "00:00", "closes": "23:59"}}],
     "identifier": [{"@type": "PropertyValue", "propertyID": "UK company number", "value": "10142387"}],
     "vatID": "GB243763792",
