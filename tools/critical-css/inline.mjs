@@ -19,7 +19,7 @@ import { join, dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const SKIP = new Set(['.git', 'node_modules', 'brand', 'tools', 'scripts', 'assets', 'supabase']);
+const SKIP = new Set(['.git', 'node_modules', 'brand', 'tools', 'scripts', 'assets', 'supabase', 'dist']);   // dist: the published copy assemble.sh makes (gitignored)
 // The front page opens on black with the logo animation, which waits for the full stylesheet so it
 // isn't restyled mid-animation (a stutter); it gains nothing from this, so it is left as it is.
 const LEAVE = new Set([join(ROOT, 'index.html')]);

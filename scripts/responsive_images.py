@@ -31,7 +31,7 @@ WIDTHS = (480, 960)
 BIG = 1280                      # extra copy for stock and own photos at least 1400 px wide
 JPEG_MAX_W, JPEG_Q, JPEG_REDO_KB = 1600, 82, 330
 WEBP_Q = 78
-SKIP_DIRS = {".git", "brand", "tools", "node_modules", "scripts"}
+SKIP_DIRS = {".git", "brand", "tools", "node_modules", "scripts", "dist"}   # dist: the published copy (assemble.sh)
 
 # Where each photo sits on the page decides the sizes attribute (CSS: site.css).
 SIZES = [

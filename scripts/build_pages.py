@@ -918,7 +918,7 @@ NOT_FOUND_BODY = """  <main id="main" tabindex="-1">
         <p>Were you looking for:</p>
         <ul></ul>
       </div>
-      <form class="nf-search" action="{P}yacht-fuel/#list" method="get" role="search">
+      <form class="nf-search" action="{P}yacht-fuel/#list" method="get" role="search" aria-label="Search fuel locations">
         <label for="nf-q">Search our fuelling locations</label>
         <div><input id="nf-q" name="q" type="search" placeholder="Port, marina, island or country" autocomplete="off"><button class="btn btn-gold" type="submit">Search</button></div>
       </form>
