@@ -367,3 +367,20 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
   </div>
   <div class="hi-tag" aria-hidden="true"></div>
   <span class="hi-hint" aria-hidden="true">Scroll</span>"""
+
+
+# The opening's tagline (home-intro.js) is a copy of the h1, one span per word, written into the page rather than
+# built by the script: Lighthouse takes this line as the page's largest paint (19 Dec 2026), so it must be in the
+# first frame. The words stay transparent until the opening brings them in. Kept in step with the h1 automatically.
+def _tagline(body):
+    import html as _html, re as _re
+    m = _re.search(r'<h1 id="home-h1">([^<]+)</h1>', body)
+    assert m, "front-page h1 not found"
+    words = _html.unescape(m.group(1)).split()
+    spans = " ".join(f"<span>{_html.escape(w)}</span>" for w in words)
+    empty = '<div class="hi-tag" aria-hidden="true"></div>'
+    assert empty in body, "tagline placeholder not found"
+    return body.replace(empty, f'<div class="hi-tag" aria-hidden="true">{spans}</div>')
+
+
+HOME_BODY = _tagline(HOME_BODY)

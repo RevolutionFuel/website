@@ -133,12 +133,22 @@ function measure() {
 // Words of the h1, each in its own span, laid out at the h1's own font. Under the logo they sit on one
 // line about as wide as the logo; on the move each flies to where that word is in the h1 at the end.
 const TAG = [], TAGM = {};
+// The word spans come already written in the page (scripts/home_page.py, 19 Dec 2026): Lighthouse counts this
+// line (its spaces paint, though every word is still transparent) as the page's largest paint, so it has to be
+// there in the first frame rather than appear once this script has run. Built here only if they're missing.
 if (intro && !still && tagEl && h1 && h1.firstChild && h1.firstChild.nodeType === 3) {
-  h1.textContent.trim().split(/\s+/).forEach((w, i) => {
-    if (i) tagEl.append(' ');
-    const el = document.createElement('span'); el.textContent = w; tagEl.append(el);
-    TAG.push({ el, word: w });
-  });
+  const words = h1.textContent.trim().split(/\s+/);
+  const spans = [...tagEl.querySelectorAll(':scope > span')];
+  if (spans.length === words.length && spans.every((el, i) => el.textContent === words[i])) {
+    spans.forEach((el, i) => TAG.push({ el, word: words[i] }));
+  } else {
+    tagEl.textContent = '';
+    words.forEach((w, i) => {
+      if (i) tagEl.append(' ');
+      const el = document.createElement('span'); el.textContent = w; tagEl.append(el);
+      TAG.push({ el, word: w });
+    });
+  }
 }
 function measureTag() {
   if (!TAG.length || !L.vw) return;
