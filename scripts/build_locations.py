@@ -1032,6 +1032,35 @@ def map_data(site):
     return json.dumps({"t": TYPE_ORDER, "k": keys, "p": rows}, ensure_ascii=False, separators=(",", ":"))
 
 
+PLACES = "places.json"
+
+
+def places_data(site):
+    """Every public location with its country and island, for the voyage planner's From/To lists and the
+    enquiry form's location suggestions (assets/js/places.js), so neither has to ask the database from each
+    visitor's browser (K6, 20 Dec 2026). Database names and aliases, as the planner used before.
+    {"t": types, "c": [[country, [aliases]]], "i": [[island, country index, [aliases]]],
+     "p": [[name, lat, lon, type index, hub, country index, island index or -1]]}"""
+    cidx, iidx, countries, islands, rows = {}, {}, [], [], []
+    for p in sorted(site.ports, key=lambda p: p["name"]):
+        if p.get("latitude") is None or p.get("longitude") is None:
+            continue
+        cid = p["country_id"]
+        if cid not in cidx:
+            cidx[cid] = len(countries)
+            countries.append([site.countries[cid]["name"], list(site.countries[cid].get("aliases") or [])])
+        ii, iid = -1, p.get("island_id")
+        if iid and iid in site.islands:
+            if iid not in iidx:
+                iidx[iid] = len(islands)
+                islands.append([site.islands[iid]["name"], cidx[cid], list(site.islands[iid].get("aliases") or [])])
+            ii = iidx[iid]
+        t = p["location_type"] if p["location_type"] in TYPE_ORDER else "Port"
+        rows.append([p["name"], round(float(p["latitude"]), 5), round(float(p["longitude"]), 5),
+                     TYPE_ORDER.index(t), 1 if p.get("transit_hub") else 0, cidx[cid], ii])
+    return json.dumps({"t": TYPE_ORDER, "c": countries, "i": islands, "p": rows}, ensure_ascii=False, separators=(",", ":"))
+
+
 def map_key_item(file, label, cls, short=None):
     """short: a shorter label for phones."""
     text = f'<span class="k-long">{label}</span><span class="k-short">{short}</span>' if short else label
@@ -1122,6 +1151,7 @@ def build(site):
     data = map_data(site)
     (OUT / MAP_DATA).write_text(data, encoding="utf-8")
     dv = "?v=" + hashlib.sha1(data.encode("utf-8")).hexdigest()[:8]
+    (OUT / PLACES).write_text(places_data(site), encoding="utf-8")   # the planner's and enquiry form's place list (K6)
 
     # ---- countries
     for cid, path in site.country_path.items():
