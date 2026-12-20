@@ -120,7 +120,7 @@ PAGES = {
         <article class="why">
           <span class="why-num">5</span>
           <h3>Flexible credit, clear invoices</h3>
-          <p>No need to pay up front. Once a yacht has completed a simple credit application, we can supply on account, typically on 21-day terms from delivery, with flexibility where needed. Invoices are issued promptly and can be raised in the yacht&rsquo;s own currency at competitive exchange rates.</p>
+          <p>No need to pay for fuel up front. <a href="credit-application.html">Apply for a credit account</a> and we can supply on flexible payment terms. Invoices are issued promptly and can be raised in the yacht&rsquo;s own currency at competitive exchange rates.</p>
         </article>
         <article class="why">
           <span class="why-num">6</span>
@@ -486,7 +486,7 @@ PAGES = {
         body="""  <main id="main" tabindex="-1">
     <figure class="photo-band band-terminal"><img src="../assets/img/site/fuel-terminal.webp" alt="Fuel storage tanks on a harbour mole, with tankers in the bay beyond" width="1920" height="600" fetchpriority="high"></figure>
     <h1>Market report and yacht fuel prices</h1>
-    <p class="lead">Yacht fuel prices follow the oil market. Brent crude is the benchmark that marine gasoil, and so superyacht diesel, moves with. Follow it here to see which way fuel prices are heading before you plan a fill.</p>
+    <p class="lead">Brent crude gives an indication of market direction. Your delivered yacht fuel price also depends on gasoil prices, local taxes, exchange rates and delivery costs. You can use this data to indicate which way fuel prices are moving before you plan a fill.</p>
 
     <section class="market-changes" aria-label="Brent crude oil price change">
       <h2>Brent crude oil price change</h2>
@@ -751,7 +751,7 @@ PAGES = {
       <p class="cl d1" id="clause-1.16"><span class="cn">1.16</span> “In writing” or “written” includes email and messages sent by text, WhatsApp or any other messaging service, but does not include anything said orally, whether in person or by telephone, unless the Seller has confirmed it in writing;</p>
       <h2 id="clause-2">2. Nomination</h2>
       <p class="cl d1" id="clause-2.1"><span class="cn">2.1</span> For each Delivery:</p>
-      <p class="cl d2" id="clause-2.1.1"><span class="cn">2.1.1</span> the Buyer shall give the Seller, unless otherwise agreed by the Seller, not less than 5 days written notice specifying the name of the Vessel, the Vessel’s agent, contact name and details, Delivery Port, the estimated arrival date and time of the Vessel and the required grades and quantities of Marine Fuels and/or Lubricants;</p>
+      <p class="cl d2" id="clause-2.1.1"><span class="cn">2.1.1</span> the Buyer shall give the Seller, unless otherwise agreed by the Seller, not less than 5 days’ written notice specifying the name of the Vessel, the Vessel’s agent, contact name and details, Delivery Port, the estimated arrival date and time of the Vessel and the required grades and quantities of Marine Fuels and/or Lubricants;</p>
       <p class="cl d2" id="clause-2.1.2"><span class="cn">2.1.2</span> The Seller will contact the Buyer by telephone or in writing and provide details of the price (the “Offer”), availability and any other unique terms and conditions applicable. The Buyer must respond to confirm acceptance of the Offer by either telephone or in writing (the “Nomination”);</p>
       <p class="cl d2" id="clause-2.1.3"><span class="cn">2.1.3</span> By making the Nomination the Buyer shall be deemed to have accepted and agreed to these Terms and Conditions;</p>
       <p class="cl d2" id="clause-2.1.4"><span class="cn">2.1.4</span> If the Buyer gives a Nomination to the Seller which provides less than 5 days notice, the Seller will use reasonable endeavours, but will be under no duty, to fulfill the Buyer’s requirements;</p>

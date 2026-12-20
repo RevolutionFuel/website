@@ -128,7 +128,8 @@ function valueOf(el) {
   if (el.type === 'number' && Number.isFinite(+v)) v = (+v).toLocaleString('en-GB', { maximumFractionDigits: 3 });
   if (el.dataset.unit) {
     const u = form.querySelector(`[name="${el.dataset.unit}"]`);
-    if (u?.value) v += ` ${u.selectedOptions[0].textContent.trim()}`;
+    // "4,000 litres", not "4,000 Litres"; "US gallons" keeps its capitals
+    if (u?.value) v += ` ${u.selectedOptions[0].textContent.trim().replace(/^[A-Z](?![A-Z])/, c => c.toLowerCase())}`;
   }
   return v;
 }

@@ -275,7 +275,11 @@ async function sendEmail(p: Payload, ref: string, files: Upload[] = [], delayed 
 // with the reference; attachments are named, not attached. Replies go to the fuel desk.
 function renderCopy(p: Payload, ref: string, files: Upload[] = []) {
   const isEnq = p.kind === "enquiry";
-  const first = (p.contact.name || "").split(/\s+/)[0];
+  // Greet by first name, but a name that starts with a title keeps it whole:
+  // "John Sipson" -> "Dear John", "Captain Smith" -> "Dear Captain Smith".
+  const words = (p.contact.name || "").trim().split(/\s+/).filter(Boolean);
+  const TITLES = /^(captain|capt|chief|mr|mrs|ms|miss|mx|dr|sir|dame|lady|lord|madam|madame)\.?$/i;
+  const first = words.length && TITLES.test(words[0]) ? (words.length > 1 ? words.join(" ") : "") : (words[0] || "");
   const subject = subjectLine(p);
   const intro = isEnq
     ? "Thank you for your enquiry. It is with our fuel desk, and we will reply with prices and delivery options."
@@ -309,7 +313,7 @@ function renderCopy(p: Payload, ref: string, files: Upload[] = []) {
 <span style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">Web: </span><a href="https://www.revolutionfuel.com" style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;color:#1F064F;text-decoration:underline;">www.revolutionfuel.com</a><br>
 <span style="font-size:12pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;"><br></span>
 <span style="font-size:8pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">Revolution Fuel (Marine) Limited: &quot;Revolution Fuel&quot; - Registered England and Wales, No: 10142387</span><br>
-<span style="font-size:8pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">This message and attachments are intended for the recipient only and contains confidential information. Disclosure or distribution is not permitted and communications received in error should be deleted</span></p></div>`;
+<span style="font-size:8pt;font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',Arial,sans-serif;">This message and any attachments are intended for the recipient only and contain confidential information. Disclosure or distribution is not permitted, and communications received in error should be deleted.</span></p></div>`;
   text += `\nRevolution Fuel
 The trading name of Revolution Fuel (Marine) Limited
 Silverstream House, 45 Fitzroy Street, London, W1T 6EB
@@ -319,7 +323,7 @@ Email: fuel@revolutionfuel.com
 Web: www.revolutionfuel.com
 
 Revolution Fuel (Marine) Limited: "Revolution Fuel" - Registered England and Wales, No: 10142387
-This message and attachments are intended for the recipient only and contains confidential information. Disclosure or distribution is not permitted and communications received in error should be deleted
+This message and any attachments are intended for the recipient only and contain confidential information. Disclosure or distribution is not permitted, and communications received in error should be deleted.
 `;
   return { subject, html, text };
 }
