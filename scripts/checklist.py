@@ -141,11 +141,11 @@ def body():
 
     <section class="prose cl-intro">
       <div class="btn-row">
-        <a class="btn btn-gold" href="{PDF}" download>Download the PDF</a>
+        <a class="btn btn-gold" href="{PDF}" download>Download the blank PDF</a>
         <button type="button" class="btn btn-outline" data-print>Print this page</button>
       </div>
       <p class="hint"><strong>No bunker delivery note from the supplier?</strong> Download our <a href="{BDN}" download>yacht bunker delivery note</a> (one A4 page, unbranded), with every item MARPOL Annex VI requires, for the supplier&rsquo;s representative to complete and sign. <a href="{P}yacht-bunker-delivery-note/">What a bunker delivery note must contain</a>.</p>
-      <p class="hint">Ticks and notes made on screen print with the page, but they are not saved when you leave it. The steps behind each check are explained in the guide: <a href="{P}guide/08-yacht-bunkering-procedures-and-best-practices/">bunkering procedures</a> and <a href="{P}guide/09-bunkering-disputes-fuel-quality-and-quantity-claims/">bunkering disputes</a>.</p>
+      <p class="hint">Tick it through on screen, then use <strong>Save or share as PDF</strong> at the end to keep a copy or send it from your own email. Ticks and notes are not saved when you leave the page. The steps behind each check are explained in the guide: <a href="{P}guide/08-yacht-bunkering-procedures-and-best-practices/">bunkering procedures</a> and <a href="{P}guide/09-bunkering-disputes-fuel-quality-and-quantity-claims/">bunkering disputes</a>.</p>
     </section>
 
     <article class="cl-sheet" aria-labelledby="cl-title">
@@ -258,6 +258,16 @@ def body():
             <tr><th scope="row">Delivery operator</th><td><input type="text" aria-label="Delivery operator's name"></td><td></td><td><input type="text" aria-label="Time"></td></tr>
           </tbody>
         </table>
+      </section>
+
+      <section class="cl-save" aria-labelledby="cl-save-h">
+        <h2 id="cl-save-h">Finished? Keep a copy</h2>
+        <p>Make a PDF of the completed checklist, with your ticks and notes. On a phone or tablet it opens your share menu, so you can email it, message it or save it to Files; on a computer it downloads. The PDF is made on your device: nothing is sent to us.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold" data-save-pdf>Save or share as PDF</button>
+          <button type="button" class="btn btn-outline" data-print>Print</button>
+        </div>
+        <p class="cl-save-status" role="status" aria-live="polite"></p>
       </section>
 
       <footer class="cl-foot">

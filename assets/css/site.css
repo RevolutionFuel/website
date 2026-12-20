@@ -2031,13 +2031,9 @@ a.gloss:hover { color: var(--rf-purple-900); text-decoration: underline solid va
 .cl-unit legend { float: left; margin-right: 0.6rem; padding: 0; font-weight: 600; color: var(--rf-purple-900); }
 .cl-unit label { display: inline-flex; gap: 0.35rem; align-items: center; cursor: pointer; }
 .cl-unit input { accent-color: var(--rf-purple-900); margin: 0; }
-.cl-email { margin-top: 1.6rem; padding: 1rem 1.2rem; background: var(--rf-purple-50); border-radius: 10px; }
-.cl-email h2 { margin: 0 0 0.3rem; border: 0; padding: 0; font-size: 1.1rem; color: var(--rf-purple-900); }
-.cl-email p { margin: 0 0 0.6rem; font-size: 0.9rem; }
-.cl-email-form { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: flex-end; }
-.cl-email-form .cl-field { flex: 1 1 16rem; }
-.cl-email-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.cl-email-status { margin: 0.5rem 0 0 !important; font-weight: 600; }
-.cl-email-status.ok { color: var(--rf-purple-900); }
-.cl-email-status.err { color: #B3261E; }
-@media print { .cl-email { display: none !important; } }
+.cl-save { margin-top: 1.6rem; padding: 1rem 1.2rem; background: var(--rf-purple-50); border-radius: 10px; }
+.cl-save h2 { margin: 0 0 0.3rem; border: 0; padding: 0; font-size: 1.1rem; color: var(--rf-purple-900); }
+.cl-save p { margin: 0 0 0.7rem; font-size: 0.9rem; }
+.cl-save-status { margin: 0.5rem 0 0 !important; font-weight: 600; color: var(--rf-purple-900); }
+.cl-save-status.err { color: #B3261E; }
+@media print { .cl-save { display: none !important; } }

@@ -11,6 +11,7 @@ Each folder name carries the version; the files are the packages' own `dist` bui
 | `maplibre-gl-5.24.0/` | maplibre-gl 5.24.0 (BSD-3) | the vector base map inside Leaflet |
 | `maplibre-gl-leaflet-0.1.4/` | @maplibre/maplibre-gl-leaflet 0.1.4 (ISC) | joins the two |
 | `leaflet.markercluster-1.5.3/` | leaflet.markercluster 1.5.3 (MIT) | loaded by `rf-map.js` where clustering is used |
+| `jspdf-4.2.1/` | jsPDF 4.2.1 (MIT), `dist/jspdf.umd.min.js` | loaded on demand by `assets/js/checklist.js` ("Save or share as PDF") |
 | `supabase-js-2.120.1.mjs` | @supabase/supabase-js 2.120.1 (MIT), bundled to one ES module | `assets/js/supabase.js` |
 
 ## Updating one
