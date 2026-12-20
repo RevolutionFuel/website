@@ -16,7 +16,44 @@ headroom();                               // the header slides away on scrolling
 import { siteMenu } from './site-menu.js?v=3fb5c700';
 siteMenu();                               // the menu's location search, focus and closing (site-menu.js)
 // "Try a colour" preview: only with ?colours in the address, or while its panel is open (colour-preview.js)
-if (/[?&]colours(=|&|$)/.test(location.search) || document.documentElement.dataset.rfColours === 'panel') import('./colour-preview.js?v=0bcde01c');
+if (/[?&]colours(=|&|$)/.test(location.search) || document.documentElement.dataset.rfColours === 'panel') import('./colour-preview.js?v=1d65bbc4').catch(() => {});
+
+// Office colour (John, 20 Dec 2026): visitors from the office's address see the site in the "Ocean" colour, everyone
+// else in the brand purple. Only on the Cloudflare hosts, which answer /cdn-cgi/trace with the visitor's address
+// (same site, no outside service). Checked once a day per browser, after the page has loaded, so it never slows a
+// page; the result is kept in localStorage ('rf-ip-colours') and the script in every page's head applies it before
+// the page first paints. The address is held only as its SHA-256, so it isn't published in the code.
+const OFFICE_IP_SHA256 = '6f8a3452d7a8e1eab2d3c5266dd9da6ca7c2f6f4762b50e32b3f90461a6f505f';
+const OFFICE_COLOURS = { main: '#063B5C', accent: '#F7BF4A', greys: true };
+if (/(^|\.)revolutionfuel\.com$/.test(location.hostname) && window.crypto?.subtle) {
+  const later = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 5000 }) : setTimeout(f, 1500));
+  const run = () => later(() => officeColours().catch(() => {}));
+  document.readyState === 'complete' ? run() : addEventListener('load', run, { once: true });
+}
+async function officeColours() {
+  const KEY = 'rf-ip-colours';
+  let had = null;
+  try { had = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* storage blocked: nothing to remember */ }
+  if (had && Date.now() - had.t < 864e5) return;                    // checked in the last day
+  const trace = await fetch('/cdn-cgi/trace', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : ''));
+  const ip = /^ip=(.+)$/m.exec(trace)?.[1]?.trim();
+  if (!ip) return;
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
+  const office = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('') === OFFICE_IP_SHA256;
+  const root = document.documentElement, preview = root.dataset.rfColours;   // a ?colours preview takes precedence
+  if (office) {
+    const { variables } = await import('./colour-scale.js?v=08b05a0b');
+    const v = variables(OFFICE_COLOURS);
+    localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v }));
+    if (!preview && !had?.v) {
+      for (const [k, val] of Object.entries(v)) root.style.setProperty(k, val);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', v['--rf-purple-900']);
+    }
+  } else {
+    localStorage.setItem(KEY, JSON.stringify({ t: Date.now() }));
+    if (had?.v && !preview) for (const k of Object.keys(had.v)) root.style.removeProperty(k);
+  }
+}
 
 const VISITS = 'rf.visits', LAUNCH = 'rf.launch', PLAN = 'rf.plan';
 const MAX_VISITS = 25;                    // kept in the browser
