@@ -260,17 +260,6 @@ def body():
         </table>
       </section>
 
-      <section class="cl-email" aria-labelledby="cl-email-h">
-        <h2 id="cl-email-h">Email me a copy</h2>
-        <p>Send the completed checklist, with your ticks and notes, to your own inbox. We use the address only to send this copy and don&rsquo;t keep it.</p>
-        <form class="cl-email-form" novalidate>
-          <label class="cl-field"><span>Your email address</span><input type="email" name="email" autocomplete="email" required></label>
-          <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-          <button type="submit" class="btn btn-gold">Email me a copy</button>
-        </form>
-        <p class="cl-email-status" role="status" aria-live="polite"></p>
-      </section>
-
       <footer class="cl-foot">
         <p><strong>Revolution Fuel, 24 hours a day:</strong> +44 20 7383 7072 &middot; fuel@revolutionfuel.com &middot; www.revolutionfuel.com</p>
         <p>General guidance only. Follow the yacht&rsquo;s own procedures and the requirements of its flag state, the port and the delivery operator. Revolution Fuel (Marine) Limited, registered in England and Wales, company number 10142387. Registered office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom.</p>
