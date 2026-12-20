@@ -2039,73 +2039,103 @@ a.gloss:hover { color: var(--rf-purple-900); text-decoration: underline solid va
 @media print { .cl-save { display: none !important; } }
 
 /* ---------- Yacht bunker delivery note to fill in on screen (yacht-bunker-delivery-note/, 20 Dec 2026) ----------
-   Unbranded like the blank form (tools/bdn-template/bdn.html); prints as that one A4 page. assets/js/bdn.js makes the PDF. */
-.bdn-wrap { max-width: 52rem; margin: 1.5rem auto 0; }
+   Styled like the bunkering checklist but unbranded (no logo or company details). Prints as one A4 page, which is also
+   the blank form (tools/policy-pdf/make.mjs prints this page empty). assets/js/bdn.js draws the same look as a PDF. */
+.bdn-wrap { max-width: 58rem; margin: 1.5rem auto 0; }
 .bdn-note { font-size: 0.85rem; color: var(--rf-neutral-600); margin: 0 0 0.6rem; }
-.bdn-sheet { background: #fff; color: #111; border: 1px solid var(--rf-neutral-200); border-radius: 10px; padding: 1.4rem 1.5rem; font-size: 0.9rem; }
-.bdn-sheet h2 { margin: 0 0 0.3rem; border: 0; padding: 0; font-size: 1.6rem; color: #111; }
-.bdn-lead { font-size: 0.82rem; color: #333; margin: 0 0 0.9rem; }
-.bdn-sheet b { display: inline-block; min-width: 1.4rem; color: #555; }
-.bdn-rows { border: 1.5px solid #222; }
-.bdn-row { display: grid; grid-template-columns: 14rem 1fr; border-bottom: 1.5px solid #222; }
-.bdn-row:last-child { border-bottom: 0; }
-.bdn-row > span { background: #f1f1f1; border-right: 1.5px solid #222; padding: 0.45rem 0.6rem; font-weight: 600; font-size: 0.85rem; }
-.bdn-sheet input, .bdn-sheet textarea { font: inherit; border: 0; background: transparent; padding: 0.45rem 0.6rem; width: 100%; min-width: 0; resize: vertical; color: #111; }
-.bdn-sheet input:focus, .bdn-sheet textarea:focus { outline: 2px solid var(--rf-blue-600); outline-offset: -2px; }
-.bdn-table-wrap { overflow-x: auto; margin-top: 0.8rem; }
-.bdn-table { width: 100%; min-width: 38rem; border-collapse: collapse; table-layout: fixed; }
-.bdn-table th, .bdn-table td { border: 1.5px solid #222; }
-.bdn-table th { text-transform: none; letter-spacing: normal; color: #111; background: #f1f1f1; text-align: left; vertical-align: top; padding: 0.4rem 0.45rem; font-size: 0.78rem; font-weight: 600; }
+.bdn-sheet { background: #fff; color: var(--rf-neutral-900); border: 1px solid var(--rf-neutral-200); border-top: 6px solid var(--rf-purple-900); border-radius: 12px; padding: 1.4rem 1.6rem 1.2rem; font-size: 0.9rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bdn-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding-bottom: 0.7rem; border-bottom: 3px solid var(--rf-gold-300); }
+.bdn-head h2 { margin: 0; border: 0; padding: 0; font-size: 1.6rem; line-height: 1.15; color: var(--rf-purple-900); }
+.bdn-head p { margin: 0; text-align: right; font-size: 0.78rem; line-height: 1.4; color: var(--rf-neutral-600); }
+.bdn-head p strong { color: var(--rf-purple-900); }
+.bdn-lead { margin: 0.5rem 0 0; font-size: 0.82rem; color: var(--rf-neutral-600); }
+.bdn-sec { margin-top: 1.1rem; }
+.bdn-sec > h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.55rem; padding: 0 0 0.3rem; border-bottom: 2px solid var(--rf-purple-900); font-size: 1.05rem; color: var(--rf-purple-900); }
+.bdn-n { display: inline-grid; place-items: center; flex: none; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--rf-purple-900); color: var(--rf-gold-300); font-size: 0.7rem; font-weight: 700; font-style: normal; line-height: 1; }
+.bdn-sec > h3 .bdn-n { width: 1.6rem; height: 1.6rem; font-size: 0.8rem; }
+.bdn-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem 1.2rem; }
+.bdn-f { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.bdn-f.two { grid-column: span 2; }
+.bdn-f > span, .bdn-label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--rf-purple-900); }
+.bdn-sheet input, .bdn-sheet textarea { font: inherit; font-size: 0.92rem; color: var(--rf-neutral-900); background: transparent; border: 0; border-bottom: 1px solid var(--rf-neutral-400); border-radius: 0; padding: 0.3rem 0.1rem; width: 100%; min-width: 0; }
+.bdn-sheet textarea { display: block; resize: vertical; margin-top: 0.15rem; padding: 0.35rem 0.55rem; border: 1px solid var(--rf-neutral-300); border-radius: 8px; background: #fff; line-height: 1.45; }
+.bdn-sheet input:focus, .bdn-sheet textarea:focus { outline: 2px solid var(--rf-blue-600); outline-offset: 1px; }
+.bdn-table-wrap { overflow-x: auto; }
+.bdn-table { width: 100%; min-width: 38rem; border-collapse: collapse; table-layout: fixed; font-size: 0.82rem; }
+.bdn-table th, .bdn-table td { border: 1px solid var(--rf-neutral-200); }
+.bdn-table th { text-transform: none; letter-spacing: normal; background: var(--rf-purple-50); color: var(--rf-purple-900); text-align: left; vertical-align: top; padding: 0.45rem 0.5rem; font-weight: 600; line-height: 1.3; }
 .bdn-table th:first-child { width: 31%; }
-.bdn-table th small { display: block; font-weight: 400; color: #444; margin-top: 0.15rem; }
-.bdn-table td input { padding: 0.5rem 0.4rem; }
-.bdn-unit { display: block; margin-top: 0.3rem; font-weight: 400; }
-.bdn-unit input { border-bottom: 1px solid #222; padding: 0.15rem 0.2rem; background: #fff; }
-.bdn-sheet h3 { font-size: 1rem; margin: 1rem 0 0.35rem; color: #111; }
-.bdn-decl { border: 1.5px solid #222; padding: 0.6rem 0.8rem; font-size: 0.85rem; }
-.bdn-decl p { margin: 0 0 0.4rem; }
-.bdn-tick { display: flex; gap: 0.55rem; align-items: flex-start; margin: 0.35rem 0 0.35rem 0.4rem; cursor: pointer; }
-.bdn-tick.sub { margin-left: 2.2rem; }
-.bdn-tick > input { flex: none; width: 1rem; height: 1rem; margin-top: 0.1rem; accent-color: #111; }
-.bdn-limit { display: inline; width: 5rem !important; border-bottom: 1px solid #222 !important; padding: 0 0.2rem !important; }
-.bdn-sign { display: grid; grid-template-columns: 1fr 17rem; grid-template-rows: auto auto auto; border: 1.5px solid #222; margin-top: 0.7rem; }
-.bdn-sign span { display: block; padding: 0.35rem 0.6rem 0; font-weight: 600; font-size: 0.8rem; }
-.bdn-s-name { grid-column: 1; grid-row: 1; border-bottom: 1.5px solid #222; }
-.bdn-s-sig { grid-column: 1; grid-row: 2; border-bottom: 1.5px solid #222; position: relative; }
-.bdn-s-date { grid-column: 1; grid-row: 3; }
-.bdn-s-stamp { grid-column: 2; grid-row: 1 / 4; border-left: 1.5px solid #222; min-height: 9rem; }
-.bdn-pad { display: block; width: 100%; height: 5.5rem; touch-action: none; cursor: crosshair; }
-.bdn-clear { position: absolute; right: 0.4rem; top: 0.3rem; font: inherit; font-size: 0.75rem; background: none; border: 1px solid var(--rf-neutral-400); border-radius: 4px; padding: 0.1rem 0.45rem; cursor: pointer; }
-.bdn-foot { margin: 0.8rem 0 0; font-size: 0.75rem; color: #444; }
+.bdn-table th .bdn-n { display: grid; margin: 0 0 0.3rem; }
+.bdn-table th small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--rf-neutral-600); margin-top: 0.15rem; }
+.bdn-table td { height: 2.3rem; padding: 0 0.3rem; }
+.bdn-table td input { border: 0; height: 100%; }
+.bdn-unit { display: flex; align-items: baseline; gap: 0.3rem; margin-top: 0.35rem; font-weight: 400; font-size: 0.75rem; color: var(--rf-neutral-600); }
+.bdn-unit input { flex: 1; background: #fff; padding: 0.05rem 0.2rem; font-size: 0.82rem; }
+.bdn-decl > p { margin: 0 0 0.5rem; font-size: 0.86rem; }
+.bdn-ticks { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rf-neutral-200); border-radius: 8px; overflow: hidden; }
+.bdn-ticks li + li { border-top: 1px solid var(--rf-neutral-200); }
+.bdn-tick { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.45rem 0.7rem; font-size: 0.88rem; line-height: 1.4; cursor: pointer; }
+.bdn-tick:hover { background: var(--rf-purple-50); }
+.bdn-tick.sub { padding-left: 2.6rem; }
+.bdn-tick > input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0.05rem 0 0; accent-color: var(--rf-purple-900); }
+.bdn-sheet .bdn-limit { display: inline; width: 5.5rem; padding: 0 0.2rem; font-size: inherit; }
+.bdn-sign { display: grid; grid-template-columns: 1fr 1fr 16rem; grid-template-rows: auto 1fr; gap: 0.7rem 1.2rem; margin-top: 0.9rem; }
+.bdn-s-name { grid-column: 1; grid-row: 1; }
+.bdn-s-date { grid-column: 2; grid-row: 1; }
+.bdn-s-sig { grid-column: 1 / 3; grid-row: 2; position: relative; }
+.bdn-s-stamp { grid-column: 3; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 0.3rem; }
+.bdn-s-stamp > div { flex: 1; min-height: 8.5rem; border: 1.5px dashed var(--rf-neutral-300); border-radius: 8px; }
+.bdn-pad { display: block; width: 100%; height: 5.5rem; margin-top: 0.2rem; border: 1px solid var(--rf-neutral-300); border-radius: 8px; background: #fff; touch-action: none; cursor: crosshair; }
+.bdn-clear { position: absolute; right: 0.4rem; top: 1.45rem; font: inherit; font-size: 0.75rem; color: var(--rf-purple-900); background: #fff; border: 1px solid var(--rf-neutral-300); border-radius: 4px; padding: 0.1rem 0.45rem; cursor: pointer; }
+.bdn-foot { margin: 1rem 0 0; padding-top: 0.6rem; border-top: 3px solid var(--rf-gold-300); font-size: 0.75rem; color: var(--rf-neutral-600); }
+.bdn-foot strong { color: var(--rf-purple-900); }
 .bdn-save { max-width: none; }
 @media (max-width: 640px) {
-  .bdn-sheet { padding: 1rem 0.8rem; border-radius: 0; margin: 0 -1rem; }
-  .bdn-row { grid-template-columns: 1fr; }
-  .bdn-row > span { border-right: 0; border-bottom: 1px solid #222; }
+  .bdn-sheet { padding: 1rem 0.9rem; border-radius: 0; margin: 0 -1rem; }
+  .bdn-head { flex-direction: column; align-items: flex-start; }
+  .bdn-head p { text-align: left; }
+  .bdn-fields { grid-template-columns: 1fr; }
+  .bdn-f.two { grid-column: auto; }
   .bdn-sign { grid-template-columns: 1fr; }
-  .bdn-s-stamp { grid-column: 1; grid-row: 4; border-left: 0; border-top: 1.5px solid #222; min-height: 7rem; }
+  .bdn-s-name, .bdn-s-date, .bdn-s-sig, .bdn-s-stamp { grid-column: 1; grid-row: auto; }
+  .bdn-s-stamp > div { min-height: 7rem; }
 }
 @media print {
   body:has(.bdn-sheet) header.site, body:has(.bdn-sheet) footer.site, body:has(.bdn-sheet) .skip-link,
   body:has(.bdn-sheet) main > :not(.bdn-wrap), .bdn-note, .bdn-save, .bdn-clear { display: none !important; }
-  body:has(.bdn-sheet), body:has(.bdn-sheet) main { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+  html:has(.bdn-sheet), body:has(.bdn-sheet), body:has(.bdn-sheet) main { background: #fff !important; padding: 0 !important; margin: 0 !important; }
   .bdn-wrap { max-width: none; margin: 0; }
-  html:has(.bdn-sheet) { background: #fff !important; }
-  .bdn-sheet { border: 0; border-radius: 0; padding: 0; font-size: 8.6pt; line-height: 1.3; }
-  .bdn-lead { font-size: 8pt; margin-bottom: 3mm; }
-  .bdn-row > span { padding: 1.2mm 2mm; font-size: 8.5pt; }
-  .bdn-table th { padding: 1.2mm 1.5mm; font-size: 7.8pt; }
-  .bdn-decl { padding: 2mm 3mm; font-size: 8.2pt; }
-  .bdn-decl p { margin-bottom: 1mm; }
-  .bdn-tick { margin: 0.8mm 0 0.8mm 1.5mm; }
-  .bdn-sheet h3 { margin: 3.5mm 0 1.2mm; font-size: 10pt; }
-  .bdn-foot { margin-top: 2.5mm; font-size: 7.2pt; }
-  .bdn-sheet textarea { resize: none; }
-  .bdn-pad { height: 13mm; }
-  .bdn-sheet h2 { font-size: 19pt; }
-  .bdn-table { min-width: 0; }
-  .bdn-table td input { height: 7mm; padding-top: 0; padding-bottom: 0; }
-  .bdn-row textarea { min-height: 17mm; height: 17mm; }
-  .bdn-s-stamp { min-height: 32mm; }
-  .bdn-sheet input, .bdn-sheet textarea { padding: 1.2mm 2mm; }
+  .bdn-sheet { border: 0; border-radius: 0; padding: 0; font-size: 8.8pt; line-height: 1.3; }
+  .bdn-head { padding-bottom: 2.2mm; }
+  .bdn-head h2 { font-size: 18pt; }
+  .bdn-head p { font-size: 7.6pt; }
+  .bdn-lead { margin-top: 1.6mm; font-size: 7.8pt; }
+  .bdn-sec { margin-top: 4.2mm; break-inside: avoid; }
+  .bdn-sec > h3 { margin-bottom: 2mm; padding-bottom: 1mm; font-size: 11pt; }
+  .bdn-fields { gap: 2.4mm 5mm; }
+  .bdn-f > span, .bdn-label { font-size: 7.8pt; }
+  .bdn-sheet input, .bdn-sheet textarea { font-size: 9pt; padding: 1mm 0.4mm; }
+  .bdn-sheet input { height: 6.5mm; }
+  .bdn-sheet textarea { resize: none; height: 17.6mm; line-height: 1.35; padding: 1mm 2mm; }
+  .bdn-table-wrap { overflow: visible; }
+  .bdn-table { min-width: 0; font-size: 7.8pt; }
+  .bdn-table th { padding: 1.3mm 1.6mm; }
+  .bdn-table th small { font-size: 6.8pt; }
+  .bdn-table td { height: 7.8mm; }
+  .bdn-table td input { height: 7.4mm; }
+  .bdn-n { width: 4.4mm; height: 4.4mm; font-size: 6.6pt; }
+  .bdn-sec > h3 .bdn-n { width: 5.4mm; height: 5.4mm; font-size: 7.4pt; }
+  .bdn-table th .bdn-n { margin-bottom: 0.8mm; }
+  .bdn-unit { font-size: 7.2pt; }
+  .bdn-unit input { height: 4.6mm; padding: 0 0.6mm; }
+  .bdn-decl > p { font-size: 8.4pt; margin-bottom: 1.6mm; }
+  .bdn-tick { padding: 0.9mm 2.4mm; font-size: 8.4pt; line-height: 1.32; }
+  .bdn-tick.sub { padding-left: 9mm; }
+  .bdn-tick > input { width: 3.4mm; height: 3.4mm; }
+  .bdn-sheet .bdn-limit { height: auto; width: 20mm; padding: 0 0.5mm; }
+  .bdn-sign { grid-template-columns: 1fr 1fr 62mm; gap: 2.4mm 5mm; margin-top: 3mm; }
+  .bdn-pad { height: 18mm; }
+  .bdn-s-stamp > div { min-height: 32mm; }
+  .bdn-foot { margin-top: 3mm; padding-top: 1.6mm; font-size: 7.2pt; }
 }
+
