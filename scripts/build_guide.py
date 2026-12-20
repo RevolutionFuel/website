@@ -15,7 +15,7 @@ import markdown
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from glossary_links import link_terms
+from glossary_links import link_terms, link_places
 from site_chrome import ORG_ID, ORG_LOGO, SITE_URL, head, header, footer, cta_panel, fill_counts, relink, TAGLINE
 import json  # noqa: E402
 
@@ -68,30 +68,36 @@ SEO = {
 }
 
 
+# The guide's author, shown on its front page and every chapter (19 Dec 2026; on the chapters too, K5, 20 Dec 2026).
+AUTHOR = {"name": "John Sipson", "role": "Director", "since": 2008}
+# When the guide's text last changed (the "dateModified" search engines read). Update it with the text.
+GUIDE_UPDATED = "2026-12-19"
+
+
+def author_ld():
+    return {"@type": "Person", "name": AUTHOR["name"], "jobTitle": AUTHOR["role"], "worksFor": {"@id": ORG_ID},
+            "image": SITE_URL + "assets/img/team/john-avatar.webp"}
+
+
 def article_ld(p, headline):
-    """Structured data for a chapter: an Article by Revolution Fuel (pre-launch list B7)."""
+    """Structured data for a chapter: an Article by John, published by Revolution Fuel (B7; author and date K5)."""
     org = {"@type": "Organization", "@id": ORG_ID, "name": "Revolution Fuel", "url": SITE_URL,
            "logo": {"@type": "ImageObject", "url": ORG_LOGO}}
     data = {"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc_for(p),
-            "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + "guide/" + p["file"],
+            "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + "guide/" + p["file"], "dateModified": GUIDE_UPDATED,
             "isPartOf": {"@type": "Book", "name": "The Yacht Fuel Guide", "url": SITE_URL + "guide/"},
-            "author": org, "publisher": org, "image": SITE_URL + "assets/img/share/revolution-fuel-share.png"}
+            "author": author_ld(), "publisher": org, "image": SITE_URL + "assets/img/share/revolution-fuel-share.png"}
     return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
-
-
-# The guide's author, shown on its front page (19 Dec 2026; John to confirm the wording, launch list).
-AUTHOR = {"name": "John Sipson", "role": "Director", "since": 2008}
 
 
 def index_ld(headline):
     """Structured data for the guide's front page: an Article with a named author (19 Dec 2026)."""
     org = {"@type": "Organization", "@id": ORG_ID, "name": "Revolution Fuel", "url": SITE_URL,
            "logo": {"@type": "ImageObject", "url": ORG_LOGO}}
-    person = {"@type": "Person", "name": AUTHOR["name"], "jobTitle": AUTHOR["role"], "worksFor": {"@id": ORG_ID},
-              "image": SITE_URL + "assets/img/team/john-avatar.webp"}
+    person = author_ld()
     data = {"@context": "https://schema.org", "@type": "Article", "headline": headline,
             "description": "The complete guide to superyacht fuel: grades and specifications, prices and taxes, bunkering procedures, claims and fuel management.",
-            "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + "guide/", "dateModified": "2026-12-19",
+            "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + "guide/", "dateModified": GUIDE_UPDATED,
             "author": person, "publisher": org, "image": SITE_URL + "assets/img/share/revolution-fuel-share.png"}
     return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
@@ -186,6 +192,9 @@ def main():
     pages = [p for p in pages if any(l.strip() for l in p["body"])]
 
     anchor_to_file = {p["anchor"]: p["file"] for p in pages}
+    byline_html = (f'      <p class="byline byline-author"><img src="../assets/img/team/john-avatar.webp?v=2" width="96" height="96" alt="" '
+                   f'class="byline-avatar"><span>By {AUTHOR["name"]}, {AUTHOR["role"]} at Revolution Fuel and yacht fuel trader since '
+                   f'{AUTHOR["since"]}. {html.escape(byline.replace("Revolution Fuel | ", "").replace(" | Last", ", last").replace(" | ", ", "))}.</span></p>')
 
     def fix_links(html_text):
         # FAQ links like href="#types-of-yacht-fuel-..." point at chapter headings.
@@ -213,13 +222,15 @@ def main():
 
     for i, p in enumerate(pages):
         body_html = link_terms(fix_links(render("\n".join(p["body"]))), "../")
+        if p["title"].startswith("6."):           # the tax chapter's places link to their location pages (K15)
+            body_html = link_places(body_html, "../")
         # Mark "In brief" summaries.
         body_html = body_html.replace("<blockquote>", '<blockquote class="in-brief">')
         prev_link = f'<a class="prev" href="{pages[i-1]["file"]}">← {html.escape(strip_number(pages[i-1]["title"]))}</a>' if i > 0 else "<span></span>"
         next_link = f'<a class="next" href="{pages[i+1]["file"]}">{html.escape(strip_number(pages[i+1]["title"]))} →</a>' if i + 1 < len(pages) else "<span></span>"
         pager = f'      <nav class="guide-pager">{prev_link}{next_link}</nav>'
         seo_title, seo_h1 = seo_for(p)
-        body = f"      <h1>{html.escape(seo_h1)}</h1>\n{body_html}"
+        body = f"      <h1>{html.escape(seo_h1)}</h1>\n{byline_html}\n{body_html}"
         (OUT / p["file"]).write_text(
             PAGE.format(head=head("../", html.escape(seo_title), html.escape(desc_for(p)), "guide/" + p["file"]) + article_ld(p, seo_h1),
                         header=header("../", "Guide and glossary"), footer=footer("../"),
@@ -237,7 +248,7 @@ def main():
     overview_md = re.sub(r"<!--.*?-->", "", overview_md, flags=re.S)
     overview = link_terms(fix_links(render(overview_md)), "../")
     index_body = f"""      <h1>{html.escape(guide_title)}</h1>
-      <p class="byline byline-author"><img src="../assets/img/team/john-avatar.webp?v=2" width="96" height="96" alt="" class="byline-avatar"><span>By {AUTHOR["name"]}, {AUTHOR["role"]} at Revolution Fuel and yacht fuel trader since {AUTHOR["since"]}. {html.escape(byline.replace("Revolution Fuel | ", "").replace(" | Last", ", last").replace(" | ", ", "))}.</span></p>
+{byline_html}
       <p>A practical reference for captains, chief engineers, yacht managers and owners: fuel grades and specifications, prices and taxes, bunkering procedures, claims, and managing fuel on board.</p>
 {overview}
       <h2 id="all-chapters">All chapters</h2>

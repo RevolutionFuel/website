@@ -7,12 +7,13 @@
 // latest passage plan from the fuel calculator (see cta.js). These are always sent
 // (John, 19 Dec 2026: no opt-out at the review step).
 
-import { SUPABASE_URL, supabase, esc } from './supabase.js?v=80eb2d99';
+import { loadPlaces as sitePlaces } from './places.js?v=748e127d';
 import { getVisits, getLaunch, getPlan } from './cta.js?v=50467bb0';
 
 const ROOT = new URL('../../', import.meta.url);   // the site root, for links written below
 
-const ENDPOINT = `${SUPABASE_URL}/functions/v1/submit-enquiry`;
+const ENDPOINT = 'https://rcmnlpnahbqfczudrftl.supabase.co/functions/v1/submit-enquiry';   // the submit-enquiry Edge Function
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const FALLBACK_EMAIL = 'fuel@revolutionfuel.com';
 const $ = id => document.getElementById(id);
 const form = $('rfForm');
@@ -215,17 +216,15 @@ function prefill() {
   if (bits.length) { banner.innerHTML = bits.map(b => `<p>${b}</p>`).join(''); banner.hidden = false; }
 }
 
-// Locations for the delivery-location suggestions.
+// Locations for the delivery-location suggestions: the site's own place list (places.js, K6).
 async function loadPlaces() {
   const list = $('placeList');
   if (!list) return;
-  const { data, error } = await supabase.from('ports')
-    .select('name, public_visibility, countries(name, public_hidden), islands(name)').eq('is_current', true);
-  if (error) { console.error(error); return; }
+  let data;
+  try { data = await sitePlaces(); } catch (e) { console.error(e); return; }
   const labels = new Set();
   for (const p of data) {
-    if (p.public_visibility === 'hidden' || p.countries?.public_hidden) continue;
-    const c = p.countries?.name, i = p.islands?.name;
+    const c = p.country, i = p.island;
     labels.add([p.name, i && i !== p.name ? i : null, c].filter(Boolean).join(', '));
     if (i) labels.add(`${i}, ${c}`);
     if (c) labels.add(c);

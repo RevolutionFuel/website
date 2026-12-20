@@ -8,7 +8,7 @@
 // Every fuelling location shows on the map under the route: transit hubs as the
 // gold round hub marker, the rest as small purple dots.
 
-import { supabase } from './supabase.js?v=80eb2d99';
+import { loadPlaces } from './places.js?v=748e127d';
 import { VOLUME_UNITS } from './units.js?v=c3e4d58d';
 import { savePlan } from './cta.js?v=50467bb0';
 import { markerIcon, createMap, loadLeaflet } from './rf-map.js?v=0952a165';
@@ -62,17 +62,14 @@ function representative(list) {
   return list.reduce((best, p) => distNm([lat, lon], [p.lat, p.lon]) < distNm([lat, lon], [best.lat, best.lon]) ? p : best);
 }
 
+// The site's own place list (places.js, K6): only public, current locations, as on the location pages.
 async function loadPorts() {
-  const { data, error } = await supabase
-    .from('ports')
-    .select('name, location_type, latitude, longitude, transit_hub, public_visibility, is_current, countries(name, aliases, public_hidden), islands(name, aliases)')
-    .eq('is_current', true);
-  if (error) { console.error(error); return; }
+  let data;
+  try { data = await loadPlaces(); } catch (e) { console.error(e); return; }
   ports = data
-    .filter(p => p.public_visibility !== 'hidden' && !p.countries?.public_hidden && p.latitude != null)
     .map(p => ({
-      name: p.name, type: p.location_type, country: p.countries?.name || '', lat: p.latitude, lon: p.longitude, hub: !!p.transit_hub,
-      island: p.islands?.name || null, islandAliases: p.islands?.aliases || [], countryAliases: p.countries?.aliases || [],
+      name: p.name, type: p.type, country: p.country, lat: p.lat, lon: p.lon, hub: p.hub,
+      island: p.island, islandAliases: p.islandAliases, countryAliases: p.countryAliases,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 

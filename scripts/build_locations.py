@@ -597,10 +597,17 @@ def supply_rows(site, sup):
     methods = [DELIVERY_LABEL.get(m, m) for m in (sup.get("delivery_methods") or [])]
     if methods:
         rows.append(("Delivery methods", methods))
-    taxes = list(sup.get("tax_types") or [])
+    taxes = [sentence_case(t) for t in (sup.get("tax_types") or [])]
     if taxes:
         rows.append(("Tax status", taxes))
     return rows
+
+
+def sentence_case(text):
+    """'Duty and VAT Paid' -> 'Duty and VAT paid': labels in sentence case like the rest of the site (K11, 20 Dec 2026).
+    Words in capitals (VAT) stay as they are."""
+    words = text.split()
+    return " ".join(words[:1] + [w if len(w) > 1 and w.isupper() else w.lower() for w in words[1:]])
 
 
 def sname(entity):
@@ -738,12 +745,33 @@ PRODUCT_CHIPS = {
 }
 
 
+# Delivery methods and tax statuses link to their section of the Yacht Fuel Guide (K14, 20 Dec 2026), the way the
+# product chips link to their specifications. Keyed by the label as shown (DELIVERY_LABEL, sentence_case);
+# "Government set prices" has no section of its own, so it stays plain.
+GUIDE_DELIVERY = "guide/07-worldwide-yacht-bunkering.html"
+GUIDE_TAX = "guide/06-yacht-fuel-taxes-duties-and-exemptions-worldwide.html"
+_RELIEF = (GUIDE_TAX + "#61-vessel-classification-and-duty-free-eligibility",
+           "Who can buy duty-free or VAT-free fuel: Yacht Fuel Guide, section 6.1")
+_PAID = (GUIDE_TAX, "How fuel duty and VAT apply to yachts: Yacht Fuel Guide, chapter 6")
+GUIDE_CHIPS = {
+    "Road tanker": (GUIDE_DELIVERY + "#road-tanker", "Deliveries by road tanker: Yacht Fuel Guide, section 7.2"),
+    "Bunker barge": (GUIDE_DELIVERY + "#bunker-barge", "Deliveries by bunker barge: Yacht Fuel Guide, section 7.2"),
+    "Pipeline": (GUIDE_DELIVERY + "#fuel-dock-or-pipeline", "Deliveries by pipeline or at a fuel dock: Yacht Fuel Guide, section 7.2"),
+    "Duty free": _RELIEF, "Tax free": _RELIEF, "Duty and VAT free": _RELIEF,
+    "Duty paid and VAT free": _RELIEF, "Duty free and VAT paid": _RELIEF,
+    "Duty paid": _PAID, "Duty and VAT paid": _PAID, "Tax paid": _PAID,
+}
+
+
 def chips(items):
     def chip(x):
         if x in PRODUCT_CHIPS:
             short, full, href = PRODUCT_CHIPS[x]
             return (f'<li><a class="chip-link" href="{{P}}{href}" title="{esc(full, quote=True)}">'
                     f'{esc(short)}</a></li>')
+        if x in GUIDE_CHIPS:
+            href, title = GUIDE_CHIPS[x]
+            return f'<li><a class="chip-link" href="{{P}}{href}" title="{esc(title, quote=True)}">{esc(x)}</a></li>'
         return f"<li>{esc(x)}</li>"
     return '<ul class="chips">' + "".join(chip(x) for x in items) + "</ul>"
 
@@ -949,13 +977,19 @@ def columns(cta, lead, side, body, end):
             '    <div class="loc-body">', *body, '    </div>', '    </div>', end]
 
 
-def end_actions(entity, where):
+def end_actions(entity, where, dest=None):
     """Second call to action at the foot of the page, only when the page is long enough to need it."""
     long = any((entity.get(k) or "").strip() for k in ("guide_text", "visitor_text"))
-    return actions(where, True) if long else ""
+    return actions(where, True, dest) if long else ""
 
 
-def actions(where, end=False):
+def plan_href(dest):
+    """The voyage planner, with the place filled in as the destination when there is one (K13, 20 Dec 2026).
+    dest is written as the planner lists it: 'Club de Mar, Spain', 'Spain (country)', or an island's name."""
+    return "{P}tools/fuel-calculator.html" + (f"?to={urllib.parse.quote(dest)}" if dest else "")
+
+
+def actions(where, end=False, dest=None):
     """Call-to-action panel (site-wide module: the enquiry form records which page it was opened from).
     where: the place as it reads in a sentence, with its preposition: 'in the Bahamas', 'on the French Riviera',
     'at Genova Marina' (19 Dec 2026: it read 'Need fuel in French Riviera?')."""
@@ -964,7 +998,7 @@ def actions(where, end=False):
       <p class="cta-title">Arranging fuel {esc(where)}?</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="{ENQUIRY}">Make a fuel enquiry</a>
-        <a class="btn btn-outline" href="{{P}}tools/fuel-calculator.html">Plan a passage</a>
+        <a class="btn btn-outline" href="{plan_href(dest)}">Plan a passage</a>
       </div>
     </section>"""
     return f"""    <section class="cta-panel">
@@ -974,7 +1008,7 @@ def actions(where, end=False):
       </div>
       <div class="btn-row">
         <a class="btn btn-gold" href="{ENQUIRY}">Make a fuel enquiry</a>
-        <a class="btn btn-outline" href="{{P}}tools/fuel-calculator.html">Plan a passage</a>
+        <a class="btn btn-outline" href="{plan_href(dest)}">Plan a passage</a>
       </div>
     </section>"""
 
@@ -1199,7 +1233,8 @@ def build(site):
         side.append(hubs_block(site, ports, here=path))
         side.insert(0, photo_block(c, c["name"]))           # the page's own photo, when one is chosen (18 Dec 2026)
         where = "in " + the_name(c["name"])
-        body = columns(actions(where), lead, side, [guide_block(c), visitor_block(c)], end_actions(c, where))
+        dest = f"{c['name']} (country)"
+        body = columns(actions(where, dest=dest), lead, side, [guide_block(c), visitor_block(c)], end_actions(c, where, dest))
         tname = f"{sname(c)} ({c['name']})" if cid in site.alias_merged else sname(c)
         page(path, seo_title(tname, csup), seo_desc(site, csup, sname(c), len(ports)),
              "\n".join(b for b in body if b), [("Yacht fuel worldwide", ""), (c["name"], None)], hero=hero,
@@ -1238,8 +1273,8 @@ def build(site):
             side.append(f'    <p class="loc-more">More in {link(site.country_path[c["id"]], "yacht fuel in " + c["name"])}.{more}</p>')
         side.insert(0, photo_block(i, i["name"]))
         where = f"on the island of {i['name']}" if same_as_country else "in " + the_name(i["name"])
-        body = columns(actions(where), [intro_block(i, f'    <p class="lead">{intro}</p>')], side,
-                       [guide_block(i), visitor_block(i)], end_actions(i, where))
+        body = columns(actions(where, dest=i["name"]), [intro_block(i, f'    <p class="lead">{intro}</p>')], side,
+                       [guide_block(i), visitor_block(i)], end_actions(i, where, i["name"]))
         crumbs = ([("Yacht fuel worldwide", ""), (i["name"], None)] if shared else
                   [("Yacht fuel worldwide", ""), (site.countries[i["country_id"]]["name"], site.country_path[i["country_id"]]),
                    (i["name"], None)])
@@ -1271,8 +1306,10 @@ def build(site):
                 f"{esc(city['name'])}: {type_summary(listed)}.")
         up = [link(site.island_path[iid], "yacht fuel on " + isl["name"])] if isl else []
         up.append(link(site.country_path[c["id"]], "yacht fuel in " + the_name(sname(c))))
+        anchor = town or (sorted(listed, key=lambda q: q["name"])[0] if listed else None)   # the planner lists ports, not towns
+        dest = f"{anchor['name']}, {c['name']}" if anchor else None
         body = columns(
-            actions("in " + city["name"]),
+            actions("in " + city["name"], dest=dest),
             [intro_block(city, f'    <p class="lead">{lead}</p>'), links_block(site, town) if town else ""],
             [photo_block(city, f"{city['name']}, {c['name']}") or (photo_block(town, f"{city['name']}, {c['name']}") if town else ""),
              f'    <section class="loc-section"><h2>Yacht fuelling locations in {esc(city["name"])}</h2><ul class="loc-list">'
@@ -1280,7 +1317,7 @@ def build(site):
              hubs_block(site, allp, here=path),
              f'    <p class="loc-more">More nearby: {" and ".join(up)}.</p>'],
             [guide_block(city), visitor_block(city)],
-            end_actions(city, "in " + city["name"]))
+            end_actions(city, "in " + city["name"], dest))
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
         if (town or {}).get("local_region_id") in site.state_areas:
             st = site.areas[town["local_region_id"]]
@@ -1393,7 +1430,7 @@ def build(site):
         hero = port_hero(site, p, kind_line,
                          h1_text, facts, note, dv)
         body = columns(
-            actions(f"{prep} {title_name}"),
+            actions(f"{prep} {title_name}", dest=f"{p['name']}, {c['name']}"),
             [intro_block(p, f'    <p class="lead">Revolution Fuel arranges yacht fuel deliveries to {esc(p["name"])}, '
                 f'{"a " + type_word if type_word != "anchorage" else "an anchorage"} in {esc(place)}. '
                 f'For the full picture, including other fuelling locations nearby, see '
@@ -1404,7 +1441,7 @@ def build(site):
              (f'    <p class="loc-more">More fuelling locations: {" and ".join(link(h, "yacht fuel in " + n) for h, n in ups)}.</p>'
               if (p.get("intro_text") or "").strip() else "")],
             [guide_block(p), visitor_block(p)],
-            end_actions(p, f"{prep} {title_name}"))
+            end_actions(p, f"{prep} {title_name}", f"{p['name']}, {c['name']}"))
         crumbs = [("Yacht fuel worldwide", ""), (c["name"], site.country_path[c["id"]])]
         if p.get("local_region_id") in site.state_areas:
             st = site.areas[p["local_region_id"]]

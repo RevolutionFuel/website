@@ -6,6 +6,8 @@ Usage (from the repository root):
 Edit page content here, not in the generated .html files. The Yacht Fuel Guide
 has its own builder (scripts/build_guide.py).
 """
+import html as htmllib
+import json
 import posixpath
 import re
 from pathlib import Path
@@ -992,6 +994,26 @@ def glossary_sections():
     return f'      <nav class="gloss-sections" aria-label="Glossary sections"><h2>Sections</h2><ul>{links}</ul></nav>'
 
 
+def crumbs_ld(path, body):
+    """Breadcrumb data for search engines on pages that show a breadcrumb trail (the product and specification
+    pages and the glossary; K9, 20 Dec 2026), matching the trail on the page, ending with the page itself."""
+    m = re.search(r'<p class="crumbs">(.*?)</p>', body, re.S)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
+    if not m or not h1:
+        return ""
+    items = []
+    for href, text in re.findall(r'<a href="([^"]+)">(.*?)</a>', m.group(1)):
+        link = href.split("#")[0]
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(path), link))
+        target = MOVES.get(target, target + ("/" if link.endswith("/") else ""))   # "guide/" keeps its slash
+        items.append((htmllib.unescape(re.sub(r"<[^>]+>", "", text)).strip(), SITE_URL + target))
+    items.append((htmllib.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip(), None))
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": name.replace("\xa0", " "), **({"item": url} if url else {})}
+        for i, (name, url) in enumerate(items)]}
+    return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
 def main():
     version_assets.main()   # stamp import hashes first, so page script hashes are final
     spec_paths = set(specs.pages())
@@ -1011,7 +1033,7 @@ def main():
         html = f"""<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-{page_head}{org_ld() if path in ("index.html", "about.html") else ""}{preload}{p.get("head_extra", "")}
+{page_head}{org_ld() if path in ("index.html", "about.html") else ""}{crumbs_ld(path, p["body"])}{preload}{p.get("head_extra", "")}
 </head>
 <body{' class="' + p["body_class"] + '"' if p.get("body_class") else ""}>
 {header(prefix, p["current"])}

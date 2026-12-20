@@ -239,3 +239,77 @@ def add_guide_links(page_html):
         href, label = links[anchor]
         return (m.group(0)[:-5] + f' <a class="gloss-guide" href="{href}">In the guide: {htmllib.escape(label)}</a></dd>')
     return re.sub(r'<dt id="([^"]+)">.*?</dt><dd>.*?</dd>', add, page_html, flags=re.S)
+
+
+# ---------------------------------------------------------------- places -> location pages (K15, 20 Dec 2026)
+# The guide's tax chapter names many countries and islands; each links, at its first mention in running text,
+# to its location page. Names are read from the location search index (yacht-fuel/search-index.json, written by
+# build_locations.py), so a renamed or hidden place never gets a link to a page that doesn't exist.
+PLACE_INDEX = ROOT / "yacht-fuel" / "search-index.json"
+PLACE_TYPES = ["Country", "Island", "State", "Cruising area", "City"]      # first wins when two share a name
+# Everyday names the guide uses for a place listed under another name (they are aliases in the database).
+PLACE_EXTRA = {"Antigua": "Antigua and Barbuda", "St Maarten": "Sint Maarten"}
+# "Northern Ireland" is not Ireland: a name right after one of these words is part of a longer name.
+_NOT_AFTER = "".join(rf"(?<!{w} )" for w in ("Northern", "Southern", "Eastern", "Western", "North", "South", "East", "West", "New"))
+
+
+def load_places():
+    """[(name, path)] for countries, islands, states, cruising areas and cities, longest names first."""
+    import json
+    if not PLACE_INDEX.exists():
+        return []
+    best = {}
+    for e in json.loads(PLACE_INDEX.read_text(encoding="utf-8")):
+        t, name = e.get("t"), (e.get("n") or "").strip()
+        if t not in PLACE_TYPES or len(name) < 4:
+            continue
+        if name not in best or PLACE_TYPES.index(t) < PLACE_TYPES.index(best[name][0]):
+            best[name] = (t, e["p"])
+    for extra, name in PLACE_EXTRA.items():
+        if name in best and extra not in best:
+            best[extra] = best[name]
+    return sorted(((n, p) for n, (t, p) in best.items()), key=lambda x: -len(x[0]))
+
+
+def link_places(html_text, href_prefix):
+    """Link each place's first mention in running text to its location page (href_prefix: the path to the site's
+    root from the page as built, e.g. "../"). Same rules as link_terms: never inside a link, heading or caption."""
+    places = load_places()
+    if not places:
+        return html_text
+    pats = [(name, path, re.compile(rf"{_NOT_AFTER}(?<![\w-]){re.escape(name).replace(chr(92) + ' ', r'(?:\s|&nbsp;)+')}(?![\w-])"))
+            for name, path in places]
+    done = set()
+    parts = re.split(r"(<[^>]+>)", html_text)
+    stack = []
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            m = re.match(r"<\s*(/)?\s*([a-zA-Z0-9]+)", part)
+            if not m:
+                continue
+            tag = m.group(2).lower()
+            if tag in VOID or part.endswith("/>"):
+                continue
+            if m.group(1):
+                if tag in stack:
+                    while stack and stack.pop() != tag:
+                        pass
+            else:
+                stack.append(tag)
+            continue
+        if not part.strip() or any(t in NO_LINK for t in stack):
+            continue
+        text = part
+        for name, path, pat in pats:
+            if path in done:
+                continue
+            m = pat.search(text)
+            if not m:
+                continue
+            before = text[:m.start()]
+            if before.count("<a ") > before.count("</a>"):
+                continue
+            done.add(path)
+            text = text[:m.start()] + f'<a href="{href_prefix}yacht-fuel/{path}">{m.group(0)}</a>' + text[m.end():]
+        parts[i] = text
+    return "".join(parts)
