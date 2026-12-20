@@ -160,8 +160,8 @@ NAV = [
     ("Learn", [
         ("Fuel products and specifications", "products.html", "MGO, AGO, ULSD, HVO and lubricants", ("Products and specs",)),
         ("Yacht Fuel Guide", "guide/", "Twelve chapters on fuelling superyachts", ("Guide and glossary",)),
-        ("Glossary", "glossary.html", "Marine fuel and bunkering terms explained", ("Glossary",)),
         ("Bunkering checklist", "bunkering-checklist/", "Free checklist and blank delivery note to print", ("Bunkering checklist",)),
+        ("Glossary", "glossary.html", "Marine fuel and bunkering terms explained", ("Glossary",)),
     ]),
 ]
 CONTACT_EMAIL = "fuel@revolutionfuel.com"
