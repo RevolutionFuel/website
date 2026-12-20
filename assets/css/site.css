@@ -2139,3 +2139,9 @@ a.gloss:hover { color: var(--rf-purple-900); text-decoration: underline solid va
   .bdn-foot { margin-top: 3mm; padding-top: 1.6mm; font-size: 7.2pt; }
 }
 
+
+/* Diagrams in the Yacht Fuel Guide (20 Dec 2026): full width of the text column; a tap opens the full-size picture */
+.guide-fig { margin: 1.4rem 0 1.6rem; }
+.guide-fig a { display: block; }
+.guide-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rf-neutral-200); border-radius: 10px; background: var(--rf-blue-50); }
+.guide-fig figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--rf-neutral-600); }

@@ -64,9 +64,14 @@ Whatever the fuel, the delivery should be defined by a written specification tha
 
 Full chapters: [Specifications and standards](03-yacht-fuel-specifications-and-standards.html) and [Fuel quality and engine compatibility](04-fuel-quality-and-engine-compatibility.html).
 
-## Sulphur limits and the Mediterranean
+## Sulphur limits on fuel for yachts
 
 The sulphur limit depends on where the fuel is burned: 0.50% in general and 0.10% in emission control areas, which now include the Mediterranean as well as North American and North European waters. AGO EN 590 and ULSD are far below either limit; MGO for use in an emission control area must be ordered as the 0.10% low-sulphur grade. The bunker delivery note records the sulphur content of every delivery.
+
+<figure class="guide-fig">
+<a href="../assets/img/guide/sulphur-emission-control-areas.svg" target="_blank" rel="noopener"><img src="../assets/img/guide/sulphur-emission-control-areas.svg" width="1200" height="796" loading="lazy" alt="Map of the sulphur emission control areas. In force: the North American coasts and Hawaii, the US Caribbean, the North Sea and English Channel, the Baltic and the Mediterranean. From 1 March 2027: the Canadian Arctic and the Norwegian Sea. From 1 September 2028: the North-East Atlantic."></a>
+<figcaption>Sulphur emission control areas, where fuel burned on board must contain no more than 0.10% sulphur. The Canadian Arctic and the Norwegian Sea join on 1 March 2027 and the North-East Atlantic on 1 September 2028; elsewhere the limit is 0.50%. Boundaries simplified.</figcaption>
+</figure>
 
 <details class="guide-more" markdown="1">
 <summary>More on sulphur rules</summary>
