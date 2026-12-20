@@ -4,8 +4,8 @@
    "file": "all-locations-p.webp",
    "w": 824,
    "h": 1518,
-   "bytes": 118310,
-   "v": "a137fd1b",
+   "bytes": 118192,
+   "v": "ac6bb2bb",
    "bounds": [
     4.740675384778373,
     -29.882812500000004,
@@ -14,14 +14,14 @@
    ],
    "zoom": 3,
    "self": null,
-   "key": "b9262958689e2771"
+   "key": "f7e82196482fde01"
   },
   "d": {
    "file": "all-locations-d.webp",
    "w": 2400,
    "h": 1244,
-   "bytes": 232782,
-   "v": "eb994383",
+   "bytes": 232860,
+   "v": "3ad07107",
    "bounds": [
     -3.337953961416472,
     -134.29687500000003,
@@ -30,7 +30,7 @@
    ],
    "zoom": 3,
    "self": null,
-   "key": "98f24be94358127b"
+   "key": "a5d130569642ef99"
   }
  },
  "yacht-fuel/albania/": {
