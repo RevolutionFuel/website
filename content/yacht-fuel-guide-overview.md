@@ -105,7 +105,7 @@ Full chapter: [Yacht fuel prices and pricing mechanisms](05-yacht-fuel-prices-an
 
 ## Duty-free yacht fuel
 
-Excise duty and VAT (or sales tax) are separate taxes with separate rules for relief. Whether a yacht qualifies depends mainly on how it is being used and where it is going, not simply on whether it is registered for commercial use. Duty-free fuel is available at many ports, usually on conditions such as clearing out for a foreign destination. The rules differ widely between the EU, the UK, the United States and the Caribbean, and we confirm the tax position for each delivery when we quote.
+Excise duty and VAT (or sales tax) are separate taxes with separate rules for relief. Whether a yacht qualifies depends mainly on how it is being used and where it is going, not simply on whether it is registered for commercial use. Duty-free fuel is available at many ports, often on conditions such as clearing out for a foreign destination, or providing supporting documents to show commercial use. The rules differ widely from country to country, including between EU member states, so we confirm the tax position for each delivery when we quote.
 
 <details class="guide-more" markdown="1">
 <summary>More on duty-free fuel by region</summary>
