@@ -122,13 +122,18 @@ function measure() {
   const phone = vw <= 760;
   const w0 = Math.min(vw <= 640 ? vw * 0.78 : Math.min(vw * 0.34, 720), vw - 32);
   const stick = Math.min(0, vh - heroH);        // a hero taller than the screen sticks once its foot is in view
-  L = { vw, vh, bH, heroH, phone, w0, start, end, stick, bx: br.left + br.width / 2, by: br.top + br.height / 2, bw: br.width,
+  // the globe is sized to the tallest the screen gets (the backdrop is 100lvh), not the current height: on a phone
+  // the browser's bars hiding and returning change innerHeight, and the globe must not jump when they do (John, 20 Dec 2026)
+  const gh = Math.max(vh, backdrop.clientHeight || 0);
+  L = { vw, vh, gh, bH, heroH, phone, w0, start, end, stick, bx: br.left + br.width / 2, by: br.top + br.height / 2, bw: br.width,
         cx1: vw / 2, cy1: vh / 2 };            // the globe stays centred behind the hero
   document.documentElement.style.setProperty('--hdr-h', hdrH + 'px');
   logoSvg.style.width = w0 + 'px';
   hero.style.setProperty('--hero-top', stick + 'px');
-  globeEl.style.width = vw + 'px'; globeEl.style.height = vh + 'px';
-  if (map) { sizeMap(); map.resize(); applyFov(); }
+  globeEl.style.width = vw + 'px';
+  const grew = globeEl.style.height !== gh + 'px' || globeEl.dataset.w !== String(vw);
+  globeEl.style.height = gh + 'px'; globeEl.dataset.w = vw;
+  if (map && grew) { sizeMap(); map.resize(); applyFov(); }
   measureTag();
 }
 
@@ -348,11 +353,11 @@ function sample(key, s) {                        // Catmull-Rom, wrapping round 
 // The canvas also covers the distance the globe slides into the hero, so its tilted
 // edge never shows during the move.
 function sizeMap() {
-  const w = L.vw + 2 * Math.abs(L.cx1 - L.vw / 2), h = L.vh + 2 * Math.abs(L.cy1 - L.vh / 2), r = Math.abs(rad(ROLL));
+  const w = L.vw + 2 * Math.abs(L.cx1 - L.vw / 2), h = L.gh, r = Math.abs(rad(ROLL));
   const W = Math.ceil(w * Math.cos(r) + h * Math.sin(r)), H = Math.ceil(w * Math.sin(r) + h * Math.cos(r));
   mapEl.style.width = W + 'px'; mapEl.style.height = H + 'px';
   mapEl.style.setProperty('--roll', ROLL + 'deg');
-  const focal = (L.vh / 2) / Math.tan(rad(PATH.vfov / 2));   // lens matched to the visible height
+  const focal = (L.gh / 2) / Math.tan(rad(PATH.vfov / 2));   // lens matched to the visible height
   view = { W, H, focal, fov: 2 * Math.atan((H / 2) / focal) * 180 / Math.PI };
 }
 function applyFov() { try { map.transform.fov = view.fov; } catch (e) { /* Mapbox's default lens */ } }
