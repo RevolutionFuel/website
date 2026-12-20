@@ -15,6 +15,12 @@ const ROOT = new URL('../../', import.meta.url);   // the site root, for links w
 const ENDPOINT = 'https://rcmnlpnahbqfczudrftl.supabase.co/functions/v1/submit-enquiry';   // the submit-enquiry Edge Function
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const FALLBACK_EMAIL = 'fuel@revolutionfuel.com';
+// First name, but a name that starts with a title keeps it whole ("Captain Smith"), as in the emails.
+const TITLES = /^(captain|capt|chief|mr|mrs|ms|miss|mx|dr|sir|dame|lady|lord|madam|madame)\.?$/i;
+function greetName(name = '') {
+  const w = name.trim().split(/\s+/).filter(Boolean);
+  return w.length && TITLES.test(w[0]) ? (w.length > 1 ? w.join(' ') : '') : (w[0] || '');
+}
 const $ = id => document.getElementById(id);
 const form = $('rfForm');
 const kind = form.dataset.kind;
@@ -360,7 +366,7 @@ function done(ref, contact) {
   // Offer the credit application unless they already have an account.
   const hasAccount = false;   // the enquiry no longer asks about payment, so always offer it
   box.innerHTML = isEnquiry ? `
-    <h2>Thank you${contact.name ? `, ${esc(contact.name.split(' ')[0])}` : ''}</h2>
+    <h2>Thank you${greetName(contact.name) ? `, ${esc(greetName(contact.name))}` : ''}</h2>
     <p>Your enquiry is with our fuel desk. Your reference is <strong>${esc(ref)}</strong>.</p>
     <p>We have emailed a copy of your enquiry to <strong>${esc(contact.email)}</strong>, and will reply there with prices and delivery options. If the delivery is urgent, call us on <a href="tel:+442073837072">+44 20 7383 7072</a>.</p>
     ${hasAccount ? '' : `<div class="credit-offer">
