@@ -433,6 +433,15 @@ function calculate() {
     return;
   }
 
+  // More fuel aboard than the tanks hold can't be right (audit, 20 Dec 2026): ask for the figures to be checked
+  // rather than offer a plan that doesn't add up.
+  if (capacityL > 0 && onBoardL > capacityL) {
+    lastPlan = null;
+    out.innerHTML = `<p class="warning"><strong>Please check the tank figures.</strong> The fuel on board (${fmt(fromL(onBoardL))} ${u}) is more than the usable tank capacity (${fmt(fromL(capacityL))} ${u}).</p>`;
+    $('speedTable').innerHTML = ''; $('stops').innerHTML = '';
+    return;
+  }
+
   const hours = nm / speed;
   const mainL = hours * mainLph;
   const genUnderL = hours * genUnderwayLph;
