@@ -235,14 +235,26 @@ function enterDeck() {
 const ownInput = t => t?.closest?.('.home-results, nav');
 const scrollsItself = t => t?.closest?.('.home-results, nav');
 
+// Each burst of scrolling moves one slide, and a new burst moves on again straight away, even while the last
+// move is still running (John, 20 Dec 2026), so several quick flicks run through several slides. A burst is a run
+// of wheel events with no pause longer than BURST_GAP; on a trackpad the coasting that follows a flick belongs to
+// the same burst (its steps only shrink), while a fresh flick during the coast is spotted by its steps growing.
+const BURST_GAP = 140, MIN_STEP_MS = 160;
+let lastDelta = 0, lastStep = 0, lastDir = 0;
 function onWheel(e) {
   if (!deck || e.ctrlKey || scrollsItself(e.target)) return;
   e.preventDefault();
   const gap = e.timeStamp - lastWheel; lastWheel = e.timeStamp;
-  if (moving) return;
-  if (performance.now() < settleUntil && gap < 200) { settleUntil = performance.now() + 250; return; }  // end of a flick
-  if (Math.abs(e.deltaY) < 1) return;
-  go(Math.sign(e.deltaY));
+  const d = Math.abs(e.deltaY), dir = Math.sign(e.deltaY);
+  const prev = lastDelta; lastDelta = d;
+  if (d < 1) return;
+  const fresh = gap > BURST_GAP || (dir && dir !== lastDir) || (d > prev * 1.6 + 4 && gap > 25);
+  if (performance.now() < settleUntil && !fresh) { settleUntil = performance.now() + 250; return; }  // the gesture that opened the deck
+  if (!fresh || e.timeStamp - lastStep < MIN_STEP_MS) return;
+  lastStep = e.timeStamp; lastDir = dir;
+  const i = at + dir;
+  if (i < 0 || i >= stops.length) return;        // the hero is as far up as the page goes
+  show(i);
 }
 
 let touchY = null;
