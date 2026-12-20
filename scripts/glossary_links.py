@@ -38,7 +38,7 @@ EXTRA = {
     "high-frequency-reciprocating-rig-hfrr": ["HFRR"],
     "sulphur-content": ["sulphur content"],
     "fatty-acid-methyl-ester-fame": ["FAME"],
-    "microbial-contamination-diesel-bug": ["microbial growth", "microbial contamination"],
+    "microbial-contamination-diesel-bug": ["microbial growth", "microbial contamination", "biological growth", "biological contamination"],
 }
 # Spellings never to use (they belong to a more specific term, or are too short to be safe).
 NOT = {"ISO 8217 grade designation", "Delivered", "all-in price", "Spot", "grab sample", "L", "t", "MT", "US gal", "Imp gal", "DM", "RM", "EP", "VI", "TAN", "TBN",

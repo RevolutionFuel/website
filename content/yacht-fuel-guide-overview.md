@@ -164,7 +164,7 @@ Full chapter: [Bunkering disputes: fuel quality and quantity claims](09-bunkerin
 
 ## Looking after fuel on board
 
-Fuel that met its specification on delivery can still pick up water and sediment in the tanks. Keep a record of what is in each tank and for how long, drain water regularly (the best defence against diesel bug), and check fuel that has stood for a long time before using it, especially if it contains biodiesel.
+Fuel that met its specification on delivery can still pick up water and sediment in the tanks. Keep a record of what is in each tank and for how long, drain water regularly (the best defence against biological growth), and check fuel that has stood for a long time before using it, especially if it contains biodiesel.
 
 <details class="guide-more" markdown="1">
 <summary>More on keeping fuel in good condition</summary>
