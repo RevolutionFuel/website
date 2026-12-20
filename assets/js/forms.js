@@ -8,7 +8,7 @@
 // (John, 19 Dec 2026: no opt-out at the review step).
 
 import { loadPlaces as sitePlaces } from './places.js?v=748e127d';
-import { getVisits, getLaunch, getPlan } from './cta.js?v=b7c0f5be';
+import { getVisits, getLaunch, getPlan, clearPlan } from './cta.js?v=b7c0f5be';
 
 const ROOT = new URL('../../', import.meta.url);   // the site root, for links written below
 
@@ -73,6 +73,23 @@ function show(i, focus = true) {
   }
 }
 
+const ctx_plan_sent = (payload) => !!payload?.context?.plan;
+
+// Checks a browser can't make by itself (audit, 20 Dec 2026): dates in order, a quantity above zero when one is
+// given (blank is fine), and a phone number when Phone or WhatsApp is the chosen way to reach the visitor.
+function crossChecks(step) {
+  const f = (n) => step.querySelector(`[name="${n}"]`);
+  const fail = (el, msg) => { el.setCustomValidity(msg); el.reportValidity(); el.focus(); el.addEventListener('input', () => el.setCustomValidity(''), { once: true }); return false; };
+  const from = f('dateFrom'), to = f('dateTo');
+  if (from && to && from.value && to.value && to.value < from.value) return fail(to, 'The latest date can’t be before the delivery date.');
+  const q = f('quantity');
+  if (q && q.value.trim() !== '' && !(Number(q.value) > 0)) return fail(q, 'Please enter a quantity above zero, or leave it blank if you’re not sure.');
+  const phone = f('phone'), pref = [...step.querySelectorAll('[name="prefer"]:checked')].map(i => i.value);
+  if (phone && !phone.value.trim() && pref.some(v => v === 'Phone' || v === 'WhatsApp'))
+    return fail(phone, `Please give a phone number, with the country code, so we can reach you by ${pref.includes('WhatsApp') ? 'WhatsApp' : 'phone'}.`);
+  return true;
+}
+
 function validateStep(i) {
   const step = steps[i];
   step.querySelectorAll('.choices .field-error').forEach(e => e.remove());
@@ -86,7 +103,7 @@ function validateStep(i) {
     g.querySelector('input').focus();
     return false;
   }
-  return true;
+  return crossChecks(step);
 }
 
 $('nextBtn').addEventListener('click', () => { if (validateStep(current)) show(current + 1); });
@@ -262,6 +279,7 @@ form.addEventListener('submit', async e => {
     if (!res.ok || !out.ok) throw new Error(out.error || `Error ${res.status}`);
     try { sessionStorage.removeItem(DRAFT); } catch { /* ignore */ }
     if (isEnquiry) rememberForCredit(out.reference);
+    if (isEnquiry && ctx_plan_sent(payload)) clearPlan();   // a plan goes with one enquiry, not the next (audit, 20 Dec 2026)
     else try { localStorage.removeItem(CREDIT_KEY); } catch { /* ignore */ }
     done(out.reference, contact);
   } catch (ex) {
