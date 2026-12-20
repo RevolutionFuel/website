@@ -2142,6 +2142,23 @@ a.gloss:hover { color: var(--rf-purple-900); text-decoration: underline solid va
 
 /* Diagrams in the Yacht Fuel Guide (20 Dec 2026): full width of the text column; a tap opens the full-size picture */
 .guide-fig { margin: 1.4rem 0 1.6rem; }
-.guide-fig a { display: block; }
-.guide-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--rf-neutral-200); border-radius: 10px; background: var(--rf-blue-50); }
+.guide-fig > a { display: block; }
+.guide-fig > a > img { display: block; width: 100%; height: auto; border: 1px solid var(--rf-neutral-200); border-radius: 10px; background: var(--rf-blue-50); }
 .guide-fig figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--rf-neutral-600); }
+
+/* "How fuel reaches the yacht" (20 Dec 2026): three cards, each a drawing (assets/img/guide/delivery-*.svg) with the
+   points as real text; side by side where there is room, stacked on phones */
+.deliv { padding: 1rem 1rem 0.9rem; background: #fff; border: 1px solid var(--rf-neutral-200); border-radius: 12px; }
+.deliv-h { margin: 0 0 0.8rem; font-size: 1.05rem; font-weight: 700; color: var(--rf-purple-900); }
+.deliv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 0.8rem; }
+.deliv-card { padding: 0.75rem 0.75rem 0.4rem; background: var(--rf-purple-50); border-radius: 10px; }
+.deliv-name { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 700; line-height: 1.2; color: var(--rf-purple-900); }
+.deliv-n { display: inline-grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--rf-purple-700); color: var(--rf-gold-300); font-size: 0.85rem; }
+.deliv-card img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.deliv-card ul { margin: 0.7rem 0 0; padding-left: 1.1rem; font-size: 0.86rem; line-height: 1.45; }
+.deliv-card li { margin-bottom: 0.45rem; }
+.deliv-card li::marker { color: var(--rf-purple-900); }
+.deliv-foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.4rem 1.4rem; margin-top: 0.9rem; padding-top: 0.7rem; border-top: 2px solid var(--rf-gold-300); }
+.deliv-foot p { margin: 0; font-size: 0.82rem; line-height: 1.45; color: var(--rf-neutral-600); }
+.deliv-foot strong { color: var(--rf-purple-900); }
+.guide-fig.deliv figcaption { margin-top: 0.7rem; }

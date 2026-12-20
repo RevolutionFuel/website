@@ -134,6 +134,16 @@ Superyacht bunkering is arranged around the itinerary, the fuel already on board
 - **By road tanker** on the quay, the most common method at many marinas.
 - **By bunker barge,** alongside at anchor or in port, for larger quantities.
 
+<figure class="guide-fig deliv">
+<p class="deliv-h">How fuel reaches the yacht</p>
+<div class="deliv-grid">
+<div class="deliv-card"><p class="deliv-name"><span class="deliv-n">1</span>Fuel dock or pipeline</p><img src="../assets/img/guide/delivery-fuel-dock.svg" width="680" height="420" loading="lazy" alt="A yacht alongside a fuelling berth, with a hose from the fuel point on the quay to the yacht"><ul><li>The yacht moves to the fuelling berth, or takes fuel by pipeline at an equipped berth during its port call.</li><li>The yacht&rsquo;s length and draught, the depth alongside and the room to manoeuvre decide whether a dock is suitable.</li><li>Some terminals and berths can deliver during a scheduled call.</li></ul></div>
+<div class="deliv-card"><p class="deliv-name"><span class="deliv-n">2</span>Road tanker</p><img src="../assets/img/guide/delivery-road-tanker.svg" width="680" height="420" loading="lazy" alt="A road tanker on the quay delivering to a yacht through a hose, with a second tanker waiting"><ul><li>Delivers from the quay where vehicles are allowed and the hose can reach the yacht&rsquo;s bunker connection.</li><li>Tankers carry from about 5,000 to 60,000 litres, so a large order may need several.</li><li>With more than one connection on board, two tankers can deliver at once, or one stays connected while others refill it.</li></ul></div>
+<div class="deliv-card"><p class="deliv-name"><span class="deliv-n">3</span>Bunker barge</p><img src="../assets/img/guide/delivery-bunker-barge.svg" width="680" height="420" loading="lazy" alt="A bunker barge alongside a yacht at anchor, delivering through a hose"><ul><li>Comes alongside at the berth or at an authorised anchorage. In some ports the yacht goes alongside the barge.</li><li>Suited to larger quantities.</li><li>Depends on local permissions, room to manoeuvre and, at anchor, the weather and sea.</li></ul></div>
+</div>
+<div class="deliv-foot"><p><strong>Connections.</strong> Most yachts take fuel through a sealed hose at the bunkering manifold, usually a Camlock coupling (2-inch is typical; 3-inch on very large yachts).</p><p><strong>Measurement.</strong> Usually a calibrated meter. Road tanker compartments can be checked full and empty, and barge tanks measured before and after.</p></div>
+</figure>
+
 Not every berth can take every method. Before a delivery is arranged we need the yacht's dimensions, berth, fuel connection and maximum receiving rate. On the day, the grade, quantity and measurement method should already be agreed in writing, tanks and valves checked, and sealed samples taken during the transfer.
 
 <details class="guide-more" markdown="1">
