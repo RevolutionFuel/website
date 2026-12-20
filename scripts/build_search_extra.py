@@ -28,7 +28,7 @@ def glossary():
     for sec in re.finditer(r'<section class="group" id="[^"]*">\s*<h2>(.*?)</h2>(.*?)</section>', page, re.S):
         category = text(sec.group(1))
         for m in re.finditer(r'<dt id="([^"]+)">(.*?)</dt>', sec.group(2), re.S):
-            out.append({"n": text(m.group(2)), "t": "Glossary", "p": f"glossary/#{m.group(1)}", "c": category})
+            out.append({"n": text(m.group(2)), "t": "Glossary", "p": f"glossary/{m.group(1)}/", "c": category})
     return out
 
 

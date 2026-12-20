@@ -67,9 +67,9 @@ def glossary_html(terms):
             while anchor in used:
                 anchor, n = f"{base}-{n}", n + 1
             used.add(anchor)
-            rows.append(f'<dt id="{anchor}">{esc(t["term"])}</dt><dd>{esc(t.get("definition"))}</dd>')
+            rows.append(f'<dt id="{anchor}"><a href="glossary/{anchor}/">{esc(t["term"])}</a></dt><dd>{esc(t.get("definition"))}</dd>')   # each term's own page (build_glossary_terms.py)
             ld.append({"@type": "DefinedTerm", "name": t["term"], "description": t.get("definition") or "",
-                       "url": f"{SITE_URL}glossary/#{anchor}"})
+                       "url": f"{SITE_URL}glossary/{anchor}/"})
         parts.append(f'\n      <section class="group" id="{slugify(category)}">\n'
                      f'        <h2>{esc(category)}</h2>\n'
                      f'        <dl>{"".join(rows)}</dl>\n      </section>')

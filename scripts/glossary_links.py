@@ -73,7 +73,7 @@ def load_terms():
     if not GLOSSARY.exists():
         return []
     page = GLOSSARY.read_text(encoding="utf-8")
-    return [(a, _variants(htmllib.unescape(n), a)) for a, n in re.findall(r'<dt id="([^"]+)">(.*?)</dt>', page)]
+    return [(a, _variants(htmllib.unescape(re.sub(r"<[^>]+>", "", n)), a)) for a, n in re.findall(r'<dt id="([^"]+)">(.*?)</dt>', page)]
 
 
 def _pattern(spelling):
@@ -135,7 +135,7 @@ def link_terms(html_text, href_prefix, skip_anchors=()):
             if before.count("<a ") > before.count("</a>"):
                 continue
             done.add(anchor)
-            text = (text[:m.start()] + f'<a class="gloss" href="{href_prefix}glossary.html#{anchor}">{m.group(0)}</a>'
+            text = (text[:m.start()] + f'<a class="gloss" href="{href_prefix}glossary/{anchor}/">{m.group(0)}</a>'
                     + text[m.end():])
         parts[i] = text
     return "".join(parts)

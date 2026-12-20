@@ -29,6 +29,7 @@
 - Content should not tell readers to contact local suppliers directly; customers should always come to Revolution Fuel.
 - Do not try to define whether Revolution Fuel acts as trader or broker.
 - Guide chapters live in folders (`guide/06-…/index.html`, 20 Dec 2026): Cloudflare redirects addresses ending in `.html`, so no page's own address may end in `.html`. `build_guide.py` still builds them as `guide/NN-….html`; `site_chrome.moved()` and `final_path()` move them and every link to them.
+- Glossary term pages (20 Dec 2026): every term has its own page, `glossary/<anchor>/`, built by `scripts/build_glossary_terms.py` from the finished `glossary/index.html` (run after `build_pages.py`; CI does). Each shows the definition, previous/next, nearby terms, the whole list by category and a short "About Revolution Fuel" block; `assets/js/glossary-term.js` swaps terms in place (address, title, tags and data updated) so it feels like the full glossary. The full glossary page stays, and its terms and every glossary link on the site point at the term pages. Old `/glossary/<term>` addresses redirect to them.
 - Legal pages (19 Dec 2026): `terms/` (terms of sale, December 2026 version, with its PDF made from John's clean Word file) and `privacy/` are built from `scripts/build_pages.py`. Company policies live in `scripts/policies.py` and build to `policies/<slug>/` plus a `policies/` index; after changing one, run `node tools/policy-pdf/make.mjs` (`npm ci` in that folder) and commit the PDF. Policies are approved by John clause by clause before they go up.
 
 ## Brand

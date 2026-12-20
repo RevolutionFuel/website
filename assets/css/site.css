@@ -2172,3 +2172,50 @@ a.gloss:hover { color: var(--rf-purple-900); text-decoration: underline solid va
 }
 @media (max-width: 400px) { .toggle { display: flex; max-width: 100%; } .toggle label { flex: 1 1 0; min-width: 0; } .toggle span { padding: 0.45rem 0.5rem; text-align: center; font-size: 0.85rem; } }
 @media (max-width: 400px) { table.results { font-size: 0.85rem; } table.results th, table.results td { padding-left: 0.35rem; padding-right: 0.35rem; overflow-wrap: anywhere; } }
+
+/* ---------- A glossary term's own page (glossary/<term>/, 20 Dec 2026) ----------
+   The term, its definition and links, the terms either side, previous and next, an about block, and the whole
+   list at the side (sticky on computers; under the term on phones). assets/js/glossary-term.js moves between terms. */
+.gt-layout { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2.2rem; align-items: start; }
+.gt-kicker { margin: 0.3rem 0 0.2rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rf-gold-700); }
+.gt-main h1 { margin: 0 0 0.7rem; }
+.gt-main h1:focus { outline: none; }
+.gt-def { font-size: 1.15rem; line-height: 1.6; margin: 0 0 1rem; max-width: 46rem; }
+.gt-more { list-style: none; margin: 0 0 1.2rem; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.gt-more a { font-weight: 600; color: var(--rf-purple-700); }
+.gt-more a::after { content: " \2192"; }
+.gt-pn { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.2rem 0; }
+.gt-pn a { display: block; padding: 0.6rem 0.85rem; border: 1px solid var(--rf-neutral-200); border-radius: 10px; background: #fff; text-decoration: none; color: var(--rf-purple-900); font-weight: 600; line-height: 1.3; }
+.gt-pn a:hover { border-color: var(--rf-purple-400); background: var(--rf-purple-50); }
+.gt-pn a span { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rf-neutral-600); margin-bottom: 0.15rem; }
+.gt-pn .gt-prev span::before { content: "\2190  "; }
+.gt-pn .gt-next { text-align: right; }
+.gt-pn .gt-next span::after { content: "  \2192"; }
+.gt-near { margin: 1.4rem 0; }
+.gt-near-h, .gt-about-h { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rf-neutral-600); }
+.gt-near ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rf-neutral-200); border-radius: 10px; overflow: hidden; background: #fff; }
+.gt-near li + li { border-top: 1px solid var(--rf-neutral-200); }
+.gt-near a, .gt-near .gt-here { display: block; padding: 0.6rem 0.9rem; text-decoration: none; color: inherit; }
+.gt-near a:hover { background: var(--rf-purple-50); }
+.gt-near .gt-here { background: var(--rf-gold-50); border-left: 4px solid var(--rf-gold-700); padding-left: calc(0.9rem - 4px); }
+.gt-near-name { display: block; font-weight: 700; color: var(--rf-purple-900); }
+.gt-near-def { display: block; font-size: 0.88rem; color: var(--rf-neutral-600); line-height: 1.45; margin-top: 0.1rem; }
+.gt-about { margin: 1.6rem 0 0.4rem; padding: 1rem 1.1rem; background: var(--rf-purple-50); border-radius: 10px; font-size: 0.92rem; }
+.gt-about p { margin: 0 0 0.5rem; }
+.gt-about p:last-child { margin: 0; }
+.gt-side { position: sticky; top: calc(var(--hdr-shown, 0px) + 1rem); display: flex; flex-direction: column; max-height: calc(100vh - var(--hdr-shown, 0px) - 2rem); background: #fff; border: 1px solid var(--rf-neutral-200); border-radius: 12px; overflow: hidden; }
+.gt-find { padding: 0.6rem; border-bottom: 1px solid var(--rf-neutral-200); }
+.gt-find input { width: 100%; box-sizing: border-box; font: inherit; font-size: 0.9rem; padding: 0.45rem 0.6rem; border: 1px solid var(--rf-neutral-300); border-radius: 6px; }
+.gt-list { overflow-y: auto; padding: 0.3rem 0 0.6rem; scrollbar-width: thin; }
+.gt-list-h { margin: 0.7rem 0.9rem 0.25rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rf-gold-700); }
+.gt-list ul { list-style: none; margin: 0; padding: 0; }
+.gt-list a { display: block; padding: 0.22rem 0.9rem; font-size: 0.88rem; line-height: 1.35; color: var(--rf-neutral-800); text-decoration: none; border-left: 3px solid transparent; }
+.gt-list a:hover { background: var(--rf-purple-50); color: var(--rf-purple-900); }
+.gt-list a[aria-current] { background: var(--rf-purple-50); color: var(--rf-purple-900); font-weight: 700; border-left-color: var(--rf-gold-700); }
+.gt-all { margin: 0; padding: 0.55rem 0.9rem; border-top: 1px solid var(--rf-neutral-200); font-size: 0.85rem; }
+@media (max-width: 900px) {
+  .gt-layout { grid-template-columns: minmax(0, 1fr); }
+  .gt-side { position: static; max-height: 26rem; }
+}
+#glossary dt a { color: inherit; text-decoration: none; }
+#glossary dt a:hover { text-decoration: underline; }
