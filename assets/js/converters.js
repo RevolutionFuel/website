@@ -1,6 +1,6 @@
 // Fuel converter page: quantity and price converters in two tabs.
 import { QUANTITY } from './fuel-converter.js?v=6e95f239';
-import { PRICE } from './price-converter.js?v=77f3d5d6';
+import { PRICE } from './price-converter.js?v=473067ea';
 
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function select(name, focus) {
