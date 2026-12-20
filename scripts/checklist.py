@@ -280,19 +280,6 @@ def body():
 
 def bdn_body():
     P = "../"
-    items = [
-        "Name and IMO number of the receiving ship",
-        "Port",
-        "Date bunkering began",
-        "Name, address and telephone number of the marine fuel oil supplier",
-        "Product name(s)",
-        "Quantity in metric tonnes",
-        "Density at 15&nbsp;&deg;C in kg/m&sup3; (tested to ISO&nbsp;3675 or ISO&nbsp;12185)",
-        "Sulphur content in % m/m (tested to ISO&nbsp;8754)",
-        "Flash point in &deg;C, or a statement that it was measured at or above 70&nbsp;&deg;C (required since 1 May 2024)",
-        "A declaration, signed and certified by the supplier&rsquo;s representative, that the fuel meets regulation 18.3 and does not exceed the applicable sulphur limit: the global limit (regulation 14.1), the emission control area limit (regulation 14.4) or the purchaser&rsquo;s specified limit",
-    ]
-    lis = "\n".join(f"        <li>{i}</li>" for i in items)
     return f"""  <main id="main" tabindex="-1">
     <section class="hero">
       <p class="kicker"><a href="{P}bunkering-checklist/">Bunkering checklist</a></p>
@@ -306,6 +293,7 @@ def bdn_body():
         <a class="btn btn-outline" href="#bdn-fill">Fill it in on screen</a>
       </div>
       <p class="hint">One A4 page, with no branding, so any supplier can use it. Print the blank form before the delivery, or fill it in on screen below and save it as a PDF, for the supplier&rsquo;s representative to check and sign.</p>
+      <p class="hint">New to BDNs? Read <a href="{P}what-is-a-bunker-delivery-note/">what a bunker delivery note is</a>: what MARPOL requires it to show, how long to keep it, and what to check before signing.</p>
     </section>
 
     <section class="bdn-wrap" id="bdn-fill" aria-labelledby="bdn-title">
@@ -379,14 +367,46 @@ def bdn_body():
         <p class="cl-save-status" role="status" aria-live="polite"></p>
       </div>
     </section>
+  </main>"""
+
+
+def bdn_info_body():
+    """What a bunker delivery note is (20 Dec 2026, split from the template page at John's request)."""
+    P = "../"
+    items = [
+        "Name and IMO number of the receiving ship",
+        "Port",
+        "Date bunkering began",
+        "Name, address and telephone number of the marine fuel oil supplier",
+        "Product name(s)",
+        "Quantity in metric tonnes",
+        "Density at 15&nbsp;&deg;C in kg/m&sup3; (tested to ISO&nbsp;3675 or ISO&nbsp;12185)",
+        "Sulphur content in % m/m (tested to ISO&nbsp;8754)",
+        "Flash point in &deg;C, or a statement that it was measured at or above 70&nbsp;&deg;C (required since 1 May 2024)",
+        "A declaration, signed and certified by the supplier&rsquo;s representative, that the fuel meets regulation 18.3 and does not exceed the applicable sulphur limit: the global limit (regulation 14.1), the emission control area limit (regulation 14.4) or the purchaser&rsquo;s specified limit",
+    ]
+    lis = "\n".join(f"        <li>{i}</li>" for i in items)
+    return f"""  <main id="main" tabindex="-1">
+    <section class="hero">
+      <p class="kicker"><a href="{P}bunkering-checklist/">Bunkering checklist</a></p>
+      <h1>What is a bunker delivery note (BDN)?</h1>
+      <p>The supplier&rsquo;s signed record of the fuel delivered to a yacht: what MARPOL Annex VI requires it to show, how long to keep it, and what to check before signing.</p>
+    </section>
+
+    <section class="prose bdn-intro">
+      <div class="btn-row">
+        <a class="btn btn-gold" href="{P}yacht-bunker-delivery-note/">Free yacht bunker delivery note</a>
+      </div>
+      <p class="hint">No BDN from the supplier? Our <a href="{P}yacht-bunker-delivery-note/">yacht bunker delivery note</a> has every item MARPOL requires. Print the blank form, or fill it in on screen and save it as a PDF, for the supplier&rsquo;s representative to complete and sign.</p>
+    </section>
 
     <section class="prose">
 
-      <h2>What a bunker delivery note is</h2>
+      <h2>The basics</h2>
       <p>The bunker delivery note (BDN) is the supplier&rsquo;s signed record of the fuel delivered to a vessel. MARPOL Annex VI, regulation 18, requires one for every delivery of fuel for combustion to ships of 400 gross tonnage and above, and a flag state may apply the rule to smaller yachts. It is the document a port state inspector asks to see, and the starting point for any quality or quantity claim.</p>
 
       <h2>What it must contain</h2>
-      <p>Appendix V of MARPOL Annex VI lists the information every BDN must include. The template has a box for each:</p>
+      <p>Appendix V of MARPOL Annex VI lists the information every BDN must include. Our <a href="{P}yacht-bunker-delivery-note/">free template</a> has a box for each:</p>
       <ol>
 {lis}
       </ol>
@@ -412,7 +432,12 @@ def pages():
     ), "yacht-bunker-delivery-note/index.html": dict(
         current="Bunkering checklist",
         title="Yacht Bunker Delivery Note (Free MARPOL BDN Template PDF) | Revolution Fuel",
-        desc="A free, blank yacht bunker delivery note template with every item MARPOL Annex VI appendix V requires, including flash point. What a BDN must contain, and how long to keep it.",
+        desc="A free yacht bunker delivery note with every item MARPOL Annex VI appendix V requires, including flash point. Download the blank A4 form, or fill it in on screen and save it as a PDF.",
         body=bdn_body(),
         script="assets/js/bdn.js",
+    ), "what-is-a-bunker-delivery-note/index.html": dict(
+        current="Bunkering checklist",
+        title="What Is a Bunker Delivery Note (BDN)? MARPOL Rules for Yachts | Revolution Fuel",
+        desc="What a bunker delivery note (BDN) is, the information MARPOL Annex VI appendix V requires on it (including flash point since 2024), how long to keep it and the sample, and what to check before signing.",
+        body=bdn_info_body(),
     )}

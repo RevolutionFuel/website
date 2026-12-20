@@ -76,8 +76,18 @@ def downloads():
     return [{"n": n, "t": "Guide", "p": p, "c": "Free download", "k": k} for p, n, k in DOWNLOADS if (ROOT / p / "index.html").exists()]
 
 
+# short explainers that sit beside the downloads (20 Dec 2026)
+EXPLAINERS = [
+    ("what-is-a-bunker-delivery-note/", "What is a bunker delivery note (BDN)?", "bdn bunker delivery note what is marpol annex vi appendix v regulation 18 requirements keep three years sample sign"),
+]
+
+
+def explainers():
+    return [{"n": n, "t": "Guide", "p": p, "c": "Guide", "k": k} for p, n, k in EXPLAINERS if (ROOT / p / "index.html").exists()]
+
+
 def main():
-    items = products() + downloads() + glossary() + guide()
+    items = products() + downloads() + explainers() + glossary() + guide()
     (ROOT / "search-extra.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     kinds = {k: sum(1 for i in items if i["t"] == k) for k in ("Product", "Glossary", "Guide")}
     print("search-extra.json:", ", ".join(f"{n} {k.lower()}" for k, n in kinds.items()))
