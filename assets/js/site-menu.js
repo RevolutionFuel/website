@@ -11,7 +11,8 @@
 //
 // Pages built before this menu have no search box; the rest still applies.
 
-const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()   // accents, case,
+  .replace(/[\u2019\u2018'`\u00b4.]/g, '').replace(/[-\u2010-\u2014_/,]+/g, ' ').replace(/\s+/g, ' ');   // apostrophes, full stops, dashes (audit)
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const RANK = { Country: 0, Island: 1, State: 2, 'Cruising area': 2, City: 2 };
 const MAX = 8;                                   // results shown in all

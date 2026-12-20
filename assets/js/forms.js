@@ -8,7 +8,7 @@
 // (John, 19 Dec 2026: no opt-out at the review step).
 
 import { loadPlaces as sitePlaces } from './places.js?v=748e127d';
-import { getVisits, getLaunch, getPlan, clearPlan } from './cta.js?v=b7c0f5be';
+import { getVisits, getLaunch, getPlan, clearPlan } from './cta.js?v=5346ae4b';
 
 const ROOT = new URL('../../', import.meta.url);   // the site root, for links written below
 
@@ -225,6 +225,11 @@ function prefill() {
       if (t) unit.value = [...unit.options].find(o => o.textContent === t)?.value || unit.value;
     }
     bits.push(`Your passage plan (${esc(plan.summary)}) will be added to this enquiry. We have filled in the departure port and quantity: change them if the fuel is needed somewhere else.`);
+  } else if (new URLSearchParams(location.search).get('location')) {
+    // a place searched for with no match on the site (the directory's "make a fuel enquiry" link)
+    const where = new URLSearchParams(location.search).get('location').slice(0, 120);
+    setIfEmpty('location', where);
+    bits.push(`Enquiry for <strong>${esc(where)}</strong>. You can change the location below.`);
   } else if (launch?.locationName) {
     const where = launch.location ? placeText({ name: launch.locationName, parents: launch.location.split(', ').slice(1).join(', ') }) : launch.locationName;
     setIfEmpty('location', where);

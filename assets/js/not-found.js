@@ -7,7 +7,8 @@ const ROOT = new URL('../../', import.meta.url);
 const box = document.getElementById('nf-suggest');
 const list = box?.querySelector('ul');
 
-const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()   // accents, case,
+  .replace(/[\u2019\u2018'`\u00b4.]/g, '').replace(/[-\u2010-\u2014_/,]+/g, ' ').replace(/\s+/g, ' ');   // apostrophes, full stops, dashes (audit)
 const STOP = new Set(['website', 'locations', 'location', 'countries', 'country', 'yacht', 'fuel', 'fuelling', 'bunkering',
   'superyacht', 'html', 'htm', 'index', 'www', 'en', 'page', 'pages', 'port', 'ports', 'marina', 'the', 'of', 'de', 'di']);
 

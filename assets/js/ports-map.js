@@ -15,7 +15,8 @@ const lists = document.querySelector('.ports-lists');
 const VIEW_PREF = 'rf-ports-view';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()   // accents, case,
+  .replace(/[\u2019\u2018'`\u00b4.]/g, '').replace(/[-\u2010-\u2014_/,]+/g, ' ').replace(/\s+/g, ' ');   // apostrophes, full stops, dashes (audit)
 const RANK = { Country: 0, Island: 1, State: 2, 'Cruising area': 2, City: 2 };
 
 // ---------- Map / List switch
@@ -74,13 +75,14 @@ let statusT = 0;
 function announce(text) { clearTimeout(statusT); statusT = setTimeout(() => { status.textContent = text; }, 400); }
 
 function render() {
+  if (!index.length && input.value.trim().length >= 2) { results.hidden = false; results.innerHTML = '<li class="none">Loading locations…</li>'; return; }   // not "no match" before the list is in
   const found = hits();
   lists.hidden = view === 'list' && !!found;
   if (!found) { results.hidden = true; results.innerHTML = ''; announce(''); return; }
   const shown = found.slice(0, view === 'map' ? 8 : 40);
   results.innerHTML = shown.length
     ? shown.map(x => `<li><a href="${esc(x.p)}" data-path="${esc(x.p)}">${esc(x.n)}</a> <span class="loc-type">${esc(x.t)}</span>${x.c ? `<span class="loc-where">${esc(x.c)}</span>` : ''}</li>`).join('')
-    : '<li class="none">No matching locations. We may still be able to supply there: make a fuel enquiry.</li>';
+    : `<li class="none">No matching locations. We may still be able to supply there: <a href="../enquiry/?location=${encodeURIComponent(input.value.trim())}">make a fuel enquiry</a>.</li>`;
   results.hidden = false;
   announce(shown.length ? `${found.length} ${found.length === 1 ? 'result' : 'results'}${found.length > shown.length ? `, ${shown.length} shown` : ''}. Use the down arrow to reach them.` : 'No matching locations.');
 }

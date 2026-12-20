@@ -194,7 +194,7 @@ PAGES = {
         <p>Diesel grades for main engines and generators, supplied to the specification agreed for each delivery. Compare the grades in the <a href="tools/fuel-specifications.html">specification table</a>.</p>
         <div class="items"><!--data:products-fuels--><!--/data:products-fuels--></div>
       </section>
-      <section data-group="alternative">
+      <section data-group="alternative" id="alternative">
         <h2>Alternative fuels</h2>
         <p>Renewable and synthetic diesels that may suit existing engines with the manufacturer&rsquo;s approval, and fuels for yachts designed to use them. The <a href="guide/02-types-of-yacht-fuel-conventional-alternative-and-emerging-fuels.html#22-alternative-and-emerging-fuels">Yacht Fuel Guide</a> explains what to check before changing fuel.</p>
         <div class="items"><!--data:products-alternative--><!--/data:products-alternative--></div>

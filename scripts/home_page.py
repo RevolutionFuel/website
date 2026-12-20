@@ -40,9 +40,9 @@ PRODUCTS = [
     ("Marine gas oil (MGO)", "Distillate marine fuel to ISO 8217 DMA, the standard bunker grade for superyachts.", "tools/mgo-specifications.html"),
     ("AGO to EN&nbsp;590", "Auto gas oil, the road diesel specification, widely delivered by road tanker.", "tools/ago-en590-specifications.html"),
     ("Ultra-low sulphur diesel", "ULSD to ASTM D975 No.&nbsp;2-D S15, the diesel of the Americas.", "tools/ulsd-specifications.html"),
-    ("Alternative fuels", "Renewable diesel (HVO) and other lower-carbon options, where they can be supplied.", "products.html"),
-    ("Petrol and aviation fuel", "Petrol for tenders and toys, and jet fuel for helicopters.", "products.html"),
-    ("Lubricants and fluids", "Engine oils, greases, coolants and additives, delivered with the fuel.", "products.html"),
+    ("Alternative fuels", "Renewable diesel (HVO) and other lower-carbon options, where they can be supplied.", "products.html#alternative"),
+    ("Petrol and aviation fuel", "Petrol for tenders and toys, and jet fuel for helicopters.", "products.html#aviation"),
+    ("Lubricants and fluids", "Engine oils, greases, coolants and additives, delivered with the fuel.", "products.html#lubricants"),
 ]
 
 CHAPTERS = [   # all twelve chapters of the guide, in order, with a short title for the front page
@@ -260,7 +260,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
           <div><span class="close-label">Head office</span><span>Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</span></div>
         </div>
         <nav class="close-links" aria-label="Site">
-          <a href="yacht-fuel/">Ports</a><a href="tools/market-prices.html">Market prices</a><a href="tools/fuel-calculator.html">Calculator and converter</a><a href="products.html">Products and specs</a><a href="guide/">Yacht Fuel Guide</a><a href="glossary.html">Glossary</a><a href="about.html">About us</a><a href="credit-application.html">Credit account</a>
+          <a href="yacht-fuel/">Ports</a><a href="tools/market-prices.html">Market prices</a><a href="tools/fuel-calculator.html">Voyage planner</a><a href="tools/fuel-converter.html">Fuel converter</a><a href="products.html">Products and specs</a><a href="guide/">Yacht Fuel Guide</a><a href="glossary.html">Glossary</a><a href="about.html">About us</a><a href="credit-application.html">Credit account</a>
         </nav>
         <p class="close-tag">Worldwide Yacht Fuel and Superyacht Bunkering</p>
         <p class="close-legal">{COMPANY_LINE} <a href="company-details.html">Company details</a> &middot; <a href="terms.html">Terms and conditions</a> &middot; <a href="privacy.html">Privacy notice</a></p>

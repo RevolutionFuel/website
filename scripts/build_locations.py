@@ -1522,7 +1522,7 @@ def build(site):
         <p class="loc-kind">{n_ports:,} locations in {n_countries} countries</p>
         <h1>Yacht fuel worldwide: more than {loc_claim} ports and marinas</h1>
         <div class="ports-search">
-          <input id="loc-search" type="search" placeholder="Search ports, marinas, islands and countries" aria-label="Search locations" autocomplete="off">
+          <input id="loc-search" type="search" placeholder="Search ports and marinas" aria-label="Search locations" autocomplete="off">
           <div class="view-switch" role="group" aria-label="View">
             <button type="button" data-view="map" aria-pressed="true">Map</button><button type="button" data-view="list" aria-pressed="false">List</button>
           </div>

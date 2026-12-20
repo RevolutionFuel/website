@@ -10,7 +10,8 @@ function whenIdle(fn) {
 }
 
 const $ = id => document.getElementById(id);
-const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()   // accents, case,
+  .replace(/[\u2019\u2018'`\u00b4.]/g, '').replace(/[-\u2010-\u2014_/,]+/g, ' ').replace(/\s+/g, ' ');   // apostrophes, full stops, dashes (audit)
 
 // (The opening logo and globe are in home-intro.js.)
 
@@ -86,13 +87,14 @@ whenIdle(loadIndex);
 function render() {
   const q = fold(input.value.trim());
   if (q.length < 2) { results.hidden = true; results.innerHTML = ''; return; }
+  if (!index.length) { results.hidden = false; results.innerHTML = '<li class="none">Loading locations…</li>'; return; }   // not "no match" before the list is in
   const words = q.split(/\s+/);
   const found = index.filter(x => words.every(w => x.k.includes(w)))
     .sort((a, b) => (RANK[a.t] ?? 3) - (RANK[b.t] ?? 3) || (fold(a.n).startsWith(q) ? 0 : 1) - (fold(b.n).startsWith(q) ? 0 : 1) || a.n.localeCompare(b.n))
     .slice(0, 8);
   results.innerHTML = found.length
     ? found.map(x => `<li><a href="yacht-fuel/${esc(x.p)}">${esc(x.n)}</a> <span class="loc-type">${esc(x.t)}</span>${x.c ? `<span class="loc-where">${esc(x.c)}</span>` : ''}</li>`).join('')
-    : '<li class="none">No matching locations. We may still be able to supply there: <a href="enquiry/">make a fuel enquiry</a>.</li>';
+    : `<li class="none">No matching locations. We may still be able to supply there: <a href="enquiry/?location=${encodeURIComponent(input.value.trim())}">make a fuel enquiry</a>.</li>`;
   results.hidden = false;
 }
 input.addEventListener('input', render);
