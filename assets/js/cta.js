@@ -16,7 +16,7 @@ headroom();                               // the header slides away on scrolling
 import { siteMenu } from './site-menu.js?v=3fb5c700';
 siteMenu();                               // the menu's location search, focus and closing (site-menu.js)
 // "Try a colour" preview: only with ?colours in the address, or while its panel is open (colour-preview.js)
-if (/[?&]colours(=|&|$)/.test(location.search) || document.documentElement.dataset.rfColours === 'panel') import('./colour-preview.js?v=1d65bbc4').catch(() => {});
+if (/[?&]colours(=|&|$)/.test(location.search) || document.documentElement.dataset.rfColours === 'panel') import('./colour-preview.js?v=1f3a5e20').catch(() => {});
 
 // Office colour (John, 20 Dec 2026): visitors from the office's address see the site in the "Ocean" colour, everyone
 // else in the brand purple. Only on the Cloudflare hosts, which answer /cdn-cgi/trace with the visitor's address

@@ -8,7 +8,7 @@
 // (John, 19 Dec 2026: no opt-out at the review step).
 
 import { loadPlaces as sitePlaces } from './places.js?v=748e127d';
-import { getVisits, getLaunch, getPlan } from './cta.js?v=6c5eb65b';
+import { getVisits, getLaunch, getPlan } from './cta.js?v=b7c0f5be';
 
 const ROOT = new URL('../../', import.meta.url);   // the site root, for links written below
 
