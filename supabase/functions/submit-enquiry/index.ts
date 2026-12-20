@@ -290,9 +290,9 @@ function renderCopy(p: Payload, ref: string, files: Upload[] = []) {
   if (files.length) sections.push({ title: "Attachments", fields: files.map((f) => ({ label: "Certificate of Registration", value: f.name })) });
   let html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:720px;color:#181721;font-size:15px;line-height:1.5">
 <p>${first ? `Dear ${esc(first)},` : "Hello,"}</p><p>${intro}</p>
-<p>Your reference is <strong>${esc(ref)}</strong>. If the delivery is urgent, call us on +44 20 7383 7072 and quote it. To change anything, just reply to this email.</p>
+<p>Your reference is <strong>${esc(ref)}</strong>. If the delivery is urgent, call us on +44 20 7383 7072. To change anything, just reply to this email.</p>
 <p style="color:#62626E;font-size:13px">A copy of what you sent us:</p>`;
-  let text = `${first ? `Dear ${first},` : "Hello,"}\n\n${intro}\n\nYour reference is ${ref}. If the delivery is urgent, call us on +44 20 7383 7072 and quote it. To change anything, just reply to this email.\n\nA copy of what you sent us:\n`;
+  let text = `${first ? `Dear ${first},` : "Hello,"}\n\n${intro}\n\nYour reference is ${ref}. If the delivery is urgent, call us on +44 20 7383 7072. To change anything, just reply to this email.\n\nA copy of what you sent us:\n`;
   for (const s of sections) {
     html += `<h2 ${h2}>${esc(s.title)}</h2>${table(s.fields)}`;
     text += `\n== ${s.title} ==\n${s.fields.map((f) => `${f.label}: ${f.value}`).join("\n")}\n`;
