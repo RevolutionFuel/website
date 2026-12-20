@@ -36,14 +36,12 @@
   .tick i { flex: none; width: 3.6mm; height: 3.6mm; border: 0.35mm solid #222; margin-top: 0.2mm; }
   .sub { margin-left: 8.2mm; }
   .line { display: inline-block; width: 16mm; border-bottom: 0.3mm solid #222; }
-  .sign { display: grid; grid-template-columns: 1.3fr 1.3fr 0.8fr 1.1fr; margin-top: 3mm; border: 0.4mm solid #222; }
-  .sign div { padding: 1.5mm 2mm; min-height: 14mm; border-right: 0.4mm solid #222; font-weight: 600; font-size: 8pt; }
-  .sign div:last-child { border-right: 0; }
-  .extra { display: grid; grid-template-columns: 1fr 1fr; border: 0.4mm solid #222; }
-  .extra div { padding: 1.5mm 2mm; min-height: 9.5mm; font-weight: 600; font-size: 8pt; border-bottom: 0.4mm solid #222; }
-  .extra div:nth-child(odd) { border-right: 0.4mm solid #222; }
-  .extra div.full { grid-column: 1 / -1; border-right: 0; }
-  .extra div:nth-last-child(-n+1) { border-bottom: 0; }
+  .sign { display: grid; grid-template-columns: 1fr 72mm; grid-template-rows: 12mm 18mm 11mm; margin-top: 3mm; border: 0.4mm solid #222; }
+  .sign div { padding: 1.5mm 2mm; font-weight: 600; font-size: 8pt; }
+  .s-name { grid-column: 1; grid-row: 1; border-bottom: 0.4mm solid #222; }
+  .s-sig { grid-column: 1; grid-row: 2; border-bottom: 0.4mm solid #222; }
+  .s-date { grid-column: 1; grid-row: 3; }
+  .s-stamp { grid-column: 2; grid-row: 1 / 4; border-left: 0.4mm solid #222; }
   .foot { margin-top: 3mm; font-size: 7.3pt; color: #444; }
 </style>
 </head>
@@ -57,20 +55,21 @@
   <div class="row tall end"><div class="lab"><span class="n">4</span>Name, address and telephone number of marine fuel oil supplier</div><div class="box"></div></div>
 
   <table>
-    <colgroup><col style="width:29%"><col style="width:14%"><col style="width:13%"><col style="width:15%"><col style="width:14%"><col style="width:15%"></colgroup>
+    <colgroup><col style="width:33%"><col style="width:17%"><col style="width:17%"><col style="width:16%"><col style="width:17%"></colgroup>
     <thead><tr>
       <th><span class="n">5</span>Product name(s)</th>
-      <th>Quantity delivered<span class="unit">Unit:<span></span></span></th>
-      <th><span class="n">6</span>Quantity in metric tonnes</th>
+      <th><span class="n">6</span>Quantity<span class="unit">Unit:<span></span></span></th>
       <th><span class="n">7</span>Density at 15&nbsp;&deg;C (kg/m&sup3;)<small>Tested to ISO&nbsp;3675 or ISO&nbsp;12185</small></th>
       <th><span class="n">8</span>Sulphur content (% m/m)<small>Tested to ISO&nbsp;8754</small></th>
       <th><span class="n">9</span>Flash point (&deg;C)<small>Or state &ldquo;&ge;&nbsp;70&nbsp;&deg;C&rdquo;. ISO&nbsp;2719</small></th>
     </tr></thead>
     <tbody>
-      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
     </tbody>
   </table>
 
@@ -84,20 +83,12 @@
     <div class="tick sub"><i></i><span>under a relevant exemption for a ship to conduct trials for sulphur oxides emission reduction and control technology research in accordance with regulation 3.2 of MARPOL Annex VI.</span></div>
   </div>
   <div class="sign">
-    <div>Supplier&rsquo;s representative: name</div>
-    <div>Signature</div>
-    <div>Date</div>
-    <div>Supplier&rsquo;s stamp</div>
+    <div class="s-name">Supplier&rsquo;s representative: name</div>
+    <div class="s-stamp">Supplier&rsquo;s stamp</div>
+    <div class="s-sig">Signature</div>
+    <div class="s-date">Date</div>
   </div>
 
-  <h2>Further details (not required by appendix V)</h2>
-  <div class="extra">
-    <div>Delivered at (berth or anchorage)</div>
-    <div>Delivery method (road tanker, barge, pipeline)</div>
-    <div>Seal number of MARPOL sample</div>
-    <div>Other sample seal numbers</div>
-    <div class="full">Received by (name, rank and signature on behalf of the receiving ship)</div>
-  </div>
 
   <p class="foot">Regulation 18: keep this note on board for three years after delivery. Keep the MARPOL delivered sample, sealed and signed by the supplier&rsquo;s representative and the officer in charge of bunkering, until the fuel is substantially consumed, and for at least 12 months.</p>
 </body>
