@@ -32,7 +32,9 @@ import { createLogoVideo } from './logo-video.js?v=f79a825e';
 if (/[?&]dev(=|&|$)/.test(location.search)) await import('./logo-tuner.js?v=03594db8').catch(() => {});
 
 // Revolution Fuel public token, URL-restricted in the Mapbox account (add the live domain at launch).
-const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214NG5zeDk2MDY0bjJ6czRzbXpycTRwbiJ9.swvr2wo7QD2aE4wlax5KFw';
+// The globe's own public token ("Website globe", 20 Dec 2026), limited in Mapbox to the site's addresses:
+// www.revolutionfuel.com, website.revolutionfuel.com and revolutionfuel.github.io. Public by design: it is in every page.
+const MAPBOX_TOKEN = 'pk.eyJ1IjoicmV2b2x1dGlvbmZ1ZWwiLCJhIjoiY214dmtoYmNyMG42NjMwc2Y1OWM2aGNiZCJ9.lpbcru8Ng42MYbT-91J2Wg';
 const MAPBOX = new URL('../vendor/mapbox-gl-3.36.0/mapbox-gl', import.meta.url).href;   // served from the site (E4)
 const STYLE = 'mapbox://styles/mapbox/satellite-v9';
 const TEMPO = logo.globePlan();                  // the logo's tempo and the globe's cues, in seconds
