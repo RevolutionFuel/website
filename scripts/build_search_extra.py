@@ -34,16 +34,16 @@ def glossary():
 
 def guide():
     out = []
-    for f in sorted((ROOT / "guide").glob("[0-9][0-9]-*.html")):
+    for f in sorted((ROOT / "guide").glob("[0-9][0-9]-*/index.html")):       # chapter folders (20 Dec 2026)
         page = f.read_text(encoding="utf-8")
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S)
         if not h1:
             continue
         chapter = re.sub(r"^\d+\.\s*", "", text(h1.group(1)))
-        out.append({"n": chapter, "t": "Guide", "p": f"guide/{f.name}", "c": "Yacht Fuel Guide"})
+        out.append({"n": chapter, "t": "Guide", "p": f"guide/{f.parent.name}/", "c": "Yacht Fuel Guide"})
         for m in re.finditer(r'<h2 id="([^"]+)">(.*?)</h2>', page, re.S):
             name = re.sub(r"^\d+(\.\d+)*\s*", "", text(m.group(2)))
-            out.append({"n": name, "t": "Guide", "p": f"guide/{f.name}#{m.group(1)}", "c": chapter})
+            out.append({"n": name, "t": "Guide", "p": f"guide/{f.parent.name}/#{m.group(1)}", "c": chapter})
     return out
 
 

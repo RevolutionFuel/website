@@ -204,12 +204,12 @@ def guide_links():
     variants = dict(load_terms())
     out = {}
     for chapter, hid, anchors in GUIDE_SECTIONS:
-        files = sorted((ROOT / "guide").glob(f"{chapter:02d}-*.html"))
+        files = sorted((ROOT / "guide").glob(f"{chapter:02d}-*/index.html"))     # chapter folders (20 Dec 2026)
         if not files:
             continue
         heading, text = _section(files[0].read_text(encoding="utf-8"), hid)
         if not heading:
-            print(f"glossary -> guide: no heading {hid} in {files[0].name}")
+            print(f"glossary -> guide: no heading {hid} in {files[0].parent.name}")
             continue
         for a in anchors:
             spell = variants.get(a)
@@ -223,7 +223,7 @@ def guide_links():
             if not loose and not any(_pattern(s).search(hay) for s in names if len(s) >= 3):
                 print(f"glossary -> guide: {a} not mentioned in {heading}; not linked")
                 continue
-            out[a] = (f"../guide/{files[0].name}#{hid}", heading)
+            out[a] = (f"../guide/{files[0].parent.name}/#{hid}", heading)
     return out
 
 

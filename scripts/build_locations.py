@@ -748,8 +748,8 @@ PRODUCT_CHIPS = {
 # Delivery methods and tax statuses link to their section of the Yacht Fuel Guide (K14, 20 Dec 2026), the way the
 # product chips link to their specifications. Keyed by the label as shown (DELIVERY_LABEL, sentence_case);
 # "Government set prices" has no section of its own, so it stays plain.
-GUIDE_DELIVERY = "guide/07-worldwide-yacht-bunkering.html"
-GUIDE_TAX = "guide/06-yacht-fuel-taxes-duties-and-exemptions-worldwide.html"
+GUIDE_DELIVERY = "guide/07-worldwide-yacht-bunkering/"
+GUIDE_TAX = "guide/06-yacht-fuel-taxes-duties-and-exemptions-worldwide/"
 _RELIEF = (GUIDE_TAX + "#61-vessel-classification-and-duty-free-eligibility",
            "Who can buy duty-free or VAT-free fuel: Yacht Fuel Guide, section 6.1")
 _PAID = (GUIDE_TAX, "How fuel duty and VAT apply to yachts: Yacht Fuel Guide, chapter 6")

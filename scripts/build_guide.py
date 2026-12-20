@@ -9,6 +9,7 @@ file is the master copy: edit it, re-run this script, commit both.
 """
 import html
 import re
+import shutil
 from pathlib import Path
 
 import markdown
@@ -16,7 +17,7 @@ import markdown
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from glossary_links import link_terms, link_places
-from site_chrome import ORG_ID, ORG_LOGO, SITE_URL, head, header, footer, cta_panel, fill_counts, relink, TAGLINE
+from site_chrome import ORG_ID, ORG_LOGO, SITE_URL, head, header, footer, cta_panel, fill_counts, relink, TAGLINE, final_path, moved
 import json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -84,7 +85,7 @@ def article_ld(p, headline):
     org = {"@type": "Organization", "@id": ORG_ID, "name": "Revolution Fuel", "url": SITE_URL,
            "logo": {"@type": "ImageObject", "url": ORG_LOGO}}
     data = {"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": desc_for(p),
-            "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + "guide/" + p["file"], "dateModified": GUIDE_UPDATED,
+            "inLanguage": "en-GB", "mainEntityOfPage": SITE_URL + moved("guide/" + p["file"]), "dateModified": GUIDE_UPDATED,
             "isPartOf": {"@type": "Book", "name": "The Yacht Fuel Guide", "url": SITE_URL + "guide/"},
             "author": author_ld(), "publisher": org, "image": SITE_URL + "assets/img/share/revolution-fuel-share.png"}
     return f'\n  <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
@@ -219,6 +220,9 @@ def main():
     OUT.mkdir(exist_ok=True)
     for old in OUT.glob("*.html"):
         old.unlink()
+    for old in OUT.iterdir():                        # chapter folders (guide/06-.../index.html; 20 Dec 2026)
+        if old.is_dir() and (old / "index.html").exists():
+            shutil.rmtree(old)
 
     for i, p in enumerate(pages):
         body_html = link_terms(fix_links(render("\n".join(p["body"]))), "../")
@@ -264,8 +268,14 @@ def main():
                         cta=cta_panel("../", "Need fuel for your yacht?", "Tell us where and when, and roughly how much, and we will come back with prices, delivery options and the tax position for that location.", extra_class="cta-end")),
         encoding="utf-8",
     )
-    for f in OUT.glob("*.html"):                     # page addresses (pre-launch list B3)
-        f.write_text(relink(f.read_text(encoding="utf-8"), f"guide/{f.name}"), encoding="utf-8")
+    for f in sorted(OUT.glob("*.html")):             # page addresses (B3): chapters move into folders (final_path)
+        built = f"guide/{f.name}"
+        out = ROOT / final_path(built)
+        page_html = relink(f.read_text(encoding="utf-8"), built)
+        if out != f:
+            f.unlink()
+            out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page_html, encoding="utf-8")
     print(f"Built {len(pages)} chapter pages + contents in {OUT.relative_to(ROOT)}/")
 
 

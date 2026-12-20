@@ -39,9 +39,24 @@ MOVES = {
 }
 
 
+# The guide's chapters live in folders too (guide/06-....html -> guide/06-.../; 20 Dec 2026): Cloudflare redirects
+# an address ending in .html to the same address without it, so a chapter's own address must not end in .html.
+_GUIDE_CHAPTER = re.compile(r"guide/(?!index\.html$)[^/]+\.html")
+
+
+def moved(root):
+    """The new address of a page built as `root` (MOVES, and the guide's chapters)."""
+    if root in MOVES:
+        return MOVES[root]
+    if _GUIDE_CHAPTER.fullmatch(root):
+        return root[:-len(".html")] + "/"
+    return root
+
+
 def final_path(path):
     """The file a page built as `path` is written to (about.html -> about/index.html)."""
-    return MOVES[path] + "index.html" if path in MOVES else path
+    new = moved(path)
+    return new + "index.html" if new != path else path
 
 
 # data-index and data-base: the menu search's place list (they were missed until 18 Dec 2026, so
@@ -78,7 +93,7 @@ def relink(html, built_at, final_at=None):
         root = "" if joined in (".", "./", "index.html") else joined
         if root.endswith("/index.html"):
             root = root[: -len("index.html")]
-        new = MOVES.get(root, root)
+        new = moved(root)
         if absolute:
             out = SITE_URL + new
         elif not path and sep:                    # "#top", "?q=" on the page itself

@@ -45,6 +45,7 @@ def main():
     with open(ROOT / "tools/cloudflare/redirects.csv", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             old, new = row["old"].strip(), row["new"].strip()
+            new = re.sub(r"^(/guide/\d\d-[^/#]+)\.html", r"\1/", new)   # guide chapters are folders (20 Dec 2026)
             if not old or not new or old == new:
                 continue
             if not exists(new):
@@ -73,6 +74,12 @@ def main():
             if x and x not in seen and x != m.group(1):
                 seen.add(x)
                 lines.append(f"{x} {m.group(1)} 301")
+    # The guide's chapters moved from guide/NN-....html into folders (20 Dec 2026): the old addresses forward
+    for d in sorted((DIST / "guide").glob("[0-9][0-9]-*/index.html")):
+        src, new = f"/guide/{d.parent.name}.html", f"/guide/{d.parent.name}/"
+        if src not in seen:
+            seen.add(src)
+            lines.append(f"{src} {new} 301")
     if len(lines) > 2000:
         sys.exit(f"redirects: {len(lines)} lines, over Cloudflare's limit of 2,000")
     (DIST / "_redirects").write_text("# Old site addresses (built by tools/cloudflare/redirects.py)\n" + "\n".join(lines) + "\n", encoding="utf-8")
