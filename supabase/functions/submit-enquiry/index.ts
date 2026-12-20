@@ -1,6 +1,6 @@
 // submit-enquiry: receives the website's fuel enquiry and credit application
-// forms, stores them in public.website_submissions and emails the desk. Also sends the bunkering checklist's
-// "Email me a copy" to the visitor (kind "checklist": nothing stored but a rate-limit row in checklist_copies).
+// forms, stores them in public.website_submissions and emails the desk. (The checklist's "Email me a copy"
+// was removed on 20 Dec 2026 as a spam risk; the checklist is saved as a PDF on the visitor's device instead.)
 //
 // Deployed to the Revolution Fuel Website Supabase project with JWT checking off
 // (the website's publishable key is not a JWT); the function does its own checks:
@@ -430,78 +430,6 @@ async function sendWarning(failed: { ref: string; when: string; name: string; em
 }
 
 
-// ---------- the bunkering checklist's "Email me a copy" (20 Dec 2026) ----------
-// The visitor's own completed checklist, sent only to the address they give. Nothing about it is stored except a
-// row in checklist_copies (time and hashed IP) for the limits below. Content is limited to what the checklist page
-// sends, escaped, and capped in size, so the copy cannot be used to send arbitrary mail.
-const CHECKLIST_PER_HOUR = 3, CHECKLIST_PER_DAY = 150, CHECKLIST_MIN_MS = 15_000;
-const CHECKLIST_PDF = "https://www.revolutionfuel.com/bunkering-checklist/revolution-fuel-yacht-bunkering-checklist.pdf";
-type ChecklistPayload = { kind: "checklist"; email?: string; yacht?: string; sections?: unknown; website?: string; elapsedMs?: number };
-
-function checklistSections(arr: unknown): Section[] {
-  if (!Array.isArray(arr)) return [];
-  return arr.slice(0, 16).map((s: any) => ({
-    title: clean(s?.title, 80),
-    fields: (Array.isArray(s?.fields) ? s.fields : []).slice(0, 40)
-      .map((f: any) => ({ label: clean(f?.label, 320), value: clean(f?.value, 200) })).filter((f: Field) => f.label),
-  })).filter((s) => s.title && s.fields.length);
-}
-
-function renderChecklist(yacht: string, sections: Section[], test: string) {
-  const subject = `${test ? `[TEST from ${test}] ` : ""}Yacht fuel bunkering delivery checklist${yacht ? ` - ${yacht}` : ""}`;
-  const th = 'style="text-align:left;vertical-align:top;padding:5px 12px 5px 0;color:#181721;font-weight:400;border-bottom:1px solid #E6E4EC"';
-  const td = 'style="padding:5px 0;vertical-align:top;color:#181721;white-space:pre-wrap;border-bottom:1px solid #E6E4EC;width:34%"';
-  const h2 = 'style="font-size:16px;margin:22px 0 6px;color:#1F064F;border-bottom:2px solid #F7BF4A;padding-bottom:4px"';
-  const mark = (v: string) => v === "Done" ? '<strong style="color:#1F064F">&#10003; Done</strong>'
-    : v === "Not ticked" ? '<span style="color:#8A8896">&#9744; Not ticked</span>' : esc(v);
-  let html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:720px;color:#181721;font-size:15px;line-height:1.5">
-<p>Here is the yacht fuel bunkering delivery checklist you completed on revolutionfuel.com${yacht ? ` for <strong>${esc(yacht)}</strong>` : ""}. If you did not ask for it, you can ignore this email.</p>
-<p>A blank copy to print is at <a href="${CHECKLIST_PDF}" style="color:#1F064F">revolutionfuel.com</a>.</p>`;
-  let text = `Here is the yacht fuel bunkering delivery checklist you completed on revolutionfuel.com${yacht ? ` for ${yacht}` : ""}. If you did not ask for it, you can ignore this email.\n\nA blank copy to print: ${CHECKLIST_PDF}\n`;
-  for (const s of sections) {
-    html += `<h2 ${h2}>${esc(s.title)}</h2><table style="border-collapse:collapse;width:100%;font-size:14px">${s.fields.map((f) =>
-      `<tr><th ${th}>${esc(f.label)}</th><td ${td}>${mark(f.value)}</td></tr>`).join("")}</table>`;
-    text += `\n== ${s.title} ==\n${s.fields.map((f) => `${f.value === "Done" ? "[x]" : f.value === "Not ticked" ? "[ ]" : ""} ${f.label}${f.value === "Done" || f.value === "Not ticked" ? "" : `: ${f.value}`}`.trim()).join("\n")}\n`;
-  }
-  html += `<p style="margin-top:26px;font-size:13px;color:#474652">General guidance only: follow the yacht&rsquo;s own procedures and the requirements of its flag state, the port and the delivery operator.</p>
-<p style="font-size:13px;color:#474652"><strong style="color:#1F064F">Revolution Fuel</strong>, worldwide yacht fuel and superyacht bunkering. 24/7: +44 20 7383 7072 &middot; <a href="mailto:fuel@revolutionfuel.com" style="color:#1F064F">fuel@revolutionfuel.com</a> &middot; <a href="https://www.revolutionfuel.com" style="color:#1F064F">www.revolutionfuel.com</a><br>
-<span style="font-size:11px">Revolution Fuel (Marine) Limited, registered in England and Wales, No. 10142387.</span></p></div>`;
-  text += `\nGeneral guidance only: follow the yacht's own procedures and the requirements of its flag state, the port and the delivery operator.\n\nRevolution Fuel, worldwide yacht fuel and superyacht bunkering\n24/7: +44 20 7383 7072 | fuel@revolutionfuel.com | www.revolutionfuel.com\nRevolution Fuel (Marine) Limited, registered in England and Wales, No. 10142387.\n`;
-  return { subject, html, text };
-}
-
-async function checklistCopy(req: Request, body: ChecklistPayload, origin: string, headers: Record<string, string>) {
-  if (clean(body.website) || (Number(body.elapsedMs) || 0) < CHECKLIST_MIN_MS) return json({ ok: true }, 200, headers);
-  const email = clean(body.email, 200);
-  if (!EMAIL_RE.test(email)) return json({ error: "Please give a valid email address." }, 422, headers);
-  const sections = checklistSections(body.sections);
-  if (!sections.length) return json({ error: "Bad request" }, 400, headers);
-  const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
-  const ipHash = ip ? await sha256(`${env("IP_SALT", env("SUPABASE_URL"))}|${ip}`) : null;
-  const day = new Date(Date.now() - 86400_000).toISOString(), hour = new Date(Date.now() - 3600_000).toISOString();
-  const { count: today } = await db.from("checklist_copies").select("id", { count: "exact", head: true }).gte("created_at", day);
-  if ((today ?? 0) >= CHECKLIST_PER_DAY) return json({ error: "Copies can't be sent just now. Please print the page or save it as a PDF instead." }, 429, headers);
-  if (ipHash) {
-    const { count } = await db.from("checklist_copies").select("id", { count: "exact", head: true }).eq("ip_hash", ipHash).gte("created_at", hour);
-    if ((count ?? 0) >= CHECKLIST_PER_HOUR) return json({ error: "That's the most copies we can send in an hour. Please print the page or save it as a PDF instead." }, 429, headers);
-  }
-  const { error } = await db.from("checklist_copies").insert({ id: crypto.randomUUID(), ip_hash: ipHash });
-  if (error) { console.error("checklist", error); return json({ error: "The copy could not be sent. Please print the page instead." }, 500, headers); }
-  const key = env("RESEND_API_KEY");
-  if (!key) return json({ error: "The copy could not be sent. Please print the page instead." }, 500, headers);
-  const { subject, html, text } = renderChecklist(clean(body.yacht, 60).replace(/[\r\n]+/g, " "), sections, LIVE_ORIGINS.includes(origin) ? "" : new URL(origin).host);
-  const configured = env("MAIL_FROM", "Revolution Fuel website <website@revolutionfuel.com>");
-  const address = configured.match(/<([^>]+)>/)?.[1] ?? configured.trim();
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: `"Revolution Fuel" <${address}>`, to: [email], reply_to: list(env("ENQUIRY_TO", "fuel@revolutionfuel.com"))[0], subject, html, text }),
-  });
-  if (!res.ok) { console.error("checklist", res.status, (await res.text()).slice(0, 300)); return json({ error: "The copy could not be sent. Please print the page instead." }, 502, headers); }
-  return json({ ok: true }, 200, headers);
-}
-
 // ---------- handler ----------
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
@@ -527,10 +455,6 @@ Deno.serve(async (req) => {
   if (raw.length > MAX_BODY_FILES) return json({ error: "The attachments are too large. Please keep them under 8 MB." }, 413, headers);
   let body: Payload;
   try { body = JSON.parse(raw); } catch { return json({ error: "Bad request" }, 400, headers); }
-  if ((body as unknown as ChecklistPayload).kind === "checklist") {
-    if (raw.length > MAX_BODY) return json({ error: "Too large" }, 413, headers);
-    return checklistCopy(req, body as unknown as ChecklistPayload, origin, headers);
-  }
   if (body.kind !== "enquiry" && body.kind !== "credit_application") return json({ error: "Bad request" }, 400, headers);
   if (body.kind === "enquiry" && raw.length > MAX_BODY) return json({ error: "Too large" }, 413, headers);
   const files = body.kind === "credit_application" ? readFiles(body.attachments) : [];
