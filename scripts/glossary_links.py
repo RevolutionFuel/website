@@ -241,7 +241,7 @@ def add_guide_links(page_html):
     page_html = re.sub(r'<dt id="([^"]+)">.*?</dt><dd>.*?</dd>', add, page_html, flags=re.S)
     # the free downloads (20 Dec 2026), after the term's guide link
     page_html = re.sub(r' <a class="gloss-dl"[^>]*>.*?</a>', "", page_html)
-    extra = {"bunker-delivery-note-bdn": ("../bunker-delivery-note/", "Free template: blank bunker delivery note"),
+    extra = {"bunker-delivery-note-bdn": ("../yacht-bunker-delivery-note/", "Free template: yacht bunker delivery note"),
              "bunkering": ("../bunkering-checklist/", "Free download: bunkering delivery checklist")}
 
     def add_dl(m):

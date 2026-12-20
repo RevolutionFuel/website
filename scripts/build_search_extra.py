@@ -68,7 +68,7 @@ def products():
 # the free downloads (20 Dec 2026), shown as guide entries
 DOWNLOADS = [
     ("bunkering-checklist/", "Yacht fuel bunkering delivery checklist", "checklist bunkering bunker delivery printable pdf download form"),
-    ("bunker-delivery-note/", "Bunker delivery note (BDN) template", "bdn bunker delivery note template blank marpol form pdf download"),
+    ("yacht-bunker-delivery-note/", "Yacht bunker delivery note (BDN)", "bdn bunker delivery note template blank marpol form pdf download yacht"),
 ]
 
 

@@ -48,7 +48,7 @@ for (const slug of slugs) {
 // The blank bunker delivery note (tools/bdn-template/bdn.html): unbranded, one A4 page, linked from the checklist page.
 {
   await page.goto(`http://localhost:${port}/tools/bdn-template/bdn.html`, { waitUntil: 'networkidle0' });
-  const out = path.join(ROOT, 'bunkering-checklist', 'bunker-delivery-note-template.pdf');
+  const out = path.join(ROOT, 'bunkering-checklist', 'yacht-bunker-delivery-note.pdf');
   await page.pdf({ path: out, preferCSSPageSize: true, printBackground: true });
   console.log(path.relative(ROOT, out));
 }

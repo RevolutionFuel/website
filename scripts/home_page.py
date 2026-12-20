@@ -230,7 +230,7 @@ HOME_BODY = f"""  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').ma
 {_chapters()}
           </ul>
           <a class="btn btn-outline" href="guide/">Read the guide</a>
-          <p class="guide-dl">Free downloads: <a href="bunkering-checklist/">bunkering checklist</a> &middot; <a href="bunker-delivery-note/">blank bunker delivery note</a></p>
+          <p class="guide-dl">Free downloads: <a href="bunkering-checklist/">bunkering checklist</a> &middot; <a href="yacht-bunker-delivery-note/">yacht bunker delivery note</a></p>
         </div>
         <aside class="gloss-card" aria-labelledby="h-gloss">
           <p class="kicker">Glossary</p>

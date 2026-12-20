@@ -7,7 +7,7 @@ Each list item is one check. Keep items short enough to read at the manifold, an
 from html import escape
 
 PDF = "revolution-fuel-yacht-bunkering-checklist.pdf"
-BDN = "bunker-delivery-note-template.pdf"      # tools/bdn-template/bdn.html, printed by tools/policy-pdf/make.mjs
+BDN = "yacht-bunker-delivery-note.pdf"      # tools/bdn-template/bdn.html, printed by tools/policy-pdf/make.mjs
 VERSION = "Version 1.0, December 2026"
 
 
@@ -144,7 +144,7 @@ def body():
         <a class="btn btn-gold" href="{PDF}" download>Download the PDF</a>
         <button type="button" class="btn btn-outline" data-print>Print this page</button>
       </div>
-      <p class="hint"><strong>No bunker delivery note from the supplier?</strong> Download our <a href="{BDN}" download>blank bunker delivery note</a> (<a href="{P}bunker-delivery-note/">what a BDN must contain</a>) (one A4 page, unbranded), with every item MARPOL Annex VI requires, for the supplier&rsquo;s representative to complete and sign.</p>
+      <p class="hint"><strong>No bunker delivery note from the supplier?</strong> Download our <a href="{BDN}" download>yacht bunker delivery note</a> (one A4 page, unbranded), with every item MARPOL Annex VI requires, for the supplier&rsquo;s representative to complete and sign. <a href="{P}yacht-bunker-delivery-note/">What a bunker delivery note must contain</a>.</p>
       <p class="hint">Ticks and notes made on screen print with the page, but they are not saved when you leave it. The steps behind each check are explained in the guide: <a href="{P}guide/08-yacht-bunkering-procedures-and-best-practices/">bunkering procedures</a> and <a href="{P}guide/09-bunkering-disputes-fuel-quality-and-quantity-claims/">bunkering disputes</a>.</p>
     </section>
 
@@ -282,13 +282,13 @@ def bdn_body():
     return f"""  <main id="main" tabindex="-1">
     <section class="hero">
       <p class="kicker"><a href="{P}bunkering-checklist/">Bunkering checklist</a></p>
-      <h1>Bunker delivery note template</h1>
-      <p>A free, blank bunker delivery note with every item MARPOL Annex VI requires, for when the supplier has no form of its own.</p>
+      <h1>Yacht bunker delivery note</h1>
+      <p>A free, blank yacht bunker delivery note with every item MARPOL Annex VI requires, for when the supplier has no form of its own.</p>
     </section>
 
     <section class="prose">
       <div class="btn-row">
-        <a class="btn btn-gold" href="{P}bunkering-checklist/{BDN}" download>Download the blank BDN (PDF)</a>
+        <a class="btn btn-gold" href="{P}bunkering-checklist/{BDN}" download>Download the yacht bunker delivery note (PDF)</a>
         <a class="btn btn-outline" href="{P}bunkering-checklist/">Bunkering delivery checklist</a>
       </div>
       <p class="hint">One A4 page, with no branding, so any supplier can use it. Print it before the delivery and give it to the supplier&rsquo;s representative to complete and sign.</p>
@@ -320,9 +320,9 @@ def pages():
         desc="A free yacht fuel bunkering delivery checklist for crews: ordering, the bunkering plan, checks before, during and after transfer, samples, the BDN and sign-off. Plus a blank MARPOL bunker delivery note template.",
         body=body(),
         script="assets/js/checklist.js",
-    ), "bunker-delivery-note/index.html": dict(
+    ), "yacht-bunker-delivery-note/index.html": dict(
         current="Bunkering checklist",
-        title="Bunker Delivery Note Template (Free MARPOL BDN PDF) | Revolution Fuel",
-        desc="A free, blank bunker delivery note template with every item MARPOL Annex VI appendix V requires, including flash point. What a BDN must contain, and how long to keep it.",
+        title="Yacht Bunker Delivery Note (Free MARPOL BDN Template PDF) | Revolution Fuel",
+        desc="A free, blank yacht bunker delivery note template with every item MARPOL Annex VI appendix V requires, including flash point. What a BDN must contain, and how long to keep it.",
         body=bdn_body(),
     )}
