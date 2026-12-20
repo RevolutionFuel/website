@@ -42,7 +42,14 @@ for (const slug of slugs) {
   const out = path.join(ROOT, 'bunkering-checklist', href);
   await page.pdf({ path: out, format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' },
     displayHeaderFooter: true, headerTemplate: '<span></span>',
-    footerTemplate: `<div style="font-family:Inter,Arial,sans-serif;font-size:7.5px;color:#555;width:100%;padding:0 14mm;display:flex;justify-content:space-between"><span>Revolution Fuel &middot; Yacht bunkering checklist &middot; +44 20 7383 7072 &middot; fuel@revolutionfuel.com</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>` });
+    footerTemplate: `<div style="font-family:Inter,Arial,sans-serif;font-size:7.5px;color:#555;width:100%;padding:0 14mm;display:flex;justify-content:space-between"><span>Revolution Fuel &middot; Yacht fuel bunkering delivery checklist &middot; +44 20 7383 7072 &middot; fuel@revolutionfuel.com</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>` });
+  console.log(path.relative(ROOT, out));
+}
+// The blank bunker delivery note (tools/bdn-template/bdn.html): unbranded, one A4 page, linked from the checklist page.
+{
+  await page.goto(`http://localhost:${port}/tools/bdn-template/bdn.html`, { waitUntil: 'networkidle0' });
+  const out = path.join(ROOT, 'bunkering-checklist', 'bunker-delivery-note-template.pdf');
+  await page.pdf({ path: out, preferCSSPageSize: true, printBackground: true });
   console.log(path.relative(ROOT, out));
 }
 await browser.close(); server.close();

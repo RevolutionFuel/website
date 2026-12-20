@@ -7,6 +7,7 @@ Each list item is one check. Keep items short enough to read at the manifold, an
 from html import escape
 
 PDF = "revolution-fuel-yacht-bunkering-checklist.pdf"
+BDN = "bunker-delivery-note-template.pdf"      # tools/bdn-template/bdn.html, printed by tools/policy-pdf/make.mjs
 VERSION = "Version 1.0, December 2026"
 
 
@@ -104,7 +105,7 @@ AFTER = [
     ("Samples and documents", [
         "Samples taken from the continuous drip sample, sealed in front of both parties, labelled, and seal numbers recorded",
         "MARPOL sample (where required) kept on board until the fuel is substantially used up, and for at least 12 months",
-        "BDN checked against the order and the delivery: product, quantity, density at 15&nbsp;&deg;C, sulphur, and flash point (or a statement that it is 70&nbsp;&deg;C or above); signed by the supplier&rsquo;s representative",
+        "BDN checked against the order and the delivery: product, quantity, density at 15&nbsp;&deg;C, sulphur, and flash point (or a statement that it is 70&nbsp;&deg;C or above); signed by the supplier&rsquo;s representative. If the supplier has no BDN form, use a blank one (a template is on the web page)",
         "BDN and delivery tickets kept on board (a BDN for at least three years); photos taken of meter readings and documents",
         "Any shortfall or doubt about quality noted on the documents before signing, and Revolution Fuel told straight away",
     ]),
@@ -134,7 +135,7 @@ def body():
     return f"""  <main id="main" tabindex="-1" class="checklist-page">
     <section class="hero">
       <p class="kicker"><a href="{P}guide/08-yacht-bunkering-procedures-and-best-practices/">Yacht Fuel Guide</a></p>
-      <h1>Yacht bunkering checklist</h1>
+      <h1>Yacht fuel bunkering delivery checklist</h1>
       <p>A step-by-step checklist for the crew, from placing the order to signing for the fuel. Tick it through on screen, or print it for the bunker station.</p>
     </section>
 
@@ -143,6 +144,7 @@ def body():
         <a class="btn btn-gold" href="{PDF}" download>Download the PDF</a>
         <button type="button" class="btn btn-outline" data-print>Print this page</button>
       </div>
+      <p class="hint"><strong>No bunker delivery note from the supplier?</strong> Download our <a href="{BDN}" download>blank bunker delivery note</a> (one A4 page, unbranded), with every item MARPOL Annex VI requires, for the supplier&rsquo;s representative to complete and sign.</p>
       <p class="hint">Ticks and notes made on screen print with the page, but they are not saved when you leave it. The steps behind each check are explained in the guide: <a href="{P}guide/08-yacht-bunkering-procedures-and-best-practices/">bunkering procedures</a> and <a href="{P}guide/09-bunkering-disputes-fuel-quality-and-quantity-claims/">bunkering disputes</a>.</p>
     </section>
 
@@ -150,7 +152,7 @@ def body():
       <header class="cl-head">
         <img src="{P}brand/02_Vector_logo_set_rebuilt/RevolutionFuel_lockup-horizontal_purple.svg" alt="Revolution Fuel" width="177" height="48">
         <div>
-          <h2 id="cl-title">Yacht bunkering checklist</h2>
+          <h2 id="cl-title">Yacht fuel bunkering delivery checklist</h2>
           <p>{VERSION}</p>
         </div>
       </header>
@@ -265,8 +267,8 @@ def body():
 def pages():
     return {"bunkering-checklist/index.html": dict(
         current="Bunkering checklist",
-        title="Yacht Bunkering Checklist (Free PDF) | Revolution Fuel",
-        desc="A free yacht bunkering checklist for crews: ordering, the bunkering plan, checks before, during and after transfer, samples, the BDN and sign-off. View online or download the PDF.",
+        title="Yacht Fuel Bunkering Delivery Checklist (Free PDF) | Revolution Fuel",
+        desc="A free yacht fuel bunkering delivery checklist for crews: ordering, the bunkering plan, checks before, during and after transfer, samples, the BDN and sign-off. Plus a blank MARPOL bunker delivery note template.",
         body=body(),
         script="assets/js/checklist.js",
     )}
