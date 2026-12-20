@@ -300,12 +300,72 @@ def bdn_body():
       <p>A free, blank yacht bunker delivery note with every item MARPOL Annex VI requires, for when the supplier has no form of its own.</p>
     </section>
 
-    <section class="prose">
+    <section class="prose bdn-intro">
       <div class="btn-row">
-        <a class="btn btn-gold" href="{P}bunkering-checklist/{BDN}" download>Download the yacht bunker delivery note (PDF)</a>
-        <a class="btn btn-outline" href="{P}bunkering-checklist/">Bunkering delivery checklist</a>
+        <a class="btn btn-gold" href="{P}bunkering-checklist/{BDN}" download>Download the blank form (PDF)</a>
+        <a class="btn btn-outline" href="#bdn-fill">Fill it in on screen</a>
       </div>
-      <p class="hint">One A4 page, with no branding, so any supplier can use it. Print it before the delivery and give it to the supplier&rsquo;s representative to complete and sign.</p>
+      <p class="hint">One A4 page, with no branding, so any supplier can use it. Print the blank form before the delivery, or fill it in on screen below and save it as a PDF, for the supplier&rsquo;s representative to check and sign.</p>
+    </section>
+
+    <section class="bdn-wrap" id="bdn-fill" aria-labelledby="bdn-title">
+      <p class="bdn-note">Fill in on screen, then save, share or print. What you type stays on this device and is not sent to us.</p>
+      <form class="bdn-sheet">
+        <h2 id="bdn-title">Yacht bunker delivery note</h2>
+        <p class="bdn-lead">Information required by <strong>MARPOL Annex VI, regulation 18.5 and appendix V</strong> (as amended, including flash point from 1 May 2024). To be completed and signed by the fuel oil supplier&rsquo;s representative.</p>
+        <div class="bdn-rows">
+          <label class="bdn-row"><span><b>1</b>Name and IMO number of receiving ship</span><input type="text" name="ship"></label>
+          <label class="bdn-row"><span><b>2</b>Port</span><input type="text" name="port"></label>
+          <label class="bdn-row"><span><b>3</b>Date of commencement of bunkering</span><input type="text" name="date"></label>
+          <label class="bdn-row tall"><span><b>4</b>Name, address and telephone number of marine fuel oil supplier</span><textarea name="supplier" rows="3"></textarea></label>
+        </div>
+        <div class="bdn-table-wrap">
+          <table class="bdn-table">
+            <thead><tr>
+              <th><b>5</b>Product name(s)</th>
+              <th><b>6</b>Quantity<label class="bdn-unit">Unit: <input type="text" name="unit" aria-label="Unit of quantity"></label></th>
+              <th><b>7</b>Density at 15&nbsp;&deg;C (kg/m&sup3;)<small>Tested to ISO&nbsp;3675 or ISO&nbsp;12185</small></th>
+              <th><b>8</b>Sulphur content (% m/m)<small>Tested to ISO&nbsp;8754</small></th>
+              <th><b>9</b>Flash point (&deg;C)<small>Or state &ldquo;&ge;&nbsp;70&nbsp;&deg;C&rdquo;. ISO&nbsp;2719</small></th>
+            </tr></thead>
+            <tbody>
+            <tr><td><input type="text" aria-label="Product name, line 1"></td><td><input type="text" aria-label="Quantity, line 1"></td><td><input type="text" aria-label="Density at 15 °C, line 1"></td><td><input type="text" aria-label="Sulphur content, line 1"></td><td><input type="text" aria-label="Flash point, line 1"></td></tr>
+            <tr><td><input type="text" aria-label="Product name, line 2"></td><td><input type="text" aria-label="Quantity, line 2"></td><td><input type="text" aria-label="Density at 15 °C, line 2"></td><td><input type="text" aria-label="Sulphur content, line 2"></td><td><input type="text" aria-label="Flash point, line 2"></td></tr>
+            <tr><td><input type="text" aria-label="Product name, line 3"></td><td><input type="text" aria-label="Quantity, line 3"></td><td><input type="text" aria-label="Density at 15 °C, line 3"></td><td><input type="text" aria-label="Sulphur content, line 3"></td><td><input type="text" aria-label="Flash point, line 3"></td></tr>
+            <tr><td><input type="text" aria-label="Product name, line 4"></td><td><input type="text" aria-label="Quantity, line 4"></td><td><input type="text" aria-label="Density at 15 °C, line 4"></td><td><input type="text" aria-label="Sulphur content, line 4"></td><td><input type="text" aria-label="Flash point, line 4"></td></tr>
+            <tr><td><input type="text" aria-label="Product name, line 5"></td><td><input type="text" aria-label="Quantity, line 5"></td><td><input type="text" aria-label="Density at 15 °C, line 5"></td><td><input type="text" aria-label="Sulphur content, line 5"></td><td><input type="text" aria-label="Flash point, line 5"></td></tr>
+            <tr><td><input type="text" aria-label="Product name, line 6"></td><td><input type="text" aria-label="Quantity, line 6"></td><td><input type="text" aria-label="Density at 15 °C, line 6"></td><td><input type="text" aria-label="Sulphur content, line 6"></td><td><input type="text" aria-label="Flash point, line 6"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3><b>10</b>Declaration by the fuel oil supplier&rsquo;s representative</h3>
+        <div class="bdn-decl">
+          <p>I certify that the fuel oil supplied is in conformity with regulation 18.3 of MARPOL Annex VI and that its sulphur content does not exceed (mark the applicable box with a cross):</p>
+          <label class="bdn-tick"><input type="checkbox" name="d1"><span>the limit value given by regulation 14.1 of MARPOL Annex VI;</span></label>
+          <label class="bdn-tick"><input type="checkbox" name="d2"><span>the limit value given by regulation 14.4 of MARPOL Annex VI; or</span></label>
+          <label class="bdn-tick"><input type="checkbox" name="d3"><span>the purchaser&rsquo;s specified limit value of <input type="text" name="limit" class="bdn-limit" aria-label="Purchaser's specified limit value"> (% m/m), completed by the supplier&rsquo;s representative on the basis of the purchaser&rsquo;s notification that the fuel oil is intended to be used:</span></label>
+          <label class="bdn-tick sub"><input type="checkbox" name="d3a"><span>in combination with an equivalent means of compliance in accordance with regulation 4 of MARPOL Annex VI; or</span></label>
+          <label class="bdn-tick sub"><input type="checkbox" name="d3b"><span>under a relevant exemption for a ship to conduct trials for sulphur oxides emission reduction and control technology research in accordance with regulation 3.2 of MARPOL Annex VI.</span></label>
+        </div>
+        <div class="bdn-sign">
+          <label class="bdn-s-name"><span>Supplier&rsquo;s representative: name</span><input type="text" name="rep"></label>
+          <div class="bdn-s-sig"><span>Signature</span><canvas class="bdn-pad" width="600" height="150" aria-label="Signature: sign with a finger, pen or mouse"></canvas><button type="button" class="bdn-clear">Clear</button></div>
+          <label class="bdn-s-date"><span>Date</span><input type="text" name="signed"></label>
+          <div class="bdn-s-stamp"><span>Supplier&rsquo;s stamp</span></div>
+        </div>
+        <p class="bdn-foot">Regulation 18: keep this note on board for three years after delivery. Keep the MARPOL delivered sample, sealed and signed by the supplier&rsquo;s representative and the officer in charge of bunkering, until the fuel is substantially consumed, and for at least 12 months.</p>
+      </form>
+      <div class="cl-save bdn-save">
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold" data-bdn-pdf>Save or share as PDF</button>
+          <button type="button" class="btn btn-outline" data-print>Print</button>
+          <button type="button" class="btn btn-outline" data-bdn-reset>Clear the form</button>
+        </div>
+        <p class="cl-save-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="prose">
 
       <h2>What a bunker delivery note is</h2>
       <p>The bunker delivery note (BDN) is the supplier&rsquo;s signed record of the fuel delivered to a vessel. MARPOL Annex VI, regulation 18, requires one for every delivery of fuel for combustion to ships of 400 gross tonnage and above, and a flag state may apply the rule to smaller yachts. It is the document a port state inspector asks to see, and the starting point for any quality or quantity claim.</p>
@@ -339,4 +399,5 @@ def pages():
         title="Yacht Bunker Delivery Note (Free MARPOL BDN Template PDF) | Revolution Fuel",
         desc="A free, blank yacht bunker delivery note template with every item MARPOL Annex VI appendix V requires, including flash point. What a BDN must contain, and how long to keep it.",
         body=bdn_body(),
+        script="assets/js/bdn.js",
     )}
