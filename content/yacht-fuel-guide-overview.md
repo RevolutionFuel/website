@@ -9,7 +9,7 @@ This page summarises the essentials. Each section links to the full chapter.
 
 ## What fuel do superyachts use?
 
-Most large yachts run their main engines and generators on diesel. The grade offered depends on where the yacht is:
+Most large yachts run their main engines and generators on diesel. The grade offered depends on where the yacht is and the tax status of the product, and sometimes more than one grade is available:
 
 - **Marine gas oil (MGO)** is the marine distillate, usually quoted to an ISO 8217 grade such as DMA. Low-sulphur MGO (0.10%) is often called LSMGO.
 - **Automotive gas oil (AGO EN 590)** is the European road diesel standard, favoured by many yachts in Europe for its tight sulphur and cetane limits.
