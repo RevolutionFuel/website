@@ -111,14 +111,16 @@ function calculate() {
   if (!Number.isFinite(rho) || rho < 600 || rho > 1100) return fail('Enter a density at 15 °C between 600 and 1,100 kg/m³.');
   if (!rates[from.code]) return fail(`Enter an exchange rate for ${from.code}.`);
 
-  // Normalise to US dollars per litre at 15 °C.
-  const litresPerUnit = unit.litres ?? (unit.kg / rho) * 1000;
+  // Normalise to US dollars per litre at 15 °C. Tonnes are weight in air (density less 1.1 kg/m³), the bunkering
+  // norm and the same basis as the quantity converter and the voyage planner (audit, 20 Dec 2026).
+  const rhoAir = rho - 1.1;
+  const litresPerUnit = unit.litres ?? (unit.kg / rhoAir) * 1000;
   const usdPerLitre = price / rates[from.code] / litresPerUnit;
 
   const cols = CURRENCIES.filter(c => rates[c.code]);
   const head = `<tr><th></th>${cols.map(c => `<th scope="col">${c.code}</th>`).join('')}</tr>`;
   const rows = Object.entries(PRICE_UNITS).map(([key, u]) => {
-    const l = u.litres ?? (u.kg / rho) * 1000;
+    const l = u.litres ?? (u.kg / rhoAir) * 1000;
     const cells = cols.map(c => {
       const v = usdPerLitre * l * rates[c.code];
       const isInput = c.code === from.code && u === unit;

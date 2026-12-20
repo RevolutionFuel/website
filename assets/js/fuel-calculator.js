@@ -457,7 +457,7 @@ function calculate() {
 
   const d = Math.floor(hours / 24), h = Math.floor(hours % 24), m = Math.round((hours * 60) % 60);
   const time = `${d ? d + ' d ' : ''}${h} h ${m} min`;
-  const tonnes = l => l / 1000 * density / 1000;
+  const tonnes = l => l / 1000 * (density - 1.1) / 1000;   // weight in air, as the converters (audit, 20 Dec 2026)
   const row = (label, l, cls = '') => `<tr class="${cls}"><th scope="row">${label}</th><td>${fmt(fromL(l))} ${u}</td><td>${fmt(tonnes(l), 2)} t</td></tr>`;
 
   out.innerHTML = `
@@ -591,7 +591,7 @@ function storePlan() {
     ['Fuel needed incl. reserve', `${fmt(p.total)} ${p.unit} (${fmt(p.reservePct)}% reserve)`],
     ['Fuel on board', `${fmt(p.onBoard)} ${p.unit}`],
     p.capacity ? ['Usable tank capacity', `${fmt(p.capacity)} ${p.unit}`] : null,
-    ['Quantity to order', `${fmt(p.order)} ${p.unit} (about ${fmt(p.orderT, 2)} t at ${fmt(p.density)} kg/m³)`],
+    ['Quantity to order', `${fmt(p.order)} ${p.unit} (about ${fmt(p.orderT, 2)} t in air at ${fmt(p.density)} kg/m³)`],
     p.fits ? null : ['Still needed at a refuelling stop', `${fmt(p.short)} ${p.unit}`],
     p.stops.length ? ['Suggested refuelling stops', p.stops.join('; ')] : null,
     p.price > 0 ? ['Price used for the estimate', `${p.cur}${fmt(p.price, 2)} per ${p.unit.replace(/s$/, '')}`] : null,

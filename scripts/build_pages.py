@@ -341,7 +341,7 @@ PAGES = {
           <fieldset>
             <legend>Fuel density</legend>
             <label>Density at 15&nbsp;&deg;C (kg/m&sup3;) <input id="p-density" type="number" inputmode="decimal" step="any" value="845"></label>
-            <p class="hint">Needed to convert between prices per tonne and per litre or gallon. 845&nbsp;kg/m&sup3; is a typical value for EN 590 diesel. Use the <a href="#quantity" data-tab="quantity">quantity converter</a> to work it out from API gravity.</p>
+            <p class="hint">Needed to convert between prices per tonne and per litre or gallon. Tonnes are weight in air (density less 1.1&nbsp;kg/m&sup3;), the bunkering norm. 845&nbsp;kg/m&sup3; is a typical value for EN 590 diesel. Use the <a href="#quantity" data-tab="quantity">quantity converter</a> to work it out from API gravity.</p>
           </fieldset>
           <fieldset>
             <legend>Exchange rates</legend>
