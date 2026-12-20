@@ -144,7 +144,7 @@ def body():
         <a class="btn btn-gold" href="{PDF}" download>Download the blank PDF</a>
         <button type="button" class="btn btn-outline" data-print>Print this page</button>
       </div>
-      <p class="hint"><strong>No bunker delivery note from the supplier?</strong> Download our <a href="{BDN}" download>yacht bunker delivery note</a> (one A4 page, unbranded), with every item MARPOL Annex VI requires, for the supplier&rsquo;s representative to complete and sign. <a href="{P}yacht-bunker-delivery-note/">What a bunker delivery note must contain</a>.</p>
+      <p class="hint"><strong>No bunker delivery note from the supplier?</strong> Use our <a href="{P}yacht-bunker-delivery-note/">yacht bunker delivery note</a>, with every item MARPOL Annex VI requires. Print the blank form, or fill it in on screen and save it as a PDF, for the supplier&rsquo;s representative to complete and sign.</p>
       <p class="hint">Tick it through on screen, then use <strong>Save or share as PDF</strong> at the end to keep a copy or send it from your own email. Ticks and notes are not saved when you leave the page. The steps behind each check are explained in the guide: <a href="{P}guide/08-yacht-bunkering-procedures-and-best-practices/">bunkering procedures</a> and <a href="{P}guide/09-bunkering-disputes-fuel-quality-and-quantity-claims/">bunkering disputes</a>.</p>
     </section>
 
