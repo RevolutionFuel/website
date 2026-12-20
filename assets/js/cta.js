@@ -15,6 +15,8 @@ import { headroom } from './site-header.js?v=798ef88b';
 headroom();                               // the header slides away on scrolling down, back on scrolling up
 import { siteMenu } from './site-menu.js?v=3fb5c700';
 siteMenu();                               // the menu's location search, focus and closing (site-menu.js)
+// "Try a colour" preview: only with ?colours in the address, or while its panel is open (colour-preview.js)
+if (/[?&]colours(=|&|$)/.test(location.search) || document.documentElement.dataset.rfColours === 'panel') import('./colour-preview.js?v=2888c882');
 
 const VISITS = 'rf.visits', LAUNCH = 'rf.launch', PLAN = 'rf.plan';
 const MAX_VISITS = 25;                    // kept in the browser

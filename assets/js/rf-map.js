@@ -122,6 +122,8 @@ export function clusterIcon(cluster) {
 async function brandStyle() {
   const s = await fetch(BASE_STYLE_URL).then(r => r.json());
   const set = (l, k, v) => { l.paint = { ...(l.paint || {}), [k]: v }; };
+  const css = getComputedStyle(document.documentElement);
+  const tok = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
   for (const l of s.layers) {
     const id = l.id;
     if (l.type === 'background') set(l, 'background-color', '#F4F2F9');
@@ -129,9 +131,9 @@ async function brandStyle() {
     else if (/waterway/.test(id) && l.type === 'line') set(l, 'line-color', '#0093EB');
     else if (/landcover|park|landuse/.test(id) && l.type === 'fill') set(l, 'fill-color', '#ECEAF3');
     else if (/building/.test(id) && l.type === 'fill') set(l, 'fill-color', '#E2DFEC');
-    else if (/boundary/.test(id) && l.type === 'line') set(l, 'line-color', '#9A83F4');
+    else if (/boundary/.test(id) && l.type === 'line') set(l, 'line-color', tok('--rf-purple-400', '#9A83F4'));
     else if (l.type === 'symbol' && /water|ocean|sea|marine/.test(id)) { set(l, 'text-color', '#FFFFFF'); set(l, 'text-halo-color', 'rgba(4,118,190,0.6)'); }
-    else if (l.type === 'symbol') set(l, 'text-color', '#493689');
+    else if (l.type === 'symbol') set(l, 'text-color', tok('--rf-purple-700', '#493689'));
   }
   return s;
 }

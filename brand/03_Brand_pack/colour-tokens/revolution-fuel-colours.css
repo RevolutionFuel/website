@@ -13,16 +13,24 @@
   --rf-purple-50:  #F6F4FF; --rf-purple-100: #EAE6FE; --rf-purple-200: #D4CDFE; --rf-purple-300: #B8A9FE;
   --rf-purple-400: #9A83F4; --rf-purple-500: #7E64D7; --rf-purple-600: #624AB2; --rf-purple-700: #493689;
   --rf-purple-800: #341D6D; --rf-purple-900: #1F064F; /* ★ */
+  --rf-purple-950: #12032F;   /* deepest shade, for gradients (20 Dec 2026) */
+
+  /* the same colours as space-separated channels, for see-through shades: rgb(var(--rf-purple-900-rgb) / 0.8).
+     Keep them in step with the hex values above (the ?colours preview sets both). */
+  --rf-purple-500-rgb: 126 100 215; --rf-purple-600-rgb: 98 74 178; --rf-purple-800-rgb: 52 29 109;
+  --rf-purple-900-rgb: 31 6 79; --rf-purple-950-rgb: 18 3 47; --rf-purple-990-rgb: 8 3 20;
 
   /* gold scale */
   --rf-gold-50:  #FFF8ED; --rf-gold-100: #FEEED2; --rf-gold-200: #FBDBA1; --rf-gold-300: #F7BF4A; /* ★ */
   --rf-gold-400: #DFA839; --rf-gold-500: #C48F26; --rf-gold-600: #A37104; --rf-gold-700: #7F5609;
   --rf-gold-800: #5D3C03; --rf-gold-900: #3C2400;
+  --rf-gold-300-rgb: 247 191 74;
 
   /* blue scale */
   --rf-blue-50:  #F0F8FF; --rf-blue-100: #DCEEFE; --rf-blue-200: #B8DAFA; --rf-blue-300: #8DC4F5;
   --rf-blue-400: #5AABF0; --rf-blue-500: #0093EB; /* ★ */ --rf-blue-600: #0476BE; --rf-blue-700: #0A5C93;
   --rf-blue-800: #00436F; --rf-blue-900: #022B49;
+  --rf-blue-400-rgb: 90 171 240;
 
   /* neutral (grey with a faint purple tint) */
   --rf-neutral-50:  #FAF9FF; --rf-neutral-100: #EFEFF8; --rf-neutral-200: #DFDEE7; --rf-neutral-300: #C7C6CF;

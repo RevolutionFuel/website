@@ -86,7 +86,7 @@ function applyMap() {
     map.setPaintProperty(id, 'raster-brightness-max', g.on ? g.brightness : 1);
   }
   map.setFog(sp.on
-    ? { 'range': [0.8, 8], 'color': sp.haze, 'high-color': sp.rim, 'horizon-blend': sp.rimWidth, 'space-color': sp.spaceColor, 'star-intensity': sp.stars }
+    ? { 'range': [0.8, 8], 'color': sp.haze, 'high-color': sp.rim, 'horizon-blend': sp.rimWidth, 'space-color': getComputedStyle(document.documentElement).getPropertyValue('--rf-globe-space').trim() || sp.spaceColor, 'star-intensity': sp.stars }
     : { 'range': [0.8, 8], 'color': 'rgba(186, 210, 235, 0.9)', 'high-color': '#245bde', 'horizon-blend': 0.03, 'space-color': '#000000', 'star-intensity': 0 });
   if (map.getLayer('rf-hub-glow')) map.setLayoutProperty('rf-hub-glow', 'visibility', fx.hubs.on ? 'visible' : 'none');
   if (!fx.hubs.on && map.getLayer('rf-pins-loc')) map.setPaintProperty('rf-pins-loc', 'icon-opacity', 1);

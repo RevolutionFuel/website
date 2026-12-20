@@ -23,7 +23,7 @@
 // hero shows straight away. Without JavaScript the page is the ordinary hero.
 import * as logo from './logo-intro.js?v=c8309431';
 import { PATH } from './globe-path.js?v=5a8b362c';
-import { fxMap, fxTick } from './globe-fx.js?v=2bb094f0';
+import { fxMap, fxTick } from './globe-fx.js?v=3a518f70';
 import { createLogoVideo } from './logo-video.js?v=f79a825e';
 
 // The "Adjust intro" panel (logo-tuner.js, a development aid) is only downloaded with ?dev in the address
@@ -418,7 +418,7 @@ function plainPin(px) {                    // gold dot with a purple ring, the s
   const c = document.createElement('canvas'); c.width = c.height = px;
   const g = c.getContext('2d'), r = px / 2;
   g.beginPath(); g.arc(r, r, r * 0.62, 0, Math.PI * 2);
-  g.fillStyle = '#F7BF4A'; g.fill(); g.lineWidth = px * 0.09; g.strokeStyle = '#1F064F'; g.stroke();
+  g.fillStyle = '#F7BF4A'; g.fill(); g.lineWidth = px * 0.09; g.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--rf-purple-900').trim() || '#1F064F'; g.stroke();
   return g.getImageData(0, 0, px, px);
 }
 async function addPins() {

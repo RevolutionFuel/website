@@ -7,7 +7,7 @@
 // that browsers don't call it directly, so the page asks the site's own `weather` Edge Function
 // (supabase/functions/weather), which identifies itself to MET Norway and caches each answer.
 
-import { esc } from './rf-map.js?v=0952a165';
+import { esc } from './rf-map.js?v=4c84ef46';
 
 const WEATHER_URL = 'https://rcmnlpnahbqfczudrftl.supabase.co/functions/v1/weather';
 const ATTRIBUTION = 'Weather: data from <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a> '
@@ -51,7 +51,7 @@ const beaufort = kn => { const i = BEAUFORT.findIndex(max => kn <= max); return 
 
 const SUN = '<circle cx="24" cy="24" r="8" fill="#F7BF4A"/><g stroke="#F7BF4A" stroke-width="2.6" stroke-linecap="round">'
   + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="24" y1="9" x2="24" y2="12.5" transform="rotate(${a} 24 24)"/>`).join('') + '</g>';
-const MOON = '<path d="M28 11a13 13 0 1 0 9 22A11 11 0 0 1 28 11z" fill="#B8A9FE"/>';
+const MOON = '<path d="M28 11a13 13 0 1 0 9 22A11 11 0 0 1 28 11z" style="fill:var(--rf-purple-300,#B8A9FE)"/>';
 const CLOUD = (y = 0, fill = '#DFDEE7') =>
   `<path transform="translate(0 ${y})" d="M15 36h20a8 8 0 0 0 .5-16A11 11 0 0 0 14.8 22.6 7 7 0 0 0 15 36z" fill="${fill}" stroke="#A4A3AC" stroke-width="1.2"/>`;
 const DROPS = n => '<g stroke="#0476BE" stroke-width="2.4" stroke-linecap="round">'
@@ -71,7 +71,7 @@ const iconSvg = (name, day) => `<svg viewBox="0 0 48 48" width="44" height="44" 
 
 // Arrow pointing the way the wind blows (it is reported as the direction it comes from).
 const windArrow = from => `<svg class="wx-arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="transform: rotate(${(from + 180) % 360}deg)">`
-  + '<path d="M12 2l6 9h-4.2v11h-3.6V11H6z" fill="#1F064F"/></svg>';
+  + '<path d="M12 2l6 9h-4.2v11h-3.6V11H6z" style="fill:var(--rf-purple-900,#1F064F)"/></svg>';
 
 const fmtTime = t => (t || '').slice(11, 16);   // UTC hour from MET Norway
 

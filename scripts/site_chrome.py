@@ -194,6 +194,7 @@ def head(prefix, title, description, canonical=None, image=None):
   <title>{title}</title>
   <meta name="description" content="{description}">{canon}
   <meta name="theme-color" content="#1F064F">
+  <script>try{{var c=JSON.parse(localStorage.getItem('rf-colours'));if(c){{var r=document.documentElement;for(var k in c.v||{{}})r.style.setProperty(k,c.v[k]);if(c.v&&c.v['--rf-purple-900'])document.querySelector('meta[name=theme-color]').content=c.v['--rf-purple-900'];r.dataset.rfColours=c.panel?'panel':'on'}}}}catch(e){{}}</script>
   <link rel="icon" href="{prefix}{LOGO_DIR}favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{prefix}{LOGO_DIR}png/favicon-32.png">
   <link rel="apple-touch-icon" href="{prefix}{LOGO_DIR}png/favicon-180.png">

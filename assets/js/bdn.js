@@ -50,13 +50,17 @@ const safe = (s) => String(s ?? '').replace(/[\u2018\u2019]/g, "'").replace(/[\u
 const v = (name) => (form.elements[name]?.value || '').trim();
 const on = (name) => !!form.elements[name]?.checked;
 
+const rgbOf = (name, fallback) => {          // a colour variable as [r, g, b] for jsPDF (the ?colours preview changes them)
+  const m = /^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
+  return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : fallback;
+};
 function build() {
   // Drawn to match the page's printed look (the checklist's style, unbranded): purple headings, gold rules,
   // numbered badges, light grid lines. Helvetica stands in for Inter.
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const L = 13, R = 197, W = R - L;
-  const PURPLE = [31, 6, 79], GOLD = [247, 191, 74], TINT = [246, 244, 255], LINE = [223, 222, 231],
+  const PURPLE = rgbOf('--rf-purple-900', [31, 6, 79]), GOLD = rgbOf('--rf-gold-300', [247, 191, 74]), TINT = rgbOf('--rf-purple-50', [246, 244, 255]), LINE = [223, 222, 231],
         RULE = [164, 163, 172], BOX = [199, 198, 207], GREY = [98, 98, 110], INK = [24, 23, 33];
   const font = (size, style = 'normal', c = INK) => { doc.setFont('helvetica', style); doc.setFontSize(size); doc.setTextColor(...c); };
   const wrap = (s, w) => doc.splitTextToSize(safe(s), w);

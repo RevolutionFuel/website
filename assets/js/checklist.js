@@ -71,7 +71,11 @@ function table(t) {
 // Standard PDF fonts only cover Western European characters: anything else becomes "?".
 const safe = (s) => String(s).replace(/\u00B3/g, '3').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\u2265/g, '>=')
   .replace(/[\u2013\u2014]/g, '-').replace(/\u2026/g, '...').replace(/[^\x20-\x7E\xA0-\xFF\u20AC]/g, '?');
-const PURPLE = [31, 6, 79], GOLD = [247, 191, 74], GOLD7 = [127, 86, 9], GREY = [98, 98, 110], LINE = [205, 203, 214], TINT = [246, 244, 255];
+const rgbOf = (name, fallback) => {          // a colour variable as [r, g, b] for jsPDF (the ?colours preview changes them)
+  const m = /^#([0-9a-f]{6})$/i.exec(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
+  return m ? [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)) : fallback;
+};
+const PURPLE = rgbOf('--rf-purple-900', [31, 6, 79]), GOLD = rgbOf('--rf-gold-300', [247, 191, 74]), GOLD7 = [127, 86, 9], GREY = [98, 98, 110], LINE = [205, 203, 214], TINT = rgbOf('--rf-purple-50', [246, 244, 255]);
 
 function build(data, logo) {
   const { jsPDF } = window.jspdf;
