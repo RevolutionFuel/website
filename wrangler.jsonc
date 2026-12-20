@@ -13,7 +13,10 @@
   },
   // Until launch the site is tested at website.revolutionfuel.com (noindex header and robots.txt keep it out of
   // search engines). At launch: www.revolutionfuel.com and revolutionfuel.com instead (launch list).
-  "routes": [{ "pattern": "website.revolutionfuel.com", "custom_domain": true }],
-  "workers_dev": true,
+  "routes": [
+    { "pattern": "website.revolutionfuel.com", "custom_domain": true },   // redirected to www by a Cloudflare Redirect Rule after launch
+    { "pattern": "www.revolutionfuel.com", "custom_domain": true }        // live from launch (J10, 20 Dec 2026)
+  ],
+  "workers_dev": false,   // otherwise the site is also served, indexable, at its workers.dev address
   "preview_urls": false
 }
