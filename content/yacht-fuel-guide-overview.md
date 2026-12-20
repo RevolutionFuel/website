@@ -79,9 +79,11 @@ Keep the bunker delivery note and, where one is taken, the MARPOL sample on boar
 
 ## How much does yacht fuel cost?
 
-The price per litre is only the starting point. What a yacht actually pays depends on:
+The price of fuel that the yacht pays depends on a number of factors, including:
 
 - the market price of diesel on the day, which follows gasoil and crude oil prices;
+- the price at the time the latest fuel cargo was received;
+- storage costs;
 - local taxes and duties, which can make the same grade far more expensive in one port than the next;
 - delivery charges, minimum quantities and any out-of-hours or diversion costs;
 - the currency and unit quoted (litres, US gallons or tonnes).
