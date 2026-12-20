@@ -341,7 +341,7 @@ def footer(prefix):
         <p><a href="tel:+442073837072">+44 20 7383 7072</a></p>
         <p class="address">Head office: Silverstream House, 45 Fitzroy Street, London W1T&nbsp;6EB, United Kingdom</p>
       </div>
-      <p class="footer-legal">{COMPANY_LINE} <a href="{prefix}company-details.html">Company details</a> &middot; <a href="{prefix}terms.html">Terms and conditions</a> &middot; <a href="{prefix}privacy.html">Privacy notice</a></p>
+      <p class="footer-legal">{COMPANY_LINE} <span class="legal-links"><a href="{prefix}company-details.html">Company details</a> &middot; <a href="{prefix}terms.html">Terms and conditions</a> &middot; <a href="{prefix}privacy.html">Privacy notice</a></span></p>
     </div>
   </footer>
   <script type="module" src="{prefix}assets/js/cta.js{v('assets/js/cta.js')}"></script>"""
