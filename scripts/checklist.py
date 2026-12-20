@@ -184,7 +184,11 @@ def body():
 
       <section class="cl-sec cl-plan">
         <h2><span>2</span> Bunkering plan</h2>
-        <p class="cl-unit">Unit for the table (circle one): &nbsp;litres &nbsp;&middot;&nbsp; m&sup3; &nbsp;&middot;&nbsp; tonnes</p>
+        <fieldset class="cl-unit"><legend>Unit used in the table:</legend>
+          <label><input type="radio" name="cl-unit" value="litres"> litres</label>
+          <label><input type="radio" name="cl-unit" value="m³"> m&sup3;</label>
+          <label><input type="radio" name="cl-unit" value="tonnes"> tonnes</label>
+        </fieldset>
         <div class="cl-table-wrap">
           <table class="cl-table">
             <thead><tr><th>Fill order and tank</th><th>Fuel grade</th><th>Capacity (safe fill)</th><th>On board before</th><th>To load</th><th>Planned final</th><th>% full after</th></tr></thead>
@@ -254,6 +258,17 @@ def body():
             <tr><th scope="row">Delivery operator</th><td><input type="text" aria-label="Delivery operator's name"></td><td></td><td><input type="text" aria-label="Time"></td></tr>
           </tbody>
         </table>
+      </section>
+
+      <section class="cl-email" aria-labelledby="cl-email-h">
+        <h2 id="cl-email-h">Email me a copy</h2>
+        <p>Send the completed checklist, with your ticks and notes, to your own inbox. We use the address only to send this copy and don&rsquo;t keep it.</p>
+        <form class="cl-email-form" novalidate>
+          <label class="cl-field"><span>Your email address</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <button type="submit" class="btn btn-gold">Email me a copy</button>
+        </form>
+        <p class="cl-email-status" role="status" aria-live="polite"></p>
       </section>
 
       <footer class="cl-foot">
