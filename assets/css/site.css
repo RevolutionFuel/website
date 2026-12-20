@@ -1930,3 +1930,90 @@ a.gloss:hover { color: var(--rf-purple-900); text-decoration: underline solid va
 .gloss-sections a:hover { background: var(--rf-purple-50); }
 #glossary dd .gloss-guide { display: inline-block; margin-left: 0.35rem; font-size: 0.85rem; font-weight: 600; color: var(--rf-purple-600); }
 #glossary dd .gloss-guide::after { content: " \2192"; }
+
+/* ---------- Yacht bunkering checklist (bunkering-checklist/, scripts/checklist.py) ----------
+   One sheet that works on screen (tick boxes and fields a crew can fill in on a tablet) and on paper:
+   the PDF is this page printed by tools/policy-pdf/make.mjs. */
+.cl-intro .hint { margin-top: 0.8rem; }
+.cl-sheet { max-width: 58rem; margin: 1.5rem auto 0; background: #fff; border: 1px solid var(--rf-neutral-200); border-top: 6px solid var(--rf-purple-900); border-radius: 12px; padding: 1.6rem 1.8rem 1.2rem; }
+.cl-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 0.9rem; border-bottom: 3px solid var(--rf-gold-300); margin-bottom: 1rem; }
+.cl-head img { height: 44px; width: auto; }
+.cl-head > div { text-align: right; }
+.cl-head h2 { margin: 0; border: 0; padding: 0; font-size: 1.5rem; color: var(--rf-purple-900); }
+.cl-head p { margin: 0.1rem 0 0; font-size: 0.8rem; color: var(--rf-neutral-600); }
+.cl-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.4rem 1.2rem; margin: 0.4rem 0 0.8rem; }
+.cl-field { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.78rem; font-weight: 600; color: var(--rf-purple-900); }
+.cl-field.wide { grid-column: 1 / -1; }
+.cl-field.two { grid-column: span 2; }
+@media (max-width: 640px) { .cl-field.two { grid-column: 1 / -1; } }
+.cl-field input, .cl-table input { font: inherit; font-weight: 400; font-size: 0.92rem; color: var(--rf-neutral-900, #1a1a1a); border: 0; border-bottom: 1px solid var(--rf-neutral-400, #9a96a8); background: transparent; padding: 0.25rem 0.1rem; width: 100%; min-width: 0; }
+.cl-field input:focus, .cl-table input:focus { outline: 2px solid var(--rf-blue-600); outline-offset: 1px; }
+.cl-sec { margin-top: 1.3rem; }
+.cl-sec > h2 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem; padding: 0 0 0.3rem; border-bottom: 2px solid var(--rf-purple-900); font-size: 1.15rem; color: var(--rf-purple-900); }
+.cl-sec > h2 span { display: grid; place-items: center; flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--rf-purple-900); color: var(--rf-gold-300); font-size: 0.85rem; }
+.cl-notes { background: var(--rf-gold-50); border-left: 4px solid var(--rf-gold-700); border-radius: 0 8px 8px 0; padding: 0.6rem 1rem 0.4rem; }
+.cl-notes > h2 { border: 0; padding: 0; font-size: 1rem; }
+.cl-notes ol { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; }
+.cl-notes li { margin-bottom: 0.3rem; }
+.cl-group h3 { margin: 0.8rem 0 0.2rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rf-gold-700); }
+.cl-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--rf-neutral-200); border-radius: 8px; overflow: hidden; }
+.cl-list li + li { border-top: 1px solid var(--rf-neutral-200); }
+.cl-list label { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0.7rem; font-size: 0.92rem; line-height: 1.4; cursor: pointer; }
+.cl-list label:hover { background: var(--rf-purple-50); }
+.cl-list input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0.05rem 0 0; accent-color: var(--rf-purple-900); }
+.cl-list input:checked + span { color: var(--rf-neutral-600); }
+.cl-unit { margin: 0 0 0.4rem; font-size: 0.82rem; color: var(--rf-neutral-600); }
+.cl-table-wrap { overflow-x: auto; }
+.cl-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.cl-table th { background: var(--rf-purple-50); color: var(--rf-purple-900); text-align: left; font-weight: 600; padding: 0.4rem 0.45rem; border: 1px solid var(--rf-neutral-200); vertical-align: bottom; }
+.cl-table td { border: 1px solid var(--rf-neutral-200); padding: 0.1rem 0.3rem; height: 2rem; }
+.cl-table td input { border: 0; }
+.cl-plan .cl-table { min-width: 36rem; }
+.cl-sign .cl-table td { height: 2.6rem; }
+.cl-sign .cl-table th[scope="row"] { width: 9rem; }
+.cl-rates { margin-top: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.cl-foot { margin-top: 1.4rem; padding-top: 0.7rem; border-top: 3px solid var(--rf-gold-300); font-size: 0.75rem; color: var(--rf-neutral-600); }
+.cl-foot p { margin: 0.2rem 0; }
+.cl-foot strong { color: var(--rf-purple-900); }
+@media (max-width: 640px) {
+  .cl-sheet { padding: 1rem 0.9rem; border-radius: 0; margin-left: -1rem; margin-right: -1rem; }
+  .cl-head { flex-direction: column; align-items: flex-start; }
+  .cl-head > div { text-align: left; }
+}
+@media print {
+  @page { size: A4; }
+  .checklist-page ~ *, header.site, footer.site, .skip-link, .checklist-page > .hero, .cl-intro { display: none !important; }
+  html:has(.checklist-page), body:has(.checklist-page), .checklist-page { background: #fff !important; }
+  .checklist-page { padding: 0 !important; }
+  .cl-sheet { max-width: none; margin: 0; border: 0; border-radius: 0; padding: 0; }
+  .cl-list { border-radius: 0; }
+  .cl-list label { padding: 0.17rem 0.5rem; font-size: 9.2pt; line-height: 1.3; break-inside: avoid; }
+  .cl-list li { break-inside: avoid; }
+  .cl-list input { width: 13px; height: 13px; }
+  .cl-group, .cl-notes, .cl-sign, .cl-record { break-inside: avoid; }
+  .cl-sec > h2 { break-after: avoid; font-size: 12.5pt; }
+  .cl-group h3 { break-after: avoid; }
+  .cl-table-wrap, .cl-rates, .cl-plan { break-inside: avoid; }
+  .cl-fields { grid-template-columns: repeat(3, 1fr); gap: 0.15rem 1rem; margin: 0.2rem 0 0.5rem; }
+  .cl-rates { grid-template-columns: repeat(3, 1fr); }
+  .cl-field { font-size: 8pt; }
+  .cl-field input { padding: 0.15rem 0; height: 18px; }
+  .cl-head { margin-bottom: 0.5rem; padding-bottom: 0.6rem; }
+  .cl-sec { margin-top: 0.9rem; }
+  .cl-plan .cl-table { min-width: 0; }
+  .cl-table { font-size: 8.5pt; }
+  .cl-table td { height: 22px; }
+  .cl-sign .cl-table td { height: 30px; }
+  .cl-field input { border-bottom-color: #888; }
+  .cl-foot { margin-top: 0.6rem; padding-top: 0.4rem; font-size: 7pt; break-inside: avoid; }
+  .cl-foot p { margin: 0.05rem 0; }
+  .cl-sign .cl-table td { height: 24px; }
+  .cl-record .cl-fields { grid-template-columns: repeat(3, 1fr); }
+  .cl-record .cl-field.wide { grid-column: span 3; }
+  .cl-group, .cl-record { break-inside: auto; }
+  .cl-notes ol { font-size: 8.8pt; }
+  .cl-notes li { margin-bottom: 0.1rem; }
+  .cl-group h3 { margin-top: 0.5rem; }
+  .cl-table td { height: 20px; }
+  .checklist-page a { color: inherit; text-decoration: none; }
+}

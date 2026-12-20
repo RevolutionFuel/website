@@ -327,6 +327,7 @@ def footer(prefix):
           <a href="{prefix}tools/fuel-converter.html">Fuel converter</a>
           <a href="{prefix}tools/market-prices.html">Market prices</a>
           <a href="{prefix}guide/">The Yacht Fuel Guide</a>
+          <a href="{prefix}bunkering-checklist/">Bunkering checklist</a>
           <a href="{prefix}glossary.html">Glossary</a></div>
         <div><h2>Company</h2>
           <a href="{prefix or './'}">Home</a>

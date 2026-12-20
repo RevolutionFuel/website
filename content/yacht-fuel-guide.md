@@ -334,6 +334,8 @@ A yacht may already have booked its own berth and then ask us to arrange deliver
 
 Before commencing the delivery, the buyer, the delivery operator and the crew should have a common understanding of what has been ordered and how the yacht will receive it. The buyer may be ashore when the delivery takes place, so the person supervising the transfer on board needs the final order confirmation and any conditions agreed with Revolution Fuel. The crew should follow the yacht’s bunkering procedure and the requirements of the port.
 
+Our [yacht bunkering checklist](../bunkering-checklist/) takes the crew through each step in this chapter, from the order to signing for the fuel. It can be ticked through on screen or printed for the bunker station.
+
 ## 8.1 Ordering and agreeing specifications
 
 The written order should identify the yacht, berth or delivery position, delivery window, fuel grade and quantity. State the unit of measure and any additional limits agreed for the yacht, such as a minimum flash point or maximum FAME content. A generic description such as “diesel” leaves the receiving crew with little to check against when a truck or barge arrives.

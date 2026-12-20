@@ -16,6 +16,7 @@ from site_chrome import MOVES, SITE_URL, TOKENS_CSS, org_ld, TAGLINE, fill_count
 import specs
 from glossary_links import link_terms, add_guide_links
 import policies
+import checklist
 import forms
 import version_assets
 
@@ -1017,7 +1018,7 @@ def crumbs_ld(path, body):
 def main():
     version_assets.main()   # stamp import hashes first, so page script hashes are final
     spec_paths = set(specs.pages())
-    for path, p in {**PAGES, **specs.pages(), **policies.pages()}.items():
+    for path, p in {**PAGES, **specs.pages(), **policies.pages(), **checklist.pages()}.items():
         prefix = "../" * path.count("/")
         if path == "glossary.html":                # section links, from the glossary as last built from the database
             p = {**p, "body": p["body"].replace("{GLOSSARY_SECTIONS}", glossary_sections())}
@@ -1074,7 +1075,7 @@ def main():
 <title>Moved</title><link rel="canonical" href="{SITE_URL}{root}"><meta http-equiv="refresh" content="0; url={target}">
 </head><body><p>This page has moved: <a href="{target}">continue</a>.</p></body></html>
 """, encoding="utf-8")
-    print(f"Built {len(PAGES) + len(specs.pages()) + len(policies.pages())} pages, {len(REDIRECTS) + len(MOVES)} redirects")
+    print(f"Built {len(PAGES) + len(specs.pages()) + len(policies.pages()) + len(checklist.pages())} pages, {len(REDIRECTS) + len(MOVES)} redirects")
 
 
 if __name__ == "__main__":

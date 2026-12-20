@@ -1,5 +1,5 @@
 // Makes the PDF each built policy page links to (policies/<slug>/<file>.pdf).
-// Run after build_pages.py whenever a policy changes:  cd tools/policy-pdf && npm ci && node make.mjs
+// Also makes the yacht bunkering checklist's PDF. Run after build_pages.py whenever a policy or the checklist changes:  cd tools/policy-pdf && npm ci && node make.mjs
 // Needs Chrome: set CHROME to its path if it isn't /usr/bin/google-chrome. Prints nothing but file names.
 import http from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -32,6 +32,17 @@ for (const slug of slugs) {
   await page.pdf({ path: out, format: 'A4', printBackground: true, margin: { top: '18mm', bottom: '20mm', left: '18mm', right: '18mm' },
     displayHeaderFooter: true, headerTemplate: '<span></span>',
     footerTemplate: `<div style="font-family:Inter,Arial,sans-serif;font-size:8px;color:#555;width:100%;padding:0 18mm;display:flex;justify-content:space-between"><span>Revolution Fuel (Marine) Limited &middot; ${title}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>` });
+  console.log(path.relative(ROOT, out));
+}
+// The yacht bunkering checklist (bunkering-checklist/): the same page printed as a form, its own footer.
+{
+  await page.goto(`http://localhost:${port}/bunkering-checklist/`, { waitUntil: 'networkidle0' });
+  await page.emulateMediaType('print');
+  const href = await page.$eval('.cl-intro a[download]', a => a.getAttribute('href'));
+  const out = path.join(ROOT, 'bunkering-checklist', href);
+  await page.pdf({ path: out, format: 'A4', printBackground: true, margin: { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' },
+    displayHeaderFooter: true, headerTemplate: '<span></span>',
+    footerTemplate: `<div style="font-family:Inter,Arial,sans-serif;font-size:7.5px;color:#555;width:100%;padding:0 14mm;display:flex;justify-content:space-between"><span>Revolution Fuel &middot; Yacht bunkering checklist &middot; +44 20 7383 7072 &middot; fuel@revolutionfuel.com</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>` });
   console.log(path.relative(ROOT, out));
 }
 await browser.close(); server.close();
