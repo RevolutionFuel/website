@@ -21,8 +21,8 @@
 // and where the location data is in data-src (yacht-fuel/map-data.json, written
 // by scripts/build_locations.py).
 
-import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc, pinUrl, SHOW_MAP_CREDITS, MAP_CREDITS } from './rf-map.js?v=0952a165';
-import { addWeather, addPictureWeather } from './weather.js?v=e0ee7e7b';
+import { loadLeaflet, loadCluster, clusterIcon, createMap, markerIcon, markerZ, esc, pinUrl, SHOW_MAP_CREDITS, MAP_CREDITS } from './rf-map.js?v=4c84ef46';
+import { addWeather, addPictureWeather } from './weather.js?v=10bd77f8';
 
 // ?mapshot: the page is being photographed for its map picture (tools/map-shots): the map starts at once,
 // with no weather, controls or text over it, and reports when every tile has drawn.
