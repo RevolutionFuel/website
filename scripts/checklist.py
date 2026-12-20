@@ -336,7 +336,7 @@ def bdn_body():
               <th><i class="bdn-n">6</i>Quantity<label class="bdn-unit">Unit: <input type="text" name="unit" aria-label="Unit of quantity"></label></th>
               <th><i class="bdn-n">7</i>Density at 15&nbsp;&deg;C (kg/m&sup3;)<small>Tested to ISO&nbsp;3675 or ISO&nbsp;12185</small></th>
               <th><i class="bdn-n">8</i>Sulphur content (% m/m)<small>Tested to ISO&nbsp;8754</small></th>
-              <th><i class="bdn-n">9</i>Flash point (&deg;C)<small>Or state &ldquo;&ge;&nbsp;70&nbsp;&deg;C&rdquo;. ISO&nbsp;2719</small></th>
+              <th><i class="bdn-n">9</i>Flash point (&deg;C)<small>Or state &ldquo;&ge;&nbsp;70&nbsp;&deg;C&rdquo;</small><small>Tested to ISO&nbsp;2719</small></th>
             </tr></thead>
             <tbody>
             <tr><td><input type="text" aria-label="Product name, line 1"></td><td><input type="text" aria-label="Quantity, line 1"></td><td><input type="text" aria-label="Density at 15 °C, line 1"></td><td><input type="text" aria-label="Sulphur content, line 1"></td><td><input type="text" aria-label="Flash point, line 1"></td></tr>

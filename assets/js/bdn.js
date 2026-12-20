@@ -108,7 +108,7 @@ function build() {
   const cw = [0.31, 0.1725, 0.1725, 0.1725, 0.1725].map((f) => f * W);
   const xs = cw.reduce((a, w, i) => (a.push(a[i] + w), a), [L]);
   const heads = [[5, 'Product name(s)', ''], [6, 'Quantity', ''], [7, 'Density at 15 °C (kg/m3)', 'Tested to ISO 3675 or ISO 12185'],
-                 [8, 'Sulphur content (% m/m)', 'Tested to ISO 8754'], [9, 'Flash point (°C)', 'Or state ">= 70 °C". ISO 2719']];
+                 [8, 'Sulphur content (% m/m)', 'Tested to ISO 8754'], [9, 'Flash point (°C)', 'Or state ">= 70 °C"\nTested to ISO 2719']];
   const hh = 19;
   doc.setFillColor(...TINT); doc.rect(L, y, W, hh, 'F');
   heads.forEach(([n, t, sub], i) => {
@@ -120,7 +120,7 @@ function build() {
       doc.setFillColor(255, 255, 255); doc.rect(xs[i] + 8.5, yb - 2.8, cw[i] - 10.5, 4.4, 'F');
       stroke(RULE, 0.25); doc.line(xs[i] + 8.5, yb + 1.6, xs[i + 1] - 2, yb + 1.6);
       font(8.6); doc.text(wrap(v('unit'), cw[i] - 11)[0] || '', xs[i] + 9.2, yb + 0.6);
-    } else if (sub) { font(6.8, 'normal', GREY); doc.text(wrap(sub, cw[i] - 3.4), xs[i] + 1.6, yb - 0.6); }
+    } else if (sub) { font(6.8, 'normal', GREY); doc.text(sub.split('\n').flatMap((t) => wrap(t, cw[i] - 3.4)), xs[i] + 1.6, yb - 0.6); }
   });
   stroke(LINE, 0.25); doc.rect(L, y, W, hh); xs.slice(1, -1).forEach((x) => doc.line(x, y, x, y + hh));
   y += hh;
