@@ -388,6 +388,8 @@ MARPOL Annex VI requires a BDN for ships of 400 gross tonnage and above, and fla
 
 The BDN must be kept on board for three years. The MARPOL sample must be kept until the fuel is substantially consumed, and for at least 12 months. See IMO resolutions [<u>MEPC.328(76)</u>](https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MEPCDocuments/MEPC.328(76).pdf) (MARPOL Annex VI) and [<u>MEPC.362(79)</u>](https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/annex/resolution%20MEPC.362(79)%20FINAL.pdf) (flash point amendment to Appendix V).
 
+If the supplier has no bunker delivery note form of its own, our free [blank bunker delivery note](../bunker-delivery-note/) has every item MARPOL requires.
+
 Record the closing tank readings and reconcile the quantity received with the agreed measurement record, such as the meter ticket, individual truck tickets or barge measurement report. Compare figures on the same basis, particularly if one volume is reported at the delivery temperature and another at 15 °C. Check the BDN against the order and delivery records. If a figure is disputed, record the discrepancy at the time and retain the supporting records and samples. Section 9 covers how to take a quality or quantity claim forward.
 
 # 9. Bunkering Disputes: Fuel Quality and Quantity Claims
@@ -451,6 +453,8 @@ A joint review may resolve a missing ticket or a temperature correction without 
 - Send a Letter of Protest (LoP) to the supplier immediately and notify the other required parties as soon as possible. State the specific fuel quality issue or quantity discrepancy and describe any damage observed.
 
 - Agree the next measurement, inspection or test and keep a record of the outcome.
+
+Our [yacht fuel bunkering delivery checklist](../bunkering-checklist/) helps prevent most of these disputes, and records the evidence if one arises.
 
 # 10. Yacht Fuel Storage, Treatment and Management
 

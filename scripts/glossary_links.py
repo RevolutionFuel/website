@@ -238,7 +238,18 @@ def add_guide_links(page_html):
             return m.group(0)
         href, label = links[anchor]
         return (m.group(0)[:-5] + f' <a class="gloss-guide" href="{href}">In the guide: {htmllib.escape(label)}</a></dd>')
-    return re.sub(r'<dt id="([^"]+)">.*?</dt><dd>.*?</dd>', add, page_html, flags=re.S)
+    page_html = re.sub(r'<dt id="([^"]+)">.*?</dt><dd>.*?</dd>', add, page_html, flags=re.S)
+    # the free downloads (20 Dec 2026), after the term's guide link
+    page_html = re.sub(r' <a class="gloss-dl"[^>]*>.*?</a>', "", page_html)
+    extra = {"bunker-delivery-note-bdn": ("../bunker-delivery-note/", "Free template: blank bunker delivery note"),
+             "bunkering": ("../bunkering-checklist/", "Free download: bunkering delivery checklist")}
+
+    def add_dl(m):
+        if m.group(1) not in extra:
+            return m.group(0)
+        href, label = extra[m.group(1)]
+        return m.group(0)[:-5] + f' <a class="gloss-dl gloss-guide" href="{href}">{label}</a></dd>'
+    return re.sub(r'<dt id="([^"]+)">.*?</dt><dd>.*?</dd>', add_dl, page_html, flags=re.S)
 
 
 # ---------------------------------------------------------------- places -> location pages (K15, 20 Dec 2026)

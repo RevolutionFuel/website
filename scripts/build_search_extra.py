@@ -65,8 +65,19 @@ def products():
     return out
 
 
+# the free downloads (20 Dec 2026), shown as guide entries
+DOWNLOADS = [
+    ("bunkering-checklist/", "Yacht fuel bunkering delivery checklist", "checklist bunkering bunker delivery printable pdf download form"),
+    ("bunker-delivery-note/", "Bunker delivery note (BDN) template", "bdn bunker delivery note template blank marpol form pdf download"),
+]
+
+
+def downloads():
+    return [{"n": n, "t": "Guide", "p": p, "c": "Free download", "k": k} for p, n, k in DOWNLOADS if (ROOT / p / "index.html").exists()]
+
+
 def main():
-    items = products() + glossary() + guide()
+    items = products() + downloads() + glossary() + guide()
     (ROOT / "search-extra.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     kinds = {k: sum(1 for i in items if i["t"] == k) for k in ("Product", "Glossary", "Guide")}
     print("search-extra.json:", ", ".join(f"{n} {k.lower()}" for k, n in kinds.items()))

@@ -144,7 +144,7 @@ def body():
         <a class="btn btn-gold" href="{PDF}" download>Download the PDF</a>
         <button type="button" class="btn btn-outline" data-print>Print this page</button>
       </div>
-      <p class="hint"><strong>No bunker delivery note from the supplier?</strong> Download our <a href="{BDN}" download>blank bunker delivery note</a> (one A4 page, unbranded), with every item MARPOL Annex VI requires, for the supplier&rsquo;s representative to complete and sign.</p>
+      <p class="hint"><strong>No bunker delivery note from the supplier?</strong> Download our <a href="{BDN}" download>blank bunker delivery note</a> (<a href="{P}bunker-delivery-note/">what a BDN must contain</a>) (one A4 page, unbranded), with every item MARPOL Annex VI requires, for the supplier&rsquo;s representative to complete and sign.</p>
       <p class="hint">Ticks and notes made on screen print with the page, but they are not saved when you leave it. The steps behind each check are explained in the guide: <a href="{P}guide/08-yacht-bunkering-procedures-and-best-practices/">bunkering procedures</a> and <a href="{P}guide/09-bunkering-disputes-fuel-quality-and-quantity-claims/">bunkering disputes</a>.</p>
     </section>
 
@@ -264,6 +264,55 @@ def body():
   </main>"""
 
 
+def bdn_body():
+    P = "../"
+    items = [
+        "Name and IMO number of the receiving ship",
+        "Port",
+        "Date bunkering began",
+        "Name, address and telephone number of the marine fuel oil supplier",
+        "Product name(s)",
+        "Quantity in metric tonnes",
+        "Density at 15&nbsp;&deg;C in kg/m&sup3; (tested to ISO&nbsp;3675 or ISO&nbsp;12185)",
+        "Sulphur content in % m/m (tested to ISO&nbsp;8754)",
+        "Flash point in &deg;C, or a statement that it was measured at or above 70&nbsp;&deg;C (required since 1 May 2024)",
+        "A declaration, signed and certified by the supplier&rsquo;s representative, that the fuel meets regulation 18.3 and does not exceed the applicable sulphur limit: the global limit (regulation 14.1), the emission control area limit (regulation 14.4) or the purchaser&rsquo;s specified limit",
+    ]
+    lis = "\n".join(f"        <li>{i}</li>" for i in items)
+    return f"""  <main id="main" tabindex="-1">
+    <section class="hero">
+      <p class="kicker"><a href="{P}bunkering-checklist/">Bunkering checklist</a></p>
+      <h1>Bunker delivery note template</h1>
+      <p>A free, blank bunker delivery note with every item MARPOL Annex VI requires, for when the supplier has no form of its own.</p>
+    </section>
+
+    <section class="prose">
+      <div class="btn-row">
+        <a class="btn btn-gold" href="{P}bunkering-checklist/{BDN}" download>Download the blank BDN (PDF)</a>
+        <a class="btn btn-outline" href="{P}bunkering-checklist/">Bunkering delivery checklist</a>
+      </div>
+      <p class="hint">One A4 page, with no branding, so any supplier can use it. Print it before the delivery and give it to the supplier&rsquo;s representative to complete and sign.</p>
+
+      <h2>What a bunker delivery note is</h2>
+      <p>The bunker delivery note (BDN) is the supplier&rsquo;s signed record of the fuel delivered to a vessel. MARPOL Annex VI, regulation 18, requires one for every delivery of fuel for combustion to ships of 400 gross tonnage and above, and a flag state may apply the rule to smaller yachts. It is the document a port state inspector asks to see, and the starting point for any quality or quantity claim.</p>
+
+      <h2>What it must contain</h2>
+      <p>Appendix V of MARPOL Annex VI lists the information every BDN must include. The template has a box for each:</p>
+      <ol>
+{lis}
+      </ol>
+      <p>The template&rsquo;s quantity column has a space for the unit, as deliveries are often measured in litres or cubic metres. MARPOL asks for the quantity in metric tonnes, which can be worked out from the volume and the density at 15&nbsp;&deg;C.</p>
+
+      <h2>Keeping it, and the sample</h2>
+      <p>Keep the BDN on board for three years after the delivery. Where a MARPOL delivered sample is taken, it is sealed and signed by the supplier&rsquo;s representative and the officer in charge of bunkering, and kept on board until the fuel is substantially used up, and for at least 12 months. Record the sample&rsquo;s seal number on the BDN.</p>
+
+      <h2>Before signing</h2>
+      <p>Check the BDN against the order and the delivery: the product and grade, the quantity agreed from the meter, tanker tickets or tank readings, and the density, sulphur and flash point. Note any shortfall or doubt about quality on the documents before signing. Our <a href="{P}bunkering-checklist/">bunkering delivery checklist</a> takes the crew through every step, and the <a href="{P}guide/08-yacht-bunkering-procedures-and-best-practices/#84-sampling-and-documentation">Yacht Fuel Guide</a> explains sampling and documents in more detail.</p>
+      <p>Fuel delivered by Revolution Fuel comes with the supplier&rsquo;s own delivery documents. If anything is missing on the day, call our desk on <a href="tel:+442073837072">+44 20 7383 7072</a>.</p>
+    </section>
+  </main>"""
+
+
 def pages():
     return {"bunkering-checklist/index.html": dict(
         current="Bunkering checklist",
@@ -271,4 +320,9 @@ def pages():
         desc="A free yacht fuel bunkering delivery checklist for crews: ordering, the bunkering plan, checks before, during and after transfer, samples, the BDN and sign-off. Plus a blank MARPOL bunker delivery note template.",
         body=body(),
         script="assets/js/checklist.js",
+    ), "bunker-delivery-note/index.html": dict(
+        current="Bunkering checklist",
+        title="Bunker Delivery Note Template (Free MARPOL BDN PDF) | Revolution Fuel",
+        desc="A free, blank bunker delivery note template with every item MARPOL Annex VI appendix V requires, including flash point. What a BDN must contain, and how long to keep it.",
+        body=bdn_body(),
     )}

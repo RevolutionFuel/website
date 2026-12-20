@@ -259,6 +259,13 @@ def main():
       <ol class="guide-contents">
 {cards}
       </ol>
+      <aside class="guide-downloads" aria-labelledby="h-downloads">
+        <h2 id="h-downloads">Free downloads</h2>
+        <ul>
+          <li><a href="../bunkering-checklist/">Yacht fuel bunkering delivery checklist</a>: every step from the order to signing for the fuel, to tick on screen or print.</li>
+          <li><a href="../bunker-delivery-note/">Bunker delivery note template</a>: a blank BDN with every item MARPOL requires, for when the supplier has none.</li>
+        </ul>
+      </aside>
       <p>Looking for a term? The <a href="../glossary.html">yacht fuel glossary</a> gives plain-English definitions of marine fuel, bunkering and lubricant terms.</p>"""
     (OUT / "index.html").write_text(
         PAGE.format(head=head("../", "Yacht Fuel: The Complete Guide to Fuelling Superyachts | Revolution Fuel",
