@@ -100,8 +100,10 @@ def pdf_url(request_link):
     if not m:
         return None
     page = fetch(html.unescape(m.group(1)))
-    m = re.search(r"pdfUrl\s*=\s*'(https://www\.shell-livedocs\.com/[^']+\.pdf)'", page)
-    return m.group(1) if m else None
+    # most TDS come from shell-livedocs.com; safety data sheets and some TDS from Shell's own document store
+    m = re.search(r"pdfUrl\s*=\s*'(https://www\.shell-livedocs\.com/[^']+\.pdf)'", page) or \
+        re.search(r"pdfDownload\s*=\s*'(https://epcprod\.azurewebsites\.net/DocumentManagement/BlobDocumentDownload\?DocId=\d+)'", page)
+    return html.unescape(m.group(1)) if m else None
 
 
 def pdf_text(path):
@@ -111,42 +113,80 @@ def pdf_text(path):
         return ""
 
 
-NUM = r"(-?<?>?\s?\d+(?:[.,]\d+)?)"
-FIGURES = [   # (field in products, pattern on the TDS's "Typical Physical Characteristics" lines)
-    ("viscosity_40c", r"Kinematic\s+Viscosity\s*@?\s*40"),
-    ("viscosity_100c", r"Kinematic\s+Viscosity\s*@?\s*100"),
-    ("viscosity_index", r"Viscosity\s+Index"),
-    ("density_15c", r"Density\s*@?\s*15"),
-    ("base_number", r"(Total\s+)?Base\s+Number"),
-    ("sulphated_ash_pct", r"Sulphated\s+Ash"),
-    ("flash_point_c", r"Flash\s+Point"),
-    ("pour_point_c", r"Pour\s+Point"),
+FIGURES = [   # (field in products, label on the TDS, temperature for viscosities)
+    ("viscosity_grade", r"^(SAE|ISO)\b.*(grade|class)|^NLGI", None),
+    ("viscosity_40c", r"^Kinematic\s+Viscosity", "40"),
+    ("viscosity_100c", r"^Kinematic\s+Viscosity", "100"),
+    ("viscosity_index", r"^Viscosity\s+Index", None),
+    ("density_15c", r"^Density", "15"),
+    ("base_number", r"^(Total\s+)?Base\s+Number", None),
+    ("sulphated_ash_pct", r"^Sulphated\s+Ash", None),
+    ("flash_point_c", r"^Flash\s+Point", None),
+    ("pour_point_c", r"^Pour\s+Point", None),
 ]
+METHOD = re.compile(r"\b(ASTM|ISO|IP|CEC|DIN|EN|NF|JIS)\s*[A-Z]?\s*\d[\w./-]*")
+
+
+def temperature(rec):
+    """'@400C' is 40 °C (the degree sign comes out of the PDF as a 0), '@1000C' 100 °C, '@40 C' 40 °C."""
+    m = re.search(r"@\s*(-?\d+?)0C", rec) or re.search(r"@\s*(-?\d+)\s+C", rec)
+    return m.group(1) if m else None
+
+
+def records(text):
+    """The Typical Physical Characteristics table as one string per property (values often wrap to a second line)."""
+    m = re.search(r"Typical Physical Characteristics(.*?)(These characteristics are typical|Health, Safety|$)", text, re.S)
+    if not m:
+        return []
+    out = []
+    for line in m.group(1).splitlines():
+        if not line.strip() or re.match(r"\s*Properties\b", line):
+            continue
+        if re.match(r"\s{1,8}[A-Za-z]", line) and not re.match(r"\s{20,}", line):
+            out.append(line.strip())
+        elif out:
+            out[-1] += " " + line.strip()
+    return out
+
+
+def value_of(rec):
+    ms = list(METHOD.finditer(rec))
+    tail = rec[ms[-1].end():] if ms else rec
+    tail = re.sub(r"@\s*-?\d+\s*0?\s*C\s*0?", " ", tail)
+    m = re.search(r"([<>]?\s*-?\d[\d ]*(?:[.,]\d+)?(?:\s*/\s*\d+)?|[0-9]+W-?[0-9]+)\s*$", tail.strip())
+    if not m:
+        return None
+    v = m.group(1).replace(" ", "").replace(",", ".")
+    return v or None
 
 
 def read_tds(text):
     """Version, date and the typical figures from a Shell TDS."""
     out = {}
-    m = re.search(r"\bv(\d+(?:\.\d+)+)\b", text)
+    m = re.search(r",\s*v\s?(\d+(?:\.\d+)+)\s", text) or re.search(r"\bv\s?(\d+\.\d+)\b", text)
     if m:
         out["version"] = m.group(1)
     m = re.search(r"\b(\d{2})\.(\d{2})\.(20\d{2})\b", text)
     if m:
         out["issued"] = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
     figs = {}
-    for line in text.splitlines():
-        for field, pat in FIGURES:
-            if field in figs or not re.search(pat, line, re.I):
+    for rec in records(text):
+        for field, pat, temp in FIGURES:
+            if field in figs or not re.search(pat, rec, re.I):
                 continue
-            nums = re.findall(NUM, re.sub(r"@\s*-?\d+\s*°?\s*C|ASTM\s*D\s*\d+|ISO\s*\d+|IP\s*\d+|mm2|mm²|kg/m3|kg/m³|kg/l|mg\s*KOH/g", " ", line))
-            if nums:
-                v = nums[-1].replace(",", ".").replace(" ", "")
+            if temp and temperature(rec) != temp:
+                continue
+            v = value_of(rec)
+            if v is None:
+                continue
+            if field == "density_15c":
                 try:
-                    if field == "density_15c" and float(v.lstrip("<>")) < 5:
-                        v = f"{float(v.lstrip('<>')) * 1000:g}"
+                    f = float(v.lstrip("<>"))
+                    v = f"{f * 1000:g}" if f < 5 else f"{f:g}"
                 except ValueError:
-                    pass
-                figs[field] = v
+                    continue
+            figs[field] = v
+            break
     if figs:
         out["values"] = figs
     return out
