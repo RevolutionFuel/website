@@ -43,7 +43,7 @@ async function rowsOnPage(page) {
   }));
 }
 
-async function search(page, name) {
+async function search(page, name, full = name) {
   const t = Date.now(), lap = (w) => process.env.DEBUG_SDS && console.log(`    ${w} ${Date.now() - t} ms`);
   await page.goto(START, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForSelector('#tst_advancedsearch_1', { timeout: 60000 });
@@ -76,7 +76,7 @@ async function search(page, name) {
   // the same product, allowing for 'Oil' and the trademark wording (Mobil DTE Heavy = MOBIL DTE OIL HEAVY);
   // never the (MSC) or other variants with extra words
   const toks = (x) => norm(x).split(' ').filter((w) => !['oil', 'series'].includes(w));
-  const same = (m) => { const a = toks(m), b = toks(name); return a.length === b.length && a.every((w, i) => w === b[i]); };
+  const same = (m) => { const a = toks(m), b = toks(full); return a.length === b.length && a.every((w, i) => w === b[i]); };
   const english = (r) => /English \(United Kingdom\)/.test(r.lang);
   let uk = all.filter((r) => r.url && /EM - GB SDS/.test(r.form) && english(r) && same(r.mat));
   if (!uk.length) uk = all.filter((r) => r.url && /EM - EU SDS - Ireland/.test(r.form) && english(r) && same(r.mat));   // Irish English edition
@@ -102,9 +102,12 @@ for (const series of Object.keys(SERIES)) {
   const sdsGrades = {};
   for (const g of grades) {
     let url = null, name = null;
-    for (const c of candidates(series, g)) {
+    const cands = candidates(series, g);
+    const named = cands[0].replace(/^Mobil DTE (Light|Medium|Heavy|Extra)/i, 'Mobil DTE Oil $1');     // the Oil Named series
+    const short = cands[0].replace(/^(Mobil\s+)?(Mobilgard|Mobilgear|Mobil|Delvac|DTE)\s+/i, '');    // contains-search on the distinctive part
+    for (const c of [...new Set([...cands, named, short])]) {
       const t0 = Date.now();
-      try { url = await search(page, c); } catch (e) { url = null; console.log(`  ${c}: ${e.name}`); }
+      try { url = await search(page, c, c === short ? cands[0] : c); } catch (e) { url = null; console.log(`  ${c}: ${e.name}`); }
       console.log(`${url ? 'found' : 'no UK sheet'}: ${c} (${Math.round((Date.now() - t0) / 1000)} s)`);
       if (url) { name = c; break; }
     }
