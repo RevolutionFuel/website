@@ -24,18 +24,375 @@
    "viscosity_40c": "13.9"
   }
  },
+ "mobil-delvac-1-esp-5w-40": {
+  "docs": {
+   "tds": {
+    "bytes": 177023,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-1-esp-5w-40-tds.pdf",
+    "sha": "0f4c32f10018ebd2"
+   }
+  },
+  "grades": {
+   "": {
+    "base_number": "12",
+    "flash_point_c": "233",
+    "pour_point_c": "-48",
+    "sulphated_ash_pct": "1",
+    "viscosity_100c": "13.8",
+    "viscosity_40c": "84",
+    "viscosity_grade": "5W-40",
+    "viscosity_index": "169"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "base_number": "12",
+   "flash_point_c": "233",
+   "pour_point_c": "-48",
+   "sulphated_ash_pct": "1",
+   "viscosity_100c": "13.8",
+   "viscosity_40c": "84",
+   "viscosity_grade": "5W-40",
+   "viscosity_index": "169"
+  }
+ },
+ "mobil-delvac-1320-1330-1340-1350": {
+  "docs": {
+   "tds": {
+    "bytes": 170856,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-1320-1330-1340-1350-tds.pdf",
+    "sha": "f9b6e8e506650910"
+   }
+  },
+  "grades": {
+   "Mobil Delvac 1320": {
+    "base_number": "10.1",
+    "density_15c": "887",
+    "flash_point_c": "232",
+    "pour_point_c": "-21",
+    "sulphated_ash_pct": "1.3",
+    "viscosity_100c": "8.4",
+    "viscosity_40c": "61",
+    "viscosity_grade": "20",
+    "viscosity_index": "108"
+   },
+   "Mobil Delvac 1330": {
+    "base_number": "10.1",
+    "density_15c": "890",
+    "flash_point_c": "256",
+    "pour_point_c": "-21",
+    "sulphated_ash_pct": "1.3",
+    "viscosity_100c": "11.8",
+    "viscosity_40c": "106",
+    "viscosity_grade": "30",
+    "viscosity_index": "99"
+   },
+   "Mobil Delvac 1340": {
+    "base_number": "10.1",
+    "density_15c": "897",
+    "flash_point_c": "240",
+    "pour_point_c": "-21",
+    "sulphated_ash_pct": "1.3",
+    "viscosity_100c": "14.6",
+    "viscosity_40c": "146",
+    "viscosity_grade": "40",
+    "viscosity_index": "99"
+   },
+   "Mobil Delvac 1350": {
+    "base_number": "10.1",
+    "density_15c": "902",
+    "flash_point_c": "260",
+    "pour_point_c": "-18",
+    "sulphated_ash_pct": "1.3",
+    "viscosity_100c": "19.9",
+    "viscosity_40c": "232",
+    "viscosity_grade": "50",
+    "viscosity_index": "99"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "20, 30, 40, 50"
+  }
+ },
+ "mobil-delvac-1600-series": {
+  "docs": {
+   "tds": {
+    "bytes": 174278,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-1600-series-tds.pdf",
+    "sha": "1e813f3bdd338b7a"
+   }
+  },
+  "grades": {
+   "Mobil Delvac 1630": {
+    "base_number": "12",
+    "flash_point_c": "250",
+    "pour_point_c": "-30",
+    "sulphated_ash_pct": "1.4",
+    "viscosity_100c": "11.5",
+    "viscosity_40c": "90",
+    "viscosity_grade": "30",
+    "viscosity_index": "117"
+   },
+   "Mobil Delvac 1640": {
+    "base_number": "12",
+    "density_15c": "892",
+    "flash_point_c": "256",
+    "pour_point_c": "-21",
+    "sulphated_ash_pct": "1.4",
+    "viscosity_100c": "14.1",
+    "viscosity_40c": "132",
+    "viscosity_grade": "40",
+    "viscosity_index": "112"
+   },
+   "Mobil Delvac 1650": {
+    "base_number": "12",
+    "density_15c": "896",
+    "flash_point_c": "290",
+    "pour_point_c": "-18",
+    "sulphated_ash_pct": "1.4",
+    "viscosity_100c": "19.5",
+    "viscosity_40c": "202",
+    "viscosity_grade": "50",
+    "viscosity_index": "110"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "30, 40, 50"
+  }
+ },
+ "mobil-delvac-hd-10w-40": {
+  "docs": {
+   "tds": {
+    "bytes": 172963,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-hd-10w-40-tds.pdf",
+    "sha": "f266d40f955f66fa"
+   }
+  },
+  "grades": {
+   "": {
+    "base_number": "11.3",
+    "density_15c": "861",
+    "flash_point_c": "227",
+    "pour_point_c": "-42",
+    "sulphated_ash_pct": "0.96",
+    "viscosity_100c": "13.7",
+    "viscosity_40c": "91",
+    "viscosity_grade": "10W-40",
+    "viscosity_index": "153"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "base_number": "11.3",
+   "density_15c": "861",
+   "flash_point_c": "227",
+   "pour_point_c": "-42",
+   "sulphated_ash_pct": "0.96",
+   "viscosity_100c": "13.7",
+   "viscosity_40c": "91",
+   "viscosity_grade": "10W-40",
+   "viscosity_index": "153"
+  }
+ },
+ "mobil-delvac-legend-1300-series": {
+  "docs": {
+   "tds": {
+    "bytes": 171897,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-legend-1300-series-tds.pdf",
+    "sha": "5ba4bc3dfa8a1dd0"
+   }
+  },
+  "grades": {
+   "Mobil Delvac Legend 1330": {
+    "base_number": "10",
+    "flash_point_c": "235",
+    "pour_point_c": "-27",
+    "sulphated_ash_pct": "1.1",
+    "viscosity_100c": "11.6",
+    "viscosity_40c": "101",
+    "viscosity_grade": "30",
+    "viscosity_index": "99"
+   },
+   "Mobil Delvac Legend 1340": {
+    "base_number": "10",
+    "density_15c": "810",
+    "pour_point_c": "-27",
+    "sulphated_ash_pct": "1.1",
+    "viscosity_100c": "14.3",
+    "viscosity_40c": "101",
+    "viscosity_grade": "40",
+    "viscosity_index": "99"
+   },
+   "Mobil Delvac Legend 1350": {
+    "base_number": "10",
+    "flash_point_c": "250",
+    "pour_point_c": "-15",
+    "sulphated_ash_pct": "1.1",
+    "viscosity_100c": "19.5",
+    "viscosity_40c": "222",
+    "viscosity_grade": "50",
+    "viscosity_index": "99"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "30, 40, 50"
+  }
+ },
+ "mobil-delvac-mx-15w-40": {
+  "docs": {
+   "tds": {
+    "bytes": 174269,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-mx-15w-40-tds.pdf",
+    "sha": "89565866dc805781"
+   }
+  },
+  "grades": {
+   "": {
+    "base_number": "9.2",
+    "density_15c": "869",
+    "flash_point_c": "225",
+    "pour_point_c": "-36",
+    "sulphated_ash_pct": "1.1",
+    "viscosity_100c": "14.6",
+    "viscosity_40c": "110",
+    "viscosity_grade": "15W-40",
+    "viscosity_index": "136"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "base_number": "9.2",
+   "density_15c": "869",
+   "flash_point_c": "225",
+   "pour_point_c": "-36",
+   "sulphated_ash_pct": "1.1",
+   "viscosity_100c": "14.6",
+   "viscosity_40c": "110",
+   "viscosity_grade": "15W-40",
+   "viscosity_index": "136"
+  }
+ },
+ "mobil-delvac-mx-esp-15w-40": {
+  "docs": {
+   "tds": {
+    "bytes": 172332,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-mx-esp-15w-40-tds.pdf",
+    "sha": "6f01f3da7ee99e33"
+   }
+  },
+  "grades": {
+   "": {
+    "base_number": "9.8",
+    "flash_point_c": "225",
+    "pour_point_c": "-33",
+    "sulphated_ash_pct": "0.9",
+    "viscosity_100c": "14.1",
+    "viscosity_40c": "109",
+    "viscosity_grade": "15W-40",
+    "viscosity_index": "130"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "base_number": "9.8",
+   "flash_point_c": "225",
+   "pour_point_c": "-33",
+   "sulphated_ash_pct": "0.9",
+   "viscosity_100c": "14.1",
+   "viscosity_40c": "109",
+   "viscosity_grade": "15W-40",
+   "viscosity_index": "130"
+  }
+ },
+ "mobil-delvac-super-1400-15w-40": {
+  "docs": {
+   "tds": {
+    "bytes": 171377,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-super-1400-15w-40-tds.pdf",
+    "sha": "b3e32f9da955d02c"
+   }
+  },
+  "grades": {
+   "": {
+    "base_number": "9.2",
+    "density_15c": "870",
+    "flash_point_c": "225",
+    "pour_point_c": "-36",
+    "viscosity_100c": "14.6",
+    "viscosity_40c": "110",
+    "viscosity_grade": "15W-40",
+    "viscosity_index": "136"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "base_number": "9.2",
+   "density_15c": "870",
+   "flash_point_c": "225",
+   "pour_point_c": "-36",
+   "viscosity_100c": "14.6",
+   "viscosity_40c": "110",
+   "viscosity_grade": "15W-40",
+   "viscosity_index": "136"
+  }
+ },
+ "mobil-delvac-xhp-esp-10w-40": {
+  "docs": {
+   "tds": {
+    "bytes": 178153,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-xhp-esp-10w-40-tds.pdf",
+    "sha": "cfc2d8a82599ec67"
+   }
+  },
+  "grades": {
+   "": {
+    "base_number": "13.2",
+    "density_15c": "861",
+    "flash_point_c": "232",
+    "pour_point_c": "-30",
+    "viscosity_100c": "13.7",
+    "viscosity_40c": "91",
+    "viscosity_grade": "10W-40",
+    "viscosity_index": "153"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "base_number": "13.2",
+   "density_15c": "861",
+   "flash_point_c": "232",
+   "pour_point_c": "-30",
+   "viscosity_100c": "13.7",
+   "viscosity_40c": "91",
+   "viscosity_grade": "10W-40",
+   "viscosity_index": "153"
+  }
+ },
  "mobil-dte-10-excel-series": {
   "docs": {
    "tds": {
     "bytes": 224863,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-10-excel-series-tds.pdf",
-    "sha": "aa35a912140185df"
+    "sha": "12cebf55048be714"
    }
   },
   "grades": {
    "100": {
     "density_15c": "869",
+    "flash_point_c": "260",
     "pour_point_c": "-40",
     "viscosity_100c": "13.0",
     "viscosity_40c": "97.0",
@@ -44,6 +401,7 @@
    },
    "15": {
     "density_15c": "840",
+    "flash_point_c": "210",
     "pour_point_c": "-57",
     "viscosity_100c": "3.9",
     "viscosity_40c": "15.0",
@@ -52,6 +410,7 @@
    },
    "150": {
     "density_15c": "884",
+    "flash_point_c": "270",
     "pour_point_c": "-38",
     "viscosity_100c": "17.2",
     "viscosity_40c": "148.0",
@@ -60,6 +419,7 @@
    },
    "22": {
     "density_15c": "842",
+    "flash_point_c": "215",
     "pour_point_c": "-54",
     "viscosity_100c": "5.0",
     "viscosity_40c": "22.0",
@@ -68,6 +428,7 @@
    },
    "32": {
     "density_15c": "845",
+    "flash_point_c": "225",
     "pour_point_c": "-48",
     "viscosity_100c": "6.5",
     "viscosity_40c": "31.5",
@@ -76,6 +437,7 @@
    },
    "46": {
     "density_15c": "851",
+    "flash_point_c": "230",
     "pour_point_c": "-45",
     "viscosity_100c": "8.4",
     "viscosity_40c": "45.7",
@@ -84,6 +446,7 @@
    },
    "68": {
     "density_15c": "859",
+    "flash_point_c": "260",
     "pour_point_c": "-42",
     "viscosity_100c": "10.9",
     "viscosity_40c": "66.9",
@@ -102,21 +465,68 @@
     "bytes": 206580,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-20-ultra-series-tds.pdf",
-    "sha": "3ed3b62d9fea9eb3"
+    "sha": "6d07917e92a4838c"
    }
   },
   "grades": {
-   "grade": {
+   "Mobil DTE 21 Ultra": {
+    "density_15c": "837.3",
+    "flash_point_c": "174",
+    "pour_point_c": "-45",
+    "viscosity_100c": "2.8",
+    "viscosity_40c": "10.7",
+    "viscosity_grade": "10",
+    "viscosity_index": "106"
+   },
+   "Mobil DTE 22 Ultra": {
+    "density_15c": "852.4",
+    "flash_point_c": "234",
+    "pour_point_c": "-39",
+    "viscosity_100c": "4.4",
+    "viscosity_40c": "21.4",
+    "viscosity_grade": "22",
+    "viscosity_index": "115"
+   },
+   "Mobil DTE 24 Ultra": {
+    "density_15c": "859.6",
+    "flash_point_c": "231",
+    "pour_point_c": "-36",
+    "viscosity_100c": "5.8",
+    "viscosity_40c": "33.4",
+    "viscosity_grade": "32",
+    "viscosity_index": "115"
+   },
+   "Mobil DTE 25 Ultra": {
+    "density_15c": "866.7",
+    "flash_point_c": "238",
+    "pour_point_c": "-33",
+    "viscosity_100c": "7.1",
+    "viscosity_40c": "46.2",
+    "viscosity_grade": "46",
+    "viscosity_index": "110"
+   },
+   "Mobil DTE 26 Ultra": {
+    "density_15c": "874.3",
+    "flash_point_c": "252",
+    "pour_point_c": "-30",
+    "viscosity_100c": "8.9",
+    "viscosity_40c": "68.6",
+    "viscosity_grade": "68",
+    "viscosity_index": "104"
+   },
+   "Mobil DTE 27 Ultra": {
+    "density_15c": "879.7",
+    "flash_point_c": "278",
+    "pour_point_c": "-33",
     "viscosity_100c": "11.9",
     "viscosity_40c": "100.2",
-    "viscosity_grade": "100"
+    "viscosity_grade": "100",
+    "viscosity_index": "108"
    }
   },
   "publisher": "Mobil",
   "values": {
-   "viscosity_100c": "11.9",
-   "viscosity_40c": "100.2",
-   "viscosity_grade": "100"
+   "viscosity_grade": "10, 22, 32, 46, 68, 100"
   }
  },
  "mobil-dte-700-series": {
@@ -125,22 +535,26 @@
     "bytes": 181434,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-700-series-tds.pdf",
-    "sha": "717738174f821018"
+    "sha": "a70dceea11405c31"
    }
   },
   "grades": {
    "732": {
+    "density_15c": "850",
     "flash_point_c": "228",
     "pour_point_c": "-30",
     "viscosity_100c": "5.5",
     "viscosity_40c": "30",
+    "viscosity_grade": "32",
     "viscosity_index": "117"
    },
    "746": {
+    "density_15c": "860",
     "flash_point_c": "230",
     "pour_point_c": "-30",
     "viscosity_100c": "6.8",
     "viscosity_40c": "44",
+    "viscosity_grade": "46",
     "viscosity_index": "113"
    },
    "768": {
@@ -148,10 +562,14 @@
     "pour_point_c": "-30",
     "viscosity_100c": "8.6",
     "viscosity_40c": "64",
+    "viscosity_grade": "68",
     "viscosity_index": "110"
    }
   },
-  "publisher": "Mobil"
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "32, 46, 68"
+  }
  },
  "mobil-dte-732-m2": {
   "docs": {
@@ -159,11 +577,11 @@
     "bytes": 171779,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-732-m2-tds.pdf",
-    "sha": "123d905639fe3f77"
+    "sha": "4e7a2e6bd68e8b4f"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "flash_point_c": "233",
     "pour_point_c": "-15",
     "viscosity_100c": "5.8",
@@ -188,7 +606,7 @@
     "bytes": 182961,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-800-series-tds.pdf",
-    "sha": "3ac53921b5d5ac37"
+    "sha": "fe3a4078e082044f"
    }
   },
   "grades": {
@@ -197,6 +615,7 @@
     "pour_point_c": "-30",
     "viscosity_100c": "5.4",
     "viscosity_40c": "29.6",
+    "viscosity_grade": "32",
     "viscosity_index": "110"
    },
    "846": {
@@ -204,10 +623,14 @@
     "pour_point_c": "-30",
     "viscosity_100c": "6.2",
     "viscosity_40c": "42.4",
+    "viscosity_grade": "46",
     "viscosity_index": "106"
    }
   },
-  "publisher": "Mobil"
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "32, 46"
+  }
  },
  "mobil-dte-932-gt": {
   "docs": {
@@ -215,11 +638,11 @@
     "bytes": 175720,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-932-gt-tds.pdf",
-    "sha": "2c5ea6dcc2a62e6d"
+    "sha": "11761ce736171afa"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "density_15c": "840",
     "flash_point_c": "240",
     "pour_point_c": "-18",
@@ -246,10 +669,55 @@
     "bytes": 185098,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-hydraulic-zinc-free-series-tds.pdf",
-    "sha": "f693fced8efc40f5"
+    "sha": "5aee0c311b3d0011"
    }
   },
-  "publisher": "Mobil"
+  "grades": {
+   "Mobil DTE Hydraulic Zinc Free 100": {
+    "density_15c": "866",
+    "flash_point_c": "270",
+    "viscosity_100c": "11.77",
+    "viscosity_40c": "99.86",
+    "viscosity_grade": "100",
+    "viscosity_index": "107"
+   },
+   "Mobil DTE Hydraulic Zinc Free 22": {
+    "density_15c": "859",
+    "flash_point_c": "208",
+    "viscosity_100c": "4.5",
+    "viscosity_40c": "22.6",
+    "viscosity_grade": "22",
+    "viscosity_index": "115"
+   },
+   "Mobil DTE Hydraulic Zinc Free 32": {
+    "density_15c": "857",
+    "flash_point_c": "224",
+    "viscosity_100c": "5.66",
+    "viscosity_40c": "32.72",
+    "viscosity_grade": "32",
+    "viscosity_index": "112"
+   },
+   "Mobil DTE Hydraulic Zinc Free 46": {
+    "density_15c": "864",
+    "flash_point_c": "232",
+    "viscosity_100c": "7.01",
+    "viscosity_40c": "46.26",
+    "viscosity_grade": "46",
+    "viscosity_index": "108"
+   },
+   "Mobil DTE Hydraulic Zinc Free 68": {
+    "density_15c": "871",
+    "flash_point_c": "242",
+    "viscosity_100c": "8.84",
+    "viscosity_40c": "68.33",
+    "viscosity_grade": "68",
+    "viscosity_index": "102"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "22, 32, 46, 68, 100"
+  }
  },
  "mobil-dte-oil-named-series": {
   "docs": {
@@ -257,21 +725,47 @@
     "bytes": 184513,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-oil-named-series-tds.pdf",
-    "sha": "502f618dee59dac7"
+    "sha": "027620f3e2c61f72"
    }
   },
   "grades": {
-   "grade": {
+   "Mobil DTE Heavy": {
+    "density_15c": "880",
+    "flash_point_c": "237",
     "pour_point_c": "-15",
     "viscosity_100c": "10.9",
-    "viscosity_40c": "95.1"
+    "viscosity_40c": "95.1",
+    "viscosity_grade": "100",
+    "viscosity_index": "95"
+   },
+   "Mobil DTE Heavy Medium": {
+    "flash_point_c": "223",
+    "pour_point_c": "-15",
+    "viscosity_100c": "8.7",
+    "viscosity_40c": "65.1",
+    "viscosity_grade": "68",
+    "viscosity_index": "100"
+   },
+   "Mobil DTE Light": {
+    "flash_point_c": "218",
+    "pour_point_c": "-18",
+    "viscosity_100c": "5.5",
+    "viscosity_40c": "31",
+    "viscosity_grade": "32",
+    "viscosity_index": "110"
+   },
+   "Mobil DTE Medium": {
+    "flash_point_c": "221",
+    "pour_point_c": "-15",
+    "viscosity_100c": "6.9",
+    "viscosity_40c": "44.5",
+    "viscosity_grade": "46",
+    "viscosity_index": "105"
    }
   },
   "publisher": "Mobil",
   "values": {
-   "pour_point_c": "-15",
-   "viscosity_100c": "10.9",
-   "viscosity_40c": "95.1"
+   "viscosity_grade": "32, 46, 68, 100"
   }
  },
  "mobilgard-1-hsd-5w-40": {
@@ -280,11 +774,11 @@
     "bytes": 169369,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-1-hsd-5w-40-tds.pdf",
-    "sha": "88e826633e87a7f5"
+    "sha": "3a1f74b401f2fe94"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "12",
     "flash_point_c": "233",
     "sulphated_ash_pct": "1",
@@ -311,11 +805,11 @@
     "bytes": 167593,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-1-shc-tds.pdf",
-    "sha": "777b9489f35464ba"
+    "sha": "f44d542c5ca2ef83"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "15",
     "density_15c": "872",
     "flash_point_c": "250",
@@ -346,7 +840,7 @@
     "bytes": 162742,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-12-series-tds.pdf",
-    "sha": "ac5ca581520a8ad5"
+    "sha": "ae69423601aba57b"
    }
   },
   "grades": {
@@ -382,11 +876,11 @@
     "bytes": 160252,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-300-c-tds.pdf",
-    "sha": "936cb75719346b2f"
+    "sha": "25b3f85d433a8987"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "9",
     "flash_point_c": "245",
     "pour_point_c": "-24",
@@ -415,11 +909,11 @@
     "bytes": 162299,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-450-nc-tds.pdf",
-    "sha": "bb43cd455eca972e"
+    "sha": "6ef7091578ca543f"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "13",
     "density_15c": "897",
     "flash_point_c": "260",
@@ -450,11 +944,11 @@
     "bytes": 160805,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-5100-tds.pdf",
-    "sha": "95db0e2c951d9d6f"
+    "sha": "25890e4ebab711e6"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "100",
     "flash_point_c": "253",
     "pour_point_c": "-24",
@@ -481,11 +975,11 @@
     "bytes": 158336,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-5145-tds.pdf",
-    "sha": "56fcdfc6c73aa278"
+    "sha": "00eb24530ed25d1f"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "145",
     "density_15c": "976",
     "flash_point_c": "250",
@@ -514,11 +1008,11 @@
     "bytes": 161315,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-tds.pdf",
-    "sha": "c757ad7d99fb92ae"
+    "sha": "e5f43c2747e5ae66"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "40",
     "density_15c": "919",
     "flash_point_c": "248",
@@ -547,11 +1041,11 @@
     "bytes": 163313,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-ac-tds.pdf",
-    "sha": "857932a6a2d6862f"
+    "sha": "fc6eadba5dcb67a5"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "40",
     "density_15c": "910",
     "flash_point_c": "207",
@@ -580,11 +1074,11 @@
     "bytes": 157139,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-x-tds.pdf",
-    "sha": "6e3f55cb809c78a3"
+    "sha": "bd5049a4bb33e930"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "40",
     "density_15c": "930.1",
     "flash_point_c": "268",
@@ -613,11 +1107,11 @@
     "bytes": 163749,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-560-vs-tds.pdf",
-    "sha": "88e2a508249a577c"
+    "sha": "282ba8ebbc97a1ee"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "60",
     "flash_point_c": "248",
     "pour_point_c": "-20",
@@ -644,11 +1138,11 @@
     "bytes": 160089,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-570-tds.pdf",
-    "sha": "d06e7c747304a3d2"
+    "sha": "7bd3a192f4d78e8f"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "70",
     "density_15c": "938",
     "flash_point_c": "256",
@@ -677,7 +1171,7 @@
     "bytes": 169118,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-adl-series-tds.pdf",
-    "sha": "f8cd454c7ad7b746"
+    "sha": "886f6d2d05cd9187"
    }
   },
   "grades": {
@@ -713,11 +1207,11 @@
     "bytes": 169132,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-hsd-ci-4-series-tds.pdf",
-    "sha": "78da8fc4dbf44724"
+    "sha": "440e88156fdf9414"
    }
   },
   "grades": {
-   "MOBILGARD HSD 15W-40 CI-4": {
+   "Mobilgard HSD 15W-40 CI-4": {
     "base_number": "10",
     "density_15c": "870",
     "flash_point_c": "223",
@@ -728,7 +1222,7 @@
     "viscosity_grade": "15W-40",
     "viscosity_index": "133"
    },
-   "MOBILGARD HSD 20W-50 CI-4": {
+   "Mobilgard HSD 20W-50 CI-4": {
     "base_number": "9",
     "density_15c": "880",
     "flash_point_c": "227",
@@ -751,11 +1245,11 @@
     "bytes": 169183,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-hsd-plus-15w-40-tds.pdf",
-    "sha": "96c9bf4078ea0222"
+    "sha": "93420603be5ab41c"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "9.8",
     "density_15c": "875",
     "flash_point_c": "225",
@@ -763,7 +1257,8 @@
     "sulphated_ash_pct": "0.9",
     "viscosity_100c": "14.1",
     "viscosity_40c": "109",
-    "viscosity_grade": "15W-40"
+    "viscosity_grade": "15W-40",
+    "viscosity_index": "130"
    }
   },
   "publisher": "Mobil",
@@ -775,7 +1270,8 @@
    "sulphated_ash_pct": "0.9",
    "viscosity_100c": "14.1",
    "viscosity_40c": "109",
-   "viscosity_grade": "15W-40"
+   "viscosity_grade": "15W-40",
+   "viscosity_index": "130"
   }
  },
  "mobilgard-m20-series": {
@@ -784,11 +1280,11 @@
     "bytes": 162328,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-m20-series-tds.pdf",
-    "sha": "794bb2cbedd0d23f"
+    "sha": "8960a2235ef5487a"
    }
   },
   "grades": {
-   "MOBILGARD M320": {
+   "Mobilgard M320": {
     "base_number": "20",
     "density_15c": "902",
     "flash_point_c": "255",
@@ -798,7 +1294,7 @@
     "viscosity_grade": "30",
     "viscosity_index": "101"
    },
-   "MOBILGARD M420": {
+   "Mobilgard M420": {
     "base_number": "20",
     "density_15c": "902",
     "flash_point_c": "271",
@@ -820,7 +1316,7 @@
     "bytes": 161921,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-m30-series-tds.pdf",
-    "sha": "0319dcf76ab482e1"
+    "sha": "977b3a1bbbe4dae2"
    }
   },
   "grades": {
@@ -854,11 +1350,11 @@
     "bytes": 161395,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-m440-tds.pdf",
-    "sha": "f70b66cb0ebee1cb"
+    "sha": "8d84781918da60dc"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "40",
     "flash_point_c": "242",
     "pour_point_c": "-6",
@@ -883,11 +1379,11 @@
     "bytes": 160285,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-m50-tds.pdf",
-    "sha": "2ce8e436fb3f6b7e"
+    "sha": "2ba565d331bf1880"
    }
   },
   "grades": {
-   "grade": {
+   "": {
     "base_number": "50",
     "flash_point_c": "228",
     "pour_point_c": "-6",
@@ -912,7 +1408,7 @@
     "bytes": 186140,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-600-xp-series-tds.pdf",
-    "sha": "6949cea2e2ac185a"
+    "sha": "dc0af75ee4d06724"
    }
   },
   "grades": {
@@ -922,6 +1418,7 @@
     "pour_point_c": "-24",
     "viscosity_100c": "11.2",
     "viscosity_40c": "100",
+    "viscosity_grade": "100",
     "viscosity_index": "97"
    },
    "150": {
@@ -930,6 +1427,7 @@
     "pour_point_c": "-24",
     "viscosity_100c": "14.7",
     "viscosity_40c": "150",
+    "viscosity_grade": "150",
     "viscosity_index": "97"
    },
    "220": {
@@ -938,6 +1436,7 @@
     "pour_point_c": "-24",
     "viscosity_100c": "19.0",
     "viscosity_40c": "220",
+    "viscosity_grade": "220",
     "viscosity_index": "97"
    },
    "320": {
@@ -946,6 +1445,7 @@
     "pour_point_c": "-24",
     "viscosity_100c": "24.1",
     "viscosity_40c": "320",
+    "viscosity_grade": "320",
     "viscosity_index": "97"
    },
    "460": {
@@ -954,6 +1454,7 @@
     "pour_point_c": "-15",
     "viscosity_100c": "30.6",
     "viscosity_40c": "460",
+    "viscosity_grade": "460",
     "viscosity_index": "96"
    },
    "68": {
@@ -962,6 +1463,7 @@
     "pour_point_c": "-27",
     "viscosity_100c": "8.8",
     "viscosity_40c": "68",
+    "viscosity_grade": "68",
     "viscosity_index": "101"
    },
    "680": {
@@ -970,10 +1472,14 @@
     "pour_point_c": "-9",
     "viscosity_100c": "39.2",
     "viscosity_40c": "680",
+    "viscosity_grade": "680",
     "viscosity_index": "90"
    }
   },
-  "publisher": "Mobil"
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "68, 100, 150, 220, 320, 460, 680"
+  }
  },
  "mobilgear-ep-series": {
   "docs": {
@@ -981,25 +1487,50 @@
     "bytes": 173817,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-ep-series-tds.pdf",
-    "sha": "994787c478812485"
+    "sha": "3499b8c968b7d60b"
    }
   },
   "grades": {
-   "grade": {
+   "Mobilgear EP 150": {
+    "density_15c": "880",
+    "flash_point_c": "250",
+    "pour_point_c": "-18",
+    "viscosity_100c": "15.2",
+    "viscosity_40c": "150",
+    "viscosity_grade": "150",
+    "viscosity_index": "95"
+   },
+   "Mobilgear EP 220": {
+    "density_15c": "880",
+    "flash_point_c": "242",
+    "pour_point_c": "-15",
+    "viscosity_100c": "19.4",
+    "viscosity_40c": "220",
+    "viscosity_grade": "220",
+    "viscosity_index": "95"
+   },
+   "Mobilgear EP 320": {
     "density_15c": "890",
+    "flash_point_c": "262",
+    "pour_point_c": "-12",
+    "viscosity_100c": "24.9",
+    "viscosity_40c": "320",
+    "viscosity_grade": "320",
+    "viscosity_index": "95"
+   },
+   "Mobilgear EP 460": {
+    "density_15c": "890",
+    "flash_point_c": "258",
     "pour_point_c": "-9",
     "viscosity_100c": "30.8",
     "viscosity_40c": "460",
+    "viscosity_grade": "460",
     "viscosity_index": "95"
    }
   },
   "publisher": "Mobil",
   "values": {
-   "density_15c": "890",
-   "pour_point_c": "-9",
-   "viscosity_100c": "30.8",
-   "viscosity_40c": "460",
-   "viscosity_index": "95"
+   "viscosity_grade": "150, 220, 320, 460"
   }
  },
  "mobilgear-ogl-series": {
@@ -1008,17 +1539,26 @@
     "bytes": 173204,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-ogl-series-tds.pdf",
-    "sha": "5914f840744f9a9b"
+    "sha": "0bd7fd8f0f7b5d7a"
    }
   },
   "grades": {
-   "grade": {
+   "Mobilgear OGL 007": {
+    "viscosity_grade": "00.5"
+   },
+   "Mobilgear OGL 009": {
+    "viscosity_grade": "00.5"
+   },
+   "Mobilgear OGL 2800": {
+    "viscosity_grade": "00.5"
+   },
+   "Mobilgear OGL 461": {
     "viscosity_grade": "1.5"
    }
   },
   "publisher": "Mobil",
   "values": {
-   "viscosity_grade": "1.5"
+   "viscosity_grade": "00.5, 00.5, 00.5, 1.5"
   }
  },
  "mobilgear-shc-xmp-series": {
@@ -1027,7 +1567,7 @@
     "bytes": 180411,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-shc-xmp-series-tds.pdf",
-    "sha": "3de103dee838888c"
+    "sha": "d582ba3cc5abca4f"
    }
   },
   "grades": {
@@ -1037,6 +1577,7 @@
     "pour_point_c": "-38",
     "viscosity_100c": "38.3",
     "viscosity_40c": "335",
+    "viscosity_grade": "320",
     "viscosity_index": "164"
    },
    "460": {
@@ -1045,10 +1586,14 @@
     "pour_point_c": "-36",
     "viscosity_100c": "48.7",
     "viscosity_40c": "460",
+    "viscosity_grade": "460",
     "viscosity_index": "166"
    }
   },
-  "publisher": "Mobil"
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "320, 460"
+  }
  },
  "mobilgear-xmp-series": {
   "docs": {
@@ -1056,21 +1601,59 @@
     "bytes": 184527,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-xmp-series-tds.pdf",
-    "sha": "83d8222d73a16d6a"
+    "sha": "e75d84c89d4f3f39"
    }
   },
   "grades": {
-   "grade": {
+   "Mobilgear XMP 150": {
+    "density_15c": "896",
+    "flash_point_c": "258",
+    "pour_point_c": "-27",
+    "viscosity_100c": "14.6",
+    "viscosity_40c": "150",
+    "viscosity_grade": "150",
+    "viscosity_index": "96"
+   },
+   "Mobilgear XMP 220": {
+    "density_15c": "900",
     "flash_point_c": "272",
+    "pour_point_c": "-24",
+    "viscosity_100c": "18.8",
+    "viscosity_40c": "220",
+    "viscosity_grade": "220",
+    "viscosity_index": "96"
+   },
+   "Mobilgear XMP 320": {
+    "density_15c": "903",
+    "flash_point_c": "268",
+    "pour_point_c": "-18",
+    "viscosity_100c": "24.1",
+    "viscosity_40c": "320",
+    "viscosity_grade": "320",
+    "viscosity_index": "96"
+   },
+   "Mobilgear XMP 460": {
+    "density_15c": "909",
+    "flash_point_c": "270",
+    "pour_point_c": "-12",
+    "viscosity_100c": "30.6",
+    "viscosity_40c": "460",
+    "viscosity_grade": "460",
+    "viscosity_index": "96"
+   },
+   "Mobilgear XMP 680": {
+    "density_15c": "917",
+    "flash_point_c": "272",
+    "pour_point_c": "-9",
     "viscosity_100c": "36.9",
-    "viscosity_40c": "680"
+    "viscosity_40c": "680",
+    "viscosity_grade": "680",
+    "viscosity_index": "89"
    }
   },
   "publisher": "Mobil",
   "values": {
-   "flash_point_c": "272",
-   "viscosity_100c": "36.9",
-   "viscosity_40c": "680"
+   "viscosity_grade": "150, 220, 320, 460, 680"
   }
  },
  "shell-alexia-100": {
