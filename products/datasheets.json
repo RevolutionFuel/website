@@ -24,13 +24,62 @@
    "viscosity_40c": "13.9"
   }
  },
+ "mobil-delvac-1-5w-40": {
+  "docs": {
+   "tds": {
+    "bytes": 175936,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-delvac-1-5w-40-tds.pdf",
+    "sha": "546840c482007b8c"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-delvac-1-5w-40-sds.pdf",
+    "sha": "42bc7cbe7ca42f07",
+    "bytes": 162401,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1 5W-40"
+   }
+  },
+  "grades": {
+   "": {
+    "base_number": "12",
+    "density_15c": "854",
+    "flash_point_c": "226",
+    "pour_point_c": "-45",
+    "sulphated_ash_pct": "1.35",
+    "viscosity_100c": "14.8",
+    "viscosity_40c": "102",
+    "viscosity_grade": "5W-40",
+    "viscosity_index": "151"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "base_number": "12",
+   "density_15c": "854",
+   "flash_point_c": "226",
+   "pour_point_c": "-45",
+   "sulphated_ash_pct": "1.35",
+   "viscosity_100c": "14.8",
+   "viscosity_40c": "102",
+   "viscosity_grade": "5W-40",
+   "viscosity_index": "151"
+  }
+ },
  "mobil-delvac-1-esp-5w-40": {
   "docs": {
    "tds": {
     "bytes": 177023,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-1-esp-5w-40-tds.pdf",
-    "sha": "0f4c32f10018ebd2"
+    "sha": "87fd37154b519d4d"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-delvac-1-esp-5w-40-sds.pdf",
+    "sha": "5a3130d16f550344",
+    "bytes": 163784,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1 ESP 5W-40"
    }
   },
   "grades": {
@@ -63,7 +112,7 @@
     "bytes": 170856,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-1320-1330-1340-1350-tds.pdf",
-    "sha": "f9b6e8e506650910"
+    "sha": "0df3b264af3cef7b"
    }
   },
   "grades": {
@@ -115,6 +164,36 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "20, 30, 40, 50"
+  },
+  "sds_grades": {
+   "Mobil Delvac 1320": {
+    "file": "assets/docs/products/mobil-delvac-1320-1330-1340-1350-sds-delvac-1320.pdf",
+    "sha": "afde77e2dd5a8d8e",
+    "bytes": 152935,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1320"
+   },
+   "Mobil Delvac 1330": {
+    "file": "assets/docs/products/mobil-delvac-1320-1330-1340-1350-sds-delvac-1330.pdf",
+    "sha": "3858276a3792ba0d",
+    "bytes": 154942,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1330"
+   },
+   "Mobil Delvac 1340": {
+    "file": "assets/docs/products/mobil-delvac-1320-1330-1340-1350-sds-delvac-1340.pdf",
+    "sha": "c418751e623e3fb8",
+    "bytes": 156252,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1340"
+   },
+   "Mobil Delvac 1350": {
+    "file": "assets/docs/products/mobil-delvac-1320-1330-1340-1350-sds-delvac-1350.pdf",
+    "sha": "1e85aa80e309cdb8",
+    "bytes": 148298,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1350"
+   }
   }
  },
  "mobil-delvac-1600-series": {
@@ -123,7 +202,7 @@
     "bytes": 174278,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-1600-series-tds.pdf",
-    "sha": "1e813f3bdd338b7a"
+    "sha": "57892de5603e8c24"
    }
   },
   "grades": {
@@ -163,6 +242,29 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "30, 40, 50"
+  },
+  "sds_grades": {
+   "Mobil Delvac 1630": {
+    "file": "assets/docs/products/mobil-delvac-1600-series-sds-delvac-1630.pdf",
+    "sha": "98caf6f5125f1dea",
+    "bytes": 150590,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1630"
+   },
+   "Mobil Delvac 1640": {
+    "file": "assets/docs/products/mobil-delvac-1600-series-sds-delvac-1640.pdf",
+    "sha": "8594e5f4fba49d00",
+    "bytes": 152038,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1640"
+   },
+   "Mobil Delvac 1650": {
+    "file": "assets/docs/products/mobil-delvac-1600-series-sds-delvac-1650.pdf",
+    "sha": "d8c84222bd182bac",
+    "bytes": 161691,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac 1650"
+   }
   }
  },
  "mobil-delvac-hd-10w-40": {
@@ -171,7 +273,14 @@
     "bytes": 172963,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-hd-10w-40-tds.pdf",
-    "sha": "f266d40f955f66fa"
+    "sha": "249381d81cc7282d"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-delvac-hd-10w-40-sds.pdf",
+    "sha": "7a0dc52c54f2f58f",
+    "bytes": 165865,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac HD 10W-40"
    }
   },
   "grades": {
@@ -206,7 +315,7 @@
     "bytes": 171897,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-legend-1300-series-tds.pdf",
-    "sha": "5ba4bc3dfa8a1dd0"
+    "sha": "a2978f815faac889"
    }
   },
   "grades": {
@@ -244,6 +353,29 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "30, 40, 50"
+  },
+  "sds_grades": {
+   "Mobil Delvac Legend 1330": {
+    "file": "assets/docs/products/mobil-delvac-legend-1300-series-sds-delvac-legend-1330.pdf",
+    "sha": "36aa77078561b9c0",
+    "bytes": 162776,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac Legend 1330"
+   },
+   "Mobil Delvac Legend 1340": {
+    "file": "assets/docs/products/mobil-delvac-legend-1300-series-sds-delvac-legend-1340.pdf",
+    "sha": "25ae76c88e126db0",
+    "bytes": 155912,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac Legend 1340"
+   },
+   "Mobil Delvac Legend 1350": {
+    "file": "assets/docs/products/mobil-delvac-legend-1300-series-sds-delvac-legend-1350.pdf",
+    "sha": "0d608225c366842f",
+    "bytes": 159363,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac Legend 1350"
+   }
   }
  },
  "mobil-delvac-mx-15w-40": {
@@ -252,7 +384,14 @@
     "bytes": 174269,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-mx-15w-40-tds.pdf",
-    "sha": "89565866dc805781"
+    "sha": "0a52f38cf8ddf984"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-delvac-mx-15w-40-sds.pdf",
+    "sha": "470d97e8b9ed8e04",
+    "bytes": 155062,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac MX 15W-40"
    }
   },
   "grades": {
@@ -287,7 +426,14 @@
     "bytes": 172332,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-mx-esp-15w-40-tds.pdf",
-    "sha": "6f01f3da7ee99e33"
+    "sha": "829c9afa44002155"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-delvac-mx-esp-15w-40-sds.pdf",
+    "sha": "1099d42be9dfafd4",
+    "bytes": 156693,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac MX ESP 15W-40"
    }
   },
   "grades": {
@@ -320,7 +466,14 @@
     "bytes": 171377,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-super-1400-15w-40-tds.pdf",
-    "sha": "b3e32f9da955d02c"
+    "sha": "74b6fc21534c2d90"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-delvac-super-1400-15w-40-sds.pdf",
+    "sha": "24d5c657c7837149",
+    "bytes": 154996,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac Super 1400 15W-40"
    }
   },
   "grades": {
@@ -353,7 +506,14 @@
     "bytes": 178153,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-delvac-xhp-esp-10w-40-tds.pdf",
-    "sha": "cfc2d8a82599ec67"
+    "sha": "d786f92277cddd20"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-delvac-xhp-esp-10w-40-sds.pdf",
+    "sha": "710d6e341b736eee",
+    "bytes": 157452,
+    "checked": "2026-12-24",
+    "name": "Mobil Delvac XHP ESP 10W-40"
    }
   },
   "grades": {
@@ -386,7 +546,7 @@
     "bytes": 224863,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-10-excel-series-tds.pdf",
-    "sha": "12cebf55048be714"
+    "sha": "030bb3421d5ce9b8"
    }
   },
   "grades": {
@@ -457,6 +617,57 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "15, 22, 32, 46, 68, 100, 150"
+  },
+  "sds_grades": {
+   "15": {
+    "file": "assets/docs/products/mobil-dte-10-excel-series-sds-15.pdf",
+    "sha": "e02b24edd509360e",
+    "bytes": 160968,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 10 Excel 15"
+   },
+   "22": {
+    "file": "assets/docs/products/mobil-dte-10-excel-series-sds-22.pdf",
+    "sha": "f04f36fb239f9fb2",
+    "bytes": 151308,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 10 Excel 22"
+   },
+   "32": {
+    "file": "assets/docs/products/mobil-dte-10-excel-series-sds-32.pdf",
+    "sha": "504335c5cb6aa52b",
+    "bytes": 150441,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 10 Excel 32"
+   },
+   "46": {
+    "file": "assets/docs/products/mobil-dte-10-excel-series-sds-46.pdf",
+    "sha": "e748d3692328c24a",
+    "bytes": 150772,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 10 Excel 46"
+   },
+   "68": {
+    "file": "assets/docs/products/mobil-dte-10-excel-series-sds-68.pdf",
+    "sha": "0b8021407d87a846",
+    "bytes": 150008,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 10 Excel 68"
+   },
+   "100": {
+    "file": "assets/docs/products/mobil-dte-10-excel-series-sds-100.pdf",
+    "sha": "5444645184c8a08a",
+    "bytes": 150394,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 10 Excel 100"
+   },
+   "150": {
+    "file": "assets/docs/products/mobil-dte-10-excel-series-sds-150.pdf",
+    "sha": "3fec1bfdb09fa338",
+    "bytes": 150625,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 10 Excel 150"
+   }
   }
  },
  "mobil-dte-20-ultra-series": {
@@ -465,7 +676,7 @@
     "bytes": 206580,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-20-ultra-series-tds.pdf",
-    "sha": "6d07917e92a4838c"
+    "sha": "6b071dd4f7fd7fde"
    }
   },
   "grades": {
@@ -527,6 +738,43 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "10, 22, 32, 46, 68, 100"
+  },
+  "sds_grades": {
+   "Mobil DTE 22 Ultra": {
+    "file": "assets/docs/products/mobil-dte-20-ultra-series-sds-dte-22-ultra.pdf",
+    "sha": "7337a2dbcb27a744",
+    "bytes": 154830,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 22 Ultra"
+   },
+   "Mobil DTE 24 Ultra": {
+    "file": "assets/docs/products/mobil-dte-20-ultra-series-sds-dte-24-ultra.pdf",
+    "sha": "aebd38cb940cbcd2",
+    "bytes": 152995,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 24 Ultra"
+   },
+   "Mobil DTE 25 Ultra": {
+    "file": "assets/docs/products/mobil-dte-20-ultra-series-sds-dte-25-ultra.pdf",
+    "sha": "e7078194f713f11f",
+    "bytes": 153079,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 25 Ultra"
+   },
+   "Mobil DTE 26 Ultra": {
+    "file": "assets/docs/products/mobil-dte-20-ultra-series-sds-dte-26-ultra.pdf",
+    "sha": "a4a16ebeff65d3e3",
+    "bytes": 153074,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 26 Ultra"
+   },
+   "Mobil DTE 27 Ultra": {
+    "file": "assets/docs/products/mobil-dte-20-ultra-series-sds-dte-27-ultra.pdf",
+    "sha": "03b32dbd7ca0e494",
+    "bytes": 153500,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 27 Ultra"
+   }
   }
  },
  "mobil-dte-700-series": {
@@ -535,7 +783,7 @@
     "bytes": 181434,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-700-series-tds.pdf",
-    "sha": "b3d72f92bbacee3d"
+    "sha": "0764567f66cefc7c"
    }
   },
   "grades": {
@@ -593,7 +841,14 @@
     "bytes": 171779,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-732-m2-tds.pdf",
-    "sha": "4e7a2e6bd68e8b4f"
+    "sha": "7ef7be39b61adb35"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-dte-732-m2-sds.pdf",
+    "sha": "b4204bac2e023801",
+    "bytes": 161210,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 732 M2"
    }
   },
   "grades": {
@@ -622,7 +877,7 @@
     "bytes": 182961,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-800-series-tds.pdf",
-    "sha": "fe3a4078e082044f"
+    "sha": "75fa973e2a4d9132"
    }
   },
   "grades": {
@@ -646,6 +901,22 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "32, 46"
+  },
+  "sds_grades": {
+   "832": {
+    "file": "assets/docs/products/mobil-dte-800-series-sds-832.pdf",
+    "sha": "5b7f6599ddd44b25",
+    "bytes": 149002,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 832"
+   },
+   "846": {
+    "file": "assets/docs/products/mobil-dte-800-series-sds-846.pdf",
+    "sha": "7c83eb9643969bc7",
+    "bytes": 149449,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 846"
+   }
   }
  },
  "mobil-dte-932-gt": {
@@ -654,7 +925,14 @@
     "bytes": 175720,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-932-gt-tds.pdf",
-    "sha": "11761ce736171afa"
+    "sha": "70cb5d11713d35ed"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobil-dte-932-gt-sds.pdf",
+    "sha": "e8fc405349f14819",
+    "bytes": 160859,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE 932 GT"
    }
   },
   "grades": {
@@ -685,7 +963,7 @@
     "bytes": 185098,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-hydraulic-zinc-free-series-tds.pdf",
-    "sha": "5aee0c311b3d0011"
+    "sha": "23ce62896a79ecb0"
    }
   },
   "grades": {
@@ -733,6 +1011,36 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "22, 32, 46, 68, 100"
+  },
+  "sds_grades": {
+   "Mobil DTE Hydraulic Zinc Free 22": {
+    "file": "assets/docs/products/mobil-dte-hydraulic-zinc-free-series-sds-dte-hydraulic-zinc-free-22.pdf",
+    "sha": "ea0d9b45a30c7a8d",
+    "bytes": 167556,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE Hydraulic Zinc Free 22"
+   },
+   "Mobil DTE Hydraulic Zinc Free 32": {
+    "file": "assets/docs/products/mobil-dte-hydraulic-zinc-free-series-sds-dte-hydraulic-zinc-free-32.pdf",
+    "sha": "d5b5a72d3cde26aa",
+    "bytes": 156902,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE Hydraulic Zinc Free 32"
+   },
+   "Mobil DTE Hydraulic Zinc Free 46": {
+    "file": "assets/docs/products/mobil-dte-hydraulic-zinc-free-series-sds-dte-hydraulic-zinc-free-46.pdf",
+    "sha": "ce039d8668f1a5f5",
+    "bytes": 156832,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE Hydraulic Zinc Free 46"
+   },
+   "Mobil DTE Hydraulic Zinc Free 68": {
+    "file": "assets/docs/products/mobil-dte-hydraulic-zinc-free-series-sds-dte-hydraulic-zinc-free-68.pdf",
+    "sha": "e07dca5c822cc05d",
+    "bytes": 156844,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE Hydraulic Zinc Free 68"
+   }
   }
  },
  "mobil-dte-oil-named-series": {
@@ -741,7 +1049,7 @@
     "bytes": 184513,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-oil-named-series-tds.pdf",
-    "sha": "027620f3e2c61f72"
+    "sha": "4a7a987dbcd50e25"
    }
   },
   "grades": {
@@ -790,7 +1098,14 @@
     "bytes": 169369,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-1-hsd-5w-40-tds.pdf",
-    "sha": "3a1f74b401f2fe94"
+    "sha": "666fbc1dc5a8cbd4"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-1-hsd-5w-40-sds.pdf",
+    "sha": "ca1b9748ffc36cff",
+    "bytes": 163462,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 1 HSD 5W-40"
    }
   },
   "grades": {
@@ -821,7 +1136,14 @@
     "bytes": 167593,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-1-shc-tds.pdf",
-    "sha": "f44d542c5ca2ef83"
+    "sha": "5c6865631ed24539"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-1-shc-sds.pdf",
+    "sha": "6b5ef734bd0816dc",
+    "bytes": 161727,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 1 SHC"
    }
   },
   "grades": {
@@ -856,7 +1178,7 @@
     "bytes": 162742,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-12-series-tds.pdf",
-    "sha": "ae69423601aba57b"
+    "sha": "c4dee348f49d73d8"
    }
   },
   "grades": {
@@ -884,6 +1206,22 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "30, 40"
+  },
+  "sds_grades": {
+   "312": {
+    "file": "assets/docs/products/mobilgard-12-series-sds-312.pdf",
+    "sha": "0f1daa6631adef99",
+    "bytes": 149335,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 312"
+   },
+   "412": {
+    "file": "assets/docs/products/mobilgard-12-series-sds-412.pdf",
+    "sha": "5e1162764b639a79",
+    "bytes": 150604,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 412"
+   }
   }
  },
  "mobilgard-300-c": {
@@ -892,7 +1230,14 @@
     "bytes": 160252,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-300-c-tds.pdf",
-    "sha": "25b3f85d433a8987"
+    "sha": "fbf575bd1619fe2e"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-300-c-sds.pdf",
+    "sha": "c14ec0969ec4fe77",
+    "bytes": 149288,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 300 C"
    }
   },
   "grades": {
@@ -925,7 +1270,14 @@
     "bytes": 162299,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-450-nc-tds.pdf",
-    "sha": "6ef7091578ca543f"
+    "sha": "0ebc10d920636fa6"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-450-nc-sds.pdf",
+    "sha": "c6fef39bacbec704",
+    "bytes": 160305,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 450 NC"
    }
   },
   "grades": {
@@ -960,7 +1312,14 @@
     "bytes": 160805,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-5100-tds.pdf",
-    "sha": "25890e4ebab711e6"
+    "sha": "614c1ccfa47a007d"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-5100-sds.pdf",
+    "sha": "495cc07e98f363c6",
+    "bytes": 159031,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 5100"
    }
   },
   "grades": {
@@ -991,7 +1350,14 @@
     "bytes": 158336,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-5145-tds.pdf",
-    "sha": "00eb24530ed25d1f"
+    "sha": "d374af7119dc75e7"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-5145-sds.pdf",
+    "sha": "af1c11ec6e10bdfb",
+    "bytes": 161182,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 5145"
    }
   },
   "grades": {
@@ -1024,7 +1390,14 @@
     "bytes": 161315,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-tds.pdf",
-    "sha": "e5f43c2747e5ae66"
+    "sha": "864c41e383fd8f50"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-540-sds.pdf",
+    "sha": "83f1c5ea3997644c",
+    "bytes": 151845,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 540"
    }
   },
   "grades": {
@@ -1054,17 +1427,17 @@
  "mobilgard-540-ac": {
   "docs": {
    "sds": {
+    "file": "assets/docs/products/mobilgard-540-ac-sds.pdf",
+    "sha": "9f2a4947a0da5b27",
     "bytes": 161560,
     "checked": "2026-12-24",
-    "file": "assets/docs/products/mobilgard-540-ac-sds.pdf",
-    "name": "Mobilgard 540 AC",
-    "sha": "9f2a4947a0da5b27"
+    "name": "Mobilgard 540 AC"
    },
    "tds": {
     "bytes": 163313,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-ac-tds.pdf",
-    "sha": "fa42c22311ca198d"
+    "sha": "ba081732f521a922"
    }
   },
   "grades": {
@@ -1097,7 +1470,7 @@
     "bytes": 157139,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-x-tds.pdf",
-    "sha": "bd5049a4bb33e930"
+    "sha": "dee02c59b9466111"
    }
   },
   "grades": {
@@ -1130,7 +1503,7 @@
     "bytes": 163749,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-560-vs-tds.pdf",
-    "sha": "282ba8ebbc97a1ee"
+    "sha": "30759eb4a324bf88"
    }
   },
   "grades": {
@@ -1161,7 +1534,14 @@
     "bytes": 160089,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-570-tds.pdf",
-    "sha": "7bd3a192f4d78e8f"
+    "sha": "5b5b17b4689d3c6e"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-570-sds.pdf",
+    "sha": "d93bbc00f97aa000",
+    "bytes": 159146,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 570"
    }
   },
   "grades": {
@@ -1194,7 +1574,7 @@
     "bytes": 169118,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-adl-series-tds.pdf",
-    "sha": "4257d97a4477360d"
+    "sha": "8b39215467fcdbc8"
    }
   },
   "grades": {
@@ -1222,18 +1602,18 @@
   "publisher": "Mobil",
   "sds_grades": {
    "ADL 30": {
+    "file": "assets/docs/products/mobilgard-adl-series-sds-adl-30.pdf",
+    "sha": "68879fd82fe98cd0",
     "bytes": 150613,
     "checked": "2026-12-24",
-    "file": "assets/docs/products/mobilgard-adl-series-sds-adl-30.pdf",
-    "name": "Mobilgard ADL 30",
-    "sha": "68879fd82fe98cd0"
+    "name": "Mobilgard ADL 30"
    },
    "ADL 40": {
+    "file": "assets/docs/products/mobilgard-adl-series-sds-adl-40.pdf",
+    "sha": "bee8ad35990dd4d4",
     "bytes": 152795,
     "checked": "2026-12-24",
-    "file": "assets/docs/products/mobilgard-adl-series-sds-adl-40.pdf",
-    "name": "Mobilgard ADL 40",
-    "sha": "bee8ad35990dd4d4"
+    "name": "Mobilgard ADL 40"
    }
   },
   "values": {
@@ -1246,7 +1626,7 @@
     "bytes": 169132,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-hsd-ci-4-series-tds.pdf",
-    "sha": "440e88156fdf9414"
+    "sha": "8772b16f19f8af1c"
    }
   },
   "grades": {
@@ -1276,6 +1656,15 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "15W-40, 20W-50"
+  },
+  "sds_grades": {
+   "Mobilgard HSD 15W-40 CI-4": {
+    "file": "assets/docs/products/mobilgard-hsd-ci-4-series-sds-hsd-15w-40-ci-4.pdf",
+    "sha": "a7a135e6b6ba9f1d",
+    "bytes": 154798,
+    "checked": "2026-12-24",
+    "name": "Mobilgard HSD 15W-40 CI-4"
+   }
   }
  },
  "mobilgard-hsd-plus-15w-40": {
@@ -1284,7 +1673,7 @@
     "bytes": 169183,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-hsd-plus-15w-40-tds.pdf",
-    "sha": "93420603be5ab41c"
+    "sha": "42b8c5aa5dae60cd"
    }
   },
   "grades": {
@@ -1319,7 +1708,7 @@
     "bytes": 162328,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-m20-series-tds.pdf",
-    "sha": "8960a2235ef5487a"
+    "sha": "09c4b0dd54db7100"
    }
   },
   "grades": {
@@ -1347,6 +1736,22 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "30, 40"
+  },
+  "sds_grades": {
+   "Mobilgard M320": {
+    "file": "assets/docs/products/mobilgard-m20-series-sds-m320.pdf",
+    "sha": "fb5f70013250065e",
+    "bytes": 156807,
+    "checked": "2026-12-24",
+    "name": "Mobilgard M320"
+   },
+   "Mobilgard M420": {
+    "file": "assets/docs/products/mobilgard-m20-series-sds-m420.pdf",
+    "sha": "fa0bf371679ec787",
+    "bytes": 157682,
+    "checked": "2026-12-24",
+    "name": "Mobilgard M420"
+   }
   }
  },
  "mobilgard-m30-series": {
@@ -1355,7 +1760,7 @@
     "bytes": 161921,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-m30-series-tds.pdf",
-    "sha": "977b3a1bbbe4dae2"
+    "sha": "28eee60386026a2d"
    }
   },
   "grades": {
@@ -1381,6 +1786,22 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "30, 40"
+  },
+  "sds_grades": {
+   "M330": {
+    "file": "assets/docs/products/mobilgard-m30-series-sds-m330.pdf",
+    "sha": "d641fa791d4aa09d",
+    "bytes": 157629,
+    "checked": "2026-12-24",
+    "name": "Mobilgard M330"
+   },
+   "M430": {
+    "file": "assets/docs/products/mobilgard-m30-series-sds-m430.pdf",
+    "sha": "753c09f4f4cb1c4a",
+    "bytes": 158625,
+    "checked": "2026-12-24",
+    "name": "Mobilgard M430"
+   }
   }
  },
  "mobilgard-m440": {
@@ -1389,7 +1810,14 @@
     "bytes": 161395,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-m440-tds.pdf",
-    "sha": "8d84781918da60dc"
+    "sha": "df2ee9c260dfb094"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-m440-sds.pdf",
+    "sha": "fc70dba1e1e30193",
+    "bytes": 157877,
+    "checked": "2026-12-24",
+    "name": "Mobilgard M440"
    }
   },
   "grades": {
@@ -1418,7 +1846,14 @@
     "bytes": 160285,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-m50-tds.pdf",
-    "sha": "2ba565d331bf1880"
+    "sha": "62bf06454aef0577"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-m50-sds.pdf",
+    "sha": "389a1edfc076ca42",
+    "bytes": 158066,
+    "checked": "2026-12-24",
+    "name": "Mobilgard M50"
    }
   },
   "grades": {
@@ -1447,7 +1882,7 @@
     "bytes": 186140,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-600-xp-series-tds.pdf",
-    "sha": "dc0af75ee4d06724"
+    "sha": "557caeb96b00ef2a"
    }
   },
   "grades": {
@@ -1518,6 +1953,57 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "68, 100, 150, 220, 320, 460, 680"
+  },
+  "sds_grades": {
+   "68": {
+    "file": "assets/docs/products/mobilgear-600-xp-series-sds-68.pdf",
+    "sha": "80c609dcb8a1cd09",
+    "bytes": 148721,
+    "checked": "2026-12-24",
+    "name": "Mobilgear 600 XP 68"
+   },
+   "100": {
+    "file": "assets/docs/products/mobilgear-600-xp-series-sds-100.pdf",
+    "sha": "e18a3a75ad21dd70",
+    "bytes": 148803,
+    "checked": "2026-12-24",
+    "name": "Mobilgear 600 XP 100"
+   },
+   "150": {
+    "file": "assets/docs/products/mobilgear-600-xp-series-sds-150.pdf",
+    "sha": "b12100d08de84527",
+    "bytes": 149463,
+    "checked": "2026-12-24",
+    "name": "Mobilgear 600 XP 150"
+   },
+   "220": {
+    "file": "assets/docs/products/mobilgear-600-xp-series-sds-220.pdf",
+    "sha": "a3e56a047ed9d004",
+    "bytes": 149358,
+    "checked": "2026-12-24",
+    "name": "Mobilgear 600 XP 220"
+   },
+   "320": {
+    "file": "assets/docs/products/mobilgear-600-xp-series-sds-320.pdf",
+    "sha": "2888c11f8a5a86e6",
+    "bytes": 149234,
+    "checked": "2026-12-24",
+    "name": "Mobilgear 600 XP 320"
+   },
+   "460": {
+    "file": "assets/docs/products/mobilgear-600-xp-series-sds-460.pdf",
+    "sha": "3b51d3218bc8777f",
+    "bytes": 149485,
+    "checked": "2026-12-24",
+    "name": "Mobilgear 600 XP 460"
+   },
+   "680": {
+    "file": "assets/docs/products/mobilgear-600-xp-series-sds-680.pdf",
+    "sha": "c32289facca57d41",
+    "bytes": 148547,
+    "checked": "2026-12-24",
+    "name": "Mobilgear 600 XP 680"
+   }
   }
  },
  "mobilgear-ep-series": {
@@ -1526,7 +2012,7 @@
     "bytes": 173817,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-ep-series-tds.pdf",
-    "sha": "3499b8c968b7d60b"
+    "sha": "1693d3b674e021e5"
    }
   },
   "grades": {
@@ -1570,6 +2056,36 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "150, 220, 320, 460"
+  },
+  "sds_grades": {
+   "Mobilgear EP 150": {
+    "file": "assets/docs/products/mobilgear-ep-series-sds-ep-150.pdf",
+    "sha": "862bf5cd6c57121f",
+    "bytes": 148635,
+    "checked": "2026-12-24",
+    "name": "Mobilgear EP 150"
+   },
+   "Mobilgear EP 220": {
+    "file": "assets/docs/products/mobilgear-ep-series-sds-ep-220.pdf",
+    "sha": "e3c9f09077cf1d59",
+    "bytes": 148394,
+    "checked": "2026-12-24",
+    "name": "Mobilgear EP 220"
+   },
+   "Mobilgear EP 320": {
+    "file": "assets/docs/products/mobilgear-ep-series-sds-ep-320.pdf",
+    "sha": "42a5faaceb82e3f1",
+    "bytes": 148365,
+    "checked": "2026-12-24",
+    "name": "Mobilgear EP 320"
+   },
+   "Mobilgear EP 460": {
+    "file": "assets/docs/products/mobilgear-ep-series-sds-ep-460.pdf",
+    "sha": "26e6569fc968fe33",
+    "bytes": 158506,
+    "checked": "2026-12-24",
+    "name": "Mobilgear EP 460"
+   }
   }
  },
  "mobilgear-ogl-series": {
@@ -1578,7 +2094,7 @@
     "bytes": 173204,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-ogl-series-tds.pdf",
-    "sha": "0bd7fd8f0f7b5d7a"
+    "sha": "e579a8572c4a8e67"
    }
   },
   "grades": {
@@ -1598,6 +2114,36 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "00.5, 00.5, 00.5, 1.5"
+  },
+  "sds_grades": {
+   "Mobilgear OGL 007": {
+    "file": "assets/docs/products/mobilgear-ogl-series-sds-ogl-007.pdf",
+    "sha": "74964b9010b5a399",
+    "bytes": 155879,
+    "checked": "2026-12-24",
+    "name": "Mobilgear OGL 007"
+   },
+   "Mobilgear OGL 009": {
+    "file": "assets/docs/products/mobilgear-ogl-series-sds-ogl-009.pdf",
+    "sha": "510bbe98f082fe88",
+    "bytes": 153335,
+    "checked": "2026-12-24",
+    "name": "Mobilgear OGL 009"
+   },
+   "Mobilgear OGL 2800": {
+    "file": "assets/docs/products/mobilgear-ogl-series-sds-ogl-2800.pdf",
+    "sha": "d2fada1f9c7cb442",
+    "bytes": 151173,
+    "checked": "2026-12-24",
+    "name": "Mobilgear OGL 2800"
+   },
+   "Mobilgear OGL 461": {
+    "file": "assets/docs/products/mobilgear-ogl-series-sds-ogl-461.pdf",
+    "sha": "14105c757c6eda11",
+    "bytes": 152890,
+    "checked": "2026-12-24",
+    "name": "Mobilgear OGL 461"
+   }
   }
  },
  "mobilgear-shc-xmp-series": {
@@ -1606,7 +2152,7 @@
     "bytes": 180411,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-shc-xmp-series-tds.pdf",
-    "sha": "d582ba3cc5abca4f"
+    "sha": "321ebca6913b0233"
    }
   },
   "grades": {
@@ -1632,6 +2178,15 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "320, 460"
+  },
+  "sds_grades": {
+   "320": {
+    "file": "assets/docs/products/mobilgear-shc-xmp-series-sds-320.pdf",
+    "sha": "6e629cac2057210c",
+    "bytes": 249638,
+    "checked": "2026-12-24",
+    "name": "Mobilgear SHC XMP 320"
+   }
   }
  },
  "mobilgear-xmp-series": {
@@ -1640,7 +2195,7 @@
     "bytes": 184527,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-xmp-series-tds.pdf",
-    "sha": "e75d84c89d4f3f39"
+    "sha": "96d6ec7a50474549"
    }
   },
   "grades": {
@@ -1693,6 +2248,36 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "150, 220, 320, 460, 680"
+  },
+  "sds_grades": {
+   "Mobilgear XMP 150": {
+    "file": "assets/docs/products/mobilgear-xmp-series-sds-xmp-150.pdf",
+    "sha": "c4ebf1621cb0f447",
+    "bytes": 149779,
+    "checked": "2026-12-24",
+    "name": "Mobilgear XMP 150"
+   },
+   "Mobilgear XMP 220": {
+    "file": "assets/docs/products/mobilgear-xmp-series-sds-xmp-220.pdf",
+    "sha": "dcdcfb9b06ea5157",
+    "bytes": 150201,
+    "checked": "2026-12-24",
+    "name": "Mobilgear XMP 220"
+   },
+   "Mobilgear XMP 320": {
+    "file": "assets/docs/products/mobilgear-xmp-series-sds-xmp-320.pdf",
+    "sha": "094d6b25ca6b9eb6",
+    "bytes": 149191,
+    "checked": "2026-12-24",
+    "name": "Mobilgear XMP 320"
+   },
+   "Mobilgear XMP 460": {
+    "file": "assets/docs/products/mobilgear-xmp-series-sds-xmp-460.pdf",
+    "sha": "09576830e81c6ba9",
+    "bytes": 149751,
+    "checked": "2026-12-24",
+    "name": "Mobilgear XMP 460"
+   }
   }
  },
  "shell-alexia-100": {
