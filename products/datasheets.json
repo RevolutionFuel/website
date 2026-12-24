@@ -24,6 +24,220 @@
    "viscosity_40c": "13.9"
   }
  },
+ "mobil-dte-10-excel-series": {
+  "docs": {
+   "tds": {
+    "bytes": 224863,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobil-dte-10-excel-series-tds.pdf",
+    "issued": "2026-12-24",
+    "sha": "03ddf100d1d07b31"
+   }
+  },
+  "grades": {
+   "100": {
+    "density_15c": "869",
+    "pour_point_c": "-40",
+    "viscosity_100c": "13.0",
+    "viscosity_40c": "97.0",
+    "viscosity_grade": "100",
+    "viscosity_index": "132"
+   },
+   "15": {
+    "density_15c": "840",
+    "pour_point_c": "-57",
+    "viscosity_100c": "3.9",
+    "viscosity_40c": "15.0",
+    "viscosity_grade": "15",
+    "viscosity_index": "164"
+   },
+   "150": {
+    "density_15c": "884",
+    "pour_point_c": "-38",
+    "viscosity_100c": "17.2",
+    "viscosity_40c": "148.0",
+    "viscosity_grade": "150",
+    "viscosity_index": "121"
+   },
+   "22": {
+    "density_15c": "842",
+    "pour_point_c": "-54",
+    "viscosity_100c": "5.0",
+    "viscosity_40c": "22.0",
+    "viscosity_grade": "22",
+    "viscosity_index": "164"
+   },
+   "32": {
+    "density_15c": "845",
+    "pour_point_c": "-48",
+    "viscosity_100c": "6.5",
+    "viscosity_40c": "31.5",
+    "viscosity_grade": "32",
+    "viscosity_index": "164"
+   },
+   "46": {
+    "density_15c": "851",
+    "pour_point_c": "-45",
+    "viscosity_100c": "8.4",
+    "viscosity_40c": "45.7",
+    "viscosity_grade": "46",
+    "viscosity_index": "163"
+   },
+   "68": {
+    "density_15c": "859",
+    "pour_point_c": "-42",
+    "viscosity_100c": "10.9",
+    "viscosity_40c": "66.9",
+    "viscosity_grade": "68",
+    "viscosity_index": "155"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "15, 22, 32, 46, 68, 100, 150"
+  }
+ },
+ "mobilgard-540-ac": {
+  "docs": {
+   "tds": {
+    "bytes": 163313,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobilgard-540-ac-tds.pdf",
+    "issued": "2026-12-24",
+    "sha": "517f280345e4db1b"
+   }
+  },
+  "grades": {
+   "grade": {
+    "base_number": "40",
+    "density_15c": "910",
+    "flash_point_c": "207",
+    "pour_point_c": "-30",
+    "viscosity_100c": "19",
+    "viscosity_40c": "218",
+    "viscosity_grade": "50",
+    "viscosity_index": "99"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "base_number": "40",
+   "density_15c": "910",
+   "flash_point_c": "207",
+   "pour_point_c": "-30",
+   "viscosity_100c": "19",
+   "viscosity_40c": "218",
+   "viscosity_grade": "50",
+   "viscosity_index": "99"
+  }
+ },
+ "mobilgard-adl-series": {
+  "docs": {
+   "tds": {
+    "bytes": 169118,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobilgard-adl-series-tds.pdf",
+    "issued": "2026-12-24",
+    "sha": "7c66fafcda6dfd73"
+   }
+  },
+  "grades": {
+   "ADL 30": {
+    "base_number": "12",
+    "flash_point_c": "230",
+    "pour_point_c": "-30",
+    "sulphated_ash_pct": "1.4",
+    "viscosity_100c": "11.5",
+    "viscosity_40c": "90",
+    "viscosity_grade": "30",
+    "viscosity_index": "117"
+   },
+   "ADL 40": {
+    "base_number": "12",
+    "flash_point_c": "239",
+    "pour_point_c": "-21",
+    "sulphated_ash_pct": "1.4",
+    "viscosity_100c": "14.7",
+    "viscosity_40c": "132",
+    "viscosity_grade": "40",
+    "viscosity_index": "112"
+   }
+  },
+  "publisher": "Mobil",
+  "values": {
+   "viscosity_grade": "30, 40"
+  }
+ },
+ "mobilgear-600-xp-series": {
+  "docs": {
+   "tds": {
+    "bytes": 186140,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/mobilgear-600-xp-series-tds.pdf",
+    "issued": "2026-12-24",
+    "sha": "adfc1b3573de24b8"
+   }
+  },
+  "grades": {
+   "100": {
+    "density_15c": "880",
+    "flash_point_c": "230",
+    "pour_point_c": "-24",
+    "viscosity_100c": "11.2",
+    "viscosity_40c": "100",
+    "viscosity_index": "97"
+   },
+   "150": {
+    "density_15c": "890",
+    "flash_point_c": "230",
+    "pour_point_c": "-24",
+    "viscosity_100c": "14.7",
+    "viscosity_40c": "150",
+    "viscosity_index": "97"
+   },
+   "220": {
+    "density_15c": "890",
+    "flash_point_c": "240",
+    "pour_point_c": "-24",
+    "viscosity_100c": "19.0",
+    "viscosity_40c": "220",
+    "viscosity_index": "97"
+   },
+   "320": {
+    "density_15c": "900",
+    "flash_point_c": "240",
+    "pour_point_c": "-24",
+    "viscosity_100c": "24.1",
+    "viscosity_40c": "320",
+    "viscosity_index": "97"
+   },
+   "460": {
+    "density_15c": "900",
+    "flash_point_c": "240",
+    "pour_point_c": "-15",
+    "viscosity_100c": "30.6",
+    "viscosity_40c": "460",
+    "viscosity_index": "96"
+   },
+   "68": {
+    "density_15c": "880",
+    "flash_point_c": "230",
+    "pour_point_c": "-27",
+    "viscosity_100c": "8.8",
+    "viscosity_40c": "68",
+    "viscosity_index": "101"
+   },
+   "680": {
+    "density_15c": "910",
+    "flash_point_c": "285",
+    "pour_point_c": "-9",
+    "viscosity_100c": "39.2",
+    "viscosity_40c": "680",
+    "viscosity_index": "90"
+   }
+  },
+  "publisher": "Mobil"
+ },
  "shell-alexia-100": {
   "docs": {
    "sds": {
