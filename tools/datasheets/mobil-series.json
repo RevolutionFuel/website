@@ -1,0 +1,173 @@
+{
+ "_note": "Mobil series pages on www.exxonmobil.com/en/<segment>/<slug>/pds-gb (UK, English), found in Mobil's product library (24 Dec 2026). product_datasheets.py fetches each series' PDS from them.",
+ "series": {
+  "Mobilgard ADL Series": {
+   "segment": "marine",
+   "slug": "mobilgard-adl-series"
+  },
+  "Mobilgard 12 Series": {
+   "segment": "marine",
+   "slug": "mobilgard-12-series"
+  },
+  "Mobilgard M20 Series": {
+   "segment": "marine",
+   "slug": "mobilgard-m20-series"
+  },
+  "Mobilgard M30 Series": {
+   "segment": "marine",
+   "slug": "mobilgard-m30-series"
+  },
+  "Mobilgard M440": {
+   "segment": "marine",
+   "slug": "mobilgard-m440"
+  },
+  "Mobilgard M50": {
+   "segment": "marine",
+   "slug": "mobilgard-m50"
+  },
+  "Mobilgard 300 C": {
+   "segment": "marine",
+   "slug": "mobilgard-300-c"
+  },
+  "Mobilgard 450 NC": {
+   "segment": "marine",
+   "slug": "mobilgard-450-nc"
+  },
+  "Mobilgard 540": {
+   "segment": "marine",
+   "slug": "mobilgard-540"
+  },
+  "Mobilgard 540 AC": {
+   "segment": "marine",
+   "slug": "mobilgard-540-ac"
+  },
+  "Mobilgard 540 X": {
+   "segment": "marine",
+   "slug": "mobilgard-540-x"
+  },
+  "Mobilgard 560 VS": {
+   "segment": "marine",
+   "slug": "mobilgard-560-vs"
+  },
+  "Mobilgard 570": {
+   "segment": "marine",
+   "slug": "mobilgard-570"
+  },
+  "Mobilgard 5100": {
+   "segment": "marine",
+   "slug": "mobilgard-5100"
+  },
+  "Mobilgard 5145": {
+   "segment": "marine",
+   "slug": "mobilgard-5145"
+  },
+  "Mobilgard 1 SHC": {
+   "segment": "marine",
+   "slug": "mobilgard-1-shc"
+  },
+  "Mobilgard HSD CI-4 Series": {
+   "segment": "marine",
+   "slug": "mobilgard-hsd-ci-4-series"
+  },
+  "Mobilgard HSD Plus 15W-40": {
+   "segment": "marine",
+   "slug": "mobilgard-hsd-plus-15w-40"
+  },
+  "Mobilgard 1 HSD 5W-40": {
+   "segment": "marine",
+   "slug": "mobilgard-1-hsd-5w-40"
+  },
+  "Mobilgear 600 XP Series": {
+   "segment": "industrial",
+   "slug": "mobilgear-600-xp-series"
+  },
+  "Mobilgear EP Series": {
+   "segment": "industrial",
+   "slug": "mobilgear-ep-series"
+  },
+  "Mobilgear XMP Series": {
+   "segment": "industrial",
+   "slug": "mobilgear-xmp-series"
+  },
+  "Mobilgear SHC XMP Series": {
+   "segment": "industrial",
+   "slug": "mobilgear-shc-xmp-series"
+  },
+  "Mobilgear OGL Series": {
+   "segment": "industrial",
+   "slug": "mobilgear-ogl-series"
+  },
+  "Mobil DTE 10 Excel Series": {
+   "segment": "industrial",
+   "slug": "mobil-dte-10-excel-series"
+  },
+  "Mobil DTE 20 Ultra Series": {
+   "segment": "industrial",
+   "slug": "mobil-dte-20-ultra-series"
+  },
+  "Mobil DTE Oil Named Series": {
+   "segment": "industrial",
+   "slug": "mobil-dte-oil-named-series"
+  },
+  "Mobil DTE Hydraulic Zinc Free Series": {
+   "segment": "industrial",
+   "slug": "mobil-dte-hydraulic-zinc-free-series"
+  },
+  "Mobil DTE 700 Series": {
+   "segment": "industrial",
+   "slug": "mobil-dte-700-series"
+  },
+  "Mobil DTE 732 M2": {
+   "segment": "industrial",
+   "slug": "mobil-dte-732-m2"
+  },
+  "Mobil DTE 800 Series": {
+   "segment": "industrial",
+   "slug": "mobil-dte-800-series"
+  },
+  "Mobil DTE 932 GT": {
+   "segment": "industrial",
+   "slug": "mobil-dte-932-gt"
+  },
+  "Mobil Delvac 1600 Series": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-1600-series"
+  },
+  "Mobil Delvac Legend 1300 Series": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-legend-1300-series"
+  },
+  "Mobil Delvac 1320, 1330, 1340, 1350": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-1320-1330-1340-1350"
+  },
+  "Mobil Delvac MX 15W-40": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-mx-15w-40"
+  },
+  "Mobil Delvac MX ESP 15W-40": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-mx-esp-15w-40"
+  },
+  "Mobil Delvac Super 1400 15W-40": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-super-1400-15w-40"
+  },
+  "Mobil Delvac 1 5W-40": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-1-5w-40"
+  },
+  "Mobil Delvac 1 ESP 5W-40": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-1-esp-5w-40"
+  },
+  "Mobil Delvac XHP ESP 10W-40": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-xhp-esp-10w-40"
+  },
+  "Mobil Delvac HD 10W-40": {
+   "segment": "commercial-vehicle-lube",
+   "slug": "mobil-delvac-hd-10w-40"
+  }
+ }
+}

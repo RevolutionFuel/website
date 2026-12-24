@@ -213,6 +213,22 @@ def values_table(p, rng):
             f'<p class="pc-note">{note}</p></section>')
 
 
+def grades_table(sheet):
+    """A series' grades side by side, from its data sheet (Mobil publishes one sheet per series)."""
+    grades = sheet.get("grades") or {}
+    if len(grades) < 2:
+        return ""
+    cols = [c for c in VALUES if any(g.get(c[0]) not in (None, "") for g in grades.values())]
+    head_cells = "".join(f'<th scope="col">{esc(c[1].replace("Kinematic viscosity", "Viscosity"))}{("<br><span>" + esc(c[2]) + "</span>") if c[2] else ""}</th>' for c in cols)
+    rows = "".join(f'<tr><th scope="row">{esc(g)}</th>' + "".join(f"<td>{esc(v.get(f)) if v.get(f) not in (None, '') else '&ndash;'}</td>" for f, _, _ in cols) + "</tr>"
+                   for g, v in grades.items())
+    tds = (sheet.get("docs") or {}).get("tds") or {}
+    src = f"the {sheet.get('publisher', 'manufacturer')} data sheet{(' (' + tds['issued'] + ')') if tds.get('issued') else ''}"
+    return (f'<section class="pc-values"><h2>Grades and typical values</h2><div class="pc-scroll"><table class="pc-table pc-compare">'
+            f'<thead><tr><th scope="col">Grade</th>{head_cells}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="pc-note">Typical values from {esc(src)}. They are not a specification: we confirm the current data sheet with each order.</p></section>')
+
+
 def doc_links(p, slug_, docs, sheets, P):
     """Data sheet buttons: the site's copies fetched by product_datasheets.py (products/datasheets.json), and any
     row in product_documents (public = true, with a file_path) for sheets added by hand."""
@@ -311,7 +327,7 @@ def product_page(i, items, side, gloss, docs, sheets, range_slugs):
         <h1>{esc(name)}</h1>
         {intro}
         {doc_links(p, s, docs, sheets, P)}
-        {values_table(p, rng)}
+        {grades_table(sheets.get(s, {})) or values_table(p, rng)}
         {extra}
         {('<ul class="gt-more">' + "".join(more) + '</ul>') if more else ''}
         {enquire}

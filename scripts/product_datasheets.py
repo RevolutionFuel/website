@@ -192,6 +192,137 @@ def read_tds(text):
     return out
 
 
+# ---------- Mobil (ExxonMobil's product library; one data sheet per series) ----------
+MOBIL = ROOT / "tools" / "datasheets" / "mobil-series.json"
+XOM = "https://www.exxonmobil.com"
+MOBIL_FIELDS = [
+    ("viscosity_grade", r"^(Grade|SAE Grade|ISO Viscosity Grade|Viscosity Grade|NLGI Grade)\b"),
+    ("viscosity_40c", r"Kinematic Viscosity\s*@\s*40\b"),
+    ("viscosity_100c", r"Kinematic Viscosity\s*@\s*100\b"),
+    ("viscosity_index", r"^Viscosity Index"),
+    ("density_15c", r"^Density\s*@\s*15\b"),
+    ("base_number", r"Base Number"),
+    ("sulphated_ash_pct", r"Ash,?\s*Sulfated|Sulfated Ash|Sulphated Ash"),
+    ("flash_point_c", r"^Flash Point"),
+    ("pour_point_c", r"^Pour Point"),
+]
+
+
+def mobil_pdf_url(segment, slug):
+    page = fetch(f"{XOM}/en/{segment}/{slug}/pds-gb")
+    m = re.search(r'href="(https://[^"]*PdfGeneratorHandler\.ashx\?component=PDS[^"]+)"', page)
+    return html.unescape(m.group(1)) if m else None
+
+
+def cells(line):
+    return [c.strip() for c in re.split(r"\s{2,}", line.strip()) if c.strip()]
+
+
+def read_mobil(text):
+    """Date and typical figures, grade by grade, from a Mobil PDS ('Properties and Specifications' table)."""
+    out = {}
+    m = re.search(r"\b(\d{2})\.(\d{2})\.(20\d{2})\b", text)
+    if m:
+        out["issued"] = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    start = re.search(r"(Properties and Specifications|Typical Properties)", text)
+    if not start:
+        return out
+    lines = text[start.end():].splitlines()
+    grades, rows, carry = None, {}, ""
+    for line in lines:
+        if re.search(r"Health and Safety|Page \d+ of \d+|All trademarks", line):
+            if grades and rows:
+                if re.search(r"Health and Safety|All trademarks", line):
+                    break
+                continue
+            continue
+        c = cells(line)
+        if not c:
+            continue
+        if grades is None and c[0].lower().startswith("property"):
+            grades = c[1:] or ["-"]
+            continue
+        if grades is None:
+            continue
+        n = len(grades)
+        vals = [x for x in c if re.fullmatch(r"(SAE|ISO|NLGI)?\s*[<>]?\s*-?\d[\w.,/-]*", x)]
+        if len(c) > n and len(vals) >= n:
+            label = carry + " ".join(c[:-n])
+            carry = ""
+            for field, pat in MOBIL_FIELDS:
+                if re.search(pat, label, re.I) and field not in rows:
+                    rows[field] = c[-n:]
+                    break
+        elif len(c) == 1 and not vals:
+            carry = (carry + " " + c[0]).strip() + " "
+    if not grades or not rows:
+        return out
+    per = {}
+    for i, g in enumerate(grades):
+        v = {}
+        for field, vs in rows.items():
+            x = vs[i].replace(",", ".")
+            if field == "viscosity_grade":
+                v[field] = re.sub(r"^(SAE|ISO|NLGI)\s*", "", x)
+                continue
+            x = re.sub(r"\s", "", x)
+            if field == "density_15c":
+                try:
+                    f = float(x.lstrip("<>"))
+                    x = f"{f * 1000:g}" if f < 5 else f"{f:g}"
+                except ValueError:
+                    continue
+            v[field] = x
+        per[g if g != "-" else "grade"] = v
+    out["grades"] = per
+    if len(per) == 1:
+        out["values"] = next(iter(per.values()))
+    else:
+        vg = [g.get("viscosity_grade") for g in per.values() if g.get("viscosity_grade")]
+        if vg:
+            out["values"] = {"viscosity_grade": ", ".join(vg)}
+    return out
+
+
+def mobil(items, index, only, found, changed, missing):
+    series = json.loads(MOBIL.read_text())["series"]
+    for it in items:
+        name, slug = label(it["p"]), it["slug"]
+        src = series.get(name)
+        if not src or (only and slug not in only):
+            continue
+        try:
+            url = mobil_pdf_url(src["segment"], src["slug"])
+            data = fetch(url, binary=True) if url else None
+        except Exception as e:
+            data = None
+        if not data or not data.startswith(b"%PDF"):
+            missing.append((name, "Mobil data sheet not downloadable"))
+            continue
+        entry = index.get(slug, {"publisher": "Mobil", "docs": {}})
+        entry["publisher"] = "Mobil"
+        path = DOCS / f"{slug}-tds.pdf"
+        digest = hashlib.sha256(data).hexdigest()[:16]
+        old = entry["docs"].get("tds", {})
+        if old.get("sha") != digest:
+            path.write_bytes(data)
+            if old:
+                changed.append(f"{name} TDS")
+        text = pdf_text(path)
+        (TEXT / f"{slug}-tds.txt").write_text(text, encoding="utf-8")
+        info = read_mobil(text)
+        doc = {"file": f"assets/docs/products/{path.name}", "sha": digest, "bytes": len(data), "checked": time.strftime("%Y-%m-%d")}
+        if info.get("issued"):
+            doc["issued"] = info["issued"]
+        entry["docs"]["tds"] = doc
+        for k in ("values", "grades"):
+            if info.get(k):
+                entry[k] = info[k]
+        index[slug] = entry
+        found.append(name)
+
+
+
 def main():
     only = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else None
     limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else 10 ** 6
@@ -205,6 +336,7 @@ def main():
     DOCS.mkdir(parents=True, exist_ok=True)
     TEXT.mkdir(parents=True, exist_ok=True)
     found, changed, missing = [], [], []
+    mobil(items, index, only, found, changed, missing)
     tok = start_session()
     for it in todo:
         name, slug = label(it["p"]), it["slug"]
@@ -253,7 +385,7 @@ def main():
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(
         f"# Product data sheets\n\nLast run {time.strftime('%Y-%m-%d %H:%M')} UTC, Shell's UK catalogue (epc.shell.com), English.\n\n"
-        f"- Searched: {len(todo)} Shell products\n- With data sheets: {len(found)}\n- Updated by Shell since the last run: {len(changed)}\n"
+        f"- Searched: {len(todo)} Shell products and the Mobil series in tools/datasheets/mobil-series.json\n- With data sheets: {len(found)}\n- Updated by Shell since the last run: {len(changed)}\n"
         f"- Not found: {len(missing)}\n\n"
         + ("## Updated\n\n" + "".join(f"- {c}\n" for c in changed) + "\n" if changed else "")
         + ("## Not found (check the name, or add the sheet by hand)\n\n" + "".join(f"- {n}: {why}\n" for n, why in missing) if missing else ""),
