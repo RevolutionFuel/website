@@ -1,1 +1,66 @@
-{}
+{
+ "shell-argina-s3-40": {
+  "docs": {
+   "tds": {
+    "bytes": 103222,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s3-40-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "2767bc89727027dc"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "30",
+   "density_15c": "905",
+   "flash_point_c": "0",
+   "pour_point_c": "0",
+   "sulphated_ash_pct": "3.8",
+   "viscosity_100c": "13.7",
+   "viscosity_40c": "130",
+   "viscosity_index": "101"
+  }
+ },
+ "shell-rimula-r4-l-15w-40": {
+  "docs": {
+   "tds": {
+    "bytes": 1096497,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r4-l-15w-40-tds.pdf",
+    "issued": "2026-09-23",
+    "sha": "1d7fc041b317e576"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "10",
+   "density_15c": "876",
+   "flash_point_c": "0",
+   "pour_point_c": "0",
+   "sulphated_ash_pct": "1.0",
+   "viscosity_100c": "0",
+   "viscosity_40c": "0",
+   "viscosity_index": "139"
+  }
+ },
+ "shell-tellus-s2-vx-46": {
+  "docs": {
+   "tds": {
+    "bytes": 801834,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-46-tds.pdf",
+    "issued": "2026-09-18",
+    "sha": "556d9f75d8ec3bcf"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "856",
+   "flash_point_c": "0",
+   "pour_point_c": "0",
+   "viscosity_100c": "7.9",
+   "viscosity_40c": "46",
+   "viscosity_index": "2"
+  }
+ }
+}
