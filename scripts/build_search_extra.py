@@ -62,6 +62,14 @@ def products():
     for path, name, words in PRODUCTS:
         if (ROOT / path / "index.html").exists():
             out.append({"n": name, "t": "Product", "p": path, "c": "Products", "k": words})
+    # each product's and lubricant range's own page (build_products.py, 24 Dec 2026)
+    links = ROOT / "products" / "catalogue-links.json"
+    if links.exists():
+        m = json.loads(links.read_text(encoding="utf-8"))
+        for name, slug in m["products"].items():
+            out.append({"n": name, "t": "Product", "p": f"products/{slug}/", "c": "Products"})
+        for name, slug in m["ranges"].items():
+            out.append({"n": f"{name} range", "t": "Product", "p": f"products/{slug}/", "c": "Lubricants", "k": "lubricants oils greases"})
     return out
 
 

@@ -23,6 +23,8 @@ on:
       - scripts/responsive_images.py
       - scripts/build_search_extra.py
       - scripts/build_glossary_terms.py
+      - scripts/build_products.py
+      - assets/js/catalogue.js
       - scripts/glossary_links.py
       - scripts/map_pictures.py
       - tools/critical-css/inline.mjs
@@ -68,6 +70,9 @@ jobs:
       # A page for every glossary term (glossary/<term>/), from the glossary just built (20 Dec 2026)
       - name: Build the glossary term pages
         run: python3 scripts/build_glossary_terms.py
+      # A page for every product and lubricant range (products/<slug>/), from the database (24 Dec 2026)
+      - name: Build the product pages
+        run: python3 scripts/build_products.py
       # The menu search's list of glossary terms, guide sections and product pages (H3)
       - name: Build the search list of pages
         run: python3 scripts/build_search_extra.py
@@ -93,7 +98,7 @@ jobs:
         run: |
           git config user.name "Revolution Fuel location builder"
           git config user.email "actions@users.noreply.github.com"
-          git add -A yacht-fuel scripts/location-data-report.md search-extra.json assets/js ':(glob)*.html' ':(glob)*/index.html' ':(glob)products/*/index.html' ':(glob)policies/**/index.html' guide tools glossary
+          git add -A yacht-fuel scripts/location-data-report.md search-extra.json assets/js ':(glob)*.html' ':(glob)*/index.html' ':(glob)products/*/index.html' ':(glob)policies/**/index.html' guide tools glossary products
           if [ -d assets/img/locations ]; then git add -A assets/img/locations; fi
           git add -A assets/img/r assets/img/own assets/img/site
           if git diff --cached --quiet; then

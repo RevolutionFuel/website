@@ -2219,3 +2219,28 @@ a.gloss:hover { color: var(--rf-purple-900); text-decoration: underline solid va
 }
 #glossary dt a { color: inherit; text-decoration: none; }
 #glossary dt a:hover { text-decoration: underline; }
+
+/* Product and lubricant range pages (products/<slug>/, scripts/build_products.py; 24 Dec 2026) */
+.pc-page h2 { font-size: 1.15rem; margin: 1.6rem 0 0.6rem; color: var(--rf-purple-900); }
+.pc-page .gt-main section ul { margin: 0 0 0.5rem; padding-left: 1.2rem; }
+.pc-from { font-size: 0.9rem; color: var(--rf-neutral-600); margin: -0.4rem 0 1rem; }
+.pc-table { border-collapse: collapse; width: 100%; max-width: 34rem; font-size: 0.95rem; }
+.pc-table th, .pc-table td { text-align: left; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pc-table tbody th { font-weight: 600; color: var(--rf-neutral-700, var(--rf-purple-900)); width: 60%; }
+.pc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pc-compare { max-width: none; min-width: 36rem; font-size: 0.88rem; }
+.pc-compare thead th { font-size: 0.78rem; font-weight: 700; color: var(--rf-purple-900); border-bottom: 2px solid var(--rf-gold-300); vertical-align: bottom; }
+.pc-compare thead th span { font-weight: 400; color: var(--rf-neutral-600); }
+.pc-compare tbody th { width: auto; white-space: nowrap; }
+.pc-compare td { white-space: nowrap; }
+.pc-note { font-size: 0.82rem; color: var(--rf-neutral-600); margin: 0.5rem 0 0; max-width: 40rem; }
+.pc-docs { list-style: none; padding: 0; margin: 0.25rem 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.pc-doc { display: inline-flex; background: var(--rf-purple-50); align-items: center; gap: 0.4rem; font-weight: 600; padding: 0.5rem 0.9rem; border: 1px solid var(--rf-purple-200, var(--line)); border-radius: 999px; text-decoration: none; }
+.pc-docs li > span { display: block; font-size: 0.78rem; color: var(--rf-neutral-600); margin: 0.2rem 0 0 0.9rem; }
+.pc-ask { margin: 1.5rem 0 0.5rem; }
+.gt-list .gt-list-range a { font-weight: 600; }
+.gt-list .gt-sub a { padding-left: 1.7rem; font-size: 0.86rem; }
+.family-all { margin: 0 0 0.75rem 1.25rem; font-size: 0.9rem; }
+.pc-table tbody th { text-transform: none; letter-spacing: 0; font-size: 0.92rem; background: none; color: var(--ink); font-weight: 500; }
+.pc-compare tbody th { font-weight: 600; }
+.pc-compare thead th { background: none; text-transform: none; letter-spacing: 0; }

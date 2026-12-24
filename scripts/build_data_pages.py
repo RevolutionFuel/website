@@ -89,23 +89,29 @@ def sort_key(p):
 
 
 def products_html(products, group_name, gid):
+    from build_products import plan          # each product's own page (24 Dec 2026)
+    cat, _, range_slugs = plan(products, [])
+    page = {id(it["p"]): it["slug"] for it in cat}
     items = sorted((p for p in products if p.get("public_group") == group_name), key=sort_key)
     if not items:
         return '<p class="hint">Ask us about availability.</p>'
+    a = lambda p: f'<a href="products/{page[id(p)]}/">{esc(label(p))}</a>' if id(p) in page else esc(label(p))
     if gid == "lubricants":
         families = OrderedDict()
         for p in items:
             families.setdefault(p.get("public_family") or "Other", []).append(p)
         return "".join(
             f'\n        <details class="family">\n          <summary>{esc(f)} <span class="count">{len(ps)}</span></summary>\n'
-            f'          <ul>{"".join(f"<li>{esc(label(p))}</li>" for p in ps)}</ul>\n        </details>'
+            f'          <ul>{"".join(f"<li>{a(p)}</li>" for p in ps)}</ul>\n'
+            + (f'          <p class="family-all"><a href="products/{range_slugs[f]}/">Compare the {esc(f)} range</a></p>\n' if f in range_slugs else "")
+            + '        </details>'
             for f, ps in sorted(families.items())) + "\n        "
     lis = []
     for p in items:
         spec = SPEC_PAGES.get(p["name"])
         link = f' <a class="spec-link" href="{spec}">Specifications</a>' if spec else ""
         also = ", also called auto gas oil" if label(p).startswith("Automotive gas oil") else ""   # the term buyers search for (C6)
-        lis.append(f"<li><span>{esc(label(p))}{also}</span>{link}</li>")
+        lis.append(f"<li><span>{a(p)}{also}</span>{link}</li>")
     return f'<ul class="product-list">{"".join(lis)}</ul>'
 
 
