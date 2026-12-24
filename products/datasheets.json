@@ -1041,7 +1041,14 @@
     "bytes": 163313,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-ac-tds.pdf",
-    "sha": "96fa7243065636d5"
+    "sha": "fa42c22311ca198d"
+   },
+   "sds": {
+    "file": "assets/docs/products/mobilgard-540-ac-sds.pdf",
+    "sha": "9f2a4947a0da5b27",
+    "bytes": 161560,
+    "checked": "2026-12-24",
+    "name": "Mobilgard 540 AC"
    }
   },
   "grades": {
@@ -1171,7 +1178,7 @@
     "bytes": 169118,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-adl-series-tds.pdf",
-    "sha": "886f6d2d05cd9187"
+    "sha": "4257d97a4477360d"
    }
   },
   "grades": {
@@ -1199,6 +1206,22 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "30, 40"
+  },
+  "sds_grades": {
+   "ADL 30": {
+    "file": "assets/docs/products/mobilgard-adl-series-sds-adl-30.pdf",
+    "sha": "68879fd82fe98cd0",
+    "bytes": 150613,
+    "checked": "2026-12-24",
+    "name": "Mobilgard ADL 30"
+   },
+   "ADL 40": {
+    "file": "assets/docs/products/mobilgard-adl-series-sds-adl-40.pdf",
+    "sha": "bee8ad35990dd4d4",
+    "bytes": 152795,
+    "checked": "2026-12-24",
+    "name": "Mobilgard ADL 40"
+   }
   }
  },
  "mobilgard-hsd-ci-4-series": {
