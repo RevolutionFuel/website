@@ -221,9 +221,9 @@ def grades_table(sheet):
     cols = [c for c in VALUES if any(g.get(c[0]) not in (None, "") for g in grades.values())]
     head_cells = "".join(f'<th scope="col">{esc(c[1].replace("Kinematic viscosity", "Viscosity"))}{("<br><span>" + esc(c[2]) + "</span>") if c[2] else ""}</th>' for c in cols)
     rows = "".join(f'<tr><th scope="row">{esc(g)}</th>' + "".join(f"<td>{esc(v.get(f)) if v.get(f) not in (None, '') else '&ndash;'}</td>" for f, _, _ in cols) + "</tr>"
-                   for g, v in grades.items())
+                   for g, v in sorted(grades.items(), key=lambda kv: [int(x) if x.isdigit() else x.lower() for x in re.split(r"(\d+)", kv[0])]))
     tds = (sheet.get("docs") or {}).get("tds") or {}
-    src = f"the {sheet.get('publisher', 'manufacturer')} data sheet{(' (' + tds['issued'] + ')') if tds.get('issued') else ''}"
+    src = f"the {sheet.get('publisher', 'manufacturer')} data sheet{(' (' + tds['issued'] + ')') if tds.get('issued') else ''}"   # Mobil's carry no date
     return (f'<section class="pc-values"><h2>Grades and typical values</h2><div class="pc-scroll"><table class="pc-table pc-compare">'
             f'<thead><tr><th scope="col">Grade</th>{head_cells}</tr></thead><tbody>{rows}</tbody></table></div>'
             f'<p class="pc-note">Typical values from {esc(src)}. They are not a specification: we confirm the current data sheet with each order.</p></section>')

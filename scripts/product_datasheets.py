@@ -209,9 +209,16 @@ MOBIL_FIELDS = [
 
 
 def mobil_pdf_url(segment, slug):
-    page = fetch(f"{XOM}/en/{segment}/{slug}/pds-gb")
-    m = re.search(r'href="(https://[^"]*PdfGeneratorHandler\.ashx\?component=PDS[^"]+)"', page)
-    return html.unescape(m.group(1)) if m else None
+    # the library's own addresses sometimes drop the hyphen in viscosity grades (…-mx-15w40)
+    for cand in dict.fromkeys([slug, re.sub(r"(\d+w)-(\d+)", r"\1\2", slug)]):
+        try:
+            page = fetch(f"{XOM}/en/{segment}/{cand}/pds-gb")
+        except Exception:
+            continue
+        m = re.search(r'href="(https://[^"]*PdfGeneratorHandler\.ashx\?component=PDS[^"]+)"', page)
+        if m:
+            return html.unescape(m.group(1))
+    return None
 
 
 def cells(line):
@@ -312,9 +319,7 @@ def mobil(items, index, only, found, changed, missing):
         (TEXT / f"{slug}-tds.txt").write_text(text, encoding="utf-8")
         info = read_mobil(text)
         doc = {"file": f"assets/docs/products/{path.name}", "sha": digest, "bytes": len(data), "checked": time.strftime("%Y-%m-%d")}
-        if info.get("issued"):
-            doc["issued"] = info["issued"]
-        entry["docs"]["tds"] = doc
+        entry["docs"]["tds"] = doc                       # (the PDF is made on request, so its date is the download date)
         for k in ("values", "grades"):
             if info.get(k):
                 entry[k] = info[k]
