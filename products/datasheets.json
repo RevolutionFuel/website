@@ -390,15 +390,6 @@
    }
   },
   "grades": {
-   "100": {
-    "density_15c": "869",
-    "flash_point_c": "260",
-    "pour_point_c": "-40",
-    "viscosity_100c": "13.0",
-    "viscosity_40c": "97.0",
-    "viscosity_grade": "100",
-    "viscosity_index": "132"
-   },
    "15": {
     "density_15c": "840",
     "flash_point_c": "210",
@@ -407,15 +398,6 @@
     "viscosity_40c": "15.0",
     "viscosity_grade": "15",
     "viscosity_index": "164"
-   },
-   "150": {
-    "density_15c": "884",
-    "flash_point_c": "270",
-    "pour_point_c": "-38",
-    "viscosity_100c": "17.2",
-    "viscosity_40c": "148.0",
-    "viscosity_grade": "150",
-    "viscosity_index": "121"
    },
    "22": {
     "density_15c": "842",
@@ -452,6 +434,24 @@
     "viscosity_40c": "66.9",
     "viscosity_grade": "68",
     "viscosity_index": "155"
+   },
+   "100": {
+    "density_15c": "869",
+    "flash_point_c": "260",
+    "pour_point_c": "-40",
+    "viscosity_100c": "13.0",
+    "viscosity_40c": "97.0",
+    "viscosity_grade": "100",
+    "viscosity_index": "132"
+   },
+   "150": {
+    "density_15c": "884",
+    "flash_point_c": "270",
+    "pour_point_c": "-38",
+    "viscosity_100c": "17.2",
+    "viscosity_40c": "148.0",
+    "viscosity_grade": "150",
+    "viscosity_index": "121"
    }
   },
   "publisher": "Mobil",
@@ -1041,7 +1041,7 @@
     "bytes": 163313,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-ac-tds.pdf",
-    "sha": "fc6eadba5dcb67a5"
+    "sha": "96fa7243065636d5"
    }
   },
   "grades": {
@@ -1412,6 +1412,15 @@
    }
   },
   "grades": {
+   "68": {
+    "density_15c": "880",
+    "flash_point_c": "230",
+    "pour_point_c": "-27",
+    "viscosity_100c": "8.8",
+    "viscosity_40c": "68",
+    "viscosity_grade": "68",
+    "viscosity_index": "101"
+   },
    "100": {
     "density_15c": "880",
     "flash_point_c": "230",
@@ -1456,15 +1465,6 @@
     "viscosity_40c": "460",
     "viscosity_grade": "460",
     "viscosity_index": "96"
-   },
-   "68": {
-    "density_15c": "880",
-    "flash_point_c": "230",
-    "pour_point_c": "-27",
-    "viscosity_100c": "8.8",
-    "viscosity_40c": "68",
-    "viscosity_grade": "68",
-    "viscosity_index": "101"
    },
    "680": {
     "density_15c": "910",
