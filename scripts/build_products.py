@@ -234,16 +234,17 @@ def doc_links(p, slug_, docs, sheets, P):
 
 
 def with_sheet_values(p, slug_, sheets):
-    """Typical values from the product's data sheet fill any the database doesn't have."""
-    vals = sheets.get(slug_, {}).get("values") or {}
+    """The figures read from the product's current data sheet take the place of older ones in the database, so the
+    table always agrees with the sheet linked above it; the database's figures stay for anything the sheet lacks."""
+    sheet = sheets.get(slug_, {})
+    vals = sheet.get("values") or {}
     if not vals:
         return p
     q = dict(p)
-    for k, v in vals.items():
-        if q.get(k) in (None, ""):
-            q[k] = v
-    if not p.get("spec_source") or any(p.get(k) in (None, "") for k in vals):
-        q["spec_source"] = p.get("spec_source") if all(p.get(k) not in (None, "") for k in vals) else "the manufacturer's technical data sheet"
+    q.update({k: v for k, v in vals.items() if v not in (None, "")})
+    tds = (sheet.get("docs") or {}).get("tds") or {}
+    bits = ", ".join(x for x in (f"version {tds['version']}" if tds.get("version") else "", tds.get("issued") or "") if x)
+    q["spec_source"] = f"the {sheet.get('publisher', 'manufacturer')} technical data sheet{(' (' + bits + ')') if bits else ''}"
     return q
 
 
