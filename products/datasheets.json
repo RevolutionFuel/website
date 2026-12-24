@@ -1,66 +1,2963 @@
 {
- "shell-argina-s3-40": {
+ "aeroshell-fluid-41": {
   "docs": {
-   "tds": {
-    "bytes": 103222,
+   "sds": {
+    "bytes": 442664,
     "checked": "2026-12-24",
-    "file": "assets/docs/products/shell-argina-s3-40-tds.pdf",
+    "file": "assets/docs/products/aeroshell-fluid-41-sds.pdf",
+    "sha": "6dd0c750f0ab7b65"
+   },
+   "tds": {
+    "bytes": 95696,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/aeroshell-fluid-41-tds.pdf",
+    "issued": "2026-06-09",
+    "sha": "c1295a846f518156",
+    "version": "1.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "flash_point_c": "86",
+   "pour_point_c": "-69",
+   "viscosity_100c": "5.03",
+   "viscosity_40c": "13.9"
+  }
+ },
+ "shell-alexia-100": {
+  "docs": {
+   "sds": {
+    "bytes": 308070,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-alexia-100-sds.pdf",
+    "sha": "60a47461d78aeefa"
+   },
+   "tds": {
+    "bytes": 93583,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-alexia-100-tds.pdf",
     "issued": "2026-12-10",
-    "sha": "2767bc89727027dc"
+    "sha": "af9d11c15075f504",
+    "version": "1.3"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "949",
+   "flash_point_c": "210",
+   "pour_point_c": "-6",
+   "viscosity_100c": "18.5",
+   "viscosity_grade": "50",
+   "viscosity_index": "95"
+  }
+ },
+ "shell-alexia-40": {
+  "docs": {
+   "sds": {
+    "bytes": 318150,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-alexia-40-sds.pdf",
+    "sha": "38c579545c9550b8"
+   },
+   "tds": {
+    "bytes": 90260,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-alexia-40-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "2f46099a37919965",
+    "version": "1.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "915",
+   "flash_point_c": "210",
+   "pour_point_c": "-20",
+   "viscosity_100c": "18.5",
+   "viscosity_grade": "50",
+   "viscosity_index": "95"
+  }
+ },
+ "shell-alexia-40-xc": {
+  "docs": {
+   "sds": {
+    "bytes": 380953,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-alexia-40-xc-sds.pdf",
+    "sha": "f1cb205e1ce249b5"
+   },
+   "tds": {
+    "bytes": 98846,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-alexia-40-xc-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "b45f16d29d233c35",
+    "version": "1.6"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "915",
+   "flash_point_c": "210",
+   "pour_point_c": "-20",
+   "viscosity_100c": "18.5",
+   "viscosity_grade": "50",
+   "viscosity_index": "98"
+  }
+ },
+ "shell-alexia-70": {
+  "docs": {
+   "sds": {
+    "bytes": 311066,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-alexia-70-sds.pdf",
+    "sha": "b04730280b017073"
+   },
+   "tds": {
+    "bytes": 90194,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-alexia-70-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "4464ecc40cc851de",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "932",
+   "flash_point_c": "210",
+   "pour_point_c": "-6",
+   "viscosity_100c": "18.5",
+   "viscosity_index": "95"
+  }
+ },
+ "shell-argina-s2-40": {
+  "docs": {
+   "sds": {
+    "bytes": 364890,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s2-40-sds.pdf",
+    "sha": "98143e2cf44ae31a"
+   },
+   "tds": {
+    "bytes": 101733,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s2-40-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "73e85914c7510c30",
+    "version": "2.0"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "900",
+   "flash_point_c": "230",
+   "pour_point_c": "-9",
+   "viscosity_100c": "13.7",
+   "viscosity_40c": "131"
+  }
+ },
+ "shell-argina-s3-30": {
+  "docs": {
+   "sds": {
+    "bytes": 333933,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s3-30-sds.pdf",
+    "sha": "8fb30c75d4795056"
+   },
+   "tds": {
+    "bytes": 103207,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s3-30-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "1ac6da871ea9d352",
+    "version": "2.2"
    }
   },
   "publisher": "Shell",
   "values": {
    "base_number": "30",
    "density_15c": "905",
-   "flash_point_c": "0",
-   "pour_point_c": "0",
+   "flash_point_c": "210",
+   "pour_point_c": "-9",
+   "sulphated_ash_pct": "3.8",
+   "viscosity_100c": "11.85",
+   "viscosity_40c": "105",
+   "viscosity_grade": "30",
+   "viscosity_index": "101"
+  }
+ },
+ "shell-argina-s3-40": {
+  "docs": {
+   "sds": {
+    "bytes": 341392,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s3-40-sds.pdf",
+    "sha": "5c14fe9da65a9884"
+   },
+   "tds": {
+    "bytes": 103222,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s3-40-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "2767bc89727027dc",
+    "version": "2.0"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "30",
+   "density_15c": "905",
+   "flash_point_c": "230",
+   "pour_point_c": "-9",
    "sulphated_ash_pct": "3.8",
    "viscosity_100c": "13.7",
    "viscosity_40c": "130",
+   "viscosity_grade": "40",
    "viscosity_index": "101"
+  }
+ },
+ "shell-argina-s4-40": {
+  "docs": {
+   "sds": {
+    "bytes": 340652,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s4-40-sds.pdf",
+    "sha": "0fdbe5cff8f7ca87"
+   },
+   "tds": {
+    "bytes": 103753,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s4-40-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "490b8d14604f7ebb",
+    "version": "1.9"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "40",
+   "density_15c": "916",
+   "flash_point_c": "230",
+   "pour_point_c": "-9",
+   "sulphated_ash_pct": "5.0",
+   "viscosity_100c": "13.7",
+   "viscosity_40c": "127",
+   "viscosity_grade": "40",
+   "viscosity_index": "08.56"
+  }
+ },
+ "shell-argina-s5-40": {
+  "docs": {
+   "sds": {
+    "bytes": 307650,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s5-40-sds.pdf",
+    "sha": "21b2fdb60343e80e"
+   },
+   "tds": {
+    "bytes": 103935,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-argina-s5-40-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "fb4d17c06a7b8d21",
+    "version": "2.0"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "55",
+   "density_15c": "920",
+   "flash_point_c": "230",
+   "pour_point_c": "-9",
+   "sulphated_ash_pct": "6.8",
+   "viscosity_100c": "08.59",
+   "viscosity_40c": "123",
+   "viscosity_grade": "40",
+   "viscosity_index": "108"
+  }
+ },
+ "shell-corena-s2-p-100": {
+  "docs": {
+   "sds": {
+    "bytes": 335893,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s2-p-100-sds.pdf",
+    "sha": "d5c12cd080af3643"
+   },
+   "tds": {
+    "bytes": 153018,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s2-p-100-tds.pdf",
+    "issued": "2024-06-20",
+    "sha": "f60596e4e862051a",
+    "version": "2.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "899",
+   "flash_point_c": "205",
+   "pour_point_c": "-33",
+   "sulphated_ash_pct": "0.06",
+   "viscosity_100c": "9.2",
+   "viscosity_40c": "100",
+   "viscosity_grade": "100"
+  }
+ },
+ "shell-corena-s2-p-150": {
+  "docs": {
+   "sds": {
+    "bytes": 336827,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s2-p-150-sds.pdf",
+    "sha": "d5e43479027dd43b"
+   },
+   "tds": {
+    "bytes": 153462,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s2-p-150-tds.pdf",
+    "issued": "2024-06-27",
+    "sha": "b65eec2dcfd2e2f1",
+    "version": "2.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "902",
+   "flash_point_c": "210",
+   "pour_point_c": "-30",
+   "sulphated_ash_pct": "0.06",
+   "viscosity_100c": "12.1",
+   "viscosity_40c": "155",
+   "viscosity_grade": "150"
+  }
+ },
+ "shell-corena-s2-p-68": {
+  "docs": {
+   "sds": {
+    "bytes": 339006,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s2-p-68-sds.pdf",
+    "sha": "c865d566608e5bdc"
+   },
+   "tds": {
+    "bytes": 153093,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s2-p-68-tds.pdf",
+    "issued": "2019-09-27",
+    "sha": "b96d984e10819754",
+    "version": "2.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "883",
+   "flash_point_c": "195",
+   "pour_point_c": "-18",
+   "sulphated_ash_pct": "0.06",
+   "viscosity_100c": "7.8",
+   "viscosity_40c": "68",
+   "viscosity_grade": "68"
+  }
+ },
+ "shell-corena-s3-r-46": {
+  "docs": {
+   "sds": {
+    "bytes": 321028,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s3-r-46-sds.pdf",
+    "sha": "10a23b7e5e8d9c70"
+   },
+   "tds": {
+    "bytes": 152872,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s3-r-46-tds.pdf",
+    "issued": "2024-06-20",
+    "sha": "476769e0f71730ca",
+    "version": "1.6"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "868",
+   "flash_point_c": "230",
+   "pour_point_c": "-30",
+   "viscosity_100c": "6.9",
+   "viscosity_40c": "46",
+   "viscosity_grade": "46",
+   "viscosity_index": "105"
+  }
+ },
+ "shell-corena-s4-p-100": {
+  "docs": {
+   "sds": {
+    "bytes": 426656,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s4-p-100-sds.pdf",
+    "sha": "eb6092d2a04dc160"
+   },
+   "tds": {
+    "bytes": 143792,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s4-p-100-tds.pdf",
+    "issued": "2024-10-14",
+    "sha": "c9d50a48a4346738",
+    "version": "1.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "988",
+   "flash_point_c": "260",
+   "pour_point_c": "-39",
+   "sulphated_ash_pct": "<0.02",
+   "viscosity_100c": "10.2",
+   "viscosity_40c": "100",
+   "viscosity_grade": "100"
+  }
+ },
+ "shell-corena-s4-r-46": {
+  "docs": {
+   "sds": {
+    "bytes": 304331,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s4-r-46-sds.pdf",
+    "sha": "1362b65520fcf2f7"
+   },
+   "tds": {
+    "bytes": 31447,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s4-r-46-tds.pdf",
+    "issued": "2018-09-07",
+    "sha": "d4e7a1592f4d99fa",
+    "version": "2.5"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-corena-s4-r-68": {
+  "docs": {
+   "sds": {
+    "bytes": 318855,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s4-r-68-sds.pdf",
+    "sha": "b26ee97cdba50c38"
+   },
+   "tds": {
+    "bytes": 223560,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-corena-s4-r-68-tds.pdf",
+    "issued": "2024-06-24",
+    "sha": "a80a607dae9d1024",
+    "version": "2.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "848",
+   "flash_point_c": "248",
+   "pour_point_c": "-48",
+   "viscosity_100c": "10.2",
+   "viscosity_40c": "68",
+   "viscosity_grade": "68",
+   "viscosity_index": "135"
+  }
+ },
+ "shell-gadinia-al-30": {
+  "docs": {
+   "sds": {
+    "bytes": 360283,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadinia-al-30-sds.pdf",
+    "sha": "10079603e0fffe6d"
+   },
+   "tds": {
+    "bytes": 93520,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadinia-al-30-tds.pdf",
+    "issued": "2022-07-15",
+    "sha": "53be7a37291cc018",
+    "version": "1.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "893",
+   "flash_point_c": ">200",
+   "pour_point_c": "-18",
+   "sulphated_ash_pct": "1.65",
+   "viscosity_100c": "11.4",
+   "viscosity_40c": "94.5"
+  }
+ },
+ "shell-gadinia-al-40": {
+  "docs": {
+   "sds": {
+    "bytes": 534538,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadinia-al-40-sds.pdf",
+    "sha": "f6425f20408d29c3"
+   },
+   "tds": {
+    "bytes": 93528,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadinia-al-40-tds.pdf",
+    "issued": "2022-02-28",
+    "sha": "6960c0270f0bf613",
+    "version": "1.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "900",
+   "flash_point_c": ">200",
+   "pour_point_c": "-18",
+   "sulphated_ash_pct": "1.65",
+   "viscosity_100c": "14.3",
+   "viscosity_40c": "140"
+  }
+ },
+ "shell-gadinia-s3-30": {
+  "docs": {
+   "sds": {
+    "bytes": 364770,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadinia-s3-30-sds.pdf",
+    "sha": "fb2ca401008fdefc"
+   },
+   "tds": {
+    "bytes": 104245,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadinia-s3-30-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "f6b081c14a1f4aa3",
+    "version": "1.9"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "12",
+   "density_15c": "890",
+   "flash_point_c": "210",
+   "pour_point_c": "-21",
+   "sulphated_ash_pct": "1.5",
+   "viscosity_100c": "11.85",
+   "viscosity_40c": "104",
+   "viscosity_grade": "30",
+   "viscosity_index": "103"
+  }
+ },
+ "shell-gadinia-s3-40": {
+  "docs": {
+   "sds": {
+    "bytes": 346544,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadinia-s3-40-sds.pdf",
+    "sha": "5e5c8072b346def4"
+   },
+   "tds": {
+    "bytes": 104302,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadinia-s3-40-tds.pdf",
+    "issued": "2026-12-10",
+    "sha": "4cde588ccdae46ba",
+    "version": "2.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "12",
+   "density_15c": "890",
+   "flash_point_c": "270",
+   "pour_point_c": "-21",
+   "sulphated_ash_pct": "1.5",
+   "viscosity_100c": "13.7",
+   "viscosity_40c": "128",
+   "viscosity_grade": "40",
+   "viscosity_index": "103"
+  }
+ },
+ "shell-gadus-s2-a320-2": {
+  "docs": {
+   "sds": {
+    "bytes": 240807,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-a320-2-sds.pdf",
+    "sha": "aeb2bed4a9db8b27"
+   },
+   "tds": {
+    "bytes": 99424,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-a320-2-tds.pdf",
+    "issued": "2020-10-23",
+    "sha": "0433e094335219b5",
+    "version": "3.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_100c": "16.5",
+   "viscosity_40c": "320",
+   "viscosity_grade": "2"
+  }
+ },
+ "shell-gadus-s2-og-40": {
+  "docs": {
+   "sds": {
+    "bytes": 251043,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-og-40-sds.pdf",
+    "sha": "58b052b06797fd95"
+   },
+   "tds": {
+    "bytes": 100189,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-og-40-tds.pdf",
+    "issued": "2015-11-23",
+    "sha": "099e0b51790c0281",
+    "version": "5.6"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-gadus-s2-og-50": {
+  "docs": {
+   "sds": {
+    "bytes": 264333,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-og-50-sds.pdf",
+    "sha": "5f98a9ec984cd731"
+   },
+   "tds": {
+    "bytes": 100205,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-og-50-tds.pdf",
+    "issued": "2015-11-06",
+    "sha": "223f8bae60d34db4",
+    "version": "4.5"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-gadus-s2-v100-3": {
+  "docs": {
+   "sds": {
+    "bytes": 334329,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v100-3-sds.pdf",
+    "sha": "315a01008bed0385"
+   },
+   "tds": {
+    "bytes": 36378,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v100-3-tds.pdf",
+    "issued": "2014-08-28",
+    "sha": "1f19b5c1fe265bcb",
+    "version": "1.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_100c": "11",
+   "viscosity_40c": "100",
+   "viscosity_grade": "3"
+  }
+ },
+ "shell-gadus-s2-v220-0": {
+  "docs": {
+   "sds": {
+    "bytes": 313653,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v220-0-sds.pdf",
+    "sha": "4786d1c9adacc52b"
+   },
+   "tds": {
+    "bytes": 104036,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v220-0-tds.pdf",
+    "issued": "2021-07-05",
+    "sha": "0c80890efb269743",
+    "version": "1.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_100c": "19",
+   "viscosity_40c": "220",
+   "viscosity_grade": "0"
+  }
+ },
+ "shell-gadus-s2-v220-1": {
+  "docs": {
+   "sds": {
+    "bytes": 300001,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v220-1-sds.pdf",
+    "sha": "7d726583bbf11c78"
+   },
+   "tds": {
+    "bytes": 103584,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v220-1-tds.pdf",
+    "issued": "2025-09-25",
+    "sha": "d8a29d0a0ac909b6",
+    "version": "1.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_100c": "19",
+   "viscosity_40c": "220",
+   "viscosity_grade": "1"
+  }
+ },
+ "shell-gadus-s2-v220-2": {
+  "docs": {
+   "sds": {
+    "bytes": 304418,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v220-2-sds.pdf",
+    "sha": "a86bb51720ef0ee6"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-gadus-s2-v220ac-2": {
+  "docs": {
+   "sds": {
+    "bytes": 242309,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v220ac-2-sds.pdf",
+    "sha": "d84d425b6219c63f"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-gadus-s2-v220ad-2": {
+  "docs": {
+   "sds": {
+    "bytes": 238660,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v220ad-2-sds.pdf",
+    "sha": "43bddf165508e37c"
+   },
+   "tds": {
+    "bytes": 106228,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s2-v220ad-2-tds.pdf",
+    "issued": "2022-02-18",
+    "sha": "3431c8a347ac8012",
+    "version": "2.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_100c": "18",
+   "viscosity_40c": "220",
+   "viscosity_grade": "2"
+  }
+ },
+ "shell-gadus-s3-high-speed-coupling-grease": {
+  "docs": {
+   "sds": {
+    "bytes": 318450,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s3-high-speed-coupling-grease-sds.pdf",
+    "sha": "d5b8396d02a92e9f"
+   },
+   "tds": {
+    "bytes": 99649,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s3-high-speed-coupling-grease-tds.pdf",
+    "issued": "2014-06-27",
+    "sha": "56eb609e03ac1c6b",
+    "version": "1.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_100c": "34",
+   "viscosity_40c": "700",
+   "viscosity_grade": "1"
+  }
+ },
+ "shell-gadus-s3-t220-2": {
+  "docs": {
+   "sds": {
+    "bytes": 395263,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s3-t220-2-sds.pdf",
+    "sha": "6e96ee9b5a5894dc"
+   },
+   "tds": {
+    "bytes": 108006,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s3-t220-2-tds.pdf",
+    "issued": "2022-09-27",
+    "sha": "e20f547963964501",
+    "version": "2.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_100c": "19",
+   "viscosity_40c": "220",
+   "viscosity_grade": "2"
+  }
+ },
+ "shell-gadus-s3-v220c-2": {
+  "docs": {
+   "sds": {
+    "bytes": 497800,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s3-v220c-2-sds.pdf",
+    "sha": "addb0b448798586f"
+   },
+   "tds": {
+    "bytes": 107446,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s3-v220c-2-tds.pdf",
+    "issued": "2026-11-26",
+    "sha": "64ea72357d49e94d",
+    "version": "3.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_grade": "2"
+  }
+ },
+ "shell-gadus-s5-v100-2": {
+  "docs": {
+   "sds": {
+    "bytes": 233786,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s5-v100-2-sds.pdf",
+    "sha": "a276b6e7f45bfec7"
+   },
+   "tds": {
+    "bytes": 103901,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gadus-s5-v100-2-tds.pdf",
+    "issued": "2016-02-23",
+    "sha": "d908063b21ecf243",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-gas-compressor-oil-s4-pv-190": {
+  "docs": {
+   "sds": {
+    "bytes": 501017,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-gas-compressor-oil-s4-pv-190-sds.pdf",
+    "sha": "b8700cbff6ed20f9"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-heat-transfer-oil-s2": {
+  "docs": {
+   "sds": {
+    "bytes": 336942,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-heat-transfer-oil-s2-sds.pdf",
+    "sha": "66fca4776a848ebb"
+   },
+   "tds": {
+    "bytes": 95830,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-heat-transfer-oil-s2-tds.pdf",
+    "issued": "2022-11-23",
+    "sha": "c9f2de2b2f44643b",
+    "version": "1.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "flash_point_c": "208",
+   "pour_point_c": "-12",
+   "viscosity_100c": "5.1",
+   "viscosity_40c": "29"
+  }
+ },
+ "shell-melina-s-30": {
+  "docs": {
+   "sds": {
+    "bytes": 339458,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-melina-s-30-sds.pdf",
+    "sha": "01a8f9c64e8133c7"
+   },
+   "tds": {
+    "bytes": 93318,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-melina-s-30-tds.pdf",
+    "issued": "2024-04-04",
+    "sha": "5b0b1478f821ae86",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "888",
+   "flash_point_c": "227",
+   "pour_point_c": "-18",
+   "sulphated_ash_pct": "0.62",
+   "viscosity_100c": "11.6",
+   "viscosity_40c": "104",
+   "viscosity_grade": "30",
+   "viscosity_index": "102"
+  }
+ },
+ "shell-morlina-s2-b-150": {
+  "docs": {
+   "sds": {
+    "bytes": 384392,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-morlina-s2-b-150-sds.pdf",
+    "sha": "dd0f4579112aae3d"
+   },
+   "tds": {
+    "bytes": 226773,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-morlina-s2-b-150-tds.pdf",
+    "issued": "2019-02-14",
+    "sha": "1886b06f495cfd22",
+    "version": "2.3"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "887",
+   "flash_point_c": "262",
+   "pour_point_c": "-15",
+   "viscosity_100c": "15",
+   "viscosity_40c": "150",
+   "viscosity_grade": "150",
+   "viscosity_index": "95"
+  }
+ },
+ "shell-morlina-s4-b-220": {
+  "docs": {
+   "sds": {
+    "bytes": 370274,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-morlina-s4-b-220-sds.pdf",
+    "sha": "7b05c1e4fe0805aa"
+   },
+   "tds": {
+    "bytes": 140847,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-morlina-s4-b-220-tds.pdf",
+    "issued": "2026-02-10",
+    "sha": "2ef0995d4779a64e",
+    "version": "5.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "852",
+   "flash_point_c": "275",
+   "pour_point_c": "-45",
+   "viscosity_100c": "28",
+   "viscosity_40c": "220",
+   "viscosity_index": "164"
+  }
+ },
+ "shell-morlina-s4-b-320": {
+  "docs": {
+   "sds": {
+    "bytes": 338214,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-morlina-s4-b-320-sds.pdf",
+    "sha": "7bc85a1de0ab994a"
+   },
+   "tds": {
+    "bytes": 141161,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-morlina-s4-b-320-tds.pdf",
+    "issued": "2026-02-10",
+    "sha": "8bae87d9d89cf981",
+    "version": "5.0"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "854",
+   "flash_point_c": "275",
+   "pour_point_c": "-42",
+   "viscosity_100c": "37",
+   "viscosity_40c": "320",
+   "viscosity_index": "168"
+  }
+ },
+ "shell-mysella-s3-n-40": {
+  "docs": {
+   "sds": {
+    "bytes": 348795,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-mysella-s3-n-40-sds.pdf",
+    "sha": "4462d90b9a0d9351"
+   },
+   "tds": {
+    "bytes": 98306,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-mysella-s3-n-40-tds.pdf",
+    "issued": "2026-07-16",
+    "sha": "eacae42d2dcb1cf8",
+    "version": "4.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "890",
+   "flash_point_c": "230",
+   "pour_point_c": "-18",
+   "sulphated_ash_pct": "0.45",
+   "viscosity_100c": "13.5",
+   "viscosity_40c": "135",
+   "viscosity_grade": "40"
+  }
+ },
+ "shell-mysella-s5-n-40": {
+  "docs": {
+   "sds": {
+    "bytes": 541700,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-mysella-s5-n-40-sds.pdf",
+    "sha": "c93231a144911dbf"
+   },
+   "tds": {
+    "bytes": 102426,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-mysella-s5-n-40-tds.pdf",
+    "issued": "2026-07-31",
+    "sha": "0ac9f7ab70a354f8",
+    "version": "4.0"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "890",
+   "pour_point_c": "-18",
+   "sulphated_ash_pct": "0.48",
+   "viscosity_100c": "13.5",
+   "viscosity_40c": "125",
+   "viscosity_grade": "40"
+  }
+ },
+ "shell-naturelle-s2-grease-a600p-1-5": {
+  "docs": {
+   "sds": {
+    "bytes": 234780,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s2-grease-a600p-1-5-sds.pdf",
+    "sha": "dbdd0fb2d0142e9e"
+   },
+   "tds": {
+    "bytes": 101810,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s2-grease-a600p-1-5-tds.pdf",
+    "issued": "2026-08-17",
+    "sha": "56e402dabb28e5bd",
+    "version": "1.9"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_grade": "-2"
+  }
+ },
+ "shell-naturelle-s4-gear-fluid-100": {
+  "docs": {
+   "sds": {
+    "bytes": 252546,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s4-gear-fluid-100-sds.pdf",
+    "sha": "b9f7d4ca21eda42e"
+   },
+   "tds": {
+    "bytes": 97403,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s4-gear-fluid-100-tds.pdf",
+    "issued": "2026-08-14",
+    "sha": "3fd766d7907ad4a1",
+    "version": "1.6"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "919",
+   "viscosity_100c": "14",
+   "viscosity_40c": "100",
+   "viscosity_grade": "100",
+   "viscosity_index": "140"
+  }
+ },
+ "shell-naturelle-s4-gear-fluid-150": {
+  "docs": {
+   "sds": {
+    "bytes": 255278,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s4-gear-fluid-150-sds.pdf",
+    "sha": "8900947814d04316"
+   },
+   "tds": {
+    "bytes": 96834,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s4-gear-fluid-150-tds.pdf",
+    "issued": "2026-08-14",
+    "sha": "2c7153931a6a1837",
+    "version": "1.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "927",
+   "viscosity_100c": "18",
+   "viscosity_40c": "150",
+   "viscosity_grade": "150",
+   "viscosity_index": "135"
+  }
+ },
+ "shell-naturelle-s4-gear-fluid-68": {
+  "docs": {
+   "sds": {
+    "bytes": 251133,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s4-gear-fluid-68-sds.pdf",
+    "sha": "fd0f5833f6468c35"
+   },
+   "tds": {
+    "bytes": 96699,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s4-gear-fluid-68-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "f6355fb6ce8cf810",
+    "version": "1.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "909",
+   "viscosity_100c": "11",
+   "viscosity_40c": "68",
+   "viscosity_grade": "68",
+   "viscosity_index": "140"
+  }
+ },
+ "shell-naturelle-s4-stern-tube-fluid-100": {
+  "docs": {
+   "sds": {
+    "bytes": 270989,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s4-stern-tube-fluid-100-sds.pdf",
+    "sha": "74559ac6fafed2cd"
+   },
+   "tds": {
+    "bytes": 96006,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-naturelle-s4-stern-tube-fluid-100-tds.pdf",
+    "issued": "2026-07-31",
+    "sha": "886ea4a3bce3fb5e",
+    "version": "1.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "flash_point_c": ">230",
+   "pour_point_c": "-30",
+   "viscosity_100c": "13.7",
+   "viscosity_40c": "100",
+   "viscosity_grade": "100",
+   "viscosity_index": "137"
+  }
+ },
+ "shell-nautilus-premium-outboard": {
+  "docs": {
+   "sds": {
+    "bytes": 392626,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-nautilus-premium-outboard-sds.pdf",
+    "sha": "ac7adfa8edb543f4"
+   },
+   "tds": {
+    "bytes": 92654,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-nautilus-premium-outboard-tds.pdf",
+    "issued": "2025-02-07",
+    "sha": "5143c2c4f7acd84b",
+    "version": "1.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "870",
+   "flash_point_c": "70",
+   "pour_point_c": "-35",
+   "sulphated_ash_pct": "0.01",
+   "viscosity_100c": "8.9",
+   "viscosity_40c": "55"
+  }
+ },
+ "shell-omala-s2-g-100": {
+  "docs": {
+   "sds": {
+    "bytes": 549579,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-g-100-sds.pdf",
+    "sha": "2997b4805048ac1e"
+   },
+   "tds": {
+    "bytes": 308160,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-g-100-tds.pdf",
+    "issued": "2025-10-15",
+    "sha": "e7047c227c1194bf",
+    "version": "4.3"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "891",
+   "flash_point_c": "240",
+   "pour_point_c": "-24",
+   "viscosity_100c": "11.4",
+   "viscosity_40c": "100",
+   "viscosity_grade": "100",
+   "viscosity_index": "100"
+  }
+ },
+ "shell-omala-s2-g-150": {
+  "docs": {
+   "sds": {
+    "bytes": 377002,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-g-150-sds.pdf",
+    "sha": "bd76bcfe4142605c"
+   },
+   "tds": {
+    "bytes": 307842,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-g-150-tds.pdf",
+    "issued": "2015-03-30",
+    "sha": "c6518c43027191f0",
+    "version": "4.3"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-omala-s2-g-220": {
+  "docs": {
+   "sds": {
+    "bytes": 342669,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-g-220-sds.pdf",
+    "sha": "6d059751e373bcb9"
+   },
+   "tds": {
+    "bytes": 307837,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-g-220-tds.pdf",
+    "issued": "2015-04-10",
+    "sha": "b45ff70bd7e9f761",
+    "version": "4.2"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-omala-s2-g-68": {
+  "docs": {
+   "sds": {
+    "bytes": 383203,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-g-68-sds.pdf",
+    "sha": "3e50889cd61fcae4"
+   },
+   "tds": {
+    "bytes": 307843,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-g-68-tds.pdf",
+    "issued": "2015-04-10",
+    "sha": "14b85fa1787ba257",
+    "version": "4.2"
+   }
+  },
+  "publisher": "Shell"
+ },
+ "shell-omala-s2-gx-100": {
+  "docs": {
+   "sds": {
+    "bytes": 329150,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-100-sds.pdf",
+    "sha": "aa57ca93f7ac8c8f"
+   },
+   "tds": {
+    "bytes": 99607,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-100-tds.pdf",
+    "issued": "2025-12-05",
+    "sha": "b45737eecc8c5bac",
+    "version": "2.9"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "891",
+   "flash_point_c": ">230",
+   "pour_point_c": "-24",
+   "viscosity_100c": "11.4",
+   "viscosity_40c": "100",
+   "viscosity_index": "99"
+  }
+ },
+ "shell-omala-s2-gx-150": {
+  "docs": {
+   "sds": {
+    "bytes": 347402,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-150-sds.pdf",
+    "sha": "ecfddf984dbd521c"
+   },
+   "tds": {
+    "bytes": 99285,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-150-tds.pdf",
+    "issued": "2025-12-05",
+    "sha": "7d847827425f23ad",
+    "version": "2.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "897",
+   "flash_point_c": ">240",
+   "pour_point_c": "-24",
+   "viscosity_100c": "15",
+   "viscosity_40c": "150",
+   "viscosity_index": "98"
+  }
+ },
+ "shell-omala-s2-gx-220": {
+  "docs": {
+   "sds": {
+    "bytes": 351960,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-220-sds.pdf",
+    "sha": "39e139f2b32e2779"
+   },
+   "tds": {
+    "bytes": 99278,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-220-tds.pdf",
+    "issued": "2025-12-05",
+    "sha": "2024ddb93a7b883c",
+    "version": "2.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "899",
+   "flash_point_c": ">240",
+   "pour_point_c": "-18",
+   "viscosity_100c": "19.4",
+   "viscosity_40c": "220",
+   "viscosity_index": "98"
+  }
+ },
+ "shell-omala-s2-gx-320": {
+  "docs": {
+   "sds": {
+    "bytes": 331430,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-320-sds.pdf",
+    "sha": "85833b08813fbb08"
+   },
+   "tds": {
+    "bytes": 99283,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-320-tds.pdf",
+    "issued": "2025-12-05",
+    "sha": "f7f9d6f3800425d0",
+    "version": "2.9"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "903",
+   "flash_point_c": ">250",
+   "pour_point_c": "-15",
+   "viscosity_100c": "25",
+   "viscosity_40c": "320",
+   "viscosity_index": "98"
+  }
+ },
+ "shell-omala-s2-gx-460": {
+  "docs": {
+   "sds": {
+    "bytes": 338004,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-460-sds.pdf",
+    "sha": "0698f765c611dc6d"
+   },
+   "tds": {
+    "bytes": 99294,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-460-tds.pdf",
+    "issued": "2025-12-05",
+    "sha": "848e8851ba624486",
+    "version": "2.9"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "904",
+   "flash_point_c": ">250",
+   "pour_point_c": "-12",
+   "viscosity_100c": "30.8",
+   "viscosity_40c": "460",
+   "viscosity_index": "97"
+  }
+ },
+ "shell-omala-s2-gx-68": {
+  "docs": {
+   "sds": {
+    "bytes": 335857,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-68-sds.pdf",
+    "sha": "9b0544414b6e7da1"
+   },
+   "tds": {
+    "bytes": 99073,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-68-tds.pdf",
+    "issued": "2025-04-29",
+    "sha": "d18efc1268fce82f",
+    "version": "2.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "885",
+   "flash_point_c": ">230",
+   "pour_point_c": "-24",
+   "viscosity_100c": "8.7",
+   "viscosity_40c": "68",
+   "viscosity_index": "100"
+  }
+ },
+ "shell-omala-s2-gx-680": {
+  "docs": {
+   "sds": {
+    "bytes": 322405,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-680-sds.pdf",
+    "sha": "1e530c1f260c19b4"
+   },
+   "tds": {
+    "bytes": 99186,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s2-gx-680-tds.pdf",
+    "issued": "2025-12-05",
+    "sha": "d7e270e2d3d7055e",
+    "version": "2.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "912",
+   "flash_point_c": ">250",
+   "pour_point_c": "-9",
+   "viscosity_100c": "40",
+   "viscosity_40c": "680",
+   "viscosity_index": "105"
+  }
+ },
+ "shell-omala-s4-gx-220": {
+  "docs": {
+   "sds": {
+    "bytes": 443849,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-gx-220-sds.pdf",
+    "sha": "78b94ba76ac6cd6e"
+   },
+   "tds": {
+    "bytes": 211768,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-gx-220-tds.pdf",
+    "issued": "2020-07-21",
+    "sha": "0f91519fdc706d67",
+    "version": "5.6"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "881",
+   "flash_point_c": "250",
+   "pour_point_c": "-45",
+   "viscosity_100c": "30",
+   "viscosity_40c": "230",
+   "viscosity_index": "160"
+  }
+ },
+ "shell-omala-s4-gxv-150": {
+  "docs": {
+   "sds": {
+    "bytes": 441291,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-gxv-150-sds.pdf",
+    "sha": "6ad85bb80ae511b7"
+   },
+   "tds": {
+    "bytes": 104490,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-gxv-150-tds.pdf",
+    "issued": "2026-06-30",
+    "sha": "3b76c10f37a608c5",
+    "version": "2.0"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "862",
+   "flash_point_c": "240",
+   "pour_point_c": "-45",
+   "viscosity_100c": "22",
+   "viscosity_40c": "150",
+   "viscosity_index": "169"
+  }
+ },
+ "shell-omala-s4-gxv-220": {
+  "docs": {
+   "sds": {
+    "bytes": 305041,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-gxv-220-sds.pdf",
+    "sha": "a28de200372be4c0"
+   },
+   "tds": {
+    "bytes": 104495,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-gxv-220-tds.pdf",
+    "issued": "2026-06-30",
+    "sha": "814d6e018e892fdc",
+    "version": "2.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "864",
+   "flash_point_c": "240",
+   "pour_point_c": "-42",
+   "viscosity_100c": "30",
+   "viscosity_40c": "220",
+   "viscosity_index": "171"
+  }
+ },
+ "shell-omala-s4-gxv-320": {
+  "docs": {
+   "sds": {
+    "bytes": 311507,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-gxv-320-sds.pdf",
+    "sha": "e7cc77cb9f30ac58"
+   },
+   "tds": {
+    "bytes": 105317,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-gxv-320-tds.pdf",
+    "issued": "2026-06-30",
+    "sha": "266d7e87ba2d889c",
+    "version": "2.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "866",
+   "flash_point_c": "240",
+   "pour_point_c": "-42",
+   "viscosity_100c": "37",
+   "viscosity_40c": "320",
+   "viscosity_index": "169"
+  }
+ },
+ "shell-omala-s4-we-220": {
+  "docs": {
+   "sds": {
+    "bytes": 291892,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-we-220-sds.pdf",
+    "sha": "bed994e144a832f5"
+   },
+   "tds": {
+    "bytes": 205186,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-omala-s4-we-220-tds.pdf",
+    "issued": "2021-07-21",
+    "sha": "e066fb19f568eb2e",
+    "version": "4.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "1074",
+   "flash_point_c": "278",
+   "pour_point_c": "-39",
+   "viscosity_100c": "34.4",
+   "viscosity_40c": "222",
+   "viscosity_index": "203"
+  }
+ },
+ "shell-panolin-s2-hydraulic-du-eal-46": {
+  "docs": {
+   "sds": {
+    "bytes": 288095,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s2-hydraulic-du-eal-46-sds.pdf",
+    "sha": "fb80302b21d93a01"
+   },
+   "tds": {
+    "bytes": 523188,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s2-hydraulic-du-eal-46-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "58db34d907b93762",
+    "version": "1.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "flash_point_c": "320",
+   "pour_point_c": "-39",
+   "viscosity_40c": "47.2"
+  }
+ },
+ "shell-panolin-s2-hydraulic-du-eal-68": {
+  "docs": {
+   "sds": {
+    "bytes": 278004,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s2-hydraulic-du-eal-68-sds.pdf",
+    "sha": "07a7ead45ad5abce"
+   },
+   "tds": {
+    "bytes": 523624,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s2-hydraulic-du-eal-68-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "1822b9dfed885597",
+    "version": "1.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "924",
+   "flash_point_c": "320",
+   "pour_point_c": "-39",
+   "viscosity_100c": "12.3",
+   "viscosity_40c": "67.7",
+   "viscosity_grade": "68",
+   "viscosity_index": "183"
+  }
+ },
+ "shell-panolin-s2-hydraulic-eal-32": {
+  "docs": {
+   "sds": {
+    "bytes": 288126,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s2-hydraulic-eal-32-sds.pdf",
+    "sha": "7caba5131ef52c17"
+   },
+   "tds": {
+    "bytes": 505223,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s2-hydraulic-eal-32-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "adfed98e6ad353c9",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "918",
+   "flash_point_c": "246",
+   "pour_point_c": "-39",
+   "viscosity_40c": "32.5"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-15": {
+  "docs": {
+   "sds": {
+    "bytes": 295661,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-15-sds.pdf",
+    "sha": "43878911b2014e41"
+   },
+   "tds": {
+    "bytes": 118746,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-15-tds.pdf",
+    "issued": "2026-10-08",
+    "sha": "32d500f14dbe3ae3",
+    "version": "1.9"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "925",
+   "flash_point_c": "222",
+   "pour_point_c": "-60",
+   "viscosity_100c": "3.9",
+   "viscosity_40c": "15.6",
+   "viscosity_index": "147"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-22": {
+  "docs": {
+   "sds": {
+    "bytes": 297713,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-22-sds.pdf",
+    "sha": "b0850f8dabb20bef"
+   },
+   "tds": {
+    "bytes": 118711,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-22-tds.pdf",
+    "issued": "2026-10-08",
+    "sha": "c0af94d7426afc46",
+    "version": "1.6"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "916",
+   "flash_point_c": "220",
+   "pour_point_c": "-58",
+   "viscosity_100c": "4.5",
+   "viscosity_40c": "20.5",
+   "viscosity_index": "144"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-32": {
+  "docs": {
+   "sds": {
+    "bytes": 289535,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-32-sds.pdf",
+    "sha": "ad5d899b7ef0bc97"
+   },
+   "tds": {
+    "bytes": 118971,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-32-tds.pdf",
+    "issued": "2026-10-08",
+    "sha": "2e3ac323c8ba588d",
+    "version": "1.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "915",
+   "flash_point_c": "240",
+   "pour_point_c": "-58",
+   "viscosity_100c": "6.3",
+   "viscosity_40c": "33.3",
+   "viscosity_index": "153"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-46": {
+  "docs": {
+   "sds": {
+    "bytes": 299940,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-46-sds.pdf",
+    "sha": "6b35458274448441"
+   },
+   "tds": {
+    "bytes": 119723,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-46-tds.pdf",
+    "issued": "2026-10-08",
+    "sha": "d1b863f273c88758",
+    "version": "1.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "916",
+   "flash_point_c": "240",
+   "pour_point_c": "-60",
+   "viscosity_100c": "8.5",
+   "viscosity_40c": "46.9",
+   "viscosity_index": "162"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-68": {
+  "docs": {
+   "sds": {
+    "bytes": 300019,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-68-sds.pdf",
+    "sha": "b82cd2ffce6f238a"
+   },
+   "tds": {
+    "bytes": 112547,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-68-tds.pdf",
+    "issued": "2026-10-08",
+    "sha": "a5904b2b4b314c88",
+    "version": "1.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "917",
+   "flash_point_c": "257",
+   "pour_point_c": "-55",
+   "viscosity_100c": "11.1",
+   "viscosity_40c": "68.6",
+   "viscosity_index": "162"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-eal-15": {
+  "docs": {
+   "sds": {
+    "bytes": 340860,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-15-sds.pdf",
+    "sha": "bfb618fe3d76d843"
+   },
+   "tds": {
+    "bytes": 117737,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-15-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "aa39b73927b5e979",
+    "version": "1.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "906",
+   "flash_point_c": "226",
+   "pour_point_c": "-36",
+   "viscosity_100c": "4",
+   "viscosity_40c": "16.5",
+   "viscosity_index": "147"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-eal-22": {
+  "docs": {
+   "sds": {
+    "bytes": 341120,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-22-sds.pdf",
+    "sha": "adf1250f7afa77dd"
+   },
+   "tds": {
+    "bytes": 117578,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-22-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "9b7e01431cc209c4",
+    "version": "1.6"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "915",
+   "flash_point_c": "245",
+   "pour_point_c": "-57",
+   "viscosity_100c": "5",
+   "viscosity_40c": "23",
+   "viscosity_index": "148"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-eal-32": {
+  "docs": {
+   "sds": {
+    "bytes": 270217,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-32-sds.pdf",
+    "sha": "4058a789dad6f02a"
+   },
+   "tds": {
+    "bytes": 117580,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-32-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "4d72a8112f3612ee",
+    "version": "1.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "flash_point_c": "253",
+   "pour_point_c": "-54",
+   "viscosity_100c": "6.50",
+   "viscosity_40c": "33.30",
+   "viscosity_index": "164"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-eal-46": {
+  "docs": {
+   "sds": {
+    "bytes": 279617,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-46-sds.pdf",
+    "sha": "f1f748584ec36e81"
+   },
+   "tds": {
+    "bytes": 117736,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-46-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "5b97b613f69bb895",
+    "version": "1.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "919",
+   "flash_point_c": "259",
+   "pour_point_c": "-51",
+   "viscosity_100c": "8.60",
+   "viscosity_40c": "46.30",
+   "viscosity_index": "166"
+  }
+ },
+ "shell-panolin-s4-hlp-synth-eal-68": {
+  "docs": {
+   "sds": {
+    "bytes": 340848,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-68-sds.pdf",
+    "sha": "d111d6def547e863"
+   },
+   "tds": {
+    "bytes": 117750,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hlp-synth-eal-68-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "1ace669047c20742",
+    "version": "1.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "flash_point_c": "222",
+   "pour_point_c": "-48",
+   "viscosity_100c": "12",
+   "viscosity_40c": "69",
+   "viscosity_index": "171"
+  }
+ },
+ "shell-panolin-s4-hydraulic-os-eal-15": {
+  "docs": {
+   "sds": {
+    "bytes": 283851,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hydraulic-os-eal-15-sds.pdf",
+    "sha": "b3b572e15fe43993"
+   },
+   "tds": {
+    "bytes": 103985,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hydraulic-os-eal-15-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "7ba35492130e87d5",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "flash_point_c": "220",
+   "pour_point_c": "-50",
+   "viscosity_40c": "16.4"
+  }
+ },
+ "shell-panolin-s4-hydraulic-os-eal-22": {
+  "docs": {
+   "sds": {
+    "bytes": 285520,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hydraulic-os-eal-22-sds.pdf",
+    "sha": "374055bf620fea4b"
+   },
+   "tds": {
+    "bytes": 104062,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hydraulic-os-eal-22-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "134b64c61e26f42d",
+    "version": "1.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "flash_point_c": "220",
+   "pour_point_c": "-54",
+   "viscosity_40c": "20.7"
+  }
+ },
+ "shell-panolin-s4-hydraulic-os-eal-32": {
+  "docs": {
+   "sds": {
+    "bytes": 281984,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hydraulic-os-eal-32-sds.pdf",
+    "sha": "96b1d64d2f79a24d"
+   },
+   "tds": {
+    "bytes": 104085,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hydraulic-os-eal-32-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "cca33754f9101d7e",
+    "version": "1.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "913",
+   "flash_point_c": "232",
+   "pour_point_c": "-50",
+   "viscosity_40c": "33.8"
+  }
+ },
+ "shell-panolin-s4-hydraulic-os-eal-5": {
+  "docs": {
+   "sds": {
+    "bytes": 425043,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hydraulic-os-eal-5-sds.pdf",
+    "sha": "d0055c0d487ac2b0"
+   },
+   "tds": {
+    "bytes": 298969,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s4-hydraulic-os-eal-5-tds.pdf",
+    "issued": "2026-08-05",
+    "sha": "531b547e76b39324",
+    "version": "1.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "864",
+   "flash_point_c": "150",
+   "pour_point_c": "-30",
+   "viscosity_40c": "5.5"
+  }
+ },
+ "shell-panolin-s5-grease-eal-v120p-2": {
+  "docs": {
+   "sds": {
+    "bytes": 205410,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s5-grease-eal-v120p-2-sds.pdf",
+    "sha": "b510278a1f4a03db"
+   },
+   "tds": {
+    "bytes": 110029,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-panolin-s5-grease-eal-v120p-2-tds.pdf",
+    "issued": "2026-08-03",
+    "sha": "93d19abc2f16573a",
+    "version": "1.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "viscosity_100c": "19",
+   "viscosity_40c": "120",
+   "viscosity_grade": "2"
+  }
+ },
+ "shell-refrigeration-oil-s4-fr-f-100": {
+  "docs": {
+   "sds": {
+    "bytes": 323979,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-f-100-sds.pdf",
+    "sha": "d8c723b36861818b"
+   },
+   "tds": {
+    "bytes": 93762,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-f-100-tds.pdf",
+    "issued": "2019-09-26",
+    "sha": "c1fb0a1c07d1b86e",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "984",
+   "flash_point_c": "230",
+   "pour_point_c": "-42",
+   "viscosity_100c": "10.7",
+   "viscosity_40c": "94",
+   "viscosity_grade": "100"
+  }
+ },
+ "shell-refrigeration-oil-s4-fr-f-32": {
+  "docs": {
+   "sds": {
+    "bytes": 333757,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-f-32-sds.pdf",
+    "sha": "b98be83fd57b7cdf"
+   },
+   "tds": {
+    "bytes": 93759,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-f-32-tds.pdf",
+    "issued": "2019-09-26",
+    "sha": "4033d260d09f5dd7",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "1018",
+   "flash_point_c": "220",
+   "pour_point_c": "-54",
+   "viscosity_100c": "6",
+   "viscosity_40c": "31",
+   "viscosity_grade": "32"
+  }
+ },
+ "shell-refrigeration-oil-s4-fr-f-68": {
+  "docs": {
+   "sds": {
+    "bytes": 321279,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-f-68-sds.pdf",
+    "sha": "fc8178b6ef2e1433"
+   },
+   "tds": {
+    "bytes": 93761,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-f-68-tds.pdf",
+    "issued": "2019-09-26",
+    "sha": "7068752c79da432c",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "991",
+   "flash_point_c": "230",
+   "pour_point_c": "-42",
+   "viscosity_100c": "8.8",
+   "viscosity_40c": "66",
+   "viscosity_grade": "68"
+  }
+ },
+ "shell-refrigeration-oil-s4-fr-v-32": {
+  "docs": {
+   "sds": {
+    "bytes": 430970,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-v-32-sds.pdf",
+    "sha": "aba90ccc5d69f1a9"
+   },
+   "tds": {
+    "bytes": 94420,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-v-32-tds.pdf",
+    "issued": "2019-09-26",
+    "sha": "cc49f071b791abf0",
+    "version": "2.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "870",
+   "flash_point_c": "180",
+   "pour_point_c": "-45",
+   "viscosity_100c": "4.1",
+   "viscosity_40c": "29",
+   "viscosity_grade": "32"
+  }
+ },
+ "shell-refrigeration-oil-s4-fr-v-68": {
+  "docs": {
+   "sds": {
+    "bytes": 316604,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-v-68-sds.pdf",
+    "sha": "62b5eafedcb7a9ed"
+   },
+   "tds": {
+    "bytes": 94413,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-refrigeration-oil-s4-fr-v-68-tds.pdf",
+    "issued": "2019-09-26",
+    "sha": "9490103af58eb878",
+    "version": "2.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "871",
+   "flash_point_c": "190",
+   "pour_point_c": "-39",
+   "viscosity_100c": "6.2",
+   "viscosity_40c": "68",
+   "viscosity_grade": "68"
+  }
+ },
+ "shell-rimula-r3-30": {
+  "docs": {
+   "sds": {
+    "bytes": 547281,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r3-30-sds.pdf",
+    "sha": "a31613d2ad66600e"
+   },
+   "tds": {
+    "bytes": 1090931,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r3-30-tds.pdf",
+    "issued": "2024-05-22",
+    "sha": "41fbe5d3bd8a3052",
+    "version": "1.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "890",
+   "flash_point_c": "242",
+   "pour_point_c": "-18",
+   "viscosity_100c": "11",
+   "viscosity_40c": "93",
+   "viscosity_index": "103"
   }
  },
  "shell-rimula-r4-l-15w-40": {
   "docs": {
+   "sds": {
+    "bytes": 315867,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r4-l-15w-40-sds.pdf",
+    "sha": "0312172a03083f52"
+   },
    "tds": {
     "bytes": 1096497,
     "checked": "2026-12-24",
     "file": "assets/docs/products/shell-rimula-r4-l-15w-40-tds.pdf",
     "issued": "2026-09-23",
-    "sha": "1d7fc041b317e576"
+    "sha": "1d7fc041b317e576",
+    "version": "2.6"
    }
   },
   "publisher": "Shell",
   "values": {
    "base_number": "10",
    "density_15c": "876",
-   "flash_point_c": "0",
-   "pour_point_c": "0",
+   "flash_point_c": "236",
+   "pour_point_c": "-35",
    "sulphated_ash_pct": "1.0",
-   "viscosity_100c": "0",
-   "viscosity_40c": "0",
+   "viscosity_100c": "15.3",
+   "viscosity_40c": "115",
    "viscosity_index": "139"
   }
  },
- "shell-tellus-s2-vx-46": {
+ "shell-rimula-r4-x-15w-40": {
   "docs": {
-   "tds": {
-    "bytes": 801834,
+   "sds": {
+    "bytes": 359920,
     "checked": "2026-12-24",
-    "file": "assets/docs/products/shell-tellus-s2-vx-46-tds.pdf",
+    "file": "assets/docs/products/shell-rimula-r4-x-15w-40-sds.pdf",
+    "sha": "625c595d7e55e8de"
+   },
+   "tds": {
+    "bytes": 1095242,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r4-x-15w-40-tds.pdf",
+    "issued": "2026-09-23",
+    "sha": "ac6fd86a5e7da8ce",
+    "version": "5.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "10.5",
+   "density_15c": "881",
+   "flash_point_c": "230",
+   "pour_point_c": "-36",
+   "sulphated_ash_pct": "1.45",
+   "viscosity_100c": "14.7",
+   "viscosity_40c": "109",
+   "viscosity_index": "139"
+  }
+ },
+ "shell-rimula-r5-le-10w-40": {
+  "docs": {
+   "sds": {
+    "bytes": 311484,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r5-le-10w-40-sds.pdf",
+    "sha": "1c721de1a3c405be"
+   },
+   "tds": {
+    "bytes": 122878,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r5-le-10w-40-tds.pdf",
+    "issued": "2026-09-23",
+    "sha": "a2f02fb88f5b7a52",
+    "version": "2.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "10",
+   "density_15c": "862",
+   "flash_point_c": "237",
+   "pour_point_c": "-42",
+   "sulphated_ash_pct": "1",
+   "viscosity_100c": "14.8",
+   "viscosity_40c": "102",
+   "viscosity_index": "152"
+  }
+ },
+ "shell-rimula-r6-lm-10w-40": {
+  "docs": {
+   "sds": {
+    "bytes": 532788,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r6-lm-10w-40-sds.pdf",
+    "sha": "a8f94ac923bb1319"
+   },
+   "tds": {
+    "bytes": 120411,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r6-lm-10w-40-tds.pdf",
+    "issued": "2026-11-23",
+    "sha": "f4caf5c43115a8c5",
+    "version": "5.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "9.5",
+   "density_15c": "850",
+   "flash_point_c": "251",
+   "pour_point_c": "-39",
+   "sulphated_ash_pct": "0.9",
+   "viscosity_100c": "13",
+   "viscosity_40c": "82"
+  }
+ },
+ "shell-rimula-r6-m-10w-40": {
+  "docs": {
+   "sds": {
+    "bytes": 345914,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r6-m-10w-40-sds.pdf",
+    "sha": "b2497212393f4206"
+   },
+   "tds": {
+    "bytes": 122641,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rimula-r6-m-10w-40-tds.pdf",
+    "issued": "2026-10-15",
+    "sha": "1e3ecd784df79f3e",
+    "version": "5.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "base_number": "13",
+   "density_15c": "848",
+   "flash_point_c": "256",
+   "sulphated_ash_pct": "1.5",
+   "viscosity_100c": "13.2",
+   "viscosity_40c": "83.2",
+   "viscosity_index": "160"
+  }
+ },
+ "shell-rotella-dd-40": {
+  "docs": {
+   "sds": {
+    "bytes": 306678,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rotella-dd-40-sds.pdf",
+    "sha": "16175cd3f57398e7"
+   },
+   "tds": {
+    "bytes": 92586,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-rotella-dd-40-tds.pdf",
+    "issued": "2024-04-05",
+    "sha": "ac6badf52b05c61a",
+    "version": "1.2"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "899",
+   "flash_point_c": "250",
+   "pour_point_c": "-15",
+   "viscosity_100c": "14.4",
+   "viscosity_40c": "138",
+   "viscosity_grade": "40",
+   "viscosity_index": "103"
+  }
+ },
+ "shell-sirius-x-40": {
+  "docs": {
+   "sds": {
+    "bytes": 384294,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-sirius-x-40-sds.pdf",
+    "sha": "e28e380e9ed18c07"
+   },
+   "tds": {
+    "bytes": 93090,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-sirius-x-40-tds.pdf",
+    "issued": "2026-02-12",
+    "sha": "987d04739dd2ed24",
+    "version": "1.1"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "890",
+   "flash_point_c": "230",
+   "pour_point_c": "-18",
+   "sulphated_ash_pct": "1.85",
+   "viscosity_100c": "14",
+   "viscosity_40c": "139",
+   "viscosity_grade": "40"
+  }
+ },
+ "shell-spirax-s3-ax-80w-90": {
+  "docs": {
+   "sds": {
+    "bytes": 370969,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-spirax-s3-ax-80w-90-sds.pdf",
+    "sha": "15f31c4b80429bea"
+   },
+   "tds": {
+    "bytes": 105405,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-spirax-s3-ax-80w-90-tds.pdf",
+    "issued": "2024-08-12",
+    "sha": "a347109d3cf7c2f5",
+    "version": "3.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "900",
+   "flash_point_c": "220",
+   "pour_point_c": "-30",
+   "viscosity_100c": "16.8",
+   "viscosity_40c": "169",
+   "viscosity_grade": "80W-90"
+  }
+ },
+ "shell-spirax-s4-atf-hdx": {
+  "docs": {
+   "sds": {
+    "bytes": 308240,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-spirax-s4-atf-hdx-sds.pdf",
+    "sha": "f540a72fbf04f042"
+   },
+   "tds": {
+    "bytes": 118444,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-spirax-s4-atf-hdx-tds.pdf",
+    "issued": "2025-07-09",
+    "sha": "7d8845f7970f4e55",
+    "version": "1.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "847",
+   "flash_point_c": "180",
+   "pour_point_c": "-48",
+   "viscosity_100c": "7.6",
+   "viscosity_40c": "37.0",
+   "viscosity_index": "180"
+  }
+ },
+ "shell-spirax-s4-txm": {
+  "docs": {
+   "sds": {
+    "bytes": 388648,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-spirax-s4-txm-sds.pdf",
+    "sha": "5426fb0bafee02f3"
+   },
+   "tds": {
+    "bytes": 97948,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-spirax-s4-txm-tds.pdf",
+    "issued": "2025-12-02",
+    "sha": "483e1d83c3f6c870",
+    "version": "5.0"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "882",
+   "flash_point_c": "220",
+   "pour_point_c": "-42",
+   "viscosity_100c": "9.4",
+   "viscosity_40c": "60",
+   "viscosity_grade": "10W-30",
+   "viscosity_index": "138"
+  }
+ },
+ "shell-tellus-s2-m-32": {
+  "docs": {
+   "sds": {
+    "bytes": 548509,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-m-32-sds.pdf",
+    "sha": "08aeba6abf35dff4"
+   },
+   "tds": {
+    "bytes": 145020,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-m-32-tds.pdf",
+    "issued": "2025-08-27",
+    "sha": "c8690cb71013225e",
+    "version": "3.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "875",
+   "flash_point_c": "218",
+   "pour_point_c": "-30",
+   "viscosity_100c": "5.4",
+   "viscosity_40c": "32",
+   "viscosity_grade": "32",
+   "viscosity_index": "99"
+  }
+ },
+ "shell-tellus-s2-m-46": {
+  "docs": {
+   "sds": {
+    "bytes": 549085,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-m-46-sds.pdf",
+    "sha": "51938b71da1e2a38"
+   },
+   "tds": {
+    "bytes": 145041,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-m-46-tds.pdf",
+    "issued": "2025-08-27",
+    "sha": "98531b03b1b3511e",
+    "version": "3.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "879",
+   "flash_point_c": "230",
+   "pour_point_c": "-30",
+   "viscosity_100c": "6.7",
+   "viscosity_40c": "46",
+   "viscosity_grade": "46",
+   "viscosity_index": "98"
+  }
+ },
+ "shell-tellus-s2-mx-32": {
+  "docs": {
+   "sds": {
+    "bytes": 376738,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-mx-32-sds.pdf",
+    "sha": "b6787eafdf0df68c"
+   },
+   "tds": {
+    "bytes": 1049846,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-mx-32-tds.pdf",
     "issued": "2026-09-18",
-    "sha": "556d9f75d8ec3bcf"
+    "sha": "6509143401dbaa4d",
+    "version": "4.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "854",
+   "flash_point_c": "220",
+   "pour_point_c": "-30",
+   "viscosity_100c": "5.4",
+   "viscosity_40c": "32",
+   "viscosity_index": "105"
+  }
+ },
+ "shell-tellus-s2-mx-46": {
+  "docs": {
+   "sds": {
+    "bytes": 380296,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-mx-46-sds.pdf",
+    "sha": "cca91cab5ebba165"
+   },
+   "tds": {
+    "bytes": 1049867,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-mx-46-tds.pdf",
+    "issued": "2026-09-18",
+    "sha": "1c71d69967396362",
+    "version": "4.4"
    }
   },
   "publisher": "Shell",
   "values": {
    "density_15c": "856",
-   "flash_point_c": "0",
-   "pour_point_c": "0",
+   "flash_point_c": "230",
+   "pour_point_c": "-30",
+   "viscosity_100c": "6.9",
+   "viscosity_40c": "46",
+   "viscosity_index": "105"
+  }
+ },
+ "shell-tellus-s2-v-46": {
+  "docs": {
+   "sds": {
+    "bytes": 353996,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-v-46-sds.pdf",
+    "sha": "6609af6c01af0f3c"
+   },
+   "tds": {
+    "bytes": 152985,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-v-46-tds.pdf",
+    "issued": "2025-08-27",
+    "sha": "cff1bdf13ecb327e",
+    "version": "3.7"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "872",
+   "flash_point_c": "225",
+   "pour_point_c": "-36",
    "viscosity_100c": "7.9",
    "viscosity_40c": "46",
-   "viscosity_index": "2"
+   "viscosity_grade": "46",
+   "viscosity_index": "143"
+  }
+ },
+ "shell-tellus-s2-v-68": {
+  "docs": {
+   "sds": {
+    "bytes": 351247,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-v-68-sds.pdf",
+    "sha": "d31076bbde52ccfa"
+   },
+   "tds": {
+    "bytes": 152903,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-v-68-tds.pdf",
+    "issued": "2025-08-27",
+    "sha": "770316fffcbe54b9",
+    "version": "3.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "877",
+   "flash_point_c": "225",
+   "pour_point_c": "-30",
+   "viscosity_100c": "10.5",
+   "viscosity_40c": "68",
+   "viscosity_grade": "68",
+   "viscosity_index": "142"
+  }
+ },
+ "shell-tellus-s2-vx-100": {
+  "docs": {
+   "sds": {
+    "bytes": 352624,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-100-sds.pdf",
+    "sha": "309dccafdbb394f0"
+   },
+   "tds": {
+    "bytes": 200881,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-100-tds.pdf",
+    "issued": "2025-04-07",
+    "sha": "fbc002f830e9ea8d",
+    "version": "4.6"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "870",
+   "flash_point_c": "230",
+   "pour_point_c": "-30",
+   "viscosity_100c": "14.0",
+   "viscosity_40c": "100",
+   "viscosity_index": "143"
+  }
+ },
+ "shell-tellus-s2-vx-15": {
+  "docs": {
+   "sds": {
+    "bytes": 334373,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-15-sds.pdf",
+    "sha": "b8ebe01523bd7dad"
+   },
+   "tds": {
+    "bytes": 790556,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-15-tds.pdf",
+    "issued": "2017-01-03",
+    "sha": "49ce48d4b7f50fc7",
+    "version": "4.3"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "820",
+   "flash_point_c": "200",
+   "pour_point_c": "-42",
+   "viscosity_100c": "3.7",
+   "viscosity_40c": "15",
+   "viscosity_index": "143"
+  }
+ },
+ "shell-tellus-s2-vx-22": {
+  "docs": {
+   "sds": {
+    "bytes": 382427,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-22-sds.pdf",
+    "sha": "79835cd31a050b65"
+   },
+   "tds": {
+    "bytes": 341488,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-22-tds.pdf",
+    "issued": "2024-05-03",
+    "sha": "eaf3a8802d0ac991",
+    "version": "4.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "835",
+   "flash_point_c": "210",
+   "pour_point_c": "-42",
+   "viscosity_100c": "4.8",
+   "viscosity_40c": "22",
+   "viscosity_index": "143"
+  }
+ },
+ "shell-tellus-s2-vx-32": {
+  "docs": {
+   "sds": {
+    "bytes": 359542,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-32-sds.pdf",
+    "sha": "ac519d035c8f1ec1"
+   },
+   "tds": {
+    "bytes": 801687,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-32-tds.pdf",
+    "issued": "2026-09-18",
+    "sha": "70ea1a1428eb1a15",
+    "version": "4.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "854",
+   "flash_point_c": "215",
+   "pour_point_c": "-39",
+   "viscosity_100c": "6.1",
+   "viscosity_40c": "32",
+   "viscosity_index": "143"
+  }
+ },
+ "shell-tellus-s2-vx-46": {
+  "docs": {
+   "sds": {
+    "bytes": 375739,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-46-sds.pdf",
+    "sha": "ab449983f47b017c"
+   },
+   "tds": {
+    "bytes": 801834,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-46-tds.pdf",
+    "issued": "2026-09-18",
+    "sha": "556d9f75d8ec3bcf",
+    "version": "4.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "856",
+   "flash_point_c": "220",
+   "pour_point_c": "-36",
+   "viscosity_100c": "7.9",
+   "viscosity_40c": "46",
+   "viscosity_index": "143"
+  }
+ },
+ "shell-tellus-s2-vx-68": {
+  "docs": {
+   "sds": {
+    "bytes": 362388,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-68-sds.pdf",
+    "sha": "87bc5a94ba211fc3"
+   },
+   "tds": {
+    "bytes": 201069,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s2-vx-68-tds.pdf",
+    "issued": "2025-04-07",
+    "sha": "f55451343e9f6c75",
+    "version": "4.6"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "860",
+   "flash_point_c": "230",
+   "pour_point_c": "-30",
+   "viscosity_100c": "10.5",
+   "viscosity_40c": "68",
+   "viscosity_index": "143"
+  }
+ },
+ "shell-tellus-s3-m-32": {
+  "docs": {
+   "sds": {
+    "bytes": 345228,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s3-m-32-sds.pdf",
+    "sha": "6181e6ef843ce78a"
+   },
+   "tds": {
+    "bytes": 162055,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s3-m-32-tds.pdf",
+    "issued": "2026-09-24",
+    "sha": "04a7f520a1bdf1c5",
+    "version": "4.5"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "855",
+   "flash_point_c": "215",
+   "pour_point_c": "-33",
+   "viscosity_100c": "5.5",
+   "viscosity_40c": "32",
+   "viscosity_grade": "32",
+   "viscosity_index": "105"
+  }
+ },
+ "shell-tellus-s3-m-46": {
+  "docs": {
+   "sds": {
+    "bytes": 361096,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s3-m-46-sds.pdf",
+    "sha": "aed1655c1a577780"
+   },
+   "tds": {
+    "bytes": 170605,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s3-m-46-tds.pdf",
+    "issued": "2026-09-24",
+    "sha": "4b8628c21b5a5af4",
+    "version": "4.4"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "865",
+   "flash_point_c": "220",
+   "pour_point_c": "-33",
+   "viscosity_100c": "6.8",
+   "viscosity_40c": "46",
+   "viscosity_grade": "46",
+   "viscosity_index": "105"
+  }
+ },
+ "shell-tellus-s3-v-46": {
+  "docs": {
+   "sds": {
+    "bytes": 405854,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s3-v-46-sds.pdf",
+    "sha": "31b571d4b4880bac"
+   },
+   "tds": {
+    "bytes": 218842,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s3-v-46-tds.pdf",
+    "issued": "2025-08-27",
+    "sha": "df7059cc9365f596",
+    "version": "5.8"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "870",
+   "flash_point_c": "210",
+   "pour_point_c": "-39",
+   "viscosity_100c": "8.4",
+   "viscosity_40c": "46",
+   "viscosity_index": "162"
+  }
+ },
+ "shell-tellus-s4-vx-32": {
+  "docs": {
+   "sds": {
+    "bytes": 429674,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s4-vx-32-sds.pdf",
+    "sha": "55b31080087c7fdc"
+   },
+   "tds": {
+    "bytes": 102788,
+    "checked": "2026-12-24",
+    "file": "assets/docs/products/shell-tellus-s4-vx-32-tds.pdf",
+    "issued": "2025-01-20",
+    "sha": "5aa8f89ef873c084",
+    "version": "1.0"
+   }
+  },
+  "publisher": "Shell",
+  "values": {
+   "density_15c": "890",
+   "flash_point_c": "100",
+   "pour_point_c": "-60",
+   "viscosity_100c": "9.93",
+   "viscosity_40c": "32",
+   "viscosity_index": "300"
   }
  }
 }
