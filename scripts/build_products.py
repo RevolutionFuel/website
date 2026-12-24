@@ -251,7 +251,7 @@ def doc_links(p, slug_, docs, sheets, P):
              for g, d in sorted(per.items(), key=lambda kv: [int(x) if x.isdigit() else x.lower() for x in re.split(r"(\d+)", kv[0])])
              if d.get("file") and (ROOT / d["file"]).exists()]
     if links:
-        out.append(f'<li class="pc-sds-grades"><span class="pc-doc pc-doc-plain">Safety data sheets (PDF)</span> <span>{" &middot; ".join(links)}</span></li>')
+        out.append(f'<li class="pc-sds-grades"><span class="pc-doc-plain">Safety data sheets (PDF), by grade:</span> <span>{" &middot; ".join(links)}</span></li>')
     return f'<ul class="pc-docs">{"".join(out)}</ul>' if out else ""
 
 
