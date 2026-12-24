@@ -246,6 +246,12 @@ def doc_links(p, slug_, docs, sheets, P):
         bits = [x for x in (pub, f"version {ver}" if ver else None, issued) if x]
         out.append(f'<li><a class="pc-doc" href="{P}{esc(path)}" target="_blank" rel="noopener">{what} (PDF)</a>'
                    f'{(" <span>" + esc(", ".join(bits)) + "</span>") if bits else ""}</li>')
+    per = sheets.get(slug_, {}).get("sds_grades") or {}           # a series with one safety data sheet per grade
+    links = [f'<a href="{P}{esc(d["file"])}" target="_blank" rel="noopener">{esc(g)}</a>'
+             for g, d in sorted(per.items(), key=lambda kv: [int(x) if x.isdigit() else x.lower() for x in re.split(r"(\d+)", kv[0])])
+             if d.get("file") and (ROOT / d["file"]).exists()]
+    if links:
+        out.append(f'<li class="pc-sds-grades"><span class="pc-doc pc-doc-plain">Safety data sheets (PDF)</span> <span>{" &middot; ".join(links)}</span></li>')
     return f'<ul class="pc-docs">{"".join(out)}</ul>' if out else ""
 
 

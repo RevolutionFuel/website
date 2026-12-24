@@ -12,6 +12,10 @@ on:
         description: "Only these product slugs (comma-separated), or leave empty for all"
         required: false
         default: ""
+      mobil_sds:
+        description: "Also fetch Mobil's safety data sheets (slow: about 15 minutes)"
+        required: false
+        default: "yes"
   schedule:
     - cron: "17 4 3 * *"
 
@@ -42,6 +46,15 @@ jobs:
           else
             python3 scripts/product_datasheets.py
           fi
+      - uses: actions/setup-node@v4
+        if: inputs.mobil_sds != 'no'
+        with:
+          node-version: "22"
+      - name: Fetch Mobil's safety data sheets (ExxonMobil's SDS search)
+        if: inputs.mobil_sds != 'no'
+        run: |
+          npm i --no-save --silent puppeteer@23 >/dev/null 2>&1
+          node tools/datasheets/mobil-sds.mjs
       - name: Keep the sheets' text for writing the descriptions (30 days)
         uses: actions/upload-artifact@v4
         with:
