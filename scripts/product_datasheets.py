@@ -88,7 +88,7 @@ def search(name, tok):
         if not m or norm(re.sub(r"<[^>]+>", "", m.group(1))) != norm(name):
             continue
         links = {}
-        for href, kind in re.findall(r'href="(/DocumentManagement/DocumentRequest/\d+\?[^"]*Type=(TDS|MSDS))"[^>]*>\s*EN\s*<', row):
+        for href, kind in re.findall(r'href="(/DocumentManagement/DocumentRequest/\d+\?[^"]*Type=(TDS|MSDS))"[^>]*>\s*(?:<span[^>]*>)?\s*EN\s*<', row):
             links.setdefault("tds" if kind == "TDS" else "sds", html.unescape(href))
         return links, token(page) or tok
     return {}, token(page) or tok
