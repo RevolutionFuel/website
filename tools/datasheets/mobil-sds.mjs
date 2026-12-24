@@ -73,7 +73,13 @@ async function search(page, name) {
     all.push(...await rowsOnPage(page));
   }
   lap(`read ${all.length} rows`);
-  const uk = all.filter((r) => r.url && /EM - GB SDS/.test(r.form) && /English \(United Kingdom\)/.test(r.lang) && norm(r.mat) === norm(name));
+  // the same product, allowing for 'Oil' and the trademark wording (Mobil DTE Heavy = MOBIL DTE OIL HEAVY);
+  // never the (MSC) or other variants with extra words
+  const toks = (x) => norm(x).split(' ').filter((w) => !['oil', 'series'].includes(w));
+  const same = (m) => { const a = toks(m), b = toks(name); return a.length === b.length && a.every((w, i) => w === b[i]); };
+  const english = (r) => /English \(United Kingdom\)/.test(r.lang);
+  let uk = all.filter((r) => r.url && /EM - GB SDS/.test(r.form) && english(r) && same(r.mat));
+  if (!uk.length) uk = all.filter((r) => r.url && /EM - EU SDS - Ireland/.test(r.form) && english(r) && same(r.mat));   // Irish English edition
   for (const re of MAKERS) {
     const hit = uk.find((r) => re.test(r.maker));
     if (hit) return hit.url;
