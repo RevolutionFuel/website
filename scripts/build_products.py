@@ -213,16 +213,38 @@ def values_table(p, rng):
             f'<p class="pc-note">{note}</p></section>')
 
 
-def doc_links(p, docs, P):
-    out = []
+def doc_links(p, slug_, docs, sheets, P):
+    """Data sheet buttons: the site's copies fetched by product_datasheets.py (products/datasheets.json), and any
+    row in product_documents (public = true, with a file_path) for sheets added by hand."""
+    found = []
+    for kind, d in (sheets.get(slug_, {}).get("docs") or {}).items():
+        found.append((kind, d.get("file"), sheets[slug_].get("publisher"), d.get("version"), d.get("issued")))
     for d in docs:
-        if d.get("product_id") != p.get("id") or not d.get("file_path"):
+        if d.get("product_id") == p.get("id") and d.get("file_path") and d["kind"] not in {k for k, *_ in found}:
+            found.append((d["kind"], d["file_path"], d.get("publisher"), d.get("version"), d.get("issued")))
+    out = []
+    for kind, path, pub, ver, issued in sorted(found, key=lambda x: x[0] != "tds"):
+        if not path or not (ROOT / path).exists():
             continue
-        what = "Technical data sheet" if d["kind"] == "tds" else "Safety data sheet"
-        bits = [x for x in (d.get("publisher"), f"version {d['version']}" if d.get("version") else None, d.get("issued")) if x]
-        out.append(f'<li><a class="pc-doc" href="{P}{esc(d["file_path"])}" download>{what} (PDF)</a>'
+        what = "Technical data sheet" if kind == "tds" else "Safety data sheet"
+        bits = [x for x in (pub, f"version {ver}" if ver else None, issued) if x]
+        out.append(f'<li><a class="pc-doc" href="{P}{esc(path)}" target="_blank" rel="noopener">{what} (PDF)</a>'
                    f'{(" <span>" + esc(", ".join(bits)) + "</span>") if bits else ""}</li>')
     return f'<ul class="pc-docs">{"".join(out)}</ul>' if out else ""
+
+
+def with_sheet_values(p, slug_, sheets):
+    """Typical values from the product's data sheet fill any the database doesn't have."""
+    vals = sheets.get(slug_, {}).get("values") or {}
+    if not vals:
+        return p
+    q = dict(p)
+    for k, v in vals.items():
+        if q.get(k) in (None, ""):
+            q[k] = v
+    if not p.get("spec_source") or any(p.get(k) in (None, "") for k in vals):
+        q["spec_source"] = p.get("spec_source") if all(p.get(k) not in (None, "") for k in vals) else "the manufacturer's technical data sheet"
+    return q
 
 
 def generated_summary(it):
@@ -235,10 +257,11 @@ def generated_summary(it):
     return f"{label(p)}: ask us about availability and delivery at the yacht's next port."
 
 
-def product_page(i, items, side, gloss, docs, range_slugs):
+def product_page(i, items, side, gloss, docs, sheets, range_slugs):
     P = "../../"
     it = items[i]
-    p, s, rng = it["p"], it["slug"], it["range"]
+    s, rng = it["slug"], it["range"]
+    p = with_sheet_values(it["p"], s, sheets)
     name = label(p)
     prev_i, next_i = (items[i - 1] if i > 0 else None), (items[i + 1] if i + 1 < len(items) else None)
     summary = p.get("public_summary")
@@ -286,7 +309,7 @@ def product_page(i, items, side, gloss, docs, range_slugs):
         <p class="gt-kicker">{esc(kicker)}</p>
         <h1>{esc(name)}</h1>
         {intro}
-        {doc_links(p, docs, P)}
+        {doc_links(p, s, docs, sheets, P)}
         {values_table(p, rng)}
         {extra}
         {('<ul class="gt-more">' + "".join(more) + '</ul>') if more else ''}
@@ -309,11 +332,12 @@ def product_page(i, items, side, gloss, docs, range_slugs):
     return doc(P, title, desc, f"products/{s}/", crumbs, main_html, side, s, crumbs_ld)
 
 
-def range_page(fam, rs, its, side, ranges_by_name):
+def range_page(fam, rs, its, side, ranges_by_name, sheets):
     P = "../../"
     rng = ranges_by_name.get(fam) or {}
     kind = rng.get("kind") or "Lubricants"
     summary = rng.get("public_summary") or f"{fam}: {kind[0].lower() + kind[1:] if not kind[:3].isupper() else kind}. Every grade we supply is listed below with its typical values; choose one for its own page."
+    its = [dict(it, p=with_sheet_values(it["p"], it["slug"], sheets)) for it in its]
     cols = [c for c in VALUES if any(num(it["p"].get(c[0])) is not None for it in its)]
     head_cells = "".join(f'<th scope="col">{esc(c[1].replace("Kinematic viscosity", "Viscosity"))}{("<br><span>" + esc(c[2]) + "</span>") if c[2] else ""}</th>' for c in cols)
     rows = []
@@ -387,6 +411,7 @@ def main():
     products, ranges, docs = load(fixture)
     if len(products) < 50:
         sys.exit(f"Only {len(products)} products returned; leaving the product pages as they are.")
+    sheets = json.loads((OUT / "datasheets.json").read_text(encoding="utf-8")) if (OUT / "datasheets.json").exists() else {}
     terms, _ = read_glossary()
     gloss = {t["a"]: t for t in terms}
     items, fams, range_slugs = plan(products, ranges)
@@ -400,12 +425,12 @@ def main():
     for i, it in enumerate(items):
         out = OUT / it["slug"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(product_page(i, items, side, gloss, docs, range_slugs), encoding="utf-8")
+        out.write_text(product_page(i, items, side, gloss, docs, sheets, range_slugs), encoding="utf-8")
         made.append(it["slug"])
     for f, its in fams.items():
         out = OUT / range_slugs[f] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(range_page(f, range_slugs[f], its, side, ranges_by_name), encoding="utf-8")
+        out.write_text(range_page(f, range_slugs[f], its, side, ranges_by_name, sheets), encoding="utf-8")
         made.append(range_slugs[f])
     # pages of products no longer in the database go (only folders this script made)
     old = set(json.loads(MANIFEST.read_text())) if MANIFEST.exists() else set()
