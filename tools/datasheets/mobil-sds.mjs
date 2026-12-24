@@ -28,7 +28,8 @@ function candidates(series, grade) {
   if (!grade || grade === 'grade' || norm(grade) === norm(series)) return [series];
   if (/^mobil/i.test(grade)) return [grade];
   const stem = series.replace(/\s+Series$/i, '');
-  return [...new Set([`${stem} ${grade}`, `${fam} ${grade}`])];
+  const famFirst = stem.split(' ').slice(fam.split(' ').length).includes(grade.split(' ')[0]) || /^[A-Z]?\d{3}$/.test(grade) && /\d00\b|\b12\b|M\d0/.test(stem);
+  return [...new Set(famFirst ? [`${fam} ${grade}`, `${stem} ${grade}`] : [`${stem} ${grade}`, `${fam} ${grade}`])];
 }
 
 // UK sheets come under several distributors; ExxonMobil's own come first
@@ -43,13 +44,16 @@ async function rowsOnPage(page) {
 }
 
 async function search(page, name) {
+  const t = Date.now(), lap = (w) => process.env.DEBUG_SDS && console.log(`    ${w} ${Date.now() - t} ms`);
   await page.goto(START, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForSelector('#tst_advancedsearch_1', { timeout: 60000 });
+  lap('form');
   await page.$eval('#tst_advancedsearch_1', (el, v) => { el.value = v; }, name);
   await page.$eval('#tst_advancedsearch_4', (el) => { el.value = 'ExxonMobil'; });      // manufacturer: fewer pages
   await page.click('#MainContent_BtnDoSearch');
   await page.waitForFunction(() => /\d+ items? in \d+ pages?|No records/i.test(document.body.innerText), { timeout: 45000, polling: 500 }).catch(() => {});
-  await sleep(500);
+  lap('results');
+  await sleep(300);
   const all = await rowsOnPage(page);
   const pages = await page.$$eval('.rgNumPart a', (as) => as.map((a) => a.textContent.trim())).catch(() => []);
   for (const n of pages.slice(1)) {
@@ -60,6 +64,7 @@ async function search(page, name) {
     await sleep(600);
     all.push(...await rowsOnPage(page));
   }
+  lap(`read ${all.length} rows`);
   const uk = all.filter((r) => r.url && /EM - GB SDS/.test(r.form) && /English \(United Kingdom\)/.test(r.lang) && norm(r.mat) === norm(name));
   for (const re of MAKERS) {
     const hit = uk.find((r) => re.test(r.maker));

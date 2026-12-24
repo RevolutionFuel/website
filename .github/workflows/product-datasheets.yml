@@ -58,6 +58,7 @@ jobs:
           node tools/datasheets/mobil-sds.mjs
         env:
           ONLY: ${{ inputs.only }}
+          DEBUG_SDS: ${{ inputs.only != '' && '1' || '' }}
       - name: Keep the sheets' text for writing the descriptions (30 days)
         uses: actions/upload-artifact@v4
         with:
