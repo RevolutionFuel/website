@@ -217,8 +217,93 @@ def mobil_pdf_url(segment, slug):
             continue
         m = re.search(r'href="(https://[^"]*PdfGeneratorHandler\.ashx\?component=PDS[^"]+)"', page)
         if m:
-            return html.unescape(m.group(1))
+            return urllib.parse.quote(html.unescape(m.group(1)), safe=":/?&=%-._~")   # the address can contain spaces
     return None
+
+
+class _Tables(__import__("html.parser").parser.HTMLParser):
+    """The tables on a Mobil PDS page, as lists of rows of cell text."""
+    def __init__(self):
+        super().__init__()
+        self.tables, self.row, self.cell = [], None, None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.tables.append([])
+        elif tag == "tr" and self.tables:
+            self.row = []
+        elif tag in ("td", "th") and self.row is not None:
+            self.cell = []
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.cell is not None and self.row is not None:
+            self.row.append(re.sub(r"\s+", " ", "".join(self.cell)).strip())
+            self.cell = None
+        elif tag == "tr" and self.row is not None and self.tables:
+            self.tables[-1].append(self.row)
+            self.row = None
+
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell.append(data)
+
+
+def tidy_grade(g):
+    """'MOBIL DTE 21 ULTRA' -> 'Mobil DTE 21 Ultra' (short codes and anything with a digit stay as they are)."""
+    g = re.sub(r"\s+", " ", g).strip()
+    if not g.isupper():
+        return g
+    return " ".join(w if len(w) <= 3 or re.search(r"\d", w) or w in ("SHC", "XMP", "OGL", "HSD", "DTE") else w.title() for w in g.split())
+
+
+def mobil_figures(pdf_url):
+    """Typical figures, grade by grade, from the PDS page on mobil.com that the PDF is made from (its HTML table is
+    far more reliable than the PDF's text)."""
+    m = re.search(r"downloadUrl=(https?://[^?]+?)/pdsdownload/([^?&]+)", urllib.parse.unquote(pdf_url))
+    if not m:
+        return {}
+    base = re.sub(r"^https?://www\.exxonmobil\.com", "https://www.mobil.com", m.group(1)).lower().replace(" ", "-")
+    try:
+        page = fetch(f"{base}/pds/{m.group(2).lower()}")
+    except Exception:
+        return {}
+    t = _Tables()
+    t.feed(page)
+    table = next((tb for tb in t.tables if tb and tb[0] and tb[0][0].lower().startswith("property")), None)
+    if not table:
+        return {}
+    grades = [g for g in table[0][1:]] or ["grade"]
+    per = {g: {} for g in grades}
+    for row in table[1:]:
+        if len(row) < 2:
+            continue
+        for field, pat in MOBIL_FIELDS:
+            if re.search(pat, row[0], re.I):
+                for g, x in zip(grades, row[1:]):
+                    x = x.replace(",", ".").strip()
+                    if not x or x in ("-", "–"):
+                        continue
+                    if field == "viscosity_grade":
+                        per[g].setdefault(field, re.sub(r"^(SAE|ISO( VG)?|NLGI)\s*", "", x))
+                        continue
+                    x = re.sub(r"\s", "", x)
+                    if field == "density_15c":
+                        try:
+                            f = float(x.lstrip("<>"))
+                            x = f"{f * 1000:g}" if f < 5 else f"{f:g}"
+                        except ValueError:
+                            continue
+                    per[g].setdefault(field, x)
+                break
+    per = {tidy_grade(g): v for g, v in per.items() if v}
+    out = {"grades": per} if per else {}
+    if len(per) == 1:
+        out["values"] = next(iter(per.values()))
+    elif per:
+        vg = [v.get("viscosity_grade") for v in per.values() if v.get("viscosity_grade")]
+        if vg:
+            out["values"] = {"viscosity_grade": ", ".join(vg)}
+    return out
 
 
 def cells(line):
@@ -317,7 +402,7 @@ def mobil(items, index, only, found, changed, missing):
                 changed.append(f"{name} TDS")
         text = pdf_text(path)
         (TEXT / f"{slug}-tds.txt").write_text(text, encoding="utf-8")
-        info = read_mobil(text)
+        info = mobil_figures(url) or read_mobil(text)
         doc = {"file": f"assets/docs/products/{path.name}", "sha": digest, "bytes": len(data), "checked": time.strftime("%Y-%m-%d")}
         entry["docs"]["tds"] = doc                       # (the PDF is made on request, so its date is the download date)
         for k in ("values", "grades"):
