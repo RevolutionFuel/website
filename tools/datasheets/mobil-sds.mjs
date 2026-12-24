@@ -32,10 +32,13 @@ function candidates(series, grade) {
 }
 
 async function search(page, name) {
-  await page.goto(START, { waitUntil: 'networkidle2', timeout: 90000 });
+  await page.goto(START, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForSelector('#tst_advancedsearch_1', { timeout: 60000 });
   await page.$eval('#tst_advancedsearch_1', (el, v) => { el.value = v; }, name);
-  await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle2', timeout: 90000 }).catch(() => {}), page.click('#MainContent_BtnDoSearch')]);
+  await page.click('#MainContent_BtnDoSearch');
+  // the results come back by postback or AJAX: wait for result rows (or the grid's empty message), not a navigation
+  await page.waitForFunction(() => document.querySelector('tr.rgRow, tr.rgAltRow, tr.rgNoRecords') || /No records|0 items/i.test(document.body.innerText),
+    { timeout: 45000, polling: 500 }).catch(() => {});
   for (let p = 0; p < 8; p++) {
     await sleep(800);
     const hit = await page.$$eval('tr', (rows, want) => {
@@ -55,8 +58,8 @@ async function search(page, name) {
     const disabled = await page.evaluate((el) => el.disabled || /rgPageNextDisabled/.test(el.className) || el.getAttribute('onclick') === 'return false;', next);
     const cur = await page.$eval('.rgCurrentPage', (e) => e.textContent).catch(() => '');
     if (disabled) return null;
-    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle2', timeout: 60000 }).catch(() => {}), next.click()]);
-    await sleep(500);
+    await next.click();
+    await page.waitForFunction((c) => (document.querySelector('.rgCurrentPage')?.textContent || '') !== c, { timeout: 30000, polling: 400 }, cur).catch(() => {});
     const now = await page.$eval('.rgCurrentPage', (e) => e.textContent).catch(() => '');
     if (now === cur) return null;                                   // last page
   }
@@ -65,6 +68,7 @@ async function search(page, name) {
 
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
+console.log('browser started');
 const page = await browser.newPage();
 await page.setUserAgent('Mozilla/5.0 (compatible; RevolutionFuelWebsite/1.0; +https://www.revolutionfuel.com/; data sheets for products we supply)');
 const only = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
@@ -78,7 +82,9 @@ for (const series of Object.keys(SERIES)) {
   for (const g of grades) {
     let url = null, name = null;
     for (const c of candidates(series, g)) {
-      try { url = await search(page, c); } catch { url = null; }
+      const t0 = Date.now();
+      try { url = await search(page, c); } catch (e) { url = null; console.log(`  ${c}: ${e.name}`); }
+      console.log(`${url ? 'found' : 'no UK sheet'}: ${c} (${Math.round((Date.now() - t0) / 1000)} s)`);
       if (url) { name = c; break; }
     }
     if (!url) { missing.push(`${series}${single ? '' : ' / ' + g}`); continue; }

@@ -52,6 +52,7 @@ jobs:
           node-version: "22"
       - name: Fetch Mobil's safety data sheets (ExxonMobil's SDS search)
         if: inputs.mobil_sds != 'no'
+        timeout-minutes: 45
         run: |
           npm i --no-save --silent puppeteer@23 >/dev/null 2>&1
           node tools/datasheets/mobil-sds.mjs
