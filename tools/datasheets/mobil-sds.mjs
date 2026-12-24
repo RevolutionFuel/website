@@ -51,7 +51,7 @@ async function search(page, name) {
   await page.$eval('#tst_advancedsearch_1', (el, v) => { el.value = v; }, name);
   await page.$eval('#tst_advancedsearch_4', (el) => { el.value = 'ExxonMobil'; });      // manufacturer: fewer pages
   await page.click('#MainContent_BtnDoSearch');
-  await page.waitForFunction(() => /\d+ items? in \d+ pages?|No records/i.test(document.body.innerText), { timeout: 45000, polling: 500 }).catch(() => {});
+  await page.waitForFunction(() => /\d+\s+items?\s+in\s+\d+\s+pages?|No\s+records/i.test(document.body.innerText), { timeout: 45000, polling: 500 }).catch(() => {});
   lap('results');
   await sleep(300);
   const all = await rowsOnPage(page);
