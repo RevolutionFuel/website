@@ -55,6 +55,8 @@ jobs:
         run: |
           npm i --no-save --silent puppeteer@23 >/dev/null 2>&1
           node tools/datasheets/mobil-sds.mjs
+        env:
+          ONLY: ${{ inputs.only }}
       - name: Keep the sheets' text for writing the descriptions (30 days)
         uses: actions/upload-artifact@v4
         with:

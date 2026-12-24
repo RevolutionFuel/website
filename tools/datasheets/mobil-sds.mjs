@@ -67,10 +67,11 @@ const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
 const browser = await puppeteer.launch({ args: ['--no-sandbox'] });
 const page = await browser.newPage();
 await page.setUserAgent('Mozilla/5.0 (compatible; RevolutionFuelWebsite/1.0; +https://www.revolutionfuel.com/; data sheets for products we supply)');
+const only = (process.env.ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
 const found = [], missing = [];
 for (const series of Object.keys(SERIES)) {
   const key = slug(series), entry = index[key];
-  if (!entry) continue;
+  if (!entry || (only.length && !only.includes(key))) continue;
   const grades = Object.keys(entry.grades || {}).length ? Object.keys(entry.grades) : ['grade'];
   const single = grades.length === 1;
   const sdsGrades = {};
