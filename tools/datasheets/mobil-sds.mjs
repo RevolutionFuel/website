@@ -50,8 +50,12 @@ async function search(page, name) {
   lap('form');
   await page.$eval('#tst_advancedsearch_1', (el, v) => { el.value = v; }, name);
   await page.$eval('#tst_advancedsearch_4', (el) => { el.value = 'ExxonMobil'; });      // manufacturer: fewer pages
-  await page.click('#MainContent_BtnDoSearch');
-  await page.waitForFunction(() => /\d+\s+items?\s+in\s+\d+\s+pages?|No\s+records/i.test(document.body.innerText), { timeout: 45000, polling: 500 }).catch(() => {});
+  await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => {}), page.click('#MainContent_BtnDoSearch')]);
+  for (let k = 0; k < 40; k++) {                 // then the grid: its count line, or "no records"
+    const ready = await page.evaluate(() => /items?\s+in\s+\d+\s+pages?|No\s+records/i.test(document.body?.innerText || '')).catch(() => false);
+    if (ready) break;
+    await sleep(500);
+  }
   lap('results');
   await sleep(300);
   const all = await rowsOnPage(page);
@@ -60,7 +64,11 @@ async function search(page, name) {
     const cur = await page.$eval('.rgCurrentPage', (e) => e.textContent.trim()).catch(() => '');
     const ok = await page.evaluate((n) => { const a = [...document.querySelectorAll('.rgNumPart a')].find((x) => x.textContent.trim() === n); if (a) a.click(); return !!a; }, n);
     if (!ok) break;
-    await page.waitForFunction((c) => (document.querySelector('.rgCurrentPage')?.textContent || '').trim() !== c, { timeout: 30000, polling: 400 }, cur).catch(() => {});
+    for (let k = 0; k < 40; k++) {
+      const now = await page.evaluate(() => (document.querySelector('.rgCurrentPage')?.textContent || '').trim()).catch(() => cur);
+      if (now && now !== cur) break;
+      await sleep(400);
+    }
     await sleep(600);
     all.push(...await rowsOnPage(page));
   }
