@@ -676,7 +676,7 @@
     "bytes": 206580,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-20-ultra-series-tds.pdf",
-    "sha": "bbe9c0e05fa45722"
+    "sha": "02215da05fc2a504"
    }
   },
   "grades": {
@@ -783,7 +783,7 @@
     "bytes": 181434,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-700-series-tds.pdf",
-    "sha": "6efbf73fb631a463"
+    "sha": "809a62b742f05b16"
    }
   },
   "grades": {
@@ -963,7 +963,7 @@
     "bytes": 185098,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-hydraulic-zinc-free-series-tds.pdf",
-    "sha": "8b99e35b231e68a2"
+    "sha": "44c21da14d39fa8a"
    }
   },
   "grades": {
@@ -1049,7 +1049,7 @@
     "bytes": 184513,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-oil-named-series-tds.pdf",
-    "sha": "edd10c1c841f7573"
+    "sha": "9c049acc865813f4"
    }
   },
   "grades": {
@@ -1090,6 +1090,36 @@
   "publisher": "Mobil",
   "values": {
    "viscosity_grade": "32, 46, 68, 100"
+  },
+  "sds_grades": {
+   "Mobil DTE Heavy": {
+    "file": "assets/docs/products/mobil-dte-oil-named-series-sds-dte-heavy.pdf",
+    "sha": "572d2540da8496e3",
+    "bytes": 153085,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE Oil Heavy"
+   },
+   "Mobil DTE Heavy Medium": {
+    "file": "assets/docs/products/mobil-dte-oil-named-series-sds-dte-heavy-medium.pdf",
+    "sha": "fc2fd6268be2dc46",
+    "bytes": 150009,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE Oil Heavy Medium"
+   },
+   "Mobil DTE Light": {
+    "file": "assets/docs/products/mobil-dte-oil-named-series-sds-dte-light.pdf",
+    "sha": "7f94a3bfb7b4412c",
+    "bytes": 150494,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE Oil Light"
+   },
+   "Mobil DTE Medium": {
+    "file": "assets/docs/products/mobil-dte-oil-named-series-sds-dte-medium.pdf",
+    "sha": "54848ac2da928bdd",
+    "bytes": 148581,
+    "checked": "2026-12-24",
+    "name": "Mobil DTE Oil Medium"
+   }
   }
  },
  "mobilgard-1-hsd-5w-40": {
@@ -1470,7 +1500,7 @@
     "bytes": 157139,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-540-x-tds.pdf",
-    "sha": "d60c9dc1c396d96f"
+    "sha": "4580e1ce5d3f6576"
    }
   },
   "grades": {
@@ -1503,7 +1533,7 @@
     "bytes": 163749,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-560-vs-tds.pdf",
-    "sha": "febcfe7b9a66cd21"
+    "sha": "6c10e560afdc57ca"
    }
   },
   "grades": {
@@ -1626,7 +1656,7 @@
     "bytes": 169132,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-hsd-ci-4-series-tds.pdf",
-    "sha": "9eca21f4cf28bf4e"
+    "sha": "4a14387bf4371382"
    }
   },
   "grades": {
@@ -1673,7 +1703,7 @@
     "bytes": 169183,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgard-hsd-plus-15w-40-tds.pdf",
-    "sha": "70d6c0812b599235"
+    "sha": "0fa76b29cab1aaf2"
    }
   },
   "grades": {
@@ -2152,7 +2182,7 @@
     "bytes": 180411,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-shc-xmp-series-tds.pdf",
-    "sha": "93cbe3f279c8fc0d"
+    "sha": "e8c367e6fada1785"
    }
   },
   "grades": {
@@ -2195,7 +2225,7 @@
     "bytes": 184527,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobilgear-xmp-series-tds.pdf",
-    "sha": "5503adc13ce7ab22"
+    "sha": "30bb0de89d06ac57"
    }
   },
   "grades": {
