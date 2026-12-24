@@ -535,7 +535,7 @@
     "bytes": 181434,
     "checked": "2026-12-24",
     "file": "assets/docs/products/mobil-dte-700-series-tds.pdf",
-    "sha": "d12cd9befc65bc19"
+    "sha": "6cdbfe28ed89a193"
    }
   },
   "grades": {
@@ -567,9 +567,6 @@
    }
   },
   "publisher": "Mobil",
-  "values": {
-   "viscosity_grade": "32, 46, 68"
-  },
   "sds_grades": {
    "732": {
     "file": "assets/docs/products/mobil-dte-700-series-sds-732.pdf",
@@ -585,6 +582,9 @@
     "checked": "2026-12-24",
     "name": "Mobil DTE 746"
    }
+  },
+  "values": {
+   "viscosity_grade": "32, 46, 68"
   }
  },
  "mobil-dte-732-m2": {
