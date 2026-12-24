@@ -140,8 +140,8 @@ def records(text):
         return []
     out = []
     for line in m.group(1).splitlines():
-        if not line.strip() or re.match(r"\s*Properties\b", line):
-            continue
+        if not line.strip() or re.match(r"\s*Properties\b", line) or re.search(r"Page \d+ of \d+|\d{2}\.\d{2}\.20\d{2}", line):
+            continue                                          # headings and the page footer (name, version, date)
         if re.match(r"\s{1,8}[A-Za-z]", line) and not re.match(r"\s{20,}", line):
             out.append(line.strip())
         elif out:

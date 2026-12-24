@@ -244,7 +244,7 @@
    "viscosity_100c": "13.7",
    "viscosity_40c": "127",
    "viscosity_grade": "40",
-   "viscosity_index": "08.56"
+   "viscosity_index": "104"
   }
  },
  "shell-argina-s5-40": {
@@ -271,7 +271,7 @@
    "flash_point_c": "230",
    "pour_point_c": "-9",
    "sulphated_ash_pct": "6.8",
-   "viscosity_100c": "08.59",
+   "viscosity_100c": "13.7",
    "viscosity_40c": "123",
    "viscosity_grade": "40",
    "viscosity_index": "108"
