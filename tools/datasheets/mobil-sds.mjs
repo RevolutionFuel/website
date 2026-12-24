@@ -25,45 +25,47 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // '68' in the Mobilgear 600 XP Series is 'Mobilgear 600 XP 68'; '732' in the Mobil DTE 700 Series is 'Mobil DTE 732'.
 function candidates(series, grade) {
   const fam = FAMILIES.find((f) => series.startsWith(f)) || series.split(' ')[0];
-  if (grade === 'grade') return [series];
+  if (!grade || grade === 'grade' || norm(grade) === norm(series)) return [series];
   if (/^mobil/i.test(grade)) return [grade];
   const stem = series.replace(/\s+Series$/i, '');
   return [...new Set([`${stem} ${grade}`, `${fam} ${grade}`])];
+}
+
+// UK sheets come under several distributors; ExxonMobil's own come first
+const MAKERS = [/exxonmobil marine/i, /exxonmobil petroleum/i, /esso/i, /exxonmobil/i];
+
+async function rowsOnPage(page) {
+  return page.$$eval('tr', (rows) => rows.filter((r) => r.cells.length >= 5 && /SDS/.test(r.cells[3]?.innerText || '')).map((r) => {
+    const on = r.querySelector('img[onclick]')?.getAttribute('onclick') || '';
+    const m = on.match(/window\.open\('([^']+\.PDF)'/i);
+    return { mat: r.cells[1].innerText.trim(), maker: r.cells[2].innerText.trim(), form: r.cells[3].innerText.trim(), lang: r.cells[4].innerText.trim(), url: m ? m[1] : null };
+  }));
 }
 
 async function search(page, name) {
   await page.goto(START, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForSelector('#tst_advancedsearch_1', { timeout: 60000 });
   await page.$eval('#tst_advancedsearch_1', (el, v) => { el.value = v; }, name);
+  await page.$eval('#tst_advancedsearch_4', (el) => { el.value = 'ExxonMobil'; });      // manufacturer: fewer pages
   await page.click('#MainContent_BtnDoSearch');
-  // the results come back by postback or AJAX: wait for result rows (or the grid's empty message), not a navigation
-  await page.waitForFunction(() => document.querySelector('tr.rgRow, tr.rgAltRow, tr.rgNoRecords') || /No records|0 items/i.test(document.body.innerText),
-    { timeout: 45000, polling: 500 }).catch(() => {});
-  for (let p = 0; p < 8; p++) {
-    await sleep(800);
-    const hit = await page.$$eval('tr', (rows, want) => {
-      for (const r of rows) {
-        const t = r.innerText;
-        if (!/EM - GB SDS/.test(t) || !/English \(United Kingdom\)/.test(t)) continue;
-        const mat = r.querySelector('td:nth-child(2)')?.innerText?.trim() || '';
-        const on = r.querySelector('img[onclick]')?.getAttribute('onclick') || '';
-        const m = on.match(/window\.open\('([^']+\.PDF)'/i);
-        if (m && mat.toLowerCase().replace(/[™®]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() === want) return m[1];
-      }
-      return null;
-    }, norm(name));
-    if (hit) return hit;
-    const next = await page.$('input.rgPageNext');
-    if (!next) return null;
-    const disabled = await page.evaluate((el) => el.disabled || /rgPageNextDisabled/.test(el.className) || el.getAttribute('onclick') === 'return false;', next);
-    const cur = await page.$eval('.rgCurrentPage', (e) => e.textContent).catch(() => '');
-    if (disabled) return null;
-    await next.click();
-    await page.waitForFunction((c) => (document.querySelector('.rgCurrentPage')?.textContent || '') !== c, { timeout: 30000, polling: 400 }, cur).catch(() => {});
-    const now = await page.$eval('.rgCurrentPage', (e) => e.textContent).catch(() => '');
-    if (now === cur) return null;                                   // last page
+  await page.waitForFunction(() => /\d+ items? in \d+ pages?|No records/i.test(document.body.innerText), { timeout: 45000, polling: 500 }).catch(() => {});
+  await sleep(500);
+  const all = await rowsOnPage(page);
+  const pages = await page.$$eval('.rgNumPart a', (as) => as.map((a) => a.textContent.trim())).catch(() => []);
+  for (const n of pages.slice(1)) {
+    const cur = await page.$eval('.rgCurrentPage', (e) => e.textContent.trim()).catch(() => '');
+    const ok = await page.evaluate((n) => { const a = [...document.querySelectorAll('.rgNumPart a')].find((x) => x.textContent.trim() === n); if (a) a.click(); return !!a; }, n);
+    if (!ok) break;
+    await page.waitForFunction((c) => (document.querySelector('.rgCurrentPage')?.textContent || '').trim() !== c, { timeout: 30000, polling: 400 }, cur).catch(() => {});
+    await sleep(600);
+    all.push(...await rowsOnPage(page));
   }
-  return null;
+  const uk = all.filter((r) => r.url && /EM - GB SDS/.test(r.form) && /English \(United Kingdom\)/.test(r.lang) && norm(r.mat) === norm(name));
+  for (const re of MAKERS) {
+    const hit = uk.find((r) => re.test(r.maker));
+    if (hit) return hit.url;
+  }
+  return uk[0]?.url || null;
 }
 
 const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
